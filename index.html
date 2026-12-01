@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v470</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v471</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12119,6 +12119,22 @@ try{
    if(b&&b.querySelector(".ic-safari")){ go("start"); hist=["start"]; hi=0; syncNav(); ov.classList.add("on"); }
  }, true);
  go("start"); syncNav();
+})();
+
+/* ===== v471: nao's call -- the calendar and memo icons move to the first home page (they were the only two icons on page 2). Page 2 and its dot retire; the buttons keep their own handlers, only their parent changes ===== */
+(function(){
+  function move(){
+    var p2=document.querySelector("#home-page2");
+    var inner=document.querySelector("#v-home .home-inner .grid")||document.querySelector("#v-home .home-inner");
+    if(!p2 || !inner) return;
+    var btns=p2.querySelectorAll(".appicon[data-hp]");
+    btns.forEach(function(b){ inner.appendChild(b); });
+    if(btns.length){ p2.style.display="none"; }
+    var dots=document.querySelectorAll(".home-pages > i");
+    if(dots.length>1) dots[1].style.display="none";
+  }
+  new MutationObserver(move).observe(document.body,{childList:true,subtree:true});
+  setInterval(move, 2500); move();
 })();
 
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
