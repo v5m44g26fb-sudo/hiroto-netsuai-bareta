@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v444</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v445</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -9895,6 +9895,169 @@ window.__v745inject=inject;
  }
  attach();
  setInterval(attach,700);
+})();
+/* ===== v445: X 100% match port (pulled forward from Batch E at nao's flag) -- notifications go real-X: v747 header + sub tabs + SVG glyph icons replacing the emoji, v749 rows rebuilt as avatar + name + body, v755 tab icons only when active + real-X mention empty state ===== */
+/* ===== v747: X real-app pass - explore tabs on the search screen, notifications restyle, Grok as a plain tab ===== */
+(function(){
+ if(window.__v747) return; window.__v747=true;
+ var view=document.querySelector("#v-x"); if(!view) return;
+ var appbar=view.querySelector(".appbar");
+ function toast(m){
+  var t=document.querySelector("#v738-toast");
+  if(t){ t.textContent=m; t.style.opacity="1"; if(t._tt) clearTimeout(t._tt); t._tt=setTimeout(function(){ t.style.opacity="0"; },1900); }
+  else if(window.toast) window.toast(m);
+ }
+ var GEAR='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0f1419" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8l1.2 2.7 2.9-.7 1 2.8 2.9.7-.4 3 2.3 1.9-1.9 2.3 1 2.8-2.9.7-1 2.8-2.9-.7L12 21.2l-1.2-2.7-2.9.7-1-2.8-2.9-.7.4-3L2.1 10.8l1.9-2.3-1-2.8 2.9-.7 1-2.8 2.9.7z" stroke-linejoin="round"/></svg>';
+ var st=document.createElement("style");
+ st.textContent="#v747-xtabs{display:none;border-bottom:1px solid #eff3f4;background:#fff}"
+  +"#v747-xtabs button{flex:none;background:none;border:none;padding:11px 13px;font-size:14.5px;color:#536471;cursor:pointer;font-family:inherit;position:relative;white-space:nowrap}"
+  +"#v747-xtabs button.act{color:#0f1419;font-weight:900}"
+  +"#v747-xtabs button.act::after{content:'';position:absolute;left:14px;right:14px;bottom:0;height:3.5px;border-radius:2px;background:#0f1419}"
+  +"#v747-gear{display:none;margin-left:8px;cursor:pointer;align-items:center}"
+  +".appbar.v738-search #v747-gear{display:flex!important}"
+  +"#xg-close{display:none!important}"
+  +"#x-pane-grok{background:#fff!important;color:#0f1419!important}"
+  +"#x-pane-grok .xg-chip{background:#f7f9fa!important;color:#0f1419!important;border-color:#e6ecf0!important}"
+  +"#xg-q{background:#f7f9fa!important;color:#0f1419!important;border-color:#e6ecf0!important}"
+  +"#xg-send{background:#0f1419!important;color:#fff!important}"
+  +"#x-pane-grok svg{stroke:#0f1419!important}"
+  +"#v747-nhead{padding:52px 14px 0;border-bottom:1px solid #eff3f4;background:#fff}"
+  +"#v747-ntabs{display:flex;margin-top:10px}"
+  +"#v747-ntabs button{flex:1;background:none;border:none;padding:10px 0 9px;font-size:14px;color:#536471;cursor:pointer;font-family:inherit;position:relative}"
+  +"#v747-ntabs button.act{color:#0f1419;font-weight:900}"
+  +"#v747-ntabs button.act::after{content:'';position:absolute;left:16px;right:16px;bottom:0;height:3.5px;border-radius:2px;background:#0f1419}";
+ document.head.appendChild(st);
+ /* --- A) explore tabs, shown only while searching; gear joins the top bar --- */
+ if(appbar){
+  var gear=document.createElement("span"); gear.id="v747-gear"; gear.innerHTML=GEAR;
+  gear.addEventListener("click", function(){ toast("検索の設定は飾りだよ"); });
+  appbar.appendChild(gear);
+ }
+ var xtabs=view.querySelector(".xtabs");
+ var etabs=document.createElement("div"); etabs.id="v747-xtabs";
+ etabs.style.display="none";
+ etabs.innerHTML='<div style="display:flex;overflow-x:auto">'
+  +'<button data-et="top" class="act">話題を検索</button>'
+  +'<button data-et="trend">トレンド</button>'
+  +'<button data-et="news">ニュース</button>'
+  +'<button data-et="sports">スポーツ</button>'
+  +'<button data-et="ent">エンタメ</button></div>';
+ if(xtabs && xtabs.parentElement) xtabs.parentElement.insertBefore(etabs, xtabs);
+ etabs.addEventListener("click", function(e){
+  var b=e.target.closest("[data-et]"); if(!b || b.dataset.et==="top") return;
+  var t=view.querySelector('[data-xtab="trend"]'); if(t) t.click();
+ });
+ setInterval(function(){
+  var on=appbar && appbar.classList.contains("v738-search");
+  etabs.style.display=on?"block":"none";
+  if(xtabs) xtabs.style.display=on?"none":"";
+ }, 400);
+ /* --- B) notifications: real-X header + sub tabs + glyph icons --- */
+ var notif=document.querySelector("#x-notif");
+ if(notif){
+  var ox=document.querySelector("#x-notif-x");
+  if(ox && ox.parentElement) ox.parentElement.style.display="none";
+  var head=document.createElement("div"); head.id="v747-nhead";
+  head.innerHTML='<div style="display:flex;align-items:center;position:relative">'
+   +'<img loading="lazy" decoding="async" id="v747-nava" src="assets/nao-avatar4.jpg" width="32" height="32" alt="" style="border-radius:50%;object-fit:cover;cursor:pointer">'
+   +'<span style="position:absolute;left:50%;transform:translateX(-50%);font-size:16.5px;font-weight:900">通知</span>'
+   +'<span id="v747-ngear" style="margin-left:auto;cursor:pointer;display:flex">'+GEAR+'</span></div>'
+   +'<div id="v747-ntabs"><button data-nt="all" class="act"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:5px"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>すべて</button><button data-nt="men">@ツイート</button></div>';
+  notif.insertBefore(head, notif.firstChild);
+  var nava=head.querySelector("#v747-nava");
+  if(nava) nava.addEventListener("click", function(){ if(window.__v738openDrawer) window.__v738openDrawer(); });
+  var ngear=head.querySelector("#v747-ngear");
+  if(ngear) ngear.addEventListener("click", function(){ toast("通知の設定は飾りだよ"); });
+  head.querySelector('[data-nt="men"]').addEventListener("click", function(){
+   head.querySelector('[data-nt="all"]').classList.remove("act");
+   head.querySelector('[data-nt="men"]').classList.add("act");
+   document.querySelectorAll("#x-notif-list > div").forEach(function(r){ r.style.display=/\u8fd4\u4fe1/.test(r.textContent)?"":"none"; });
+   var anyF=[...document.querySelectorAll("#x-notif-list > div")].some(function(r){ return r.id!=="v749-empty" && r.style.display!=="none"; });
+   var emF=document.querySelector("#v749-empty");
+   if(!anyF && !emF){ emF=document.createElement("div"); emF.id="v749-empty"; emF.style.cssText="padding:34px 20px;text-align:center;color:#536471;font-size:13.5px"; emF.textContent="あなたへの返信はまだないよ"; document.querySelector("#x-notif-list").appendChild(emF); }
+   if(anyF && emF) emF.remove();
+  });
+  head.querySelector('[data-nt="all"]').addEventListener("click", function(){
+   head.querySelector('[data-nt="men"]').classList.remove("act");
+   head.querySelector('[data-nt="all"]').classList.add("act");
+   document.querySelectorAll("#x-notif-list > div").forEach(function(r){ r.style.display=""; });
+   var emA=document.querySelector("#v749-empty"); if(emA) emA.remove();
+  });
+  var ICONS={
+   "❤️":'<svg width="21" height="21" viewBox="0 0 24 24" fill="#7856ff"><path d="M12 3c.6 3.9 1.7 5.3 5.6 6.1-3.9.8-5 2.2-5.6 6.1-.6-3.9-1.7-5.3-5.6-6.1C10.3 8.3 11.4 6.9 12 3z"/></svg>',
+   "💬":'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1d9bf0" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3c-1.4 0-2.8-.3-4-.9L3 20l1.2-5.2a8.1 8.1 0 0 1-1.2-4.3A8.4 8.4 0 0 1 11.5 2h1A8.4 8.4 0 0 1 21 11.5z"/></svg>',
+   "👤":'<svg width="21" height="21" viewBox="0 0 24 24" fill="#1d9bf0"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 20.5c1.2-4 4.4-6 8.5-6s7.3 2 8.5 6z"/></svg>',
+   "🔁":'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#00ba7c" stroke-width="2"><path d="M4 9h11l-3-3M20 15H9l3 3"/></svg>'
+  };
+  var list=document.querySelector("#x-notif-list");
+  if(list && window.MutationObserver){
+   new MutationObserver(function(){
+    list.querySelectorAll("div").forEach(function(row){
+     var s=row.querySelector("span"); if(!s || s.dataset.v747) return;
+     var k=(s.textContent||"").trim();
+     if(ICONS[k]){ s.dataset.v747="1"; s.innerHTML=ICONS[k]; s.style.flex="none"; s.style.paddingTop="1px"; }
+    });
+   }).observe(list, {childList:true});
+  }
+ }
+})();
+/* ===== v749: notifications single header (drop the legacy pill header) + rows gain avatar and name line ===== */
+(function(){
+ if(window.__v749) return; window.__v749=true;
+ var xa=document.querySelector("#xn-all");
+ if(xa){ var hd=xa; while(hd && hd.parentElement && hd.parentElement.id!=="x-notif") hd=hd.parentElement; if(hd) hd.style.display="none"; }
+ var list=document.querySelector("#x-notif-list"); if(!list || !window.MutationObserver) return;
+ var PALETTE=["#e0245e","#1d9bf0","#00ba7c","#f91880","#7856ff","#ff8a00","#17bf63","#794bc4"];
+ function restructure(row){
+  if(row.dataset.v749) return; row.dataset.v749="1";
+  var spans=row.querySelectorAll("span"); if(spans.length<2) return;
+  var icon=spans[0], body=spans[spans.length-1];
+  var text=(body.textContent||"").trim(); if(!text) return;
+  var name=null, rest=text;
+  var m1=text.match(/^(@\S+)\s+(.*)$/); var m2=text.match(/^(.+?)さんが(.*)$/); var m3=text.match(/新しいフォロワー：(@\S+)/);
+  if(m1){ name=m1[1]; rest=m1[2]; }
+  else if(m2){ name=m2[1]+"さん"; rest="が"+m2[2]; }
+  else if(m3){ name=m3[1]; rest="さんがあなたをフォローしました"; }
+  rest=rest.replace(/^\u304c/,"");
+  if(!name) return;
+  row.style.gap="10px";
+  icon.style.flex="none"; icon.style.width="26px"; icon.style.textAlign="center";
+  var av;
+  if(name.indexOf("井汲大翔")>=0){
+   av=document.createElement("img"); av.src="assets/ig-avatar.jpg"; av.alt="";
+   av.style.cssText="width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none";
+  } else {
+   var h=0; for(var i=0;i<name.length;i++) h=(h*31+name.charCodeAt(i))>>>0;
+   av=document.createElement("div");
+   av.textContent=name.replace(/^@/,"").charAt(0).toUpperCase();
+   av.style.cssText="width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:16px;background:"+PALETTE[h%PALETTE.length];
+  }
+  row.insertBefore(av, body);
+  body.style.flex="1"; body.style.minWidth="0";
+  body.innerHTML="";
+  var nm=document.createElement("div"); nm.style.cssText="font-weight:900;font-size:14.5px"; nm.textContent=name;
+  var rs=document.createElement("div"); rs.style.cssText="font-size:14px;line-height:1.45"; rs.textContent=rest;
+  body.appendChild(nm); body.appendChild(rs);
+ }
+ new MutationObserver(function(){ list.querySelectorAll(":scope > div").forEach(restructure); })
+  .observe(list, {childList:true});
+})();
+/* ===== v755: notifications tabs show their icon only when active (real X), mention pane empty state matches real X ===== */
+(function(){
+ if(window.__v755) return; window.__v755=true;
+ var st=document.createElement("style");
+ st.textContent="#v747-ntabs button svg{display:none}#v747-ntabs button.act svg{display:inline-block}";
+ document.head.appendChild(st);
+ var men=document.querySelector('#v747-ntabs [data-nt="men"]');
+ if(men && !men.querySelector("svg")){
+  men.insertAdjacentHTML("afterbegin", '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" style="vertical-align:-2px;margin-right:5px"><circle cx="12" cy="12" r="8.6"/><circle cx="10.6" cy="12" r="3"/><path d="M13.6 9.4v4.4a2 2 0 0 0 4-.5"/></svg>');
+ }
+ var me=document.querySelector("#x-men-empty");
+ if(me){
+  me.style.cssText="padding:34px 26px";
+  me.innerHTML='<div style="font-size:26px;font-weight:900;color:#0f1419;line-height:1.35">会話に参加しよう</div>'
+   +'<div style="color:#536471;font-size:14.5px;line-height:1.65;margin-top:10px">他のXユーザーから @ポストを受け取ると、通知がここに表示されます。</div>';
+ }
 })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
