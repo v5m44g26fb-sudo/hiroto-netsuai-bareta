@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v505</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v506</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -13883,6 +13883,190 @@ var __v483st=document.createElement("style"); __v483st.textContent="#v483-sp{pos
   }, true);
   setInterval(paint, 1400); paint();
 })();
+
+/* ===== v506: her sub-accounts (X + IG) — playable posts, act2 identification ===== */
+(function(){
+const css = [
+'.v506-panel{position:absolute;inset:0;z-index:80;background:#fff;display:none;flex-direction:column}',
+'.v506-panel.on{display:flex}',
+'.v506-head{display:flex;align-items:center;gap:10px;padding:50px 14px 10px;border-bottom:1px solid #eee;font-size:15px}',
+'.v506-head button{background:none;border:none;font-size:20px;color:#262626;cursor:pointer;padding:2px 6px}',
+'.v506-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}',
+'.v506-prof{padding:14px 16px 6px}',
+'.v506-bio{font-size:13px;line-height:1.55;color:#262626;padding:0 16px 10px}',
+'.v506-stats{display:flex;gap:22px;font-size:13px;color:#262626;padding:4px 16px 10px}',
+'.v506-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px}',
+'.v506-grid img{width:100%;aspect-ratio:1;object-fit:cover;display:block}',
+'.v506-cap{font-size:12.5px;color:#262626;padding:8px 14px;border-bottom:1px solid #f2f2f2}',
+'.v506-cap b{margin-right:6px}',
+'.v506-compose{margin:12px 14px;padding:12px 14px;border:1.5px solid #ffd60a;background:#fffbe6;border-radius:12px}',
+'.v506-compose.t{font-size:13.5px;font-weight:700;margin-bottom:8px;color:#262626}',
+'.v506-compose button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:1px solid #ddd;border-radius:10px;background:#fff;font-size:13.5px;color:#262626;cursor:pointer}',
+'.v506-dug{margin:12px 14px;padding:10px 14px;background:#fff0f0;border:1px solid #ffb3b3;border-radius:12px;font-size:13px;color:#8b0000;line-height:1.5}',
+'.v506-entry{display:flex;align-items:center;gap:8px;width:100%;padding:11px 14px;background:#f7f7f8;border:none;border-bottom:1px solid #eee;font-size:13.5px;color:#262626;cursor:pointer;text-align:left}'
+].join('\n');
+const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+const SUBX = [
+{g:0, d:'9月27日', t:'合コンとか二度と行かん。気が進まん…', m:['💬 1','🔁 0','❤️ 3']},
+{g:1, d:'9月28日', t:'昨日の人、なんか気になる。……終わり', m:['💬 0','🔁 0','❤️ 2']},
+{g:1, d:'9月29日', t:'推しの供給が多すぎる。幸せで忙しい', m:['💬 2','🔁 1','❤️ 9']},
+{g:3, d:'10月12日', t:'今日のことは、ここにだけ書く。……うれしい', m:['💬 0','🔁 0','❤️ 4']},
+{g:4, d:'10月26日', t:'ライブの日、特別やった。推しとは、別で', m:['💬 1','🔁 0','❤️ 6']},
+{g:5, d:'11月1日', t:'カフェのラテ、過去いち美味しかった', m:['💬 0','🔁 0','❤️ 3']}
+];
+const SUBIG = [
+{g:1, img:'assets/story-party.jpg', cap:'合コンの日。行ってよかった、かも'},
+{g:2, img:'assets/ig-cafe3.jpg', cap:'ここのカフェ、すき'},
+{g:4, img:'assets/story-her-hotpot2.jpg', cap:'鍋の日'},
+{g:5, img:'assets/cafe-latte.jpg', cap:'ラテアート、ハートやった'}
+];
+const BEATS = {
+b1: { t:'サブ垢に投稿する？（10/18のこと）', opts:[
+{ label:'📷 おそろいネックレスの写真を載せる', risk:2, x:'おそろい、買ってもらった。……世界一うれしい', ig:{img:'assets/ig-necklace.jpg', cap:'おそろい'}},
+{ label:'💚 推し活のことだけ書く', risk:0, x:'次のライブも絶対行く。積む', ig:null}
+]},
+b2: { t:'サブ垢に投稿する？（昨日のカフェ）', opts:[
+{ label:'📷 カフェの写真を載せる', risk:2, x:'昨日のカフェ、また行きたいな', ig:{img:'assets/two-cafe.jpg', cap:'内緒のカフェ'}},
+{ label:'🍰 食べ物だけ載せる', risk:0, x:null, ig:{img:'assets/takoyaki.jpg', cap:'たこ焼き優勝'}}
+]}
+};
+function prog(){ return state.act2? 99: state.started? 90: (state.chapter||0);}
+function myPosts(plat){ return (state._subPosts||[]).filter(p=>p.plat===plat);}
+function followers(base){ if(!state._subDug) return base; return state._subDug==='full'? 12408: state._subDug==='mid'? 3912: 268;}
+
+function composeHTML(){
+const b = state._subBeat && BEATS[state._subBeat];
+if(!b || state._subBeatDone===state._subBeat) return '';
+return '<div class="v506-compose"><div class="t">'+b.t+'</div>' +
+b.opts.map((o,i)=>'<button data-v506opt="'+i+'">'+o.label+'</button>').join('') + '</div>';
+}
+function dugHTML(){
+if(!state._subDug) return '';
+const msg = state._subDug==='full'? '⚠️ このアカウント、特定されて拡散中。フォロワーが急増してる。'
+: state._subDug==='mid'? '⚠️ このアカウント、「彼女のサブ垢では」と拡散され始めてる。'
+: '⚠️ 「彼女のサブ垢？」と噂になってるけど、決め手がないらしくて疑惑止まり。';
+return '<div class="v506-dug">'+msg+'</div>';
+}
+window.__v506choose = function(i){
+const key = state._subBeat; const b = BEATS[key]; if(!b) return;
+const o = b.opts[i]; if(!o) return;
+state._subBeatDone = key; state._subBeat = null;
+state._subRisk = (state._subRisk||0) + o.risk;
+state._subPosts = state._subPosts || [];
+if(o.x) state._subPosts.push({plat:'x', d:'たった今', t:o.x, m:['💬 0','🔁 0','❤️ 0']});
+if(o.ig) state._subPosts.push({plat:'ig', img:o.ig.img, cap:o.ig.cap});
+toast('📱 <b>サブ垢に投稿しました</b>');
+renderXSub(); renderIGSub();
+};
+document.addEventListener('click', e=>{
+const b = e.target.closest? e.target.closest('[data-v506opt]'): null;
+if(b) __v506choose(parseInt(b.getAttribute('data-v506opt'),10));
+});
+
+/* ---- X sub panel ---- */
+const xv = document.querySelector('#v-x');
+const xp = document.createElement('div'); xp.className='v506-panel'; xp.id='v506-xsub';
+xp.innerHTML = '<div class="v506-head"><button id="v506-xback">‹</button><div><div style="font-weight:800">n</div><div style="font-size:12px;color:#8e8e93">@n0324_ura</div></div></div><div class="v506-body" id="v506-xbody"></div>';
+xv.appendChild(xp);
+window.openXSub = function(){ xp.classList.add('on'); renderXSub();};
+xp.querySelector('#v506-xback').addEventListener('click', ()=>xp.classList.remove('on'));
+function renderXSub(){
+const body = xp.querySelector('#v506-xbody'); if(!body) return;
+const p = prog();
+let h = '<div class="v506-bio" style="padding-top:12px">推し活と日常の本音。見つけても、内緒にしてほしい</div>';
+h += '<div class="v506-stats"><span><b>'+followers(23)+'</b> フォロワー</span><span><b>41</b> フォロー中</span></div>';
+h += dugHTML() + composeHTML() + '<div id="v506-xposts"></div>';
+body.innerHTML = h;
+const list = body.querySelector('#v506-xposts');
+const posts = SUBX.filter(x=>p>=x.g).concat(myPosts('x'));
+posts.slice().reverse().forEach(x=>{ list.appendChild(postEl({n:'n', h:'@n0324_ura', t:x.t, m:x.m}, false));});
+}
+
+/* ---- IG sub panel ---- */
+const iv = document.querySelector('#v-ig');
+const ip = document.createElement('div'); ip.className='v506-panel'; ip.id='v506-igsub';
+ip.innerHTML = '<div class="v506-head"><button id="v506-igback">‹</button><div style="font-weight:800">n0324.ura</div></div><div class="v506-body" id="v506-igbody"></div>';
+iv.appendChild(ip);
+window.openIGSub = function(){ ip.classList.add('on'); renderIGSub();};
+ip.querySelector('#v506-igback').addEventListener('click', ()=>ip.classList.remove('on'));
+function renderIGSub(){
+const body = ip.querySelector('#v506-igbody'); if(!body) return;
+const p = prog();
+const posts = SUBIG.filter(x=>p>=x.g).concat(myPosts('ig'));
+let h = '<div class="v506-prof" style="display:flex;align-items:center;gap:16px"><img src="assets/nao-avatar4.jpg" style="width:64px;height:64px;border-radius:50%;object-fit:cover"><div><div style="font-weight:800;font-size:15px">n0324.ura</div><div style="font-size:12.5px;color:#8e8e93">サブアカウント</div></div></div>';
+h += '<div class="v506-stats"><span><b>'+posts.length+'</b> 投稿</span><span><b>'+followers(41)+'</b> フォロワー</span><span><b>58</b> フォロー中</span></div>';
+h += '<div class="v506-bio">本音と推し活。ここだけの話</div>';
+h += dugHTML() + composeHTML();
+h += '<div class="v506-grid">' + posts.map(x=>'<img loading="lazy" src="'+x.img+'">').join('') + '</div>';
+h += posts.slice().reverse().map(x=>'<div class="v506-cap"><b>n0324.ura</b>'+x.cap+'</div>').join('');
+body.innerHTML = h;
+}
+
+/* ---- entry points ---- */
+function addEntries(){
+const me = document.querySelector('#x-pane-me');
+if(me &&!document.querySelector('#v506-xentry')){
+const b = document.createElement('button'); b.className='v506-entry'; b.id='v506-xentry';
+b.textContent = '🔀 サブ垢 @n0324_ura を見る';
+b.addEventListener('click', openXSub);
+me.insertBefore(b, me.children[1] || null);
+}
+const eb = document.querySelector('#nao-edit-bio');
+if(eb && eb.parentElement &&!document.querySelector('#v506-igentry')){
+const b = document.createElement('button'); b.className='v506-entry'; b.id='v506-igentry';
+b.textContent = '🔀 サブ垢 @n0324.ura を見る';
+b.addEventListener('click', openIGSub);
+eb.parentElement.parentElement.insertBefore(b, eb.parentElement.nextSibling);
+}
+}
+setInterval(addEntries, 1600); addEntries();
+
+/* ---- beat triggers ---- */
+const _ch506 = chapter;
+chapter = function(n){ _ch506(n); if(n===5 &&!state._subBeatDone &&!state._subBeat){ state._subBeat='b1'; later(()=>push('X','#000','𝕏','サブ垢のこと','「投稿するなら今かも」——タップでサブ垢を開く', ()=>{ show('x'); openXSub();}), 4000);}};
+const _ts506 = toScandal;
+toScandal = function(){ _ts506(); if(state._subBeatDone!=='b2' &&!state._subBeat){ state._subBeat='b2'; later(()=>push('Instagram','linear-gradient(45deg,#fa7e1e,#d62976,#962fbf)','📷','サブ垢のこと','「昨日のカフェ、載せる？」——タップでサブ垢を開く', ()=>{ show('ig'); openIGSub();}), 6000);}};
+
+/* ---- act2: the dig ---- */
+function digSequence(){
+if(state._subDug) return;
+const risk = state._subRisk||0;
+const sev = risk>=4? 'full': risk>=2? 'mid': 'low';
+state._subDug = sev;
+push('X','#000','𝕏','サブ垢が話題に','「彼女のサブ垢では」と投稿が拡散中——タップで見る', ()=>{ show('x');});
+const tl = document.querySelector('#x-pane-tl');
+if(tl){
+const posts = sev==='low'? [
+{n:'特定まとめ', h:'@tokutei_memo', t:'彼女のサブ垢疑惑の @n0324_ura、検証してみたけど決め手に欠ける。カフェの写真も「似てる」止まり。別人説が強いと思う', m:['💬 210','🔁 480','❤️ 920']},
+{n:'ロットダン💙', h:'@rottdan_love', t:'根拠薄いのに特定とか言わないでほしい。本人たち、やっと少し落ち着いたのに', m:['💬 96','🔁 210','❤️ 1,204']}
+]: [
+{n:'特定まとめ', h:'@tokutei_memo', t:'ひろとの彼女のサブ垢、@n0324_ura（インスタは @n0324.ura）でほぼ確定。本垢とカフェの背景が完全一致。'+(sev==='full'?'おそろいネックレスの投稿まであります':'過去の匂わせ投稿が次々見つかってます'), m:['💬 1,240','🔁 8,930','❤️ 4,120']},
+{n:'芸能ウォッチャー', h:'@geino_watch', t:'彼女のサブ垢とされる投稿が拡散中。事務所は「プライベートは本人に任せております」を繰り返すのみ', m:['💬 860','🔁 5,410','❤️ 2,930']},
+sev==='full'
+? {n:'通りすがり', h:'@pass_by', t:'付き合う前から「気になる人いる」って書いてるの、ちょっと引きました…', m:['💬 430','🔁 1,120','❤️ 640']}
+: {n:'ロットダン💙', h:'@rottdan_love', t:'サブ垢まで掘るのはやりすぎ。好きな人の日常を、そっとしといてあげて', m:['💬 310','🔁 980','❤️ 3,860']}
+];
+posts.slice().reverse().forEach(pst=>{ tl.insertBefore(postEl(pst, true), tl.children[1] || null);});
+}
+addNewsRow('assets/ig-cafe3.jpg', sev==='low'? '彼女の「サブ垢」疑惑、ファンの間で真偽議論に': '彼女の「サブアカウント」特定か——過去の投稿が拡散中', 'ネットメディア ・ 11月3日', null);
+const al = document.querySelector('#act-list');
+if(al){ const d = document.createElement('div'); d.className='act-row'; d.innerHTML = avaTxt('n') + '<span><b>n0324.ura</b> へのフォローリクエストが急増しています <span class="tm">今</span></span>'; al.insertBefore(d, al.children[2] || null);}
+setHeat(Math.min(100, (state.heat||30) + (sev==='full'?14:sev==='mid'?8:3)));
+later(async ()=>{
+show('line'); openChat();
+await himMsg('なお、サブ垢のこと', 300);
+await himMsg('Xで出回ってる。……見た？');
+await himMsg(sev==='low'? '決め手はないらしい。疑惑止まりやって': '消せる投稿は消して。鍵もかけれるなら、今のうち');
+await himMsg('俺のことは気にせんでええ。なおが書いたもんは、なおの日常や');
+await himMsg('しんどかったら、今日はスマホ置いとこ');
+}, 9000);
+renderXSub(); renderIGSub();
+}
+const _sa506 = startAct2;
+startAct2 = async function(kind){ await _sa506(kind); later(digSequence, 24000);};
+})();
+
 
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
