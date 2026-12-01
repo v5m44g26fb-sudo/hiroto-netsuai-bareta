@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v477</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v478</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12551,6 +12551,92 @@ var __v476st=document.createElement("style"); __v476st.textContent="\n/* bar: th
    if(first && !first.classList.contains("v905-hero")) first.classList.add("v905-hero"); }
  tag();
  if(list && window.MutationObserver){ new MutationObserver(tag).observe(list,{childList:true}); }
+})();
+
+/* ===== v478: notification center ported from the Tinder version (v417+v421+v422) -- every push() is recorded, the shade opens from the status-bar clock or the new home icon with an unread badge, and a clear-all button lives inside ===== */
+var __v478st=document.createElement("style"); __v478st.textContent="#nc-ov{position:fixed;inset:0;z-index:330;background:rgba(10,12,16,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:none;flex-direction:column;padding:64px 14px 20px}\n#nc-ov.on{display:flex}\n#nc-ov h3{color:#fff;font-size:19px;margin:0 4px 12px}\n.nc-item{display:flex;gap:10px;background:rgba(255,255,255,.92);border-radius:16px;padding:11px 12px;margin-bottom:9px;cursor:pointer;align-items:flex-start}\n.nc-ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex:none;color:#fff}\n.nc-item .a{font-size:11px;color:#666}\n.nc-item .t{font-weight:700;font-size:13.5px}\n.nc-item .b{font-size:12.5px;color:#333;line-height:1.45}\n.nc-item .tm{margin-left:auto;font-size:11px;color:#888;flex:none}\n#nc-close{margin-top:6px;background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:999px;padding:12px;font-size:14px;font-weight:700;cursor:pointer}\n#nc-clear{margin-top:2px;background:none;color:#ffb3ae;border:none;padding:9px;font-size:13px;font-weight:700;cursor:pointer}"; document.head.appendChild(__v478st);
+/* ===== v417: notification center (push history) ===== */
+(function(){
+ if(window.__v417) return; window.__v417=true;
+ window.__notiHist=[];
+ try{ var saved=JSON.parse(localStorage.getItem("hb_noti_v1")||"[]"); if(Array.isArray(saved)) window.__notiHist=saved.slice(0,30).map(function(n){ return {app:n.app,color:n.color,icon:n.icon,title:n.title,body:n.body,cb:null,tm:n.tm}; }); }catch(e){}
+ var ov=document.createElement("div"); ov.id="nc-ov";
+ ov.innerHTML='<h3>通知センター</h3><div id="nc-list" style="overflow-y:auto"></div><button id="nc-close">閉じる</button>';
+ document.body.appendChild(ov);
+ function nowT(){ var d=new Date(); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
+ function render(){
+   var L=ov.querySelector("#nc-list");
+   if(!window.__notiHist.length){ L.innerHTML='<div style="color:#dfe3e8;font-size:13.5px;padding:8px 4px">通知はまだ届いてない</div>'; return; }
+   L.innerHTML="";
+   window.__notiHist.forEach(function(n){
+     var d=document.createElement("div"); d.className="nc-item";
+     d.innerHTML='<span class="nc-ic" style="background:'+n.color+'">'+n.icon+'</span><span style="min-width:0"><span class="a">'+n.app+'</span><div class="t"></div><div class="b"></div></span><span class="tm">'+n.tm+'</span>';
+     d.querySelector(".t").textContent=n.title; d.querySelector(".b").textContent=n.body;
+     d.addEventListener("click",function(){ ov.classList.remove("on"); if(n.cb){ try{n.cb();}catch(e){} } });
+     L.appendChild(d);
+   });
+ }
+ ov.querySelector("#nc-close").addEventListener("click",function(){ ov.classList.remove("on"); });
+ ov.addEventListener("click",function(e){ if(e.target===ov) ov.classList.remove("on"); });
+ /* wrap the central push() so every notification is recorded */
+ if(typeof push==="function"&&!push.__v417){
+   var orig=push;
+   var wrapped=function(app,color,icon,title,body,cb){
+     window.__notiHist.unshift({app:app,color:color,icon:icon,title:title,body:body,cb:cb||null,tm:nowT()});
+     if(window.__notiHist.length>30) window.__notiHist.length=30;
+     try{ localStorage.setItem("hb_noti_v1", JSON.stringify(window.__notiHist.map(function(n){ return {app:n.app,color:n.color,icon:n.icon,title:n.title,body:n.body,tm:n.tm}; }))); }catch(e){}
+     return orig(app,color,icon,title,body,cb);
+   };
+   wrapped.__v417=true;
+   push=wrapped;
+ }
+ /* open from the status-bar clock, like pulling the shade down */
+ document.addEventListener("click",function(e){
+   if(e.target&&e.target.id==="clock"){ var lk=document.querySelector("#v-lock"); if(lk&&lk.classList.contains("on")) return; render(); ov.classList.add("on"); }
+ },true);
+ /* settings row removed 2026-11-10 at her request; the clock still opens it */
+})();
+/* ===== v421: a Notifications app icon on the home screen, with an unread badge ===== */
+(function(){
+ if(window.__v421) return; window.__v421=true;
+ function seenGet(){ try{ return parseInt(localStorage.getItem("hb_noti_seen_v1")||"0",10)||0; }catch(e){ return 0; } }
+ function seenSet(n){ try{ localStorage.setItem("hb_noti_seen_v1",String(n)); }catch(e){} }
+ var xIcon=document.querySelector('.appicon[data-open="x"]');
+ var btn=null, badge=null;
+ if(xIcon&&xIcon.parentNode){
+   btn=document.createElement("button"); btn.className="appicon"; btn.id="v421-noti-app"; btn.type="button";
+   btn.innerHTML='<span class="ic" style="background:linear-gradient(180deg,#5856d6,#3634a3);position:relative"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3a5.5 5.5 0 0 0-5.5 5.5c0 4-1.2 5.4-2.3 6.6-.3.4 0 1 .5 1h14.6c.5 0 .8-.6.5-1C18.7 13.9 17.5 12.5 17.5 8.5A5.5 5.5 0 0 0 12 3Z"/><circle cx="12" cy="19.6" r="1.9"/></svg><span class="badge" id="bd-noti"></span></span><span class="lb">通知</span>';
+   xIcon.parentNode.insertBefore(btn, xIcon.nextSibling);
+   badge=btn.querySelector("#bd-noti");
+   btn.addEventListener("click",function(){ var c=document.querySelector("#clock"); if(c) c.dispatchEvent(new MouseEvent("click",{bubbles:true})); });
+ }
+ function sync(){
+   if(!badge) return;
+   var total=(window.__notiHist||[]).length;
+   var unseen=Math.max(0,total-seenGet());
+   if(unseen>0){ badge.textContent=unseen>99?"99+":unseen; badge.classList.add("on"); }
+   else badge.classList.remove("on");
+ }
+ var nc=document.querySelector("#nc-ov");
+ if(nc&&window.MutationObserver) new MutationObserver(function(){ if(nc.classList.contains("on")){ seenSet((window.__notiHist||[]).length); setTimeout(sync,60); } }).observe(nc,{attributes:true,attributeFilter:["class"]});
+ setInterval(sync,1500); setTimeout(sync,800);
+})();
+/* ===== v422: notification center gets a clear-all button ===== */
+(function(){
+ if(window.__v422) return; window.__v422=true;
+ var iv=setInterval(function(){
+   var ov=document.querySelector("#nc-ov"), close=document.querySelector("#nc-close");
+   if(!ov||!close||document.querySelector("#nc-clear")) return;
+   var b=document.createElement("button"); b.id="nc-clear"; b.textContent="通知をすべて消去";
+   close.parentNode.insertBefore(b, close);
+   b.addEventListener("click",function(){
+     window.__notiHist=[];
+     try{ localStorage.removeItem("hb_noti_v1"); localStorage.setItem("hb_noti_seen_v1","0"); }catch(e){}
+     ov.classList.remove("on");
+     var c=document.querySelector("#clock"); if(c) setTimeout(function(){ c.dispatchEvent(new MouseEvent("click",{bubbles:true})); },80);
+   });
+   clearInterval(iv);
+ },1200);
 })();
 
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
