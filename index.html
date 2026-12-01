@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v458</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v459</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -11432,6 +11432,100 @@ try{
       }
     } else if(note){ note.remove(); }
   }, 800);
+})();
+
+/* ===== v459: IG serious collation (1) -- IG send buttons learn the real app's empty state (her comment bar, his DM, her DM, story reply; the v254/v272 sheets already had it), story players get the real app's rounded frame, her profile scroll gains pull-to-refresh (rebuilds the feed), activity rows navigate to what they refer to, and while the scandal burns, comments keep arriving on their IG posts (Tinder v808/v812/v652/v828/v970/v653 equivalents) ===== */
+(function(){
+  var st=document.createElement("style");
+  st.textContent="#story-view,#nao-story-view{border-radius:16px;overflow:hidden}"
+   +".v459-ptr{height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#8e8e93;font-size:12px;transition:height .25s}"
+   +".v459-ptr .sp{width:20px;height:20px;border:2.5px solid #d9d9de;border-top-color:#8e8e93;border-radius:50%}"
+   +".v459-ptr.go .sp{animation:v459spin .7s linear infinite}"
+   +"@keyframes v459spin{to{transform:rotate(360deg)}}";
+  document.head.appendChild(st);
+  /* 1) send empty states */
+  ["hdm-send","nao-cmt-send","dm-send","sr-send"].forEach(function(sid){
+    var iv=setInterval(function(){
+      var s=document.getElementById(sid); if(!s) return;
+      var row=s.parentElement; if(!row) { clearInterval(iv); return; }
+      var inp=row.querySelector("input,textarea"); if(!inp) { clearInterval(iv); return; }
+      clearInterval(iv);
+      if(s.dataset.v459) return; s.dataset.v459="1";
+      var nat=s.style.display||"";
+      function upd(){ s.style.display=inp.value.trim()?nat:"none"; }
+      inp.addEventListener("input",upd); upd();
+    }, 600);
+  });
+  /* 2) pull-to-refresh on her profile scroll -> rebuild feed */
+  function ptr(scroller, onRefresh){
+    if(!scroller || scroller.dataset.v459ptr) return; scroller.dataset.v459ptr="1";
+    var bar=document.createElement("div"); bar.className="v459-ptr"; bar.innerHTML='<span class="sp"></span>';
+    scroller.insertBefore(bar, scroller.firstChild);
+    var y0=null, dy=0;
+    scroller.addEventListener("touchstart",function(e){ if(scroller.scrollTop<=0){ y0=e.touches[0].clientY; dy=0; } },{passive:true});
+    scroller.addEventListener("touchmove",function(e){
+      if(y0===null) return;
+      dy=e.touches[0].clientY-y0;
+      if(dy>0 && scroller.scrollTop<=0){ bar.style.height=Math.min(56,dy*0.55)+"px"; } else { bar.style.height="0px"; }
+    },{passive:true});
+    scroller.addEventListener("touchend",function(){
+      if(y0===null) return; y0=null;
+      if(dy>110){ bar.style.height="44px"; bar.classList.add("go"); setTimeout(function(){ try{ onRefresh(); }catch(e){} bar.classList.remove("go"); bar.style.height="0px"; }, 750); }
+      else bar.style.height="0px";
+      dy=0;
+    });
+  }
+  var ivp=setInterval(function(){
+    var hs=document.querySelector("#ig-scroll");
+    if(hs){ ptr(hs, function(){ if(typeof buildFeed==="function") buildFeed(); }); clearInterval(ivp); }
+  }, 700);
+  /* 3) activity rows navigate */
+  document.addEventListener("click",function(e){
+    if(!e.target.closest) return;
+    var row=e.target.closest(".act-row"); if(!row) return;
+    if(e.target.closest(".fb")) return;
+    var panel=document.querySelector("#ig-activity");
+    var thumb=row.querySelector("img.thumb");
+    if(panel) panel.classList.remove("on");
+    var sc=document.querySelector("#ig-scroll");
+    if(thumb && thumb.getAttribute("src")){
+      var src=thumb.getAttribute("src");
+      var cards=document.querySelectorAll("#ig-feed .feed-card");
+      for(var i=0;i<cards.length;i++){
+        var im=cards[i].querySelector("img");
+        if(im && im.getAttribute("src")===src){ setTimeout(function(){ cards[i].scrollIntoView({block:"center"}); },80); return; }
+      }
+    }
+    if(sc) sc.scrollTop=0;
+  },true);
+  /* 4) scandal comments keep arriving */
+  var HER=[["mita_hito111","このカフェ、11月1日に二人でいたって本当？"],["oshi_hako","推しを傷つけないで…"],["shinpai_dayo","荒れてるけど、大丈夫…？無理しないでね"]];
+  var HIS=[["hrt_suki","大翔、ちゃんと説明して"],["m_support","本人の言葉だけ信じるって決めた"],["hiro_fan88","楽しそうな写真だったのに…"]];
+  var hi=0, ii=0;
+  function hostOf(p){
+    if(!p) return null;
+    return p.querySelector(".ig-cmts")||p.querySelector("[id^=ig-cmts]")||[...p.querySelectorAll("div")].find(function(d){ return d.querySelector(":scope > .cmt"); });
+  }
+  function addCmt(post, pair){
+    var host=hostOf(post); if(!host) return false;
+    var d=document.createElement("div"); d.className="cmt";
+    var b=document.createElement("b"); b.textContent=pair[0];
+    d.appendChild(b); d.appendChild(document.createTextNode(" "+pair[1]));
+    host.appendChild(d); return true;
+  }
+  setInterval(function(){
+    try{
+      if(typeof state==="undefined" || !state.started || state.ended) return;
+      if(hi<HER.length){
+        var herPost=document.querySelector("#ig-feed .feed-card");
+        if(herPost && addCmt(herPost, HER[hi])) hi++;
+      }
+      if(ii<HIS.length){
+        var hisPost=document.querySelector("#v-hisig .ig-post");
+        if(hisPost && addCmt(hisPost, HIS[ii])) ii++;
+      }
+    }catch(e){}
+  }, 24000);
 })();
 
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
