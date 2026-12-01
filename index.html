@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v469</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v470</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12006,6 +12006,119 @@ try{
     var ic=e.target.closest ? e.target.closest(".appicon[data-open]") : null;
     if(ic===icon && qa.classList.contains("on")){ e.stopPropagation(); e.preventDefault(); icon=null; }
   },true);
+})();
+
+
+/* ===== v470: retire the old v140 mini browser (the Tinder v452 Safari below replaces it): its app node is removed whenever it appears, and the dock button's joke toast is stripped ===== */
+(function(){
+  function kill(){
+    var a=document.querySelector("#safari-app"); if(a) a.remove();
+    var b=document.querySelector(".ic-safari"); var btn=b?b.closest("button"):null;
+    if(btn && btn.hasAttribute("data-toast")) btn.removeAttribute("data-toast");
+  }
+  new MutationObserver(kill).observe(document.body,{childList:true,subtree:true});
+  setInterval(kill, 2500); kill();
+})();
+
+/* ===== v452: the Safari icon was dead. It opens a small browser now:
+   an iOS-style start page (favourites, reading list), his official
+   site, and an entertainment-news page, with a floating toolbar -
+   back button and URL pill included. Favourites for the in-game apps
+   route to those apps, like opening a web app. ===== */
+(function(){
+ if(window.__v452) return; window.__v452=true;
+ var phone=document.querySelector(".phone")||document.querySelector("#phone")||document.body;
+ function svg(p,sz,fill,stroke){ return '<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" fill="'+(fill||"none")+'" stroke="'+(stroke||"currentColor")+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'; }
+ var I={
+  back:svg('<path d="M14.5 5.5 8 12l6.5 6.5"/>',21),
+  fwd:svg('<path d="M9.5 5.5 16 12l-6.5 6.5"/>',21),
+  lock:svg('<rect x="5.5" y="10.5" width="13" height="9" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',12),
+  tabs:svg('<rect x="4" y="4" width="13" height="13" rx="2.5"/><path d="M8.5 20.5h11A1.5 1.5 0 0 0 21 19V8.5" stroke-width="1.8"/>',19),
+  x:svg('<path d="M6 6l12 12M18 6L6 18"/>',14),
+  ig:svg('<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.15" fill="currentColor" stroke="none"/>',27),
+  tt:svg('<path d="M9.5 18.2V6.4L19.5 4.4v11.8"/><circle cx="7" cy="18.2" r="2.6"/><circle cx="17" cy="16.2" r="2.6"/>',26),
+  play:svg('<path d="M8.2 5.4 18.6 12 8.2 18.6Z"/>',26,"#fff","none"),
+  news:svg('<path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H19v13.5a2 2 0 0 1-2 2H6.5A1.5 1.5 0 0 1 5 18Z"/><path d="M5 16.5A2.5 2.5 0 0 1 2.8 14V6"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4.5"/>',26)
+ };
+ var ov=document.createElement("div"); ov.id="v452-safari";
+ var favs=[
+  {lb:"公式サイト", page:"official", html:'<img loading="lazy" decoding="async" src="assets/stage.jpg" alt="">'},
+  {lb:"Instagram", app:"ig", bg:"linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)", html:'<span style="color:#fff">'+I.ig+'</span>'},
+  {lb:"TikTok", app:"tiktok", bg:"#111", html:'<span style="color:#fff">'+I.tt+'</span>'},
+  {lb:"X", app:"x", bg:"#000", html:'<span style="color:#fff;font-weight:900;font-size:22px">X</span>'},
+  {lb:"ニュース", page:"news", bg:"#e03131", html:'<span style="color:#fff">'+I.news+'</span>'},
+  {lb:"YouTube", page:"youtube", bg:"#ff0033", html:I.play},
+  {lb:"ファンクラブ", page:"official", html:'<img loading="lazy" decoding="async" src="assets/crown.jpg" alt="">'},
+  {lb:"マップ", page:"maps", bg:"#e8f3e8", html:'<span style="color:#34a853">'+svg('<path d="M12 21.5S5 15.8 5 10a7 7 0 0 1 14 0c0 5.8-7 11.5-7 11.5Z"/><circle cx="12" cy="10" r="2.6"/>',27)+'</span>'}
+ ];
+ ov.innerHTML=
+ '<button type="button" id="v452-x" style="position:absolute;top:52px;right:14px;z-index:25;width:30px;height:30px;border-radius:50%;border:none;background:rgba(0,0,0,.06);color:#555;display:flex;align-items:center;justify-content:center;cursor:pointer">'+I.x+'</button>'
+ +'<div id="v452-pages">'
+ +'<div class="sf-page" data-sf="start">'
+ + '<div style="font-size:23px;font-weight:800;margin-bottom:12px">お気に入り</div>'
+ + '<div class="sf-favs">'+favs.map(function(f,i){ return '<div class="sf-fav" data-fav="'+i+'"><div class="ic" style="'+(f.bg?"background:"+f.bg:"background:#eee")+'">'+f.html+'</div><div class="lb">'+f.lb+'</div></div>'; }).join("")+'</div>'
+ + '<div style="font-size:19px;font-weight:800;margin:24px 0 4px">リーディングリスト</div>'
+ + '<div class="sf-art" data-goto="official"><img loading="lazy" decoding="async" src="assets/fanmeet-2.jpg" alt=""><div><div style="font-weight:700;font-size:14.5px">ファンミーティング、盛況のうちに終了</div><div style="font-size:12px;color:#8a8a8e">hiroto-ikumi.official</div></div></div>'
+ + '<div class="sf-art" data-goto="news"><img loading="lazy" decoding="async" src="assets/ig-memories.jpg" alt=""><div><div style="font-weight:700;font-size:14.5px">井汲大翔、SNSの写真が話題に</div><div style="font-size:12px;color:#8a8a8e">entame-news.jp</div></div></div>'
+ +'</div>'
+ +'<div class="sf-page" data-sf="official" style="padding-top:0">'
+ + '<div style="margin:0 -18px;position:relative"><img loading="lazy" decoding="async" src="assets/stage.jpg" alt="" style="width:100%;height:300px;object-fit:cover;display:block"><div style="position:absolute;left:18px;bottom:14px;color:#fff"><div style="font-size:12px;letter-spacing:3px">OFFICIAL SITE</div><div style="font-size:27px;font-weight:900">井汲 大翔</div></div></div>'
+ + '<div style="font-size:18px;font-weight:800;margin:20px 0 4px">スケジュール</div>'
+ + '<div class="sf-sched"><span class="d">11/15</span><span>ファンミーティング ― 大阪</span></div>'
+ + '<div class="sf-sched"><span class="d">12/06</span><span>トークイベント ― 東京</span></div>'
+ + '<div class="sf-sched"><span class="d">01/18</span><span>ライブ ― 名古屋</span></div>'
+ + '<div style="font-size:18px;font-weight:800;margin:20px 0 4px">プロフィール</div>'
+ + '<div style="font-size:14.5px;line-height:1.9;color:#333">井汲 大翔（いくみ ひろと）<br>歌手。大阪府出身。<br>歌とダンスを武器に、ファンミーティングや小規模ライブ、SNSでの発信を中心に活動中。</div>'
+ +'</div>'
+ +'<div class="sf-page" data-sf="news">'
+ + '<div style="font-size:23px;font-weight:800;margin-bottom:6px">エンタメニュース</div>'
+ + '<div id="v452-newslist"></div>'
+ +'</div>'
+ +'</div>'
+ +'<div id="v452-bar"><button type="button" class="sf-navbtn" id="v452-back">'+I.back+'</button><button type="button" class="sf-navbtn dis" id="v452-fwd">'+I.fwd+'</button><div id="v452-url">'+I.lock+'<span id="v452-url-t">お気に入り</span></div><button type="button" class="sf-navbtn" id="v452-tabs" style="color:#555">'+I.tabs+'</button></div>';
+ phone.appendChild(ov);
+ var URLS={start:"お気に入り", official:"hiroto-ikumi.official", news:"entame-news.jp"};
+ var hist=["start"], hi=0;
+ function scandal(){ try{ return typeof state!=="undefined" && state && (state.phase==="scandal"||state.phase==="act2"||state.phase==="ended"); }catch(e){ return false; } }
+ function drawNews(){
+   var rows= scandal()? [
+     ["assets/two-cafe.jpg","現役アイドル、アプリ利用が発覚か","11/2"],
+     ["assets/ig-memories.jpg","井汲大翔、SNSの写真が話題に","11/2"],
+     ["assets/fanmeet-2.jpg","事務所がコメントを発表","11/2"]
+   ] : [
+     ["assets/fanmeet-2.jpg","井汲大翔、ファンミーティング盛況のうちに終了","10/20"],
+     ["assets/ig-memories.jpg","井汲大翔、SNSの写真が話題に","10/11"],
+     ["assets/stage.jpg","井汲大翔、次回ライブの日程を発表","10/3"]
+   ];
+   ov.querySelector("#v452-newslist").innerHTML=rows.map(function(r){ return '<div class="sf-art"><img loading="lazy" decoding="async" src="'+r[0]+'" alt=""><div><div style="font-weight:700;font-size:14.5px">'+r[1]+'</div><div style="font-size:12px;color:#8a8a8e">entame-news.jp ・ '+r[2]+'</div></div></div>'; }).join("");
+ }
+ function go(page){
+   ov.querySelectorAll(".sf-page").forEach(function(p){ p.classList.toggle("on", p.dataset.sf===page); });
+   ov.querySelector("#v452-url-t").textContent=URLS[page]||page;
+   ov.querySelector("#v452-pages").scrollTop=0;
+   if(page==="news") drawNews();
+ }
+ function nav(page){ hist=hist.slice(0,hi+1); hist.push(page); hi=hist.length-1; go(page); syncNav(); }
+ function syncNav(){ ov.querySelector("#v452-back").classList.toggle("dis", hi<=0); }
+ ov.querySelector("#v452-back").addEventListener("click",function(){ if(hi>0){ hi--; go(hist[hi]); syncNav(); } });
+ ov.querySelector("#v452-fwd").addEventListener("click",function(){ if(hi<hist.length-1){ hi++; go(hist[hi]); syncNav(); } });
+ ov.querySelector("#v452-tabs").addEventListener("click",function(){ toast("開いているタブは1つだけ"); });
+ ov.querySelector("#v452-x").addEventListener("click",function(){ ov.classList.remove("on"); });
+ ov.addEventListener("click",function(e){
+   var f=e.target.closest("[data-fav]");
+   if(f){ var d=favs[+f.dataset.fav];
+     if(d.app){ if(d.app==="tiktok"){ toast("TikTokは開けません"); return; } ov.classList.remove("on"); show(d.app); }
+     else if(d.page){ if(d.page==="youtube"||d.page==="maps"){ toast("このページは開けません"); return; } nav(d.page); }
+     return; }
+   var g=e.target.closest("[data-goto]");
+   if(g) nav(g.dataset.goto);
+ });
+ window.addEventListener("click",function(e){
+   var t=e.target; if(!t||!t.closest) return;
+   var b=t.closest(".appicon");
+   if(b&&b.querySelector(".ic-safari")){ go("start"); hist=["start"]; hi=0; syncNav(); ov.classList.add("on"); }
+ }, true);
+ go("start"); syncNav();
 })();
 
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
