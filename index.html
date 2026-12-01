@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v435</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v436</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -8527,6 +8527,203 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
       res.prepend(row);
     };
   }
+})();
+
+/* ===== v436: X parity 2 -- post detail view (tap any post: big view, mirrored actions, phase-aware replies, own replies persist) + repost sheet and quote posts ===== */
+(function(){
+  const vx=document.querySelector("#v-x"); if(!vx) return;
+  const F=window.__xfmt||(n=>n<=0?"":n.toLocaleString("ja-JP"));
+  const SI=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:19px;height:19px;flex:none">'+p+'</svg>';
+  const iR=SI('<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>');
+  const iP=SI('<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>');
+  const iL=SI('<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>');
+  const iB=SI('<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>');
+  const iS=SI('<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>');
+  const css=document.createElement("style");
+  css.textContent="#x-detail{position:absolute;inset:0;background:#fff;z-index:290;display:none;flex-direction:column;color:#0f1419}"
+   +"#x-detail .xd-head{display:flex;align-items:center;gap:14px;padding:56px 14px 8px;border-bottom:1px solid #eff3f4;font-weight:800;font-size:15.5px}"
+   +"#x-detail .xd-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}"
+   +"#x-detail .xd-main{padding:13px 16px 4px;border-bottom:1px solid #eff3f4}"
+   +"#x-detail .xd-tx{font-size:16.5px;line-height:1.65;margin-top:8px;white-space:pre-wrap;word-break:break-word}"
+   +"#x-detail .xd-meta{color:#536471;font-size:13px;margin-top:11px;padding-bottom:9px;border-bottom:1px solid #eff3f4}"
+   +"#x-detail .xd-acts{display:flex;justify-content:space-around;padding:9px 6px;border-bottom:1px solid #eff3f4}"
+   +"#x-detail .xd-acts button{background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:5px;color:#536471;font-size:12.5px;font-family:inherit;padding:4px}"
+   +"#x-detail .xd-sort{display:flex;gap:8px;padding:9px 14px;border-bottom:1px solid #eff3f4}"
+   +"#x-detail .xd-sort button{border:1px solid #cfd9de;background:#fff;border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;color:#0f1419}"
+   +"#x-detail .xd-sort button.on{background:#0f1419;color:#fff;border-color:#0f1419}"
+   +"#x-detail .xd-comp{display:flex;gap:9px;padding:10px 14px 26px;border-top:1px solid #eff3f4;align-items:center}"
+   +"#x-detail .xd-comp input{flex:1;border:none;font-size:14.5px;font-family:inherit;outline:none;background:#f7f9f9;border-radius:999px;padding:10px 14px}"
+   +"#x-detail .xd-comp button{border:none;background:#1d9bf0;color:#fff;font-weight:700;border-radius:999px;padding:9px 16px;font-size:13.5px;cursor:pointer;font-family:inherit}"
+   +"#x-detail .xd-comp button:disabled{background:#9ecdf5}"
+   +".xd-quote{border:1px solid #cfd9de;border-radius:14px;padding:9px 11px;margin-top:9px;font-size:13px;color:#0f1419}"
+   +".xd-quote .qh{color:#536471;font-size:12px}"
+   +"#x-rp-sheet{position:absolute;inset:0;background:rgba(0,0,0,.42);z-index:295;display:none;align-items:flex-end}"
+   +"#x-rp-sheet .sh{background:#fff;width:100%;border-radius:18px 18px 0 0;padding:10px 14px 30px}"
+   +"#x-rp-sheet .sh button{display:flex;align-items:center;gap:12px;width:100%;background:none;border:none;padding:13px 6px;font-size:15px;font-family:inherit;cursor:pointer;color:#0f1419;text-align:left}"
+   +"#x-quote-comp{position:absolute;inset:0;background:#fff;z-index:296;display:none;flex-direction:column;color:#0f1419}"
+   +"#x-quote-comp textarea{width:100%;border:none;font-size:16.5px;font-family:inherit;resize:none;outline:none;line-height:1.6;min-height:90px}";
+  document.head.appendChild(css);
+  const keyOf=post=>{ const hd=post.querySelector(".hd"); const tx=post.querySelector(".tx"); return (hd?hd.textContent.trim().split("・")[0].trim():"")+"|"+(tx?tx.textContent.trim().slice(0,42):""); };
+  const hash=s=>{ let h=0; for(const c of s) h=(h*31+c.charCodeAt(0))%9973; return h; };
+  const xDate=()=>{ if(state.act2) return "2025年11月3日"; if(state.started) return "2025年11月2日"; const c=state.chapter||0; return c>=5?"2025年11月1日":c>=4?"2025年10月18日":c>=3?"2025年10月12日":c>=2?"2025年10月4日":c>=1?"2025年9月28日":"2025年9月27日"; };
+  const POOL_PRO=[["推し活仲間","@oshi_fr","いいなぁ、楽しそう！"],["カフェ好き","@cafe_walk","写真の雰囲気すき"],["同担","@same_oshi","平和でいいTL…"],["映画メモ","@eiga_memo","今度感想きかせて"],["通りすがり","@passer_by","わかる、その感じ"]];
+  const POOL_HOT=[["応援垢","@m_support","負けないで。幸せならそれでいい"],["古参ファン","@old_fan","長く応援してきた者として、彼を泣かせないで"],["通りすがり","@passer_by","トレンドで見かけて来た。すごい通知量だろうな…"],["まとめ垢","@matome_jp","コメント欄が地獄と天国の半々になってる"],["ロットダン💙","@rottdan_love","大翔のこと、どうか大事にしてあげて"],["アンチ予備軍","@anti_yobi","匂わせだけは許せない"],["芸能ウォッチャー","@geino_watch","続報待ち。特定合戦がもう始まってる"]];
+  const POOL_A2=[["応援垢","@m_support","二人の言葉、ちゃんと届いたよ"],["通りすがり","@passer_by","声明文、誠実だったと思う"],["ロットダン💙","@rottdan_love","これからもステージ楽しみにしてます"],["同担","@same_oshi","ゆっくりでいいから、また笑顔見せて"]];
+  const loadMine=()=>{ try{ return JSON.parse(localStorage.getItem("hb_xreplies_v1")||"{}"); }catch(e){ return {}; } };
+  const saveMineR=(k,arr)=>{ try{ const o=loadMine(); o[k]=arr; localStorage.setItem("hb_xreplies_v1",JSON.stringify(o)); }catch(e){} };
+  /* ---------- detail view ---------- */
+  const det=document.createElement("div"); det.id="x-detail";
+  det.innerHTML='<div class="xd-head"><button id="xd-back" style="border:none;background:none;font-size:19px;cursor:pointer;color:#0f1419;padding:2px 4px">‹</button>ポスト</div>'
+   +'<div class="xd-scroll" id="xd-scroll"><div class="xd-main" id="xd-main"></div>'
+   +'<div class="xd-sort"><button data-s="rel" class="on">関連性のある返信</button><button data-s="new">新着順</button><button data-s="like">いいね順</button></div>'
+   +'<div id="xd-replies"></div></div>'
+   +'<div class="xd-comp"><input id="xd-in" placeholder="返信をポスト" maxlength="140" autocomplete="off"><button id="xd-send" disabled>返信</button></div>';
+  vx.appendChild(det);
+  let cur=null, curKey="", sortMode="rel";
+  const replyData=post=>{
+    if(typeof THREAD_REPLIES!=="undefined" && post.closest("#x-pane-tl") && post===document.querySelector("#x-pane-tl .post"))
+      return THREAD_REPLIES.map(r=>({n:r[0].split("@")[0],h:"@"+(r[0].split("@")[1]||""),t:r[1]}));
+    const pool=state.act2?POOL_A2:(state.started?POOL_HOT:POOL_PRO);
+    const h=hash(curKey), n=3+(h%3), out=[];
+    for(let i=0;i<n;i++){ const r=pool[(h+i*2)%pool.length]; out.push({n:r[0],h:r[1],t:r[2],lk:(h*(i+3))%420+12}); }
+    return out;
+  };
+  const renderReplies=()=>{
+    const box=det.querySelector("#xd-replies"); box.innerHTML="";
+    const mine=loadMine()[curKey]||[];
+    mine.forEach(t=>{ const el=postEl({n:"なお",h:"@nao_0324",tm:"今",t:t,m:["💬 0","🔁 0","❤️ 0"]},false); el.dataset.mineR="1"; box.appendChild(el); });
+    let reps=replyData(cur);
+    if(sortMode==="new") reps=[...reps].reverse();
+    if(sortMode==="like") reps=[...reps].sort((a,b)=>(b.lk||0)-(a.lk||0));
+    reps.forEach(r=>{ box.appendChild(postEl({n:r.n,h:r.h,tm:"2時間",t:r.t,m:["💬 "+(3+hash(r.t)%28),"🔁 "+(5+hash(r.h)%60),"❤️ "+(r.lk||120)]},false)); });
+  };
+  const syncActs=()=>{
+    const like=cur.querySelector(".like-btn"), rp=cur.querySelector(".rp-btn"), cm=cur.querySelector(".cmt-btn");
+    const L=det.querySelector("#xd-like"), R=det.querySelector("#xd-rp"), C=det.querySelector("#xd-cmt-n");
+    if(L){ const on=like&&like.dataset.on==="1"; L.style.color=on?"#f91880":"#536471"; L.querySelector("svg").style.fill=on?"#f91880":"none"; L.querySelector("span").textContent=F(parseInt(like?like.dataset.n||"0":"0",10)||0); }
+    if(R){ const on=rp&&rp.dataset.on==="1"; R.style.color=on?"#00ba7c":"#536471"; R.querySelector("span").textContent=F(parseInt(rp?rp.dataset.n||"0":"0",10)||0); }
+    if(C&&cm){ const xc=cm.querySelector(".xc"); C.textContent=xc?xc.textContent:""; }
+  };
+  window.__openXDetail=function(post){
+    if(!post) return; cur=post; curKey=keyOf(post); sortMode="rel";
+    det.querySelectorAll(".xd-sort button").forEach(b=>b.classList.toggle("on",b.dataset.s==="rel"));
+    const nm=(post.querySelector(".nm")||{}).textContent||"", hd=(post.querySelector(".hd")||{}).textContent||"";
+    const tx=(post.querySelector(".tx")||{}).textContent||"";
+    const av=post.querySelector("img");
+    const vw=post.querySelector(".vw-n,.xa-imp");
+    const h=hash(curKey), hh=7+(h%12), mm=String(h%60).padStart(2,"0");
+    det.querySelector("#xd-main").innerHTML='<div style="display:flex;gap:10px;align-items:center">'
+      +(av?'<img loading="lazy" decoding="async" src="'+av.getAttribute("src")+'" alt="" style="width:42px;height:42px;border-radius:50%;object-fit:cover">':"")
+      +'<span style="min-width:0"><b style="font-size:14.5px">'+nm+'</b><br><span style="color:#536471;font-size:13px">'+hd.split("・")[0].trim()+'</span></span></div>'
+      +'<div class="xd-tx"></div>'
+      +'<div class="xd-meta">'+hh+':'+mm+' ・ '+xDate()+' ・ <b style="color:#0f1419">'+(vw?vw.textContent.trim():"―")+'</b> 表示</div>'
+      +'<div class="xd-acts"><button id="xd-cmt">'+iR+'<span id="xd-cmt-n"></span></button><button id="xd-rp">'+iP+'<span></span></button><button id="xd-like">'+iL+'<span></span></button><button id="xd-bm">'+iB+'</button><button id="xd-sh">'+iS+'</button></div>';
+    det.querySelector(".xd-tx").textContent=tx;
+    det.style.display="flex"; det.querySelector("#xd-scroll").scrollTop=0;
+    renderReplies(); syncActs();
+    det.querySelector("#xd-like").addEventListener("click",()=>{ const b=cur.querySelector(".like-btn"); if(b) b.click(); setTimeout(syncActs,30); });
+    det.querySelector("#xd-rp").addEventListener("click",()=>{ const b=cur.querySelector(".rp-btn"); if(!b) return; window.__rpBypass=true; b.click(); setTimeout(()=>{ window.__rpBypass=false; syncActs(); },30); });
+    det.querySelector("#xd-bm").addEventListener("click",()=>{ const b=cur.querySelector(".bm-btn"); if(b) b.click(); });
+    det.querySelector("#xd-sh").addEventListener("click",()=>{ if(typeof toast==="function") toast("リンクをコピーしたよ"); });
+    det.querySelector("#xd-cmt").addEventListener("click",()=>{ const i=det.querySelector("#xd-in"); if(i) i.focus(); });
+  };
+  det.querySelector("#xd-back").addEventListener("click",()=>{ det.style.display="none"; });
+  det.querySelectorAll(".xd-sort button").forEach(b=>b.addEventListener("click",()=>{ sortMode=b.dataset.s; det.querySelectorAll(".xd-sort button").forEach(x=>x.classList.toggle("on",x===b)); renderReplies(); }));
+  const xin=det.querySelector("#xd-in"), xsend=det.querySelector("#xd-send");
+  xin.addEventListener("input",()=>{ xsend.disabled=!xin.value.trim(); });
+  xsend.addEventListener("click",()=>{
+    const t=xin.value.trim(); if(!t||!cur) return; xin.value=""; xsend.disabled=true;
+    const arr=loadMine()[curKey]||[]; arr.unshift(t); saveMineR(curKey,arr);
+    const cm=cur.querySelector(".cmt-btn");
+    if(cm){ const xc=cm.querySelector(".xc"); const n=(parseInt((xc?xc.textContent:"").replace(/[^0-9]/g,""),10)||0)+1; if(xc) xc.textContent=F(n); }
+    renderReplies(); syncActs();
+    if(typeof toast==="function") toast("返信をポストしたよ");
+  });
+  /* open triggers: body tap or reply icon (capture, ahead of the thread opener and the v415 toast) */
+  document.addEventListener("click",function(e){
+    const post=e.target.closest? e.target.closest("#v-x .post"): null;
+    if(!post || post.closest("#x-detail") || post.closest("#x-bm-panel") || post.closest("#x-prof-sheet")) return;
+    if(e.target.closest(".bm-btn")||e.target.closest(".like-btn")||e.target.closest(".rp-btn")||e.target.closest("button")) return;
+    e.stopPropagation(); e.preventDefault();
+    window.__openXDetail(post);
+  },true);
+  document.addEventListener("click",function(e){
+    const cm=e.target.closest? e.target.closest("#v-x .cmt-btn"): null;
+    if(!cm) return; const post=cm.closest(".post"); if(!post||post.closest("#x-detail")) return;
+    e.stopPropagation(); e.preventDefault();
+    window.__openXDetail(post);
+  },true);
+  /* ---------- repost sheet + quote ---------- */
+  const sheet=document.createElement("div"); sheet.id="x-rp-sheet";
+  sheet.innerHTML='<div class="sh"><button id="xrs-do"></button><button id="xrs-q">'+iP+'引用する</button><button id="xrs-c" style="color:#536471">キャンセル</button></div>';
+  vx.appendChild(sheet);
+  let rpTarget=null;
+  const closeSheet=()=>{ sheet.style.display="none"; rpTarget=null; };
+  sheet.addEventListener("click",e=>{ if(e.target===sheet) closeSheet(); });
+  sheet.querySelector("#xrs-c").addEventListener("click",closeSheet);
+  sheet.querySelector("#xrs-do").addEventListener("click",()=>{ if(rpTarget){ window.__rpBypass=true; rpTarget.click(); setTimeout(()=>{ window.__rpBypass=false; },30); } closeSheet(); });
+  sheet.querySelector("#xrs-q").addEventListener("click",()=>{ const p=rpTarget? rpTarget.closest(".post"): null; closeSheet(); if(p) openQuote(p); });
+  document.addEventListener("click",function(e){
+    if(window.__rpBypass) return;
+    const b=e.target.closest? e.target.closest("#v-x .rp-btn"): null;
+    if(!b || b.closest("#x-detail")) return;
+    e.stopPropagation(); e.preventDefault();
+    rpTarget=b;
+    const on=b.dataset.on==="1";
+    sheet.querySelector("#xrs-do").innerHTML=iP+(on?"リポストを取り消す":"リポストする");
+    sheet.style.display="flex";
+  },true);
+  const qc=document.createElement("div"); qc.id="x-quote-comp";
+  qc.innerHTML='<div style="display:flex;align-items:center;padding:56px 14px 8px"><button id="xq-c" style="border:none;background:none;font-size:14.5px;cursor:pointer;color:#0f1419">キャンセル</button><button id="xq-post" style="margin-left:auto;border:none;background:#1d9bf0;color:#fff;font-weight:700;border-radius:999px;padding:8px 18px;font-size:14px;cursor:pointer;font-family:inherit">ポストする</button></div>'
+   +'<div style="padding:8px 16px;flex:1;overflow-y:auto"><textarea id="xq-tx" placeholder="コメントを追加" maxlength="140"></textarea><div class="xd-quote" id="xq-card"></div></div>';
+  vx.appendChild(qc);
+  let qSrc=null;
+  function openQuote(post){
+    qSrc={ n:(post.querySelector(".nm")||{}).textContent||"", h:(post.querySelector(".hd")||{}).textContent.split("・")[0].trim()||"", t:(post.querySelector(".tx")||{}).textContent||"" };
+    qc.querySelector("#xq-card").innerHTML='<b></b> <span class="qh"></span><div class="qt" style="margin-top:2px"></div>';
+    qc.querySelector("#xq-card b").textContent=qSrc.n;
+    qc.querySelector("#xq-card .qh").textContent=qSrc.h;
+    qc.querySelector("#xq-card .qt").textContent=qSrc.t;
+    qc.querySelector("#xq-tx").value="";
+    qc.style.display="flex";
+  }
+  qc.querySelector("#xq-c").addEventListener("click",()=>{ qc.style.display="none"; });
+  const loadQ=()=>{ try{ return JSON.parse(localStorage.getItem("hb_xquote_v1")||"[]"); }catch(e){ return []; } };
+  qc.querySelector("#xq-post").addEventListener("click",()=>{
+    const t=qc.querySelector("#xq-tx").value.trim(); if(!qSrc) return;
+    const el=postEl({n:"なお",h:"@nao_0324",tm:"今",t:t||" ",m:["💬 0","🔁 0","❤️ 0"]},false);
+    const card=document.createElement("div"); card.className="xd-quote";
+    card.innerHTML='<b></b> <span class="qh"></span><div class="qt" style="margin-top:2px"></div>';
+    card.querySelector("b").textContent=qSrc.n; card.querySelector(".qh").textContent=qSrc.h; card.querySelector(".qt").textContent=qSrc.t;
+    const txEl=el.querySelector(".tx"); if(txEl) txEl.appendChild(card);
+    el.dataset.quote="1";
+    const tl=document.querySelector("#x-pane-tl"); if(tl) tl.prepend(el.cloneNode(true));
+    const me=document.querySelector("#x-me-posts"); if(me) me.prepend(el);
+    try{ const a=loadQ(); a.unshift(el.outerHTML); localStorage.setItem("hb_xquote_v1",JSON.stringify(a.slice(0,8))); }catch(e){}
+    qc.style.display="none";
+    if(typeof toast==="function") toast("ポストしたよ");
+  });
+  /* restore quote posts (their buttons get simple toggling re-bound) */
+  const restoreQ=()=>{
+    const me=document.querySelector("#x-me-posts"); if(!me) return;
+    loadQ().forEach(html=>{
+      const tmp=document.createElement("div"); tmp.innerHTML=html; const el=tmp.firstElementChild; if(!el) return;
+      const tx=(el.querySelector(".tx")||{}).textContent||"";
+      if([...me.querySelectorAll(".post")].some(p=>((p.querySelector(".tx")||{}).textContent||"")===tx)) return;
+      el.dataset.qrest="1"; me.prepend(el);
+      const tl=document.querySelector("#x-pane-tl"); if(tl && ![...tl.querySelectorAll(".post")].some(p=>((p.querySelector(".tx")||{}).textContent||"")===tx)){ const c=el.cloneNode(true); c.dataset.qrest="1"; tl.prepend(c); }
+    });
+  };
+  setTimeout(restoreQ,2500); setTimeout(restoreQ,6000);
+  document.addEventListener("click",function(e){
+    const post=e.target.closest? e.target.closest('.post[data-qrest="1"]'): null; if(!post) return;
+    const b=e.target.closest(".like-btn,.rp-btn"); if(!b) return;
+    const on=b.dataset.on==="1"; let n=parseInt(b.dataset.n||"0",10)||0; n=on?Math.max(0,n-1):n+1;
+    b.dataset.n=n; b.dataset.on=on?"":"1";
+    const xc=b.querySelector(".xc"); if(xc) xc.textContent=F(n);
+    const col=b.classList.contains("like-btn")?"#f91880":"#00ba7c";
+    b.style.color=on?"#536471":col; const sv=b.querySelector("svg"); if(sv&&b.classList.contains("like-btn")) sv.style.fill=on?"none":col;
+  });
 })();
 
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
