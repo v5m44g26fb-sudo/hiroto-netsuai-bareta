@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v467</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v468</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -11670,12 +11670,18 @@ try{
     });
   }
   var picker=document.createElement("div"); picker.id="v462-picker";
-  picker.innerHTML='<button class="v466-reply" data-reply="1">↩ リプライ</button>'+FACES.map(function(f){ return '<button data-f="'+f+'">'+f+'</button>'; }).join("");
+  picker.innerHTML='<button class="v466-reply" data-reply="1">↩ リプライ</button><button class="v466-reply" data-copy="1">コピー</button>'+FACES.map(function(f){ return '<button data-f="'+f+'">'+f+'</button>'; }).join("");
   document.body.appendChild(picker);
   var curMsg=null;
   function closePicker(){ picker.classList.remove("on"); curMsg=null; }
   picker.addEventListener("click",function(e){
     var b=e.target.closest("button"); if(!b || !curMsg) return;
+    if(b.dataset.copy){
+      var ct=(curMsg.textContent||"").replace(/\s+/g," ").trim().replace(/\s*\d{1,2}:\d{2}\s*$/,"");
+      try{ navigator.clipboard.writeText(ct); }catch(err){}
+      if(window.toast) toast("コピーしました");
+      closePicker(); return;
+    }
     if(b.dataset.reply){
       var who=curMsg.classList.contains("him") ? ((document.querySelector("#v-line .line-head .t")||{}).textContent||"相手") : "自分";
       var txt=(curMsg.textContent||"").replace(/\s+/g," ").trim().replace(/\s*\d{1,2}:\d{2}\s*$/,"").slice(0,80);
