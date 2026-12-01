@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v492</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v493</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -13194,6 +13194,64 @@ var __v483st=document.createElement("style"); __v483st.textContent="#v483-sp{pos
     });
   }
   setInterval(sweep, 1400); sweep();
+})();
+
+/* ===== v493: IG comments pass -- her posts were mostly comment-less (dead air next to his fan-commented posts). Friends/fans comment in character; period-safe (nothing that confirms the relationship). Hashtags added to a few travel/food captions. ===== */
+(function(){
+  const HER = {
+    "cafe-latte.jpg": [["yui_s","ここどこ？ 落ち着いてそうなカフェ","3時間前"],["msa_ki","なおのカフェ詳しさ、ほんと信頼してる","2時間前"]],
+    "nao-cafe2.jpg": [["rina_rin","いちごのやつ、絶対おいしいやつ🍓","5時間前"],["yui_s","カフェオレと合わせるの正解すぎる","4時間前"]],
+    "takoyaki.jpg": [["msa_ki","屋台のたこ焼きってなんであんな美味しいんやろ",""],["sauna_m","お祭り？ いいな〜",""]],
+    "nao-hotel.jpg": [["yui_s","この服ほんと似合ってた！",""],["rina_rin","釜山満喫しててうらやましい…",""]],
+    "hl-gyutan.jpg": [["m2326","写真からもう美味しいのがわかる",""],["yui_s","これは優勝のやつやん",""]],
+    "ig-fanmeet2.jpg": [["msa_ki","ペンラの海、写真でもきれい",""],["sauna_m","遠征おつかれさま！",""]],
+    "ig-bridge2.jpg": [["rina_rin","この景色すごい…！",""],["m2326","高いとこ平気なのすごい",""]],
+    "hl-hanok.jpg": [["yui_s","路地の雰囲気よすぎる",""],["saki.tea","韓屋カフェも行った？",""]],
+    "ig-chicken.jpg": [["msa_ki","韓国のチキン、衣が違うよね",""],["yui_s","夜チキンは反則🍗",""]],
+    "hl-path.jpg": [["rina_rin","こういうとこ歩きたい",""],["sauna_m","空気おいしそうな道",""]],
+    "hl-samoyed.jpg": [["yui_s","もふもふ優勝すぎる🐶",""],["m2326","この笑顔ずるい",""]],
+    "hl-xmas.jpg": [["msa_ki","トナカイのフィナンシェかわいい",""],["rina_rin","お菓子のセンス…！",""]],
+    "hl-gyoza.jpg": [["yui_s","包むの上手くなってる！",""],["sauna_m","焼き色も完璧やん",""]],
+    "hl-steam.jpg": [["m2326","蒸籠生活、憧れる",""],["msa_ki","えのきの肉巻き真似したい",""]],
+    "hl-potf.jpg": [["rina_rin","ロールキャベツ入れるの天才",""],["yui_s","ぐつぐつの動画も見たい",""]]
+  };
+  const HIS1 = {
+    "ig-gen-konbini.jpg": ["rottdan_a","寒そう…風邪ひくなよ"],
+    "ig-gen-backstage.jpg": ["m_support","おつかれさま！ 最高のライブでした"],
+    "ig-gen-rehearsal.jpg": ["hiro_pyon","明日の本番、楽しみにしてます"],
+    "ig-gen-studio.jpg": ["rottdan_a","振り入るの早すぎる"]
+  };
+  const TAGS = {
+    "ig-kejang.jpg": "#釜山グルメ #カンジャンケジャン",
+    "ig-gamcheon.jpg": "#甘川文化村 #釜山",
+    "ig-chicken.jpg": "#韓国チキン #釜山",
+    "hl-gyutan.jpg": "#牛タン",
+    "ig-fanmeet2.jpg": "#推し活 #遠征"
+  };
+  function addCmt(post, u, t, tm){
+    const d = document.createElement("div"); d.className = "cmt";
+    d.innerHTML = "<b>" + u + "</b> " + t + (tm ? ' <span class="tm">' + tm + "</span>" : "");
+    post.appendChild(d);
+  }
+  function sweep(){
+    document.querySelectorAll("#v-ig .ig-post, #v-hisig .ig-post").forEach(p => {
+      const im = p.querySelector("img.pimg"); if (!im) return;
+      const name = (im.getAttribute("src") || "").split("/").pop();
+      const n = p.querySelectorAll(".cmt").length;
+      if (!p.dataset.v493c) {
+        if (HER[name] && n === 0) { HER[name].forEach(c => addCmt(p, c[0], c[1], c[2])); p.dataset.v493c = "1"; }
+        else if (HIS1[name] && n === 1) { addCmt(p, HIS1[name][0], HIS1[name][1], ""); p.dataset.v493c = "1"; }
+      }
+      if (!p.dataset.v493t && TAGS[name]) {
+        const cap = p.querySelector(".cap-body") || p.querySelector(".cap");
+        if (cap) { let done = false;
+          [...cap.childNodes].forEach(node => { if (!done && node.nodeType === 3 && node.textContent.trim().length > 4 && node.textContent.indexOf("#") < 0) { node.textContent = node.textContent.replace(/\s+$/, "") + " " + TAGS[name]; done = true; } });
+          if (done) p.dataset.v493t = "1";
+        }
+      }
+    });
+  }
+  setInterval(sweep, 1600); sweep();
 })();
 
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
