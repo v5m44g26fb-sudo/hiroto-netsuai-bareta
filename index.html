@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v462</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v463</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -11704,6 +11704,65 @@ try{
     if(msg){ e.preventDefault(); openPicker(msg); }
   });
   setInterval(restore, 2000); restore();
+})();
+
+/* ===== v463: evolution -- X DMs learn the same long-press reactions LINE got in v462 (the real X chat has them too; Tinder v770). Long-press any bubble in a DM thread for the picker; the face lands on the bubble's lower corner, picking the same face again removes it. Session-only, matching this DM surface's existing non-persistent design ===== */
+(function(){
+  var st=document.createElement("style");
+  st.textContent="#xdm-msgs>div{position:relative}"
+   +".v463-chip{position:absolute;bottom:-10px;z-index:5;background:#fff;border:1px solid #e3e8ea;border-radius:999px;font-size:12.5px;line-height:1;padding:2.5px 6px;box-shadow:0 2px 7px rgba(0,0,0,.16)}"
+   +"#xdm-msgs>div[style*=\"flex-start\"] .v463-chip{left:8px}"
+   +"#xdm-msgs>div[style*=\"flex-end\"] .v463-chip{right:8px}"
+   +"#v463-picker{position:fixed;z-index:99990;display:none;background:#fff;border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.28);padding:6px 9px;gap:2px}"
+   +"#v463-picker.on{display:flex}"
+   +"#v463-picker button{background:none;border:none;font-size:23px;cursor:pointer;padding:3px 4px;border-radius:50%;transition:transform .12s}"
+   +"#v463-picker button:active{transform:scale(1.3)}";
+  document.head.appendChild(st);
+  var FACES=["❤️","😂","😮","😢","👍","😎"];
+  var picker=document.createElement("div"); picker.id="v463-picker";
+  picker.innerHTML=FACES.map(function(f){ return '<button data-f="'+f+'">'+f+'</button>'; }).join("");
+  document.body.appendChild(picker);
+  var cur=null;
+  function close(){ picker.classList.remove("on"); cur=null; }
+  function apply(bub, face){
+    var old=bub.querySelector(".v463-chip"); if(old) old.remove();
+    if(!face) return;
+    var c=document.createElement("span"); c.className="v463-chip"; c.textContent=face;
+    bub.appendChild(c);
+  }
+  picker.addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b || !cur) return;
+    var f=b.dataset.f;
+    var existing=cur.querySelector(".v463-chip");
+    if(existing && existing.textContent===f) apply(cur,null); else apply(cur,f);
+    close();
+  });
+  document.addEventListener("click",function(e){
+    if(picker.classList.contains("on") && !e.target.closest("#v463-picker")) close();
+  });
+  function open(bub){
+    cur=bub;
+    var r=bub.getBoundingClientRect();
+    picker.classList.add("on");
+    var pw=picker.offsetWidth||250;
+    picker.style.left=Math.max(8, Math.min(window.innerWidth-pw-8, r.left+r.width/2-pw/2))+"px";
+    picker.style.top=Math.max(8, r.top-58)+"px";
+  }
+  var timer=null, sx=0, sy=0;
+  document.addEventListener("touchstart",function(e){
+    var bub=e.target.closest ? e.target.closest("#xdm-msgs > div") : null;
+    if(!bub) return;
+    sx=e.touches[0].clientX; sy=e.touches[0].clientY;
+    timer=setTimeout(function(){ open(bub); }, 480);
+  },{passive:true});
+  document.addEventListener("touchmove",function(e){
+    if(timer && (Math.abs(e.touches[0].clientX-sx)>10 || Math.abs(e.touches[0].clientY-sy)>10)){ clearTimeout(timer); timer=null; }
+  },{passive:true});
+  document.addEventListener("touchend",function(){ if(timer){ clearTimeout(timer); timer=null; } },{passive:true});
+  document.addEventListener("contextmenu",function(e){
+    var bub=e.target.closest ? e.target.closest("#xdm-msgs > div") : null;
+    if(bub){ e.preventDefault(); open(bub); }
+  });
 })();
 
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
