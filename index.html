@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v449</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v450</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -10712,6 +10712,32 @@ window.__v744inject=inject;
     if(nav.dataset.xn!=="bell"){ var p=document.querySelector("#x-notif"); if(p) p.style.display="none"; }
     if(nav.dataset.xn!=="msg"){ var d=document.querySelector("#xdm-panel"); if(d) d.style.display="none"; }
   },true);
+})();
+
+/* ===== v450: the DM surface drops its emoji furniture -- the floating mail button and the list header title get the real app's stroke mail glyph / plain title. Message text itself is untouched. ===== */
+(function(){
+  var MAIL='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0f1419" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7.2 12 13l8.5-5.8"/></svg>';
+  function fixBtn(){
+    var bs=document.querySelectorAll("#v-x > button");
+    for(var i=0;i<bs.length;i++){
+      var b=bs[i];
+      if(b.dataset.v450) continue;
+      if((b.textContent||"").indexOf("\u2709")>=0){
+        b.dataset.v450="1"; b.innerHTML=MAIL;
+        b.style.display="flex"; b.style.alignItems="center"; b.style.justifyContent="center";
+      }
+    }
+  }
+  function fixTitle(){
+    var p=document.querySelector("#xdm-panel"); if(!p) return;
+    var b=p.querySelector("b");
+    if(b && (b.textContent||"").indexOf("\u2709")>=0) b.textContent=b.textContent.replace(/^\u2709\uFE0F?\s*/,"");
+  }
+  setInterval(function(){ fixBtn(); fixTitle(); }, 600);
+  var iv=setInterval(function(){
+    var p=document.querySelector("#xdm-panel");
+    if(p){ new MutationObserver(fixTitle).observe(p,{childList:true}); clearInterval(iv); }
+  }, 500);
 })();
 
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
