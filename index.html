@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v468</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v469</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -11678,8 +11678,11 @@ try{
     var b=e.target.closest("button"); if(!b || !curMsg) return;
     if(b.dataset.copy){
       var ct=(curMsg.textContent||"").replace(/\s+/g," ").trim().replace(/\s*\d{1,2}:\d{2}\s*$/,"");
-      try{ navigator.clipboard.writeText(ct); }catch(err){}
-      if(window.toast) toast("コピーしました");
+      try{
+        var pr=navigator.clipboard.writeText(ct);
+        if(pr && pr.then) pr.then(function(){ if(window.toast) toast("コピーしました"); }, function(){ if(window.toast) toast("コピーできませんでした"); });
+        else if(window.toast) toast("コピーしました");
+      }catch(err){ if(window.toast) toast("コピーできませんでした"); }
       closePicker(); return;
     }
     if(b.dataset.reply){
@@ -11942,6 +11945,67 @@ try{
     if(lastTap.el===bub && now-lastTap.t<320){ toggleHeart(bub); lastTap={t:0, el:null}; }
     else lastTap={t:now, el:bub};
   });
+})();
+
+/* ===== v469: evolution -- the home screen learns Haptic Touch: long-pressing the LINE, Instagram or X icon pops the iOS-style quick-action menu (jump straight to his chat, his profile, or the composer) instead of only ever opening the app's front door ===== */
+(function(){
+  var st=document.createElement("style");
+  st.textContent="#v469-qa{position:fixed;inset:0;z-index:99993;display:none}"
+   +"#v469-qa.on{display:block}"
+   +"#v469-qa .qa-bg{position:absolute;inset:0;background:rgba(20,20,25,.28);backdrop-filter:blur(6px)}"
+   +"#v469-qa .qa-menu{position:absolute;width:216px;background:rgba(250,250,252,.96);border-radius:14px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.3);animation:v469in .16s ease-out}"
+   +"@keyframes v469in{from{transform:scale(.9);opacity:.3}to{transform:scale(1);opacity:1}}"
+   +"#v469-qa .qa-menu button{display:block;width:100%;text-align:left;border:none;background:none;padding:12px 15px;font-size:14px;color:#111;cursor:pointer;border-bottom:.5px solid rgba(0,0,0,.08)}"
+   +"#v469-qa .qa-menu button:last-child{border-bottom:none}";
+  document.head.appendChild(st);
+  var qa=document.createElement("div"); qa.id="v469-qa";
+  qa.innerHTML='<div class="qa-bg"></div><div class="qa-menu"></div>';
+  document.body.appendChild(qa);
+  var menu=qa.querySelector(".qa-menu");
+  qa.querySelector(".qa-bg").addEventListener("click",function(){ qa.classList.remove("on"); });
+  var ACTIONS={
+    line:[["ひろとのトークを開く",function(){ var t=document.querySelector("#talk-hiroto"); if(t) t.click(); }],
+          ["トーク一覧を開く",function(){}]],
+    ig:[["彼のプロフィールを開く",function(){ show("hisig"); }],
+        ["自分のプロフィールを開く",function(){ var bs=document.querySelectorAll("#ig-bnav button, .ig-bnav button"); if(bs.length) bs[bs.length-1].click(); }]],
+    x:[["ポストを作成",function(){ var f=document.querySelector(".x-fab"); if(f) f.click(); }],
+       ["彼のプロフィールを開く",function(){ if(window.__v735openHis) window.__v735openHis(); }]]
+  };
+  function openQA(icon, app){
+    var acts=ACTIONS[app]; if(!acts) return;
+    var r=icon.getBoundingClientRect();
+    menu.innerHTML="";
+    acts.forEach(function(pair){
+      var b=document.createElement("button"); b.textContent=pair[0];
+      b.addEventListener("click",function(){
+        qa.classList.remove("on");
+        icon.click();
+        setTimeout(pair[1], 450);
+      });
+      menu.appendChild(b);
+    });
+    qa.classList.add("on");
+    var x=Math.min(Math.max(8, r.left + r.width/2 - 108), window.innerWidth-224);
+    var y=r.bottom + 10; if(y + acts.length*46 > window.innerHeight - 20) y = r.top - acts.length*46 - 10;
+    menu.style.left=x+"px"; menu.style.top=y+"px";
+  }
+  var timer=null, icon=null, fired=false;
+  document.addEventListener("touchstart",function(e){
+    icon=e.target.closest ? e.target.closest(".appicon[data-open]") : null;
+    if(!icon || !ACTIONS[icon.dataset.open]) { icon=null; return; }
+    fired=false;
+    timer=setTimeout(function(){ fired=true; openQA(icon, icon.dataset.open); }, 520);
+  },{passive:true});
+  document.addEventListener("touchend",function(){
+    if(timer){ clearTimeout(timer); timer=null; }
+    if(fired){ fired=false; }
+  },{passive:true});
+  document.addEventListener("touchmove",function(){ if(timer){ clearTimeout(timer); timer=null; } },{passive:true});
+  document.addEventListener("click",function(e){
+    if(!icon) return;
+    var ic=e.target.closest ? e.target.closest(".appicon[data-open]") : null;
+    if(ic===icon && qa.classList.contains("on")){ e.stopPropagation(); e.preventDefault(); icon=null; }
+  },true);
 })();
 
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
