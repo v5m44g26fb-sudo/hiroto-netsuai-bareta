@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v499</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v500</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -5307,14 +5307,14 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   const wrap=document.createElement("div");
   wrap.style.cssText="position:relative;flex:none;width:86px;height:86px";
   const ring=document.createElement("div");
-  ring.style.cssText="width:86px;height:86px;border-radius:50%;padding:3.5px;background:conic-gradient(from 210deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75)";
+  ring.style.cssText="width:86px;height:86px;border-radius:50%;padding:3.5px;background:transparent";
   ava.style.cssText="width:100%;height:100%;border-radius:50%;border:2.5px solid #fff;object-fit:cover;display:block;cursor:pointer";
   const note=document.createElement("div");
   note.textContent="今日の気分…";
   note.style.cssText="position:absolute;top:-9px;left:2px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.18);border-radius:12px;padding:3.5px 9px;font-size:10.5px;color:#666;white-space:nowrap;pointer-events:none";
   const badge=document.createElement("button");
   badge.textContent="＋";
-  badge.style.cssText="position:absolute;bottom:0;right:0;width:26px;height:26px;border-radius:50%;background:#0095f6;color:#fff;border:2.5px solid #fff;font-size:15px;font-weight:800;cursor:pointer;line-height:1";
+  badge.style.cssText="position:absolute;bottom:0;right:0;width:26px;height:26px;border-radius:50%;background:#262626;color:#fff;border:2.5px solid #fff;font-size:15px;font-weight:800;cursor:pointer;line-height:1";
   badge.addEventListener("click",()=>{ const sb=ig.querySelector("#nao-story-btn"); if(sb) sb.click(); });
   prof.insertBefore(wrap, ava); ring.appendChild(ava); wrap.appendChild(ring); wrap.appendChild(note); wrap.appendChild(badge);
   const main=document.createElement("div");
@@ -13469,6 +13469,121 @@ var __v483st=document.createElement("style"); __v483st.textContent="#v483-sp{pos
     document.querySelectorAll("#nao-grid > *").forEach(cell => { const f = fileOf(cell); if (DROP.includes(f) || (f && seenC.has(f))) cell.remove(); else if (f) seenC.add(f); });
   }
   setInterval(sweep, 1400); sweep();
+})();
+
+/* ===== v500: her profile, restructured to the real app -- header actions only in feed mode, plain avatar (no gradient ring) with a black + badge, no-wrap action buttons with a user-plus third button, tabs become grid / reels / tagged with the real empty states (saved posts move into the hamburger menu, where the real app keeps them) ===== */
+(function(){
+  const css = document.createElement("style");
+  css.textContent = "#v-ig .ig-prof img.avatar{background:none!important}"
+   + "#ig-real-head #v494-bell,#ig-real-head #v494-dm{display:none}"
+   + "#v-ig.feed-mode #ig-real-head #v494-bell,#v-ig.feed-mode #ig-real-head #v494-dm{display:inline-block}"
+   + ".ig-bio + div button{white-space:nowrap}"
+   + "#v-ig .ig-tabs button.on{box-shadow:inset 0 -2px 0 #262626}"
+   + ".v500-panel{display:none;padding:44px 30px 96px;text-align:center;background:#fff}"
+   + ".v500-panel .circ{width:92px;height:92px;border-radius:50%;background:#f0f0f3;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;color:#262626}"
+   + ".v500-panel .ttl{font-size:19px;font-weight:800;line-height:1.45}"
+   + ".v500-panel .sub{font-size:13.5px;color:#8e8e93;margin-top:8px;line-height:1.6}"
+   + ".v500-panel .cta{margin:20px 12px 0;background:#0095f6;color:#fff;border:none;border-radius:12px;padding:13px 0;width:100%;font-size:14.5px;font-weight:700;cursor:pointer}"
+   + "#v500-saved{position:absolute;inset:0;z-index:66;background:#fff;display:none;flex-direction:column}"
+   + "#v500-saved .hd{display:flex;align-items:center;gap:10px;padding:52px 14px 10px;border-bottom:1px solid #efefef}"
+   + "#v500-saved .grid{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;align-content:start}"
+   + "#v500-saved .grid img{width:100%;aspect-ratio:1;object-fit:cover;cursor:pointer}"
+   + "#v500-saved .empty{padding:60px 30px;text-align:center;color:#8e8e93;font-size:14px}";
+  document.head.appendChild(css);
+  const REELS_SVG = '<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 8.6l6 3.4-6 3.4z" fill="currentColor" stroke="none"/></svg>';
+  const TAG_SVG = '<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="10" r="3.1"/><path d="M5.6 18.8c1.1-2.9 3.5-4.1 6.4-4.1s5.3 1.2 6.4 4.1"/></svg>';
+  const UPLUS = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.6"/><path d="M3.6 20c.8-3.4 3.1-5 6.4-5 1.5 0 2.8.3 3.9 1"/><path d="M18.6 4.6v6M15.6 7.6h6"/></svg>';
+  let openPanel = null;
+  function mkPanel(id, circ, ttl, sub, cta) {
+    const d = document.createElement("div");
+    d.className = "v500-panel"; d.id = id;
+    d.innerHTML = '<div class="circ">' + circ + '</div><div class="ttl">' + ttl + '</div>' + (sub ? '<div class="sub">' + sub + "</div>" : "") + (cta ? '<button class="cta" type="button">' + cta + "</button>" : "");
+    return d;
+  }
+  function setup() {
+    const tabs = document.querySelector("#v-ig .ig-tabs");
+    if (!tabs || tabs.dataset.v500) return;
+    const btns = [...tabs.querySelectorAll("button")];
+    if (btns.length < 3) return;
+    tabs.dataset.v500 = "1";
+    btns[1].innerHTML = REELS_SVG;
+    btns[2].innerHTML = TAG_SVG;
+    const rp = mkPanel("v500-reels", REELS_SVG.replace('width="25" height="25"', 'width="40" height="40"'), "日常の瞬間を世界中にシェアしよう", "", "最初のリール動画を作成しよう");
+    const tp = mkPanel("v500-tagged", TAG_SVG.replace('width="25" height="25"', 'width="40" height="40"'), "あなたが写っている写真と動画", "写真と動画でタグ付けされると、ここに表示されます。", "");
+    tabs.after(tp); tabs.after(rp);
+    rp.querySelector(".cta").addEventListener("click", () => { const b = document.querySelector('#ig-bnav [data-bn="reels"]'); if (b) b.click(); });
+    tabs.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      const i = btns.indexOf(b); if (i < 0) return;
+      if (i === 1 || i === 2) {
+        e.stopPropagation();
+        openPanel = i === 1 ? "reels" : "tagged";
+        btns.forEach(x => x.classList.remove("on")); b.classList.add("on");
+        applyPanels();
+      } else if (i === 0) {
+        openPanel = null;
+        const g = document.querySelector("#nao-grid"); if (g) g.style.display = "";
+        applyPanels();
+      }
+    }, true);
+    /* third action button: user-plus */
+    const bio = document.querySelector("#v-ig .ig-bio");
+    const row = bio ? bio.nextElementSibling : null;
+    if (row) { const t = [...row.querySelectorAll("button")].find(x => !x.textContent.trim()); if (t && !t.dataset.v500) { t.dataset.v500 = "1"; t.innerHTML = UPLUS; } }
+    /* hamburger -> saved posts */
+    const head = document.querySelector("#ig-real-head");
+    if (head && !head.dataset.v500m) {
+      head.dataset.v500m = "1";
+      head.addEventListener("click", e => {
+        if (!e.target.closest("#igh-menu")) return;
+        e.stopPropagation();
+        openSaved();
+      }, true);
+    }
+  }
+  function applyPanels() {
+    const tabs = document.querySelector("#v-ig .ig-tabs");
+    const rp = document.querySelector("#v500-reels"), tp = document.querySelector("#v500-tagged");
+    if (!tabs || !rp || !tp) return;
+    const vis = tabs.offsetParent !== null;
+    rp.style.display = openPanel === "reels" && vis ? "block" : "none";
+    tp.style.display = openPanel === "tagged" && vis ? "block" : "none";
+    if (openPanel) {
+      const g = document.querySelector("#nao-grid"); if (g) g.style.display = "none";
+      const sv = document.querySelector("#ig-saved"); if (sv) sv.style.display = "none";
+    }
+  }
+  function openSaved() {
+    let ov = document.querySelector("#v500-saved");
+    const vig = document.querySelector("#v-ig"); if (!vig) return;
+    if (!ov) {
+      ov = document.createElement("div"); ov.id = "v500-saved";
+      ov.innerHTML = '<div class="hd"><button type="button" id="v500-saved-back" style="background:none;border:none;font-size:22px;cursor:pointer;color:#262626;padding:0 4px">‹</button><b style="font-size:16px">保存済み</b></div><div class="grid"></div>';
+      vig.appendChild(ov);
+      ov.querySelector("#v500-saved-back").addEventListener("click", () => { ov.style.display = "none"; });
+    }
+    let keys = [];
+    try { keys = JSON.parse(localStorage.getItem("hb_igsave_v1") || "[]"); } catch (err) {}
+    const grid = ov.querySelector(".grid");
+    grid.innerHTML = keys.length ? "" : '<div class="empty" style="grid-column:1/-1">保存した投稿はまだありません</div>';
+    keys.forEach(k => {
+      const im = document.createElement("img");
+      im.src = k; im.alt = ""; im.loading = "lazy";
+      im.addEventListener("click", () => {
+        ov.style.display = "none";
+        const post = [...document.querySelectorAll(".ig-post")].find(p => { const pi = p.querySelector("img.pimg"); return pi && pi.getAttribute("src") === k; });
+        if (!post) return;
+        const inHis = !!post.closest("#v-hisig");
+        if (inHis && typeof show === "function") show("hisig");
+        setTimeout(() => { post.scrollIntoView({ block: "center" }); post.style.outline = "3px solid #ffd94d"; setTimeout(() => { post.style.outline = ""; }, 1300); }, inHis ? 450 : 60);
+      });
+      grid.appendChild(im);
+    });
+    ov.style.display = "flex";
+  }
+  document.addEventListener("click", e => { if (e.target.closest("#ig-bnav")) { const ov = document.querySelector("#v500-saved"); if (ov) ov.style.display = "none"; } }, true);
+  setInterval(() => { setup(); applyPanels(); }, 1300);
+  setup();
 })();
 
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
