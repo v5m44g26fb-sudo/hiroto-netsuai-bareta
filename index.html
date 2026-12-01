@@ -400,7 +400,7 @@ input,textarea{font-size:16px!important}
 <body>
 <header class="page-head">
 <h1><svg class="ph-flame" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="tg352" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fa7e1e"/><stop offset="1" stop-color="#ff2e63"/></linearGradient></defs><path d="M12 22c4.4 0 7-2.8 7-6.5 0-3.2-2.1-5.4-3.5-7C14 7.6 13 6 13 4c-3 2-5.5 5-5.5 8-1-.5-1.7-1.3-2.3-2.5C4.4 11.3 5 13.6 5 15.5 5 19.2 7.6 22 12 22z" fill="url(#tg352)"/></svg><span>熱愛バレた件</span></h1>
-<p>アイドル・ひろととの熱愛がスクープされた日。Xとインスタが爆発して、炎上して、彼からLINEがくる——スマホ風SNSゲーム。</p>
+<p>アイドル・ひろととの熱愛がスクープされた日。Xもインスタも大荒れで、彼からLINEがくる——スマホ風SNSゲーム。</p>
 <p class="src">土台メモ：iPhone枠は GitHub の MIT ライセンス系モック（<a href="https://github.com/c2prods/Project-Tyson" target="_blank" rel="noopener">c2prods/Project-Tyson</a> 等）の構造を参考に自作し、アプリ群の作りは自作ゲーム『キープ管理中！』の方式を流用。写真は本人が提供したものと、生成したものを使用しています。これは創作フィクションです。</p>
 </header>
 
@@ -709,7 +709,7 @@ input,textarea{font-size:16px!important}
 <div id="news-list">
 <div class="newsrow"><img loading="lazy" decoding="async" src="assets/stage.jpg" alt=""><span><span class="h">人気アイドル、ファンミーティングの追加公演を発表　チケット争奪戦へ</span><br><span class="m">エンタメ通信 ・ 18:20</span></span></div>
 <div class="newsrow"><img loading="lazy" decoding="async" src="assets/crown.jpg" alt=""><span><span class="h">ファンミーティングで見せた“王子様衣装”がSNSで話題に</span><br><span class="m">芸能デスク ・ 17:05</span></span></div>
-<div style="padding:26px 18px;color:#8e8e93;font-size:13px" id="news-calm">——まだ、嵐の前。静かな夜。</div>
+<div style="padding:26px 18px;color:#8e8e93;font-size:13px" id="news-calm">——まだ、嵐の前の静かな夜。</div>
 </div>
 <div id="news-article" style="display:none"></div>
 </div>
@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v431</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v432</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -972,7 +972,7 @@ later(()=>{addNewsRow("assets/crown-full.jpg","事務所がコメント発表「
 later(()=>{addNewsRow("assets/insta-post.jpg","「時間が止まればいいのに」投稿が“匂わせ”と炎上　過去投稿の掘り起こし相次ぐ","週刊デジタル ・ たった今",null); setHeat(78);},52000);
 }
 /* ============ NEWS ============ */
-function addNewsHero(){const d=document.createElement("div");d.className="news-hero";d.innerHTML=`<img loading="lazy" decoding="async" src="assets/stage.jpg" alt=""><div class="in"><span class="tag">速報</span><h3>人気アイドル・井汲大翔、一般女性と“手つなぎデート”撮 —— 週刊誌が決定的写真を配信</h3><p>昨夜、大阪のカフェから出てきた二人は人目を気にしながらも手を繋ぎ…。お相手女性のSNSも特定が進んでいる模様。</p></div>`;d.style.cursor="pointer";d.addEventListener("click",openArticle);$("#news-list").prepend(d)}
+function addNewsHero(){const d=document.createElement("div");d.className="news-hero";d.innerHTML=`<img loading="lazy" decoding="async" src="assets/stage.jpg" alt=""><div class="in"><span class="tag">速報</span><h3>人気アイドル・井汲大翔、一般女性と“手つなぎデート”撮 —— 週刊誌が決定的写真を配信</h3><p>昨夜、大阪のカフェから出てきた二人は人目を気にしながらも手をつないで店を出た。お相手女性のSNSも特定が進んでいる模様。</p></div>`;d.style.cursor="pointer";d.addEventListener("click",openArticle);$("#news-list").prepend(d)}
 function newsBack(){ $("#news-article").style.display="none"; $("#news-list").style.display="block"; $("#news-scroll").scrollTop=0}
 function openArticle(){ $("#news-list").style.display="none"; const a=$("#news-article"); a.style.display="block"; a.innerHTML=`<div class="article"><button class="btn-main" style="background:#f2f2f7;width:auto;padding:7px 14px;margin:0 0 12px" onclick="newsBack()">‹ 一覧に戻る</button><button class="btn-main" style="background:#111;color:#fff;width:auto;padding:7px 14px;margin:0 0 12px 6px" onclick="toast('🔗 <b>記事のリンクをコピーしました</b>')">共有</button><h2>人気アイドル、一般女性と手つなぎデート　「お揃いネックレス」も</h2><div class="m">週刊デジタル ・ 20:49配信</div><img loading="lazy" decoding="async" src="assets/crown-full.jpg" alt="" style="width:100%;border-radius:12px;margin:6px 0 12px"><p>人気上昇中のアイドル・井汲大翔（23）が、一般女性と大阪市内のカフェでデートする様子をキャッチした。店を出た二人は、周囲を気にしながらも自然に手をつなぎ、同じ方向の駅へ消えたという。</p><div class="box">目撃者「帽子もマスクもしてたけど、背格好と声でバレバレでした。女性のほうがちょっと緊張してて、彼がずっと笑わせてたのが印象的でした」</div><p>ネットでは早くもお相手のSNS特定が進み、本人のInstagramには数時間で数万件のフォローとコメントが殺到。昨日の投稿「お昼の麺が美味しすぎた日」が“同じ店だ”と掘り起こされている。</p><p>所属事務所は取材に対し「担当者が不在のため、確認中」と回答している。</p></div>`; $("#news-scroll").scrollTop=0}
 function addArticleDefault(){}
@@ -3912,7 +3912,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    sb.textContent="💬 結果を彼に送る"; sb.style.cssText="display:block;margin:22px auto 0;background:#06c755;color:#fff;border:none;border-radius:999px;padding:11px 22px;font-size:14px;font-weight:700;cursor:pointer";
    sb.addEventListener("click",()=>{ panel.style.display="none"; show("line"); openChat();
     setTimeout(()=>{ const inp=document.querySelector("#line-text"); const snd=document.querySelector("#line-send");
-     if(inp&&snd){ inp.value="今日の相性占い、"+pct+"%やって！"; snd.click(); } },700); });
+     if(inp&&snd){ inp.value="今日の相性占い、"+pct+"%やった！"; snd.click(); } },700); });
    panel.appendChild(sb); } });
 })();
 /* ===== v155: photo of the day banner in the photos app ===== */
@@ -7051,7 +7051,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  ts.innerHTML='<div class="ts-bg"></div><div class="ts-shade"></div><div class="ts-in">'+
   '<div class="ts-kick">スマホの中の、小さな物語</div>'+
   '<h1>『熱愛バレた件』</h1>'+
-  '<p class="ts-sub">合コンで出会ったアイドル・ひろとと、秘密の恋。<br>スクープされた日、Xとインスタが爆発して、炎上して、彼からLINEがくる——スマホ風SNSゲーム。</p>'+
+  '<p class="ts-sub">合コンで出会ったアイドル・ひろとと、秘密の恋。<br>スクープされた日、Xもインスタも大荒れで、彼からLINEがくる——スマホ風SNSゲーム。</p>'+
   '<p class="ts-note">※この作品は創作フィクションです。実在の人物・団体とは関係ありません。<br>※通話の声はAI生成音声を使用しています。</p>'+
   '<button id="ts-start">物語をはじめる ▶</button><div class="ts-tap">TAP TO START</div></div>';
  document.body.appendChild(ts);
