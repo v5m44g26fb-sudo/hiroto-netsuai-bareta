@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v430</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v431</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -8426,6 +8426,48 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
   document.body.appendChild(st);
 })();
 
+/* ===== v431: SE layer -- receive blip for his messages + app launch tap ===== */
+(function(){
+  function tone(f0, f1, dur, vol, when){
+    try{
+      if(state.mute) return;
+      if(!window._ac) window._ac=new (window.AudioContext||window.webkitAudioContext)();
+      const ac=window._ac; if(ac.state==="suspended") ac.resume();
+      const t=ac.currentTime+(when||0);
+      const o=ac.createOscillator(), g=ac.createGain();
+      o.type="sine";
+      o.frequency.setValueAtTime(f0, t);
+      if(f1) o.frequency.exponentialRampToValueAtTime(f1, t+dur);
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t+dur);
+      o.connect(g); g.connect(ac.destination);
+      o.start(t); o.stop(t+dur+0.02);
+    }catch(e){}
+  }
+  /* his incoming message: soft two-note blip, throttled so bursts don't stack */
+  let lastRecv=0;
+  window._seRecv=function(){
+    const now=Date.now(); if(now-lastRecv<1400) return; lastRecv=now;
+    tone(740, null, 0.09, 0.028, 0);
+    tone(1180, null, 0.12, 0.024, 0.085);
+  };
+  /* poll-wrap: v333 also wraps himMsg once via its own interval, so re-wrap whenever the outer function lacks the mark (30s window) */
+  let tries431=0;
+  const iv431=setInterval(()=>{
+    tries431++;
+    if(typeof himMsg==="function" && !himMsg._v431){
+      const orig=himMsg;
+      himMsg=function(){ try{ window._seRecv(); }catch(e){} return orig.apply(this, arguments); };
+      himMsg._v431=true;
+    }
+    if(tries431>42) clearInterval(iv431);
+  }, 700);
+  /* app launch: one subtle tick */
+  document.addEventListener("click", function(e){
+    const el=e.target && e.target.closest ? e.target.closest(".appicon, [data-open]") : null;
+    if(el) tone(1350, null, 0.05, 0.016, 0);
+  }, true);
+})();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
  yui:{name:"ゆい",ini:"ゆ",color:"#e879a0",sub:"幹事担当🍻",log:[["f","次の飲み会の店、候補3つ絞ったよ！"],["f","なおの分も一緒に予約しとくね？"]],calm:["店はまかせて、私が押さえる！","それ採用〜","今度はサウナも行こ"],scandalLog:["なお、ニュース見た……あれ、なおのことやんな？","私たちは味方やからね"],scandal:["味方はここにおるよ","夜中でも、電話していいからね"]},
