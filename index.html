@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v434</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v435</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -993,14 +993,24 @@ const X_POSTS=[
 {n:"まとめ速報",h:"@matome_soku",t:"事務所コメント「プライベートは本人に任せております」＝事実上認めたと話題に #大翔熱愛",m:["💬 3,020","🔁 18,442","❤️ 7,650"]},
 ];
 function avaTxt(name){let h=0;for(const c of name)h=(h*31+c.charCodeAt(0))%360;return `<span class="ava-txt" style="background:hsl(${h},55%,55%)">${name.trim()[0]||"？"}</span>`}
-function postEl(p,hot){const d=document.createElement("div");d.className="post";d.innerHTML=`${avaTxt(p.n)}<span style="min-width:0"><span class="nm">${p.n}</span> <span class="hd">${p.h} ・ ${p.tm||"今"}</span><div class="tx">${p.t}</div><div class="mt"><span class="${hot?'hot':''}">${p.m[0]}</span><span class="rp-btn">${p.m[1]}</span><span class="like-btn">${p.m[2]}</span>${p.imp?`<span>👁 <span id="imp-n">${p.imp}万</span></span>`:""}</div></span>`;
- const tog=(sel,emo,col)=>{ const el=d.querySelector(sel); if(!el) return; el.style.cursor="pointer"; el.addEventListener("click",e=>{ e.stopPropagation(); const on=el.dataset.on==="1"; const num=parseInt((el.textContent||"").replace(/[^0-9]/g,""))||0; const nx=on?Math.max(0,num-1):num+1; el.textContent=emo+" "+nx.toLocaleString("ja-JP"); el.dataset.on=on?"":"1"; el.style.color=on?"":col; el.style.fontWeight=on?"":"700"; }); };
- tog(".like-btn","❤️","#f91880"); tog(".rp-btn","🔁","#00ba7c"); return d}
+function postEl(p,hot){const d=document.createElement("div");d.className="post";
+ const Pn=s=>{const n=parseInt(String(s||"").replace(/[^0-9]/g,""),10);return isNaN(n)?0:n};
+ const Fm=n=>{ if(n<=0) return ""; if(n>=10000){ const v=Math.round(n/1000)/10; return (v%1===0? v.toFixed(0): v.toFixed(1))+"\u4e07"; } return n.toLocaleString("ja-JP"); }; window.__xfmt=Fm;
+ const SI=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px;flex:none">${p}</svg>`;
+ const iR=SI('<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>');
+ const iP=SI('<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>');
+ const iL=SI('<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>');
+ const iE=SI('<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>');
+ const rn=Pn(p.m&&p.m[0]), pn=Pn(p.m&&p.m[1]), ln=Pn(p.m&&p.m[2]);
+ const ax="display:inline-flex;align-items:center;gap:4px;color:#536471;font-size:12.5px";
+ d.innerHTML=`${avaTxt(p.n)}<span style="min-width:0"><span class="nm">${p.n}</span> <span class="hd">${p.h} \u30fb ${p.tm||"\u4eca"}</span><div class="tx">${p.t}</div><div class="mt"><span class="xa cmt-btn ${hot?'hot':''}" data-icon="comment" style="${ax}">${iR}<span class="xc">${Fm(rn)}</span></span><span class="xa rp-btn" data-icon="repost" data-n="${pn}" style="${ax};cursor:pointer">${iP}<span class="xc">${Fm(pn)}</span></span><span class="xa like-btn" data-icon="like" data-n="${ln}" style="${ax};cursor:pointer">${iL}<span class="xc">${Fm(ln)}</span></span>${p.imp?`<span class="xa xa-imp" data-icon="view" style="${ax}">${iE}<span class="xc">${p.imp}\u4e07</span></span>`:""}</div></span>`;
+ const tog=(sel,col)=>{ const el=d.querySelector(sel); if(!el) return; el.addEventListener("click",e=>{ e.stopPropagation(); const on=el.dataset.on==="1"; let n=parseInt(el.dataset.n||"0",10)||0; n=on?Math.max(0,n-1):n+1; el.dataset.n=n; el.dataset.on=on?"":"1"; const xc=el.querySelector(".xc"); if(xc) xc.textContent=Fm(n); el.style.color=on?"#536471":col; el.style.fontWeight=on?"":"700"; const sv=el.querySelector("svg"); if(sv) sv.style.fill=on?"none":col; }); };
+ tog(".like-btn","#f91880"); tog(".rp-btn","#00ba7c"); return d}
 function buildTimeline(){const tl=$("#x-pane-tl"); X_POSTS.forEach((p,i)=>later(()=>{const el=postEl(p,i===0); tl.prepend(el); if(i===0){el.style.cursor="pointer"; el.title="タップでスレッド表示"; el.addEventListener("click",openThread);}},i*2600));
 const mine=document.createElement("div"); $("#x-me-posts").appendChild(postEl({n:"なお",h:"@nao_0324",t:"（このアカウント、今めちゃくちゃ見られてる…）",m:["💬 0","🔁 0","❤️ 0"]},false));}
 const TRENDS=[["エンターテイメント ・ トレンド","#大翔熱愛","128,409 件のポスト"],["日本のトレンド","#手つなぎデート","84,210 件のポスト"],["日本のトレンド","事務所コメント","61,003 件のポスト"],["エンターテイメント ・ トレンド","匂わせ","44,918 件のポスト"],["日本のトレンド","ロットダン","29,377 件のポスト"]];
 function buildTrends(){const w=$("#x-pane-trend"); w.innerHTML=""; TRENDS.forEach((t,i)=>{const d=document.createElement("div");d.className="trend";d.style.cursor="pointer";d.title="タップで検索";d.addEventListener("click",()=>{ $("#x-q").value=t[1].replace("#",""); doSearch(t[1].replace("#","")); });d.innerHTML=`<div class="cat">${i+1} ・ ${t[0]}</div><div class="kw">${t[1]}</div><div class="cnt">${t[2]}</div>`;w.appendChild(d)})}
-function bumpTrends(){ $$("#x-pane-trend .trend .cnt").forEach(el=>{ const n=parseInt(el.textContent.replace(/[^0-9]/g,"")); if(!isNaN(n)){ const add=Math.floor(Math.random()*900+120); el.textContent=(n+add).toLocaleString("ja-JP")+" 件のポスト"; } }); }
+function bumpTrends(){ $$("#x-pane-trend .trend .cnt").forEach(el=>{ const n=parseInt(el.textContent.replace(/[^0-9]/g,"")); if(!isNaN(n)){ const add=state.started?Math.floor(Math.random()*2600+700):Math.floor(Math.random()*260+40); el.textContent=(n+add).toLocaleString("ja-JP")+" 件のポスト"; } }); }
 $$("[data-xtab]").forEach(b=>b.addEventListener("click",()=>{$$("[data-xtab]").forEach(x=>x.classList.remove("act"));b.classList.add("act");$("#x-thread").style.display="none";const cb=$("#x-compose-btn"); if(cb) cb.style.display="";["tl","trend","mention","me","search"].forEach(k=>$("#x-pane-"+k).style.display=k===b.dataset.xtab?"block":"none")}));
 const MENTIONS=[
 ["ゆん@yun_o0","@nao_0324 あんたが大翔奪ったの？　説明して"],
@@ -2810,16 +2820,18 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
 /* ===== v114: X overhaul - bookmarks on every post, and a bookmark list ===== */
 (function(){
  const vx=document.querySelector("#v-x"); if(!vx) return;
- const saved=[];
+ const saved=(()=>{ try{ return JSON.parse(localStorage.getItem("hb_xbmk_v1")||"[]"); }catch(e){ return []; } })();
  const addBtns=()=>{ vx.querySelectorAll(".post").forEach(p=>{ if(p.querySelector(".bm-btn")) return;
   const mt=p.querySelector(".mt"); if(!mt) return;
   const b=document.createElement("span"); b.className="bm-btn"; b.textContent="🔖"; b.style.cssText="cursor:pointer;opacity:.55";
   b.title="ブックマーク";
+  if(saved.some(s=>s.n===((p.querySelector(".nm")||{}).textContent||"")&&s.t===((p.querySelector(".tx")||{}).textContent||""))){ b.style.opacity="1"; b.style.color="#1d9bf0"; }
   b.addEventListener("click",e=>{ e.stopPropagation();
    const nm=(p.querySelector(".nm")||{}).textContent||""; const tx=(p.querySelector(".tx")||{}).textContent||"";
    const i=saved.findIndex(s=>s.n===nm&&s.t===tx);
    if(i>=0){ saved.splice(i,1); b.style.opacity=".55"; if(typeof toast==="function") toast("ブックマークを外したよ"); }
    else { saved.unshift({n:nm,t:tx}); b.style.opacity="1"; b.style.color="#1d9bf0"; if(typeof toast==="function") toast("ブックマークしたよ🔖"); }
+   try{ localStorage.setItem("hb_xbmk_v1",JSON.stringify(saved)); }catch(e){}
   });
   mt.appendChild(b); }); };
  new MutationObserver(addBtns).observe(vx,{childList:true,subtree:true});
@@ -4366,10 +4378,10 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  const fmt=n=>n>=10000?(n/10000).toFixed(1).replace(/\.0$/,"")+"万":n>=1000?(n/1000).toFixed(1).replace(/\.0$/,"")+"K":String(n);
  const parse=t=>{ const m=(t||"").match(/([\d.]+)(K|万)?/); if(!m) return 0; let v=parseFloat(m[1]); if(m[2]==="K") v*=1000; if(m[2]==="万") v*=10000; return Math.round(v); };
  const add=post=>{ if(post.dataset.vwAll) return; post.dataset.vwAll="1";
-  const mt=post.querySelector(".mt"); if(!mt||mt.querySelector(".vw-n")) return;
-  let likes=0; mt.querySelectorAll("span,button").forEach(s=>{ if(s.textContent.includes("❤️")) likes=parse(s.textContent.replace("❤️","")); });
+  const mt=post.querySelector(".mt"); if(!mt||mt.querySelector(".vw-n")||mt.querySelector(".xa-imp")) return;
+  let likes=0; const lb=mt.querySelector(".like-btn"); if(lb) likes=parseInt(lb.dataset.n||"0",10)||0;
   const s=document.createElement("span"); s.className="vw-n";
-  s.textContent="👁 "+fmt(likes*38+Math.floor(Math.random()*900)+120);
+  s.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:17px;height:17px;vertical-align:-3px"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> '+fmt(likes*38+Math.floor(Math.random()*900)+120);
   s.style.cssText="color:#71767b;margin-left:2px";
   mt.appendChild(s); };
  const scan=()=>view.querySelectorAll(".post").forEach(add);
@@ -4388,7 +4400,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   "#v-x>button{border:1px solid #e8edf0!important}"+
   "#v-x .x-ic{filter:grayscale(1);opacity:.75;font-size:13.5px}";
  document.head.appendChild(css);
- const wrapIc=el=>{ if(!el||el.dataset.xic) return; el.dataset.xic="1";
+ const wrapIc=el=>{ if(!el||el.dataset.xic) return; el.dataset.xic="1"; if(el.querySelector("svg")) return;
   const t=el.textContent; const m=t.match(/^(\S+)(\s*)([\s\S]*)$/); if(!m) return;
   el.textContent="";
   const s=document.createElement("span"); s.className="x-ic"; s.textContent=m[1];
@@ -7587,7 +7599,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  var LKEY="hb_xlikes_v1";
  function loadLikes(){ try{ return new Set(JSON.parse(localStorage.getItem(LKEY)||"[]")); }catch(e){ return new Set(); } }
  function postKey(post){ var hd=post.querySelector(".hd"); var tx=post.querySelector(".tx,.post-text,.bd");
-  var base=(hd? hd.textContent.trim():"")+"|"+(tx? tx.textContent.trim().slice(0,42): post.textContent.trim().slice(0,42)); return base; }
+  var base=(hd? hd.textContent.trim().split("・")[0].trim():"")+"|"+(tx? tx.textContent.trim().slice(0,42): post.textContent.trim().slice(0,42)); return base; }
  document.addEventListener("click",function(e){
   var b=e.target.closest? e.target.closest(".like-btn"): null; if(!b) return;
   var post=b.closest("#v-x .post"); if(!post) return;
@@ -7598,7 +7610,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   document.querySelectorAll("#v-x .post").forEach(function(post){ if(!set.has(postKey(post))) return;
    var b=post.querySelector(".like-btn"); if(!b||b.classList.contains("liked")) return;
    b.dataset.on="1"; b.style.color="#f91880"; b.classList.add("liked");
-   b.innerHTML=b.innerHTML.replace(/(\d[\d,]*)(?!.*\d)/,function(m){ return String(parseInt(m.replace(/,/g,""),10)+1); }); }); }
+   var n=(parseInt(b.dataset.n||"0",10)||0)+1; b.dataset.n=n; var xc=b.querySelector(".xc"); if(xc) xc.textContent=(window.__xfmt?window.__xfmt(n):n.toLocaleString("ja-JP")); var sv=b.querySelector("svg"); if(sv) sv.style.fill="#f91880"; }); }
  applyLikes(); setTimeout(applyLikes,2000); setTimeout(applyLikes,4500);
  var _lkT=null; var _xs2=document.querySelector("#x-scroll");
  if(_xs2) new MutationObserver(function(){ clearTimeout(_lkT); _lkT=setTimeout(applyLikes,350); }).observe(_xs2,{childList:true,subtree:true});
@@ -7861,7 +7873,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  const loadR=()=>{ try{ return new Set(JSON.parse(localStorage.getItem(RKEY)||"[]")); }catch(e){ return new Set(); } };
  const saveR=set=>{ try{ localStorage.setItem(RKEY,JSON.stringify([...set])); }catch(e){} };
  function postKey(post){ const hd=post.querySelector(".hd"); const tx=post.querySelector(".tx,.post-text,.bd");
-   return (hd?hd.textContent.trim():"")+"|"+(tx?tx.textContent.trim().slice(0,42):post.textContent.trim().slice(0,42)); }
+   return (hd?hd.textContent.trim().split("・")[0].trim():"")+"|"+(tx?tx.textContent.trim().slice(0,42):post.textContent.trim().slice(0,42)); }
  document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("#v-x .rp-btn"); if(!b) return;
    const post=b.closest(".post"); if(!post) return; const k=postKey(post);
    setTimeout(()=>{ const set=loadR(); if(b.dataset.on==="1") set.add(k); else set.delete(k); saveR(set); },60); },true);
@@ -7869,8 +7881,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    document.querySelectorAll("#v-x .post").forEach(post=>{ if(!set.has(postKey(post))) return;
      const b=post.querySelector(".rp-btn"); if(!b||b.dataset.on==="1") return;
      b.dataset.on="1"; b.style.color="#00ba7c";
-     const m=b.innerHTML.match(/([\d,]+)\s*$/); if(m){ const n=parseInt(m[1].replace(/,/g,""))+1;
-       b.innerHTML=b.innerHTML.replace(/[\d,]+\s*$/, n.toLocaleString("en-US")); } }); }
+     var n=(parseInt(b.dataset.n||"0",10)||0)+1; b.dataset.n=n; var xc=b.querySelector(".xc"); if(xc) xc.textContent=(window.__xfmt?window.__xfmt(n):n.toLocaleString("ja-JP")); }); }
  applyRp(); setTimeout(applyRp,1800);
  const xtl=document.querySelector("#x-pane-tl");
  if(xtl) new MutationObserver(()=>applyRp()).observe(xtl,{childList:true,subtree:true});
@@ -8480,6 +8491,42 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
   }
   dedup(document.querySelector("#story-view"));
   dedup(document.querySelector("#nao-story-view"));
+})();
+
+/* ===== v435: X parity 1 -- mention unread clears on open; search shows his user row; bookmark panel gets a reachable opener (the v114 floating button stays hidden by v185, so click it programmatically) ===== */
+(function(){
+  document.addEventListener("click",function(e){
+    var t=e.target.closest? e.target.closest('[data-xtab="mention"]'): null;
+    if(t){ state.xMen=0; var n=document.querySelector("#x-men-n"); if(n) n.textContent=""; }
+  });
+  var sb=document.querySelector(".x-searchbar");
+  if(sb && !sb.querySelector(".x-bmk-open")){
+    var b=document.createElement("button"); b.className="x-bmk-open"; b.type="button";
+    b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" style="width:19px;height:19px"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
+    b.style.cssText="border:none;background:none;cursor:pointer;color:#536471;padding:4px;display:flex;align-items:center";
+    b.title="ブックマーク";
+    b.addEventListener("click",function(){
+      var vx=document.querySelector("#v-x");
+      var fb=vx? [...vx.querySelectorAll("button")].find(function(x){ return x.textContent.trim()==="\uD83D\uDD16" && x.style.position==="absolute"; }) : null;
+      if(fb) fb.click(); else if(typeof toast==="function") toast("ブックマークはまだ開けないよ");
+    });
+    sb.appendChild(b);
+  }
+  if(typeof window.doSearch==="function" && !window.__ds435){
+    window.__ds435=true;
+    var _ds=window.doSearch;
+    window.doSearch=function(q){
+      _ds(q);
+      if(!/ひろと|大翔|hiroto|193/i.test(q||"")) return;
+      var res=document.querySelector("#x-search-results");
+      if(!res || res.querySelector(".x-user-row")) return;
+      var row=document.createElement("div"); row.className="x-user-row";
+      row.style.cssText="display:flex;gap:10px;align-items:center;padding:11px 14px;border-bottom:1px solid #f2f2f4;cursor:pointer;background:#fff";
+      row.innerHTML='<img loading="lazy" decoding="async" src="assets/ig-avatar.jpg" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover"><span style="min-width:0"><b style="font-size:14px">井汲大翔</b> <span style="color:#536471;font-size:12.5px">@193hiroto</span><br><span style="color:#536471;font-size:12.5px">歌手・ダンサー｜公式アカウント</span></span>';
+      row.addEventListener("click",function(){ if(typeof openXProfile==="function") openXProfile("井汲大翔","@193hiroto"); });
+      res.prepend(row);
+    };
+  }
 })();
 
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
