@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v508</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v509</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -8410,6 +8410,7 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
       state.act2 = false; state.started = false; state.phase = "prologue"; state.ending = null; state.ended = false;
       if (state._interDone) Object.keys(state._interDone).forEach(k => { if (+k >= t.n) delete state._interDone[k]; });
     } else if (t.kind === "scandal") { state.act2 = false; state.ending = null; state.ended = false; }
+    if (t.kind === "ch") { const chatEl = $q("#chat"); const CD = { 1: "9月27日", 2: "10月4日", 3: "10月12日", 4: "10月18日", 5: "11月1日" }; const want = CD[t.n]; if (chatEl && want) { const hit = [...chatEl.querySelectorAll(".daychip")].find(c => (c.textContent || "").includes(want)); if (hit) { let nx = hit.nextElementSibling; while (nx) { const rm = nx; nx = nx.nextElementSibling; rm.remove(); } } } }
     setTimeout(() => {
       if (t.kind === "ch") chapter(t.n);
       else if (t.kind === "scandal") toScandal();
@@ -13979,13 +13980,17 @@ xp.querySelector('#v506-xback').addEventListener('click', ()=>xp.classList.remov
 function renderXSub(){
 const body = xp.querySelector('#v506-xbody'); if(!body) return;
 const p = prog();
-let h = '<div class="v506-bio" style="padding-top:12px">推し活と日常の本音。見つけても、内緒にしてほしい</div>';
-h += '<div class="v506-stats"><span><b>'+followers(23)+'</b> フォロワー</span><span><b>41</b> フォロー中</span></div>';
+let h = '<div style="height:86px;background:url(assets/night.jpg) center/cover"></div>'
++ '<div style="padding:0 16px"><img src="assets/cafe-latte.jpg" style="width:66px;height:66px;border-radius:50%;object-fit:cover;border:3px solid #fff;margin-top:-33px;background:#fff"><div style="font-weight:800;font-size:19px;margin-top:4px">n</div><div style="font-size:13.5px;color:#536471">@n0324_ura ・ 鍵垢</div></div>'
++ '<div class="v506-bio" style="padding-top:8px">推し活と日常の本音。見つけても、内緒にしてほしい</div>';
+h += '<div class="v506-stats"><span><b>41</b> フォロー中</span><span><b>'+followers(23)+'</b> フォロワー</span></div>';
+h += '<div style="display:flex;border-bottom:1px solid #eee"><span style="flex:1;text-align:center;font-weight:800;font-size:14px;padding:10px 0;border-bottom:3px solid #1d9bf0">ポスト</span><span style="flex:1;text-align:center;font-size:14px;color:#536471;padding:10px 0">メディア</span></div>';
 h += dugHTML() + composeHTML() + '<div id="v506-xposts"></div>';
 body.innerHTML = h;
 const list = body.querySelector('#v506-xposts');
 const posts = SUBX.filter(x=>p>=x.g).concat(myPosts('x'));
 posts.slice().reverse().forEach(x=>{ list.appendChild(postEl({n:'n', h:'@n0324_ura', t:x.t, m:x.m}, false));});
+list.querySelectorAll('img').forEach(im=>{ if((im.getAttribute('src')||'').indexOf('nao-avatar4')>=0) im.src='assets/cafe-latte.jpg'; });
 }
 
 /* ---- IG sub panel ---- */
@@ -13999,10 +14004,11 @@ function renderIGSub(){
 const body = ip.querySelector('#v506-igbody'); if(!body) return;
 const p = prog();
 const posts = SUBIG.filter(x=>p>=x.g).concat(myPosts('ig'));
-let h = '<div class="v506-prof" style="display:flex;align-items:center;gap:16px"><img src="assets/nao-avatar4.jpg" style="width:64px;height:64px;border-radius:50%;object-fit:cover"><div><div style="font-weight:800;font-size:15px">n0324.ura</div><div style="font-size:12.5px;color:#8e8e93">サブアカウント</div></div></div>';
-h += '<div class="v506-stats"><span><b>'+posts.length+'</b> 投稿</span><span><b>'+followers(41)+'</b> フォロワー</span><span><b>58</b> フォロー中</span></div>';
+let h = '<div class="v506-prof" style="display:flex;align-items:center;gap:22px"><img src="assets/cafe-latte.jpg" style="width:74px;height:74px;border-radius:50%;object-fit:cover"><div style="display:flex;gap:24px;text-align:center"><span><b>'+posts.length+'</b><div style="font-size:12px">投稿</div></span><span><b>'+followers(41)+'</b><div style="font-size:12px">フォロワー</div></span><span><b>58</b><div style="font-size:12px">フォロー中</div></span></div></div>';
 h += '<div class="v506-bio">本音と推し活。ここだけの話</div>';
+h += '<div style="display:flex;gap:18px;padding:2px 16px 10px">' + [['assets/sakuya-post.jpg','推し活'],['assets/cafe-latte.jpg','カフェ'],['assets/sub-two-night.jpg','夜']].map(x=>'<span style="text-align:center"><img src="'+x[0]+'" style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:1px solid #ddd;padding:2px;background:#fff"><div style="font-size:11px;margin-top:2px">'+x[1]+'</div></span>').join('') + '</div>';
 h += dugHTML() + composeHTML();
+h += '<div style="display:flex;border-top:1px solid #eee"><span style="flex:1;text-align:center;padding:9px 0;border-bottom:1.5px solid #262626;font-size:15px">▦</span><span style="flex:1;text-align:center;padding:9px 0;color:#8e8e93;font-size:15px">🎬</span></div>';
 h += '<div class="v506-grid">' + posts.map(x=>'<img loading="lazy" src="'+x.img+'">').join('') + '</div>';
 h += posts.slice().reverse().map(x=>'<div class="v506-cap"><b>n0324.ura</b>'+x.cap+'</div>').join('');
 body.innerHTML = h;
@@ -14015,12 +14021,13 @@ if(me &&!document.querySelector('#v506-xentry')){
 const b = document.createElement('button'); b.className='v506-entry'; b.id='v506-xentry';
 b.textContent = '🔀 サブ垢 @n0324_ura を見る';
 b.addEventListener('click', openXSub);
-me.insertBefore(b, me.children[1] || null);
+const mp = me.querySelector('#x-me-posts'); if(mp) me.insertBefore(b, mp); else me.appendChild(b);
 }
 const eb = document.querySelector('#nao-edit-bio');
 if(eb && eb.parentElement &&!document.querySelector('#v506-igentry')){
 const b = document.createElement('button'); b.className='v506-entry'; b.id='v506-igentry';
 b.textContent = '🔀 サブ垢 @n0324.ura を見る';
+b.style.cssText = 'background:none;border-bottom:none;text-align:right;color:#8e8e93;font-size:12.5px;font-weight:600;padding:8px 16px 2px';
 b.addEventListener('click', openIGSub);
 eb.parentElement.parentElement.insertBefore(b, eb.parentElement.nextSibling);
 }
