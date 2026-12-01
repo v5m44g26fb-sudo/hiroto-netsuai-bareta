@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v442</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v443</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -2820,7 +2820,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
 /* ===== v114: X overhaul - bookmarks on every post, and a bookmark list ===== */
 (function(){
  const vx=document.querySelector("#v-x"); if(!vx) return;
- const saved=(()=>{ try{ return JSON.parse(localStorage.getItem("hb_xbmk_v1")||"[]"); }catch(e){ return []; } })();
+ const saved=(()=>{ try{ return JSON.parse(localStorage.getItem("hb_xbmkpanel_v1")||"[]"); }catch(e){ return []; } })();
  const addBtns=()=>{ vx.querySelectorAll(".post").forEach(p=>{ if(p.querySelector(".bm-btn")) return;
   const mt=p.querySelector(".mt"); if(!mt) return;
   const b=document.createElement("span"); b.className="bm-btn"; b.textContent="🔖"; b.style.cssText="cursor:pointer;opacity:.55";
@@ -2831,7 +2831,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    const i=saved.findIndex(s=>s.n===nm&&s.t===tx);
    if(i>=0){ saved.splice(i,1); b.style.opacity=".55"; if(typeof toast==="function") toast("ブックマークを外したよ"); }
    else { saved.unshift({n:nm,t:tx}); b.style.opacity="1"; b.style.color="#1d9bf0"; if(typeof toast==="function") toast("ブックマークしたよ🔖"); }
-   try{ localStorage.setItem("hb_xbmk_v1",JSON.stringify(saved)); }catch(e){}
+   try{ localStorage.setItem("hb_xbmkpanel_v1",JSON.stringify(saved)); }catch(e){}
   });
   mt.appendChild(b); }); };
  new MutationObserver(addBtns).observe(vx,{childList:true,subtree:true});
@@ -8569,7 +8569,7 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
   const POOL_PRO=[["推し活仲間","@oshi_fr","いいなぁ、楽しそう！"],["カフェ好き","@cafe_walk","写真の雰囲気すき"],["同担","@same_oshi","平和でいいTL…"],["映画メモ","@eiga_memo","今度感想きかせて"],["通りすがり","@passer_by","わかる、その感じ"]];
   const POOL_HOT=[["応援垢","@m_support","負けないで。幸せならそれでいい"],["古参ファン","@old_fan","長く応援してきた者として、彼を泣かせないで"],["通りすがり","@passer_by","トレンドで見かけて来た。すごい通知量だろうな…"],["まとめ垢","@matome_jp","コメント欄が地獄と天国の半々になってる"],["ロットダン💙","@rottdan_love","大翔のこと、どうか大事にしてあげて"],["アンチ予備軍","@anti_yobi","匂わせだけは許せない"],["芸能ウォッチャー","@geino_watch","続報待ち。特定合戦がもう始まってる"]];
   const POOL_A2=[["応援垢","@m_support","二人の言葉、ちゃんと届いたよ"],["通りすがり","@passer_by","声明文、誠実だったと思う"],["ロットダン💙","@rottdan_love","これからもステージ楽しみにしてます"],["同担","@same_oshi","ゆっくりでいいから、また笑顔見せて"]];
-  const loadMine=()=>{ try{ return JSON.parse(localStorage.getItem("hb_xreplies_v1")||"{}"); }catch(e){ return {}; } };
+  const loadMine=()=>({}); /* v443: reply persistence moved to the v980 store */
   const saveMineR=(k,arr)=>{ try{ const o=loadMine(); o[k]=arr; localStorage.setItem("hb_xreplies_v1",JSON.stringify(o)); }catch(e){} };
   /* ---------- detail view ---------- */
   const det=document.createElement("div"); det.id="x-detail";
@@ -9272,6 +9272,132 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
 /* v442: retire v399's X dots outside her own posts (v761 owns the menu now) */
 (function(){ const st=document.createElement("style"); st.textContent="#v-x .post .x-dots{display:none!important}#v-x #x-me-posts .post .x-dots{display:block!important}"; document.head.appendChild(st); })();
 
+/* ===== v443: X 100% match port, Batch B -- persistence unified onto the Tinder store (v980 action store + v985 bookmarks + v1031 own posts) ===== */
+/* ===== v980: X action store v2 - handle|text keys, localStorage, thread replies, cross-pane sync ===== */
+(function(){
+ var S={like:{}, rp:{}, rep:{}};
+ try{ var raw=localStorage.getItem("hiroto_xact_v1"); if(raw){ var p=JSON.parse(raw); if(p&&typeof p==="object"){ S.like=p.like||{}; S.rp=p.rp||{}; S.rep=p.rep||{}; } } }catch(e){}
+ window.__xAct=S;
+ function save(){ try{ localStorage.setItem("hiroto_xact_v1", JSON.stringify(S)); }catch(e){} }
+ function K(h,t){ return (h||"")+"|"+(t||""); }
+ function bumpB(span,delta){ if(!span) return; var n=parseInt(span.dataset.n||"0",10)||0; n=Math.max(0,n+delta); span.dataset.n=n; var xc=span.querySelector(".xc"); if(xc) xc.textContent=n?(window.__xfmt?window.__xfmt(n):String(n)):""; }
+ function setBtn(btn,on,kind){ if(!btn) return; var was=btn.dataset.on==="1"||btn.classList.contains("liked"); if(was===on) return; btn.dataset.on=on?"1":""; btn.classList.toggle("liked",on&&kind==="like"); btn.style.color=on?(kind==="like"?"#f91880":"#00ba7c"):""; btn.style.fontWeight=on?"700":""; var svg=btn.querySelector("svg"); if(svg&&kind==="like"){ if(on){ svg.setAttribute("fill","#f91880"); svg.removeAttribute("stroke"); } else { svg.setAttribute("fill","none"); svg.setAttribute("stroke","currentColor"); } } bumpB(btn,on?1:-1); }
+ window.__xApply=function(d,p){ var key=K(p.h,p.t);
+   if(S.like[key]) setBtn(d.querySelector(".like-btn"),true,"like");
+   if(S.rp[key]) setBtn(d.querySelector(".rp-btn"),true,"rp");
+   var reps=S.rep[key]; if(reps&&reps.length){ var mt=d.querySelector(".mt"); if(mt) bumpB(mt.children[0],reps.length); }
+ };
+ function postKey(post){ var tx=post.querySelector(".tx"), hd=post.querySelector(".hd"); return K(hd?hd.textContent.trim().split("・")[0].trim():"", tx?tx.textContent:""); }
+ function syncOthers(srcPost,key,kind,on){ document.querySelectorAll("#v-x .post").forEach(function(p){ if(p===srcPost) return; if(postKey(p)!==key) return; setBtn(p.querySelector(kind==="like"?".like-btn":".rp-btn"),on,kind); }); }
+ document.addEventListener("click",function(e){
+   var b=e.target.closest?e.target.closest(".like-btn,.rp-btn"):null; if(!b) return;
+   var post=b.closest("#v-x .post"); if(!post) return;
+   var key=postKey(post); if(!key) return;
+   var kind=b.classList.contains("like-btn")?"like":"rp";
+   setTimeout(function(){ var on=b.dataset.on==="1"||b.classList.contains("liked");
+     var nm=post.querySelector(".nm"), tx=post.querySelector(".tx");
+     if(kind==="like"){ if(on) S.like[key]={n:nm?nm.textContent.trim():"", h:key.split("|")[0], t:tx?tx.textContent:""}; else delete S.like[key]; }
+     else { if(on) S.rp[key]=true; else delete S.rp[key]; }
+     save(); syncOthers(post,key,kind,on);
+   },0);
+ },true);
+ /* detail + thread replies */
+ function detailKey(){ var p=document.querySelector("#xd-main-post .post")||document.querySelector("#x-detail .post"); return p?postKey(p):""; }
+ function threadKey(){ var p=document.querySelector("#thread-main .post"); if(!p) return ""; return postKey(p); }
+ function addReply(key,v){ if(!key||!v) return; (S.rep[key]=S.rep[key]||[]).push(v); save();
+   document.querySelectorAll("#x-pane-tl .post, #x-pane-search .post, #x-pane-mention .post, #x-me-posts .post").forEach(function(p){ if(postKey(p)===key){ var mt=p.querySelector(".mt"); if(mt) bumpB(mt.children[0],1); } }); }
+ document.addEventListener("click",function(e){ if(!e.target.closest) return;
+   if(e.target.closest("#xd-send")){ var inp=document.querySelector("#xd-in"); if(inp) addReply(detailKey(), inp.value.trim()); }
+   if(e.target.closest("#th-send")){ var inp2=document.querySelector("#th-text"); if(inp2) addReply(threadKey(), inp2.value.trim()); }
+ },true);
+ document.addEventListener("keydown",function(e){ if(e.key==="Enter"&&e.target&&e.target.id==="th-text"){ addReply(threadKey(), e.target.value.trim()); } },true);
+ function restoreDetail(){ var key=detailKey(); var reps=S.rep[key]; if(!reps||!reps.length) return;
+   [400,1600].forEach(function(ms){ setTimeout(function(){ var box=document.querySelector("#xd-replies"); if(!box) return;
+     var have=box.querySelectorAll(".v980-mine").length;
+     for(var i2=have;i2<reps.length;i2++){ var d=document.createElement("div"); d.className="xd-reply v980-mine"; d.dataset.likes="0"; d.dataset.hours="0"; d.dataset.ord="-1";
+       d.style.cssText="display:flex;gap:9px;padding:11px 0;border-bottom:1px solid #f3f5f6";
+       d.innerHTML='<img loading="lazy" decoding="async" src="assets/nao-avatar4.jpg" style="width:32px;height:32px;border-radius:50%" alt=""><span style="font-size:13.5px;line-height:1.5"><b>なお</b> <span style="color:#536471">@nao_0324 · 今</span><div></div></span>';
+       d.querySelector("div").textContent=reps[i2]; box.prepend(d); }
+   },ms); }); }
+ function restoreThread(){ var key=threadKey(); var reps=S.rep[key]; if(!reps||!reps.length) return;
+   [400,2200].forEach(function(ms){ setTimeout(function(){ var box=document.querySelector("#thread-replies"); if(!box) return;
+     var have=box.querySelectorAll(".v980-mine").length;
+     for(var i2=have;i2<reps.length;i2++){ var el=postEl({n:"なお",h:"@nao_0324",t:reps[i2],m:["💬 0","🔁 0","❤️ 0"]},false); el.classList.add("v980-mine"); box.prepend(el); }
+   },ms); }); }
+ [["#x-detail",restoreDetail],["#x-thread",restoreThread]].forEach(function(pair){ var el=document.querySelector(pair[0]); if(!el) return; new MutationObserver(function(){ if(el.style.display!=="none") pair[1](); }).observe(el,{attributes:true,attributeFilter:["style"]}); });
+ /* profile tabs */
+ document.addEventListener("click",function(e){
+   var b=e.target.closest?e.target.closest(".x-ptabs button"):null; if(!b) return;
+   setTimeout(function(){
+     if(b.dataset.t==="likes"){ var box=document.querySelector("#x-ptab-likes"); if(!box) return;
+       var have=[...box.querySelectorAll(".tx")].map(x=>x.textContent);
+       Object.keys(S.like).forEach(function(k){ var d=S.like[k]; if(have.indexOf(d.t)>=0) return; box.appendChild(postEl({n:d.n,h:d.h,t:d.t,m:["💬 0","🔁 0","❤️ 0"]},false)); });
+       var em=box.querySelector(".x-ptab-empty"); if(em&&Object.keys(S.like).length) em.remove();
+     }
+     if(b.dataset.t==="replies"){ var box2=document.querySelector("#x-ptab-replies"); if(!box2) return;
+       var have2=[...box2.querySelectorAll(".tx")].map(x=>x.textContent);
+       Object.keys(S.rep).forEach(function(k){ S.rep[k].forEach(function(t){ if(have2.indexOf(t)>=0) return; box2.appendChild(postEl({n:"なお",h:"@nao_0324",t:t,m:["💬 0","🔁 0","❤️ 0"]},false)); }); });
+     }
+   },120);
+ },true);
+})();
+/* ===== v443 glue: bookmark migration, retired-key janitor, v980 applier ===== */
+(function(){
+  try{ if(!localStorage.getItem("hb_xbmkpanel_v1")){ var old=localStorage.getItem("hb_xbmk_v1"); if(old) localStorage.setItem("hb_xbmkpanel_v1", old); } }catch(e){}
+  var dead=["hb_xlikes_v1","hb_xrp_v1","hb_xmine_v1","hb_xreplies_v1"];
+  function clean(){ dead.forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} }); }
+  clean(); var n=0; var jv=setInterval(function(){ clean(); if(++n>=30) clearInterval(jv); },500);
+  function apply(post){ if(!post||post.dataset.v980a) return; post.dataset.v980a="1"; var hd=post.querySelector(".hd"), tx=post.querySelector(".tx"); if(!hd||!tx||typeof window.__xApply!=="function") return; window.__xApply(post,{h:hd.textContent.trim().split("・")[0].trim(), t:tx.textContent}); }
+  var sc=document.querySelector("#x-scroll");
+  if(sc){ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(nd){ if(nd.nodeType!==1) return; if(nd.classList&&nd.classList.contains("post")) apply(nd); if(nd.querySelectorAll) nd.querySelectorAll(".post").forEach(apply); }); }); }).observe(sc,{childList:true,subtree:true}); }
+  setTimeout(function(){ document.querySelectorAll("#v-x .post").forEach(apply); },1500);
+})();
+
+/* ===== v985: X bookmarks persist across reloads (keyed by handle|text) ===== */
+(function(){
+ var B=[]; try{ B=JSON.parse(localStorage.getItem("hiroto_bmk_v1")||"[]")||[]; }catch(e){ B=[]; }
+ function save(){ try{ localStorage.setItem("hiroto_bmk_v1", JSON.stringify(B)); }catch(e){} }
+ function keyOf(post){ var hd=post.querySelector(".hd"), tx=post.querySelector(".tx"); return (hd?hd.textContent.trim().split("・")[0].trim():"")+"|"+(tx?tx.textContent:"").slice(0,42); }
+ document.addEventListener("click",function(e){
+   var b=e.target.closest?e.target.closest(".bm-btn"):null; if(!b) return;
+   var post=b.closest("#v-x .post"); if(!post) return; var k=keyOf(post); if(!k) return;
+   setTimeout(function(){ var on=!!b.style.color; var i=B.indexOf(k);
+     if(on&&i<0){ B.push(k); save(); } if(!on&&i>=0){ B.splice(i,1); save(); } },0);
+ },true);
+ function restore(){ document.querySelectorAll("#v-x .post").forEach(function(p){ var b=p.querySelector(".bm-btn"); if(!b||b.dataset.v985) return; b.dataset.v985="1";
+   if(B.indexOf(keyOf(p))>=0){ b.style.color="#1d9bf0"; b.style.opacity="1"; } }); }
+ var sc=document.querySelector("#x-scroll");
+ if(sc){ new MutationObserver(function(){ restore(); }).observe(sc,{childList:true,subtree:true}); }
+ restore();
+})();
+/* ===== v1031: persist nao's own X posts (localStorage hiroto_xmine_v1) ===== */
+(function(){
+ var KEY="hiroto_xmine_v1", SEED="";
+ function load(){ try{ var a=JSON.parse(localStorage.getItem(KEY)||"[]"); return Array.isArray(a)?a.filter(function(x){return typeof x==="string"&&x&&x!==SEED;}):[]; }catch(e){ return []; } }
+ function save(a){ try{ localStorage.setItem(KEY, JSON.stringify(a.slice(0,50))); }catch(e){} }
+ var restoring=false;
+ function restore(){
+   var me=document.querySelector("#x-me-posts"), tl=document.querySelector("#x-pane-tl");
+   if(!me||typeof postEl!=="function") return;
+   var a=load(); if(!a.length) return;
+   var existing={}; me.querySelectorAll(".tx").forEach(function(t){ existing[t.textContent]=1; });
+   var fresh=a.filter(function(t){ return !existing[t]; });
+   if(!fresh.length) return;
+   restoring=true;
+   fresh.slice().reverse().forEach(function(t){
+     var p={n:"なお",h:"@nao_0324",t:t,m:["💬 0","🔁 0","❤️ 0"]};
+     me.prepend(postEl(p,false));
+     if(tl) tl.prepend(postEl(p,false));
+   });
+   restoring=false;
+ }
+ var tries=0; var iv=setInterval(function(){ tries++; restore(); if(tries>=8) clearInterval(iv); },900);
+ var postBtn=document.querySelector("#xc-post");
+ if(postBtn) postBtn.addEventListener("click",function(){
+   var ta=document.querySelector("#xc-text"); var t=ta?ta.value.trim():"";
+   if(!t) return; var a=load(); if(a.indexOf(t)<0){ a.unshift(t); save(a); }
+ },true);
+})();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
  yui:{name:"ゆい",ini:"ゆ",color:"#e879a0",sub:"幹事担当🍻",log:[["f","次の飲み会の店、候補3つ絞ったよ！"],["f","なおの分も一緒に予約しとくね？"]],calm:["店はまかせて、私が押さえる！","それ採用〜","今度はサウナも行こ"],scandalLog:["なお、ニュース見た……あれ、なおのことやんな？","私たちは味方やからね"],scandal:["味方はここにおるよ","夜中でも、電話していいからね"]},
