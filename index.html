@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v493</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v494</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -6760,7 +6760,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    card.innerHTML='<div style="display:flex;align-items:center;gap:9px;padding:9px 12px;font-size:13.5px;font-weight:700"><img loading="lazy" decoding="async" src="'+av+'" style="width:30px;height:30px;border-radius:50%" alt=""> '+nm+'</div>'+
     '<img loading="lazy" decoding="async" src="assets/'+d.img+'" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block" alt="">'+
     '<div style="padding:7px 12px 0;font-size:13px;line-height:1.55">'+(d.likes?'<b>'+d.likes+'</b><br>':"")+'<span class="fc-cap" style="color:#333"></span></div>';
-   card.querySelector(".fc-cap").textContent=d.cap;
+   card.querySelector(".fc-cap").textContent=String(d.cap||"").replace(/^いいね！[:：]?\s*[\d,]+件\s*/, "");
    card.addEventListener("click",()=>goPost(d.owner,d.img));
    box.appendChild(card);
   });
@@ -13252,6 +13252,37 @@ var __v483st=document.createElement("style"); __v483st.textContent="#v483-sp{pos
     });
   }
   setInterval(sweep, 1600); sweep();
+})();
+
+/* ===== v494: IG app chrome -- the real-head replaced the old header and orphaned the activity panel (its bell opener is display:none). Give the head real-IG right-side actions: heart (activity) + plane (DM), cloned from the app's own post action icons. Post headers get the missing ... button. ===== */
+(function(){
+  function heartSvg(){ const s = document.querySelector('#v-ig .acts [data-icon="heart"] svg'); return s ? s.outerHTML : ""; }
+  function planeSvg(){ const s = document.querySelector('#v-ig .acts [data-icon="share"] svg') || document.querySelector('#ig-bnav [data-bn="dm"] svg'); return s ? s.outerHTML : ""; }
+  function build(){
+    const head = document.querySelector("#ig-real-head"); if (!head) return;
+    if (!head.querySelector("#v494-bell")) {
+      const menu = head.querySelector("#igh-menu");
+      const bell = document.createElement("button"); bell.id = "v494-bell";
+      bell.style.cssText = "border:none;background:none;cursor:pointer;padding:0 4px;color:#262626;line-height:1";
+      bell.innerHTML = heartSvg();
+      bell.addEventListener("click", () => { const p = document.querySelector("#ig-activity"); if (p) p.classList.toggle("on"); const bd = document.querySelector("#ig-bell"); if (bd) bd.textContent = ""; const sc = document.querySelector("#ig-scroll"); if (sc) sc.scrollTop = 0; });
+      const dm = document.createElement("button"); dm.id = "v494-dm";
+      dm.style.cssText = bell.style.cssText;
+      dm.innerHTML = planeSvg();
+      dm.addEventListener("click", () => { const b = document.querySelector('#ig-bnav [data-bn="dm"]'); if (b) b.click(); });
+      if (menu) { head.insertBefore(bell, menu); head.insertBefore(dm, menu); }
+      else { head.appendChild(bell); head.appendChild(dm); }
+      [bell, dm].forEach(b => { const s = b.querySelector("svg"); if (s) { s.setAttribute("width", "23"); s.setAttribute("height", "23"); } });
+    }
+    document.querySelectorAll("#v-ig .ig-post .ph, #v-hisig .ig-post .ph").forEach(ph => {
+      if (ph.dataset.v494) return;
+      if ([...ph.children].some(c => (c.getAttribute("style") || "").indexOf("margin-left:auto") >= 0) || ph.textContent.indexOf("…") >= 0) { ph.dataset.v494 = "1"; return; }
+      const s = document.createElement("span"); s.textContent = "…";
+      s.style.cssText = "margin-left:auto;color:#262626;font-weight:700";
+      ph.appendChild(s); ph.dataset.v494 = "1";
+    });
+  }
+  setInterval(build, 1600); build();
 })();
 
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
