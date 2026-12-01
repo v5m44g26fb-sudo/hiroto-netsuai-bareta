@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v443</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v444</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -8523,7 +8523,7 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
       var row=document.createElement("div"); row.className="x-user-row";
       row.style.cssText="display:flex;gap:10px;align-items:center;padding:11px 14px;border-bottom:1px solid #f2f2f4;cursor:pointer;background:#fff";
       row.innerHTML='<img loading="lazy" decoding="async" src="assets/ig-avatar.jpg" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover"><span style="min-width:0"><b style="font-size:14px">井汲大翔</b> <span style="color:#536471;font-size:12.5px">@193hiroto</span><br><span style="color:#536471;font-size:12.5px">歌手・ダンサー｜公式アカウント</span></span>';
-      row.addEventListener("click",function(){ if(typeof window.__openHisProf==="function") window.__openHisProf(); else if(typeof openXProfile==="function") openXProfile("井汲大翔","@193hiroto"); });
+      row.addEventListener("click",function(){ if(typeof window.__v735openHis==="function") window.__v735openHis(); else if(typeof window.__openHisProf==="function") window.__openHisProf(); else if(typeof openXProfile==="function") openXProfile("井汲大翔","@193hiroto"); });
       res.prepend(row);
     };
   }
@@ -8728,6 +8728,7 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
 
 /* ===== v437: X parity 3 -- his full profile (@193hiroto): tabs (posts/replies/media/highlights), follow state synced with hb_xfollow_v1 + follower count, follow/follower lists, media lightbox. The scoped v397 static sheet is swapped out via observer. ===== */
 (function(){
+  return; /* v444: retired -- replaced by the ported Tinder v735 profile pane */
   const vx=document.querySelector("#v-x"); if(!vx) return;
   const FKEY="hb_xfollow_v1";
   const loadF=()=>{ try{ return new Set(JSON.parse(localStorage.getItem(FKEY)||"[]")); }catch(e){ return new Set(); } };
@@ -9397,6 +9398,503 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
    var ta=document.querySelector("#xc-text"); var t=ta?ta.value.trim():"";
    if(!t) return; var a=load(); if(a.indexOf(t)<0){ a.unshift(t); save(a); }
  },true);
+})();
+/* ===== v444: X 100% match port, Batch C -- his profile suite (v735 pane + v737 lists + v745 viewer/bell/menu + v983 follow sync + v827 media swipe-close); v437 retired ===== */
+/* ===== v444 glue: follow-state seed, his-profile entry from timeline taps, and the search bar leaves the X home (real X shows it only in search mode; the Tinder port's v738 refines this further in Batch E) ===== */
+(function(){
+  try{ if(localStorage.getItem("hiroto_xfol193")===null) localStorage.setItem("hiroto_xfol193","1"); }catch(e){}
+  var vx=document.querySelector("#v-x"); if(!vx) return;
+  var st=document.createElement("style");
+  st.textContent="#v-x .x-searchbar{display:none!important}#v-x.search-mode .x-searchbar{display:flex!important}";
+  document.head.appendChild(st);
+  document.addEventListener("click",function(e){
+    if(!e.target.closest) return;
+    var post=e.target.closest("#v-x .post");
+    if(post && typeof window.__v735openHis==="function"){
+      var hd=post.querySelector(".hd");
+      if(hd && hd.textContent.indexOf("@193hiroto")>=0 && (e.target.closest("img")===post.querySelector("img") || e.target.closest(".nm") || e.target.closest(".hd"))){
+        e.stopPropagation(); e.preventDefault(); window.__v735openHis(); return;
+      }
+    }
+    var nav=e.target.closest("#x-nav [data-xn]");
+    if(nav){
+      if(nav.dataset.xn==="search"){
+        vx.classList.add("search-mode");
+        ["tl","trend","mention","me"].forEach(function(k){ var p=document.querySelector("#x-pane-"+k); if(p) p.style.display="none"; });
+        var sp=document.querySelector("#x-pane-search"); if(sp) sp.style.display="block";
+      } else {
+        vx.classList.remove("search-mode");
+        var sp2=document.querySelector("#x-pane-search"); if(sp2 && nav.dataset.xn==="home") sp2.style.display="none";
+      }
+      return;
+    }
+    if(e.target.closest("[data-xtab]")){
+      vx.classList.remove("search-mode");
+      var sp3=document.querySelector("#x-pane-search"); if(sp3) sp3.style.display="none";
+    }
+  },true);
+})();
+
+/* ===== v735: his X profile @193hiroto ===== */
+(function(){
+ if(window.__v735) return; window.__v735 = true;
+ var $=function(s){return document.querySelector(s);};
+ var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
+ function toast_(h){ if(typeof toast==="function") toast(h); }
+ function locked(){ try{ return typeof state!=="undefined" && state.phase==="prologue" && (state.chapter||0)<2; }catch(e){ return false; } }
+ var VER='<svg width="17" height="17" viewBox="0 0 24 24" fill="#1d9bf0" style="flex:none;vertical-align:-3px"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91C1.88 9.33 1 10.57 1 12s.88 2.67 2.19 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>';
+ var POSTS=[
+  {n:"井汲大翔", h:"@193hiroto", tm:"2日前", t:"レッスン終わり。今日もありがとう", m:["212","1,034","8,442"], imp:"96"},
+  {n:"井汲大翔", h:"@193hiroto", tm:"5日前", t:"次のファンミ、楽しみにしててね", m:["386","2,471","15,903"], imp:"141"}
+ ];
+ var REPLIES=[
+  {to:"@hiroto_ouen", t:"ありがとう…！ その言葉でがんばれる", tm:"1日前", m:["48","312","2,940"], imp:"21"},
+  {to:"@fanmi_ikitai", t:"ほんと？ じゃあ会場で待ってるね", tm:"2日前", m:["73","508","4,117"], imp:"29"},
+  {to:"@oshikatsu_nikki", t:"見てくれてありがとう。次はもっと上手く踊れるようにする", tm:"4日前", m:["39","246","2,208"], imp:"17"},
+  {to:"@hiro_suki_", t:"ありがとう、うれしい…！ 風邪ひかないでね", tm:"6日前", m:["57","391","3,305"], imp:"24"}
+ ];
+ var PIN={n:"井汲大翔", h:"@193hiroto", tm:"2週間前", t:"ファンミーティング追加公演が決定しました！ いつも応援ありがとうございます。詳細は順次お知らせします", m:["1,204","8,540","32,108"], imp:"210"};
+ var MEDIA=[
+  {f:"ig-gen-stage.jpg", t:"ステージ", m:["312","2,408","18,540"], imp:"132"},
+  {f:"ig-gen-rehearsal.jpg", t:"リハーサル", m:["198","1,502","11,208"], imp:"88"},
+  {f:"ig-gen-studio.jpg", t:"スタジオ", m:["164","1,187","9,764"], imp:"74"},
+  {f:"ig-gen-backstage.jpg", t:"楽屋", m:["231","1,764","13,502"], imp:"97"},
+  {f:"stage.jpg", t:"ステージ", m:["402","3,318","24,907"], imp:"168"},
+  {f:"studio.jpg", t:"レコーディング", m:["276","2,045","16,330"], imp:"121"}
+ ];
+ var curTab="posts", following=false; try{ following=localStorage.getItem("hiroto_xfol193")==="1"; }catch(e){}
+ var pane=document.createElement("div"); pane.id="x-pane-hisprof"; pane.style.display="none";
+ var scroll=$("#x-scroll"); if(scroll) scroll.appendChild(pane);
+ /* photo viewer (real-X style, his identity) */
+ var vx=$("#v-x"), ov=null;
+ if(vx){
+  ov=document.createElement("div"); ov.id="v735-xphoto";
+  ov.style.cssText="position:absolute;inset:0;background:#000;z-index:240;display:none;flex-direction:column";
+  ov.innerHTML='<div style="display:flex;align-items:center;padding:10px 12px">'
+   +'<button id="v735-xclose" style="background:rgba(255,255,255,.12);border:none;color:#fff;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer">✕</button>'
+   +'<span style="margin-left:12px;color:#fff;font-weight:800;font-size:14.5px">写真</span></div>'
+   +'<div style="flex:1;display:flex;align-items:center;justify-content:center;min-height:0"><img loading="lazy" decoding="async" id="v735-ximg" alt="" style="max-width:100%;max-height:100%;object-fit:contain;display:block"></div>'
+   +'<div style="padding:12px 16px 20px;color:#fff"><div style="display:flex;align-items:center;gap:8px"><img loading="lazy" decoding="async" src="assets/ig-avatar.jpg" width="34" height="34" alt="" style="border-radius:50%;object-fit:cover"><span><b style="font-size:14px">井汲大翔</b> '+VER+'<span id="v735-xmeta" style="display:block;color:#71767b;font-size:12px"></span></span></div>'
+   +'<div id="v735-xcap" style="font-size:14.5px;line-height:1.65;margin-top:9px"></div>'
+   +'<div id="v735-xmetrics" style="display:flex;gap:26px;color:#71767b;font-size:12.5px;margin-top:11px"></div></div>';
+  vx.appendChild(ov);
+  ov.querySelector("#v735-xclose").addEventListener("click",function(){ ov.style.display="none"; });
+  ov.addEventListener("click",function(e){ if(e.target===ov) ov.style.display="none"; });
+ }
+ function ic(p){ return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px"><path d="'+p+'"/></svg>'; }
+ function openPhoto(M){
+  if(!ov) return;
+  $("#v735-ximg").src="assets/"+M.f;
+  $("#v735-xmeta").textContent="@193hiroto ・ 写真";
+  $("#v735-xcap").textContent=M.t;
+  $("#v735-xmetrics").innerHTML='<span>'+ic("M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z")+"<b>"+M.m[0]+"</b></span>"
+   +'<span>'+ic("M17 1.5 21 5.5l-4 4M3 12.5V11a3 3 0 0 1 3-3h15M7 22.5l-4-4 4-4M21 11.5V13a3 3 0 0 1-3 3H3")+"<b>"+M.m[1]+"</b></span>"
+   +'<span>'+ic("M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z")+"<b>"+M.m[2]+"</b></span>"
+   +'<span><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:4px"><rect x="3.5" y="11" width="3.4" height="9" rx="1"/><rect x="10.3" y="4" width="3.4" height="16" rx="1"/><rect x="17.1" y="8" width="3.4" height="12" rx="1"/></svg><b>'+M.imp+'万</b></span>';
+  ov.style.display="flex";
+ }
+ function folBtnCss(){ return following
+  ? "background:#fff;color:#0f1419;border:1.5px solid #cfd9de;border-radius:999px;padding:7px 16px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer"
+  : "background:#0f1419;color:#fff;border:1.5px solid #0f1419;border-radius:999px;padding:7px 16px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer"; }
+ function renderProf(){
+  var head='<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;background:rgba(255,255,255,.92);position:sticky;top:0;z-index:5">'
+   +'<button id="v735-back" style="background:none;border:none;font-size:19px;cursor:pointer;padding:2px 4px">‹</button>'
+   +'<span style="min-width:0"><span style="display:flex;align-items:center;gap:5px"><b style="font-size:16px">井汲大翔</b>'+VER+'</span>'
+   +'<span style="display:block;color:#536471;font-size:12px">'+(1+POSTS.length+REPLIES.length+MEDIA.length)+' 件のポスト</span></span></div>'
+   +'<div style="height:104px;background:url(assets/ig-gen-stage.jpg) center 45%/cover"></div>'
+   +'<div style="padding:0 14px"><div style="display:flex;align-items:flex-end;justify-content:space-between"><img loading="lazy" decoding="async" src="assets/ig-avatar.jpg" width="66" height="66" alt="" style="border-radius:50%;object-fit:cover;margin-top:-30px;border:3px solid #fff">'
+   +'<button id="v735-follow" style="'+folBtnCss()+'">'+(following?"フォロー中":"フォローする")+'</button></div>'
+   +'<div style="display:flex;align-items:center;gap:5px;margin-top:3px"><span style="font-size:18px;font-weight:900">井汲大翔</span>'+VER+'</div>'
+   +'<div style="color:#536471;font-size:13px">@193hiroto</div>'
+   +'<div style="font-size:13.5px;margin-top:6px;line-height:1.6">井汲大翔　Hiroto<br>contact📮: 193hiroto23@gmail.com<br>한국어 中文🙆</div>'
+   +'<div style="color:#536471;font-size:12.5px;margin-top:6px">2020年1月からXを利用しています</div>'
+   +'<div style="margin-top:8px;display:flex;gap:18px;font-size:13px"><span><b>132</b> <span style="color:#536471">フォロー中</span></span><span><b id="v735-fol">8.1万</b> <span style="color:#536471">フォロワー</span></span></div></div>'
+   +'<div style="display:flex;margin-top:12px;border-bottom:1px solid #eff3f4">'
+   +'<button data-v735tab="posts" style="flex:1;background:none;border:none;padding:11px 0;font-family:inherit;font-size:14px;cursor:pointer;'+(curTab==="posts"?"font-weight:900;border-bottom:3px solid #1d9bf0":"color:#536471")+'">ポスト</button>'
+   +'<button data-v735tab="replies" style="flex:1;background:none;border:none;padding:11px 0;font-family:inherit;font-size:14px;cursor:pointer;'+(curTab==="replies"?"font-weight:900;border-bottom:3px solid #1d9bf0":"color:#536471")+'">返信</button>'
+   +'<button data-v735tab="highlights" style="flex:1;background:none;border:none;padding:11px 0;font-family:inherit;font-size:14px;cursor:pointer;'+(curTab==="highlights"?"font-weight:900;border-bottom:3px solid #1d9bf0":"color:#536471")+'">ハイライト</button>'
+   +'<button data-v735tab="media" style="flex:1;background:none;border:none;padding:11px 0;font-family:inherit;font-size:14px;cursor:pointer;'+(curTab==="media"?"font-weight:900;border-bottom:3px solid #1d9bf0":"color:#536471")+'">メディア</button></div>';
+  var body = curTab==="media"
+   ? '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;padding:2px">'+MEDIA.map(function(M,i){ return '<img loading="lazy" decoding="async" src="assets/'+M.f+'" alt="" data-v735med="'+i+'" style="width:100%;aspect-ratio:1;object-fit:cover;cursor:pointer">'; }).join("")+'</div>'
+   : curTab==="replies" ? '<div id="v736-replies"></div>' : curTab==="highlights" ? '<div id="v746-highlights"></div>' : '<div id="v735-posts"></div>';
+  pane.innerHTML=head+body;
+  var bk=$("#v735-back"); if(bk) bk.addEventListener("click", closeProf);
+  var fb=$("#v735-follow"); if(fb) fb.addEventListener("click",function(){ try{ var _ls=localStorage.getItem("hiroto_xfol193"); if(_ls!==null) following=(_ls==="1"); }catch(e){} following=!following; try{ localStorage.setItem("hiroto_xfol193", following?"1":"0"); }catch(e){} fb.textContent=following?"フォロー中":"フォローする"; fb.style.cssText=folBtnCss(); toast_(following?"<b>井汲大翔</b> さんをフォローしました":"フォローをやめたよ"); });
+  $$("#x-pane-hisprof [data-v735tab]").forEach(function(b){ b.addEventListener("click",function(){ curTab=b.dataset.v735tab; renderProf(); }); });
+  if(curTab==="posts"){
+   var box=$("#v735-posts");
+   if(box && typeof postEl==="function"){
+    var pinWrap=document.createElement("div"); pinWrap.id="v735-pin";
+    var pinLab=document.createElement("div");
+    pinLab.style.cssText="display:flex;align-items:center;gap:6px;padding:10px 14px 0 44px;color:#536471;font-size:12.5px;font-weight:700";
+    pinLab.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="#536471"><path d="M16 3a1 1 0 0 1 1 1v5.2l2.3 3.4a1 1 0 0 1-.83 1.55H13v6.35l-2 2-2-2v-6.35H5.53A1 1 0 0 1 4.7 12.6L7 9.2V4a1 1 0 0 1 1-1h8z"/></svg>固定されたポスト';
+    pinWrap.appendChild(pinLab);
+    pinWrap.appendChild(postEl(PIN, true));
+    box.appendChild(pinWrap);
+    POSTS.forEach(function(P){ box.appendChild(postEl(P, true)); });
+    MEDIA.forEach(function(M){ var el2=postEl({n:"井汲大翔", h:"@193hiroto", tm:"", t:M.t, m:M.m, imp:M.imp}, true); var sp2=el2.children[1]; var mt2=sp2?sp2.querySelector(".mt"):null; var im2=document.createElement("img"); im2.loading="lazy"; im2.decoding="async"; im2.src="assets/"+M.f; im2.alt=""; im2.style.cssText="width:100%;border-radius:12px;margin-top:8px;display:block"; if(sp2&&mt2) sp2.insertBefore(im2,mt2); else if(sp2) sp2.appendChild(im2); box.appendChild(el2); });
+   }
+  }
+  if(curTab==="replies"){
+   var rbox=$("#v736-replies");
+   if(rbox && typeof postEl==="function"){
+    REPLIES.forEach(function(R){
+     var wrap=document.createElement("div");
+     var ctx=document.createElement("div");
+     ctx.style.cssText="padding:10px 14px 0;color:#536471;font-size:12.5px";
+     ctx.textContent="返信先: "+R.to+" さん";
+     wrap.appendChild(ctx);
+     wrap.appendChild(postEl({n:"井汲大翔", h:"@193hiroto", tm:R.tm, t:R.to+" "+R.t, m:R.m, imp:R.imp}, true));
+     rbox.appendChild(wrap);
+    });
+   }
+  }
+  if(curTab==="highlights"){
+   var hbox=$("#v746-highlights");
+   if(hbox && typeof postEl==="function"){
+    [PIN, POSTS[1], POSTS[0]].forEach(function(P){ if(P) hbox.appendChild(postEl(P, true)); });
+   }
+  }
+  if(curTab==="media"){
+   $$("#x-pane-hisprof [data-v735med]").forEach(function(im){ im.addEventListener("click",function(){ openPhoto(MEDIA[Number(im.dataset.v735med)||0]); }); });
+  }
+ }
+ function openProf(){
+  var cur=["tl","trend","mention","me","search"].map(function(k){ return $("#x-pane-"+k); }).filter(function(p){ return p&&p.style.display!=="none"; })[0]; pane.dataset.from=cur?cur.id:"x-pane-tl";
+  ["tl","trend","mention","me","search","subprof"].forEach(function(k){ var p=$("#x-pane-"+k); if(p) p.style.display="none"; });
+  var th=$("#x-thread"); if(th) th.style.display="none";
+  $$("[data-xtab]").forEach(function(x){ x.classList.remove("act"); });
+  renderProf(); pane.style.display="block";
+  var sc=$("#x-scroll"); if(sc) sc.scrollTop=0;
+ }
+ function closeProf(){
+  pane.style.display="none";
+  var sp=document.getElementById(pane.dataset.from||"x-pane-tl"); if(sp) sp.style.display="block";
+  var sc=$("#x-scroll"); if(sc) sc.scrollTop=0;
+ }
+ window.__v735openHis=openProf;
+ try{
+  var res=$("#x-search-results");
+  if(res) res.addEventListener("click",function(e){
+   var c=e.target && e.target.closest ? e.target.closest("#v724-hiscard") : null;
+   if(!c) return;
+   if(locked()) return;
+   e.stopPropagation(); e.preventDefault(); openProf();
+  }, true);
+  $$("[data-xtab]").forEach(function(b){ b.addEventListener("click",function(){ if(pane.style.display!=="none") pane.style.display="none"; if(ov) ov.style.display="none"; }, true); });
+ }catch(e){}
+})();
+/* ===== v737: his X profile @193hiroto - following/followers lists ===== */
+(function(){
+ if(window.__v737) return; window.__v737 = true;
+ var $=function(s){return document.querySelector(s);};
+ var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
+ var VER='<svg width="15" height="15" viewBox="0 0 24 24" fill="#1d9bf0" style="flex:none"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91C1.88 9.33 1 10.57 1 12s.88 2.67 2.19 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>';
+ var FOLLOWING=[
+  {name:"井汲大翔スタッフ", h:"@193hiroto_staff", bio:"井汲大翔に関するお知らせ用アカウント", ver:true},
+  {name:"ファンミーティング公式", h:"@193_fanmi_info", bio:"ファンミーティングの開催情報", ver:false},
+  {name:"振付チーム", h:"@choreo_jp", bio:"振付・レッスン", ver:false},
+  {name:"レコーディングスタジオ", h:"@studio_rec_jp", bio:"レコーディング", ver:false},
+  {name:"衣装スタイリスト", h:"@stylist_wear", bio:"衣装・スタイリング", ver:false},
+  {name:"公式グッズ", h:"@193_goods", bio:"オフィシャルグッズ情報", ver:false}
+ ];
+ var FOLLOWERS=[
+  {name:"hiroto_ouen", h:"@hiroto_ouen", bio:"大翔くん応援中", ver:false},
+  {name:"fanmi_ikitai", h:"@fanmi_ikitai", bio:"ファンミ絶対行く", ver:false},
+  {name:"oshikatsu_nikki", h:"@oshikatsu_nikki", bio:"推し活日記", ver:false},
+  {name:"hiro_suki_", h:"@hiro_suki_", bio:"大翔がすき", ver:false},
+  {name:"wish_hiroto", h:"@wish_hiroto", bio:"応援してます", ver:false},
+  {name:"hiroto_haishin", h:"@hiroto_haishin", bio:"配信まとめ", ver:false}
+ ];
+ var mode="following";
+ var pane=document.createElement("div"); pane.id="x-pane-hisfollist"; pane.style.display="none";
+ var scroll=$("#x-scroll"); if(scroll) scroll.appendChild(pane);
+ function rowEl(item, kind){
+  var d=document.createElement("div");
+  d.style.cssText="display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border-bottom:1px solid #eff3f4";
+  var right="";
+  if(kind==="following") right='<span style="flex:none;border:1px solid #cfd9de;color:#0f1419;border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:700;margin-top:2px">フォロー中</span>';
+  else right='<button data-v737fb="1" style="flex:none;background:#0f1419;color:#fff;border:none;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700;margin-top:2px;cursor:pointer;font-family:inherit">フォローする</button>';
+  d.innerHTML='<img loading="lazy" decoding="async" src="assets/default-avatar.svg" width="44" height="44" alt="" style="border-radius:50%;object-fit:cover;flex:none">'
+   +'<span style="flex:1;min-width:0"><span style="display:flex;align-items:center;gap:4px"><b style="font-size:14.5px">'+item.name+'</b>'+(item.ver?VER:"")+'</span>'
+   +'<span style="display:block;color:#536471;font-size:12.5px;margin-top:1px">'+item.h+'</span>'
+   +'<span style="display:block;font-size:13px;margin-top:2px;line-height:1.5">'+item.bio+'</span></span>'+right;
+  var fb=d.querySelector("[data-v737fb]");
+  if(fb) fb.addEventListener("click",function(e){ e.stopPropagation();
+   var on=fb.dataset.on==="1"; fb.dataset.on=on?"":"1";
+   fb.textContent=on?"フォローする":"フォロー中";
+   fb.style.background=on?"#0f1419":"#fff"; fb.style.color=on?"#fff":"#0f1419"; fb.style.border=on?"none":"1px solid #cfd9de";
+  });
+  return d;
+ }
+ function render(){
+  var head='<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;background:rgba(255,255,255,.92);position:sticky;top:0;z-index:5">'
+   +'<button id="v737-back" style="background:none;border:none;font-size:19px;cursor:pointer;padding:2px 4px">‹</button>'
+   +'<span style="min-width:0"><span style="display:flex;align-items:center;gap:5px"><b style="font-size:16px">井汲大翔</b>'+VER+'</span><span style="display:block;color:#536471;font-size:12px">@193hiroto</span></span></div>'
+   +'<div style="display:flex;border-bottom:1px solid #eff3f4">'
+   +'<button data-v737tab="following" style="flex:1;background:none;border:none;padding:11px 0;font-family:inherit;font-size:14px;cursor:pointer;'+(mode==="following"?"font-weight:900;border-bottom:3px solid #1d9bf0":"color:#536471")+'">フォロー中</button>'
+   +'<button data-v737tab="followers" style="flex:1;background:none;border:none;padding:11px 0;font-family:inherit;font-size:14px;cursor:pointer;'+(mode==="followers"?"font-weight:900;border-bottom:3px solid #1d9bf0":"color:#536471")+'">フォロワー</button></div>'
+   +'<div id="v737-list"></div>';
+  pane.innerHTML=head;
+  var bk=$("#v737-back"); if(bk) bk.addEventListener("click", closeList);
+  $$("#x-pane-hisfollist [data-v737tab]").forEach(function(b){ b.addEventListener("click",function(){ mode=b.dataset.v737tab; render(); }); });
+  var list=$("#v737-list"); if(!list) return;
+  var note=document.createElement("div"); note.style.cssText="padding:9px 14px;color:#536471;font-size:12.5px;border-bottom:1px solid #eff3f4"; note.textContent=(mode==="followers"?"フォロワー 8.1万人":"フォロー中 132人")+" · 一部を表示しています"; list.appendChild(note);
+  var items=(mode==="following"?FOLLOWING:FOLLOWERS).slice(); if(mode==="following" && typeof state!=="undefined" && (state.started||state.act2)) items.unshift({name:"なお", h:"@nao_0324", bio:"", ver:false}); items.forEach(function(it){ list.appendChild(rowEl(it, mode)); });
+ }
+ function openList(m){
+  mode=m||"following";
+  ["tl","trend","mention","me","search","subprof","hisprof"].forEach(function(k){ var p=$("#x-pane-"+k); if(p) p.style.display="none"; });
+  var th=$("#x-thread"); if(th) th.style.display="none";
+  render(); pane.style.display="block";
+  var sc=$("#x-scroll"); if(sc) sc.scrollTop=0;
+ }
+ function closeList(){
+  pane.style.display="none";
+  if(typeof window.__v735openHis==="function") window.__v735openHis();
+  else { var hp=$("#x-pane-hisprof"); if(hp) hp.style.display="block"; }
+ }
+ window.__v737openList=openList;
+ function wire(){
+  var prof=$("#x-pane-hisprof"); if(!prof || prof.style.display==="none") return;
+  $$("#x-pane-hisprof span").forEach(function(sp){
+   if(sp.dataset.v737) return;
+   if(!sp.querySelector || !sp.querySelector("b")) return;
+   var t=(sp.textContent||"");
+   var m = t.indexOf("フォロー中")>=0 ? "following" : (t.indexOf("フォロワー")>=0 ? "followers" : "");
+   if(!m) return;
+   sp.dataset.v737=m; sp.style.cursor="pointer";
+   sp.addEventListener("click",function(){ openList(m); });
+  });
+ }
+ try{
+  $$("[data-xtab]").forEach(function(b){ b.addEventListener("click",function(){ if(pane.style.display!=="none") pane.style.display="none"; }, true); });
+  setInterval(wire, 1000);
+ }catch(e){}
+})();
+/* ===== v745: his X profile @193hiroto - header/avatar viewer, notify bell, more-menu sheet (real-X style) ===== */
+(function(){
+if(window.__v745) return; window.__v745 = true;
+var $=function(s){return document.querySelector(s);};
+var DOTS='<svg width="17" height="17" viewBox="0 0 24 24" fill="#0f1419"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>';
+var BELL='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0f1419" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>';
+var VER='<svg width="15" height="15" viewBox="0 0 24 24" fill="#1d9bf0" style="flex:none;vertical-align:-2px"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91C1.88 9.33 1 10.57 1 12s.88 2.67 2.19 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>';
+var notify=false, muted=false, viewer=null, sheet=null;
+function toast_(h){ try{ if(typeof toast==="function") toast(h); }catch(e){} }
+function buildViewer(){
+ var vx=$("#v-x"); if(!vx || viewer) return;
+ viewer=document.createElement("div"); viewer.id="v745-viewer";
+ viewer.style.cssText="position:absolute;inset:0;background:rgba(0,0,0,.96);z-index:275;display:none;flex-direction:column;align-items:center;justify-content:center";
+ viewer.innerHTML='<button id="v745-vclose" style="position:absolute;top:12px;left:12px;width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center">✕</button>'
+  +'<img loading="lazy" decoding="async" id="v745-vimg" src="" alt="" style="max-width:100%;max-height:82%;object-fit:contain">'
+  +'<div style="color:#fff;font-size:13px;margin-top:14px;display:flex;align-items:center;gap:6px"><b>井汲大翔</b>'+VER+'<span style="color:#71767b">@193hiroto</span></div>';
+ vx.appendChild(viewer);
+ viewer.addEventListener("click",function(e){ if(e.target!==document.getElementById("v745-vimg")) viewer.style.display="none"; });
+}
+function openViewer(srcImg, round){
+ buildViewer(); if(!viewer) return;
+ var im=document.getElementById("v745-vimg"); if(!im) return;
+ im.src=srcImg;
+ im.style.borderRadius=round?"50%":"0";
+ im.style.width=round?"240px":"";
+ im.style.height=round?"240px":"";
+ im.style.objectFit=round?"cover":"contain";
+ viewer.style.display="flex";
+}
+function buildSheet(){
+ var vx=$("#v-x"); if(!vx || sheet) return;
+ sheet=document.createElement("div"); sheet.id="v745-sheet";
+ sheet.style.cssText="position:absolute;inset:0;background:rgba(15,20,25,.45);z-index:265;display:none;flex-direction:column;justify-content:flex-end";
+ sheet.innerHTML='<div style="background:#fff;border-radius:18px 18px 0 0;padding:8px 0 18px">'
+  +'<div style="width:38px;height:4px;border-radius:99px;background:#cfd9de;margin:4px auto 10px"></div>'
+  +'<button data-v745m="share" style="display:block;width:100%;background:none;border:none;text-align:left;padding:13px 20px;font-size:15px;font-family:inherit;cursor:pointer;color:#0f1419">プロフィールを共有する</button>'
+  +'<button data-v745m="mute" style="display:block;width:100%;background:none;border:none;text-align:left;padding:13px 20px;font-size:15px;font-family:inherit;cursor:pointer;color:#0f1419">@193hiroto さんをミュートする</button>'
+  +'<button data-v745m="block" style="display:block;width:100%;background:none;border:none;text-align:left;padding:13px 20px;font-size:15px;font-family:inherit;cursor:pointer;color:#f4212e">@193hiroto さんをブロックする</button>'
+  +'<button data-v745m="cancel" style="display:block;width:calc(100% - 32px);margin:10px 16px 0;background:#eff3f4;border:none;border-radius:999px;padding:12px 0;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;color:#0f1419">キャンセル</button>'
+  +'</div>';
+ vx.appendChild(sheet);
+ sheet.addEventListener("click",function(e){ if(e.target===sheet) sheet.style.display="none"; });
+ sheet.querySelectorAll("[data-v745m]").forEach(function(b){ b.addEventListener("click",function(){
+  var k=b.getAttribute("data-v745m");
+  if(k==="share") toast_("リンクをコピーしました");
+  else if(k==="mute"){ muted=!muted; b.textContent=muted?"@193hiroto さんのミュートを解除する":"@193hiroto さんをミュートする"; toast_(muted?"@193hiroto さんをミュートしました":"ミュートを解除しました"); }
+  else if(k==="block") toast_("ブロックするとこのアカウントは見られなくなるよ");
+  sheet.style.display="none";
+ });});
+}
+function isFollowing(){
+ var fb=document.getElementById("v735-follow");
+ return !!(fb && fb.textContent.indexOf("フォロー中")===0);
+}
+function syncBell(){
+ var bell=document.getElementById("v745-bell"); if(!bell) return;
+ if(isFollowing()){ bell.style.display="flex"; }
+ else { bell.style.display="none"; if(notify){ notify=false; bell.style.background="#fff"; } }
+}
+function inject(){
+ var pane=$("#x-pane-hisprof"); if(!pane || pane.style.display==="none") return;
+ buildViewer(); buildSheet();
+ var av=pane.querySelector('img[width="66"]');
+ if(av && !av.dataset.v745){ av.dataset.v745="1"; av.style.cursor="pointer";
+  av.addEventListener("click",function(){ openViewer(av.getAttribute("src"), true); }); }
+ var tops=pane.querySelectorAll(":scope > div");
+ var hdr=tops && tops.length>1 ? tops[1] : null;
+ if(hdr && !hdr.dataset.v745){ hdr.dataset.v745="1"; hdr.style.cursor="pointer";
+  hdr.addEventListener("click",function(){ openViewer("assets/ig-gen-stage.jpg", false); }); }
+ var fb=document.getElementById("v735-follow");
+ if(fb && !document.getElementById("v745-actions")){
+  var row=document.createElement("div"); row.id="v745-actions";
+  row.style.cssText="display:flex;gap:8px;align-items:center";
+  var bell=document.createElement("button"); bell.id="v745-bell";
+  bell.style.cssText="width:34px;height:34px;border-radius:50%;border:1px solid #cfd9de;background:#fff;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;flex:none";
+  bell.innerHTML=BELL;
+  bell.addEventListener("click",function(){ notify=!notify; bell.style.background=notify?"#e8f5fe":"#fff"; toast_(notify?"@193hiroto のポスト通知をオンにしました":"ポスト通知をオフにしました"); });
+  var more=document.createElement("button"); more.id="v745-more";
+  more.style.cssText="width:34px;height:34px;border-radius:50%;border:1px solid #cfd9de;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex:none";
+  more.innerHTML=DOTS;
+  more.addEventListener("click",function(){ if(sheet) sheet.style.display="flex"; });
+  fb.parentNode.insertBefore(row, fb);
+  row.appendChild(bell); row.appendChild(more); row.appendChild(fb);
+ }
+ syncBell();
+}
+setInterval(inject, 700);
+window.__v745inject=inject;
+})();
+/* ===== v983: follow state sync (profile <-> her list), his-list row profile cards ===== */
+(function(){
+ var KEY="hiroto_xfol193";
+ function getLS(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
+ function setLS(v){ try{ localStorage.setItem(KEY, v?"1":"0"); }catch(e){} }
+ var mefol=document.querySelector("#x-pane-mefol");
+ function syncHiroPill(){ var ls=getLS(); if(ls===null||!mefol) return; var on=ls==="1";
+   mefol.querySelectorAll("div").forEach(function(row){ if(!row.querySelector||!row.querySelector("[data-v739fb]")) return; if(!(row.textContent||"").includes("@193hiroto")) return;
+     var fb=row.querySelector("[data-v739fb]"); if(!fb||fb.dataset.v739fb!=="fol") return;
+     var tgt=on?"フォロー中":"フォローする"; if(fb.textContent!==tgt) fb.textContent=tgt; fb.dataset.on=on?"":"1";
+     fb.style.background=on?"#fff":"#0f1419"; fb.style.color=on?"#0f1419":"#fff"; fb.style.border=on?"1px solid #cfd9de":"none"; });
+ }
+ if(mefol){ new MutationObserver(function(){ syncHiroPill(); }).observe(mefol,{childList:true,subtree:true});
+   mefol.addEventListener("click",function(e){ var fb=e.target.closest?e.target.closest("[data-v739fb]"):null; if(!fb) return; var row=fb.closest("div");
+     setTimeout(function(){ if(row&&(row.textContent||"").includes("@193hiroto")) setLS(fb.textContent==="フォロー中"); },0); },true); }
+ var hisp=document.querySelector("#x-pane-hisprof");
+ function syncHisBtn(){ var ls=getLS(); if(ls===null||!hisp) return; var on=ls==="1"; var fb=hisp.querySelector("#v735-follow"); if(!fb) return;
+   var tgt2=on?"フォロー中":"フォローする"; if(fb.textContent!==tgt2) fb.textContent=tgt2;
+   fb.style.cssText=(on?"background:#fff;color:#0f1419;border:1.5px solid #cfd9de":"background:#0f1419;color:#fff;border:1.5px solid #0f1419")+";border-radius:999px;padding:7px 16px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer"; }
+ if(hisp){ new MutationObserver(function(){ syncHisBtn(); }).observe(hisp,{childList:true,subtree:true}); }
+ var card=null;
+ function closeCard(){ if(card){ card.remove(); card=null; } }
+ document.addEventListener("click",function(e){
+   if(!e.target.closest) return;
+   var row=e.target.closest("#v737-list > div"); if(!row) return;
+   if(e.target.closest("button")) return;
+   var nameEl=row.querySelector("b"); if(!nameEl) return;
+   var handle="", bio="";
+   row.querySelectorAll("span").forEach(function(s){ var t=s.textContent||""; if(!handle&&t.trim().startsWith("@")) handle=t.trim(); });
+   var bioEl=row.querySelector("span > span:last-child"); if(bioEl) bio=bioEl.textContent;
+   var rowBtn=row.querySelector("[data-v737fb]");
+   closeCard();
+   card=document.createElement("div");
+   card.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9990;display:flex;align-items:flex-end;justify-content:center";
+   card.innerHTML='<div style="background:#fff;width:100%;max-width:430px;border-radius:18px 18px 0 0;padding:20px 18px 26px">'
+     +'<div style="display:flex;gap:12px;align-items:center"><img loading="lazy" decoding="async" src="assets/default-avatar.svg" width="52" height="52" alt="" style="border-radius:50%">'
+     +'<span><b style="font-size:16.5px"></b><span style="display:block;color:#536471;font-size:13px"></span></span></div>'
+     +'<div class="v983-bio" style="font-size:14px;line-height:1.6;margin-top:12px"></div>'
+     +'<button class="v983-fol" style="margin-top:16px;width:100%;border-radius:999px;padding:10px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer"></button>'
+     +'<button class="v983-close" style="margin-top:9px;width:100%;background:none;border:none;font-family:inherit;font-size:13.5px;color:#536471;cursor:pointer;padding:6px">閉じる</button></div>';
+   card.querySelector("b").textContent=nameEl.textContent;
+   card.querySelector("span > span").textContent=handle;
+   card.querySelector(".v983-bio").textContent=bio;
+   var fol=card.querySelector(".v983-fol");
+   function paintFol(){ var following=!!(rowBtn&&rowBtn.dataset.on==="1"); fol.textContent=following?"フォロー中":"フォローする"; fol.style.background=following?"#fff":"#0f1419"; fol.style.color=following?"#0f1419":"#fff"; fol.style.border=following?"1px solid #cfd9de":"none"; }
+   if(rowBtn){ paintFol(); fol.addEventListener("click",function(){ rowBtn.dispatchEvent(new MouseEvent("click",{bubbles:true})); setTimeout(paintFol,30); }); }
+   else { fol.textContent="フォロー中"; fol.style.background="#fff"; fol.style.color="#0f1419"; fol.style.border="1px solid #cfd9de"; fol.disabled=true; }
+   card.querySelector(".v983-close").addEventListener("click",closeCard);
+   card.addEventListener("click",function(ev){ if(ev.target===card) closeCard(); });
+   document.body.appendChild(card);
+ },true);
+})();
+/* ===== v827: the X media viewers gain the real app's
+   swipe-down-to-dismiss. v783 gave that gesture to the Photos
+   viewer, v785/v805/v824 to every Instagram story-format
+   player and v825 to the three X profile viewers, but the
+   three X media viewers were left out of every round:
+   #v730-xphoto (nao_ura's media tab, v730), #v735-xphoto
+   (his media tab, v735) and #v743-xphoto (her own media
+   tab, v743) could only be closed with their x button or a
+   background tap, and a downward drag on the photo did
+   nothing at all - unlike the real X, where pulling a
+   photo down follows the finger and dismisses the viewer.
+   This layer adds the same gesture, in v825's exact form:
+   only a clearly vertical one-finger pull engages (dy>14
+   to follow, dy>80 with |dx|<60 to dismiss), drags starting
+   on a button or a form control never start, and the
+   transform writes are change-guarded exactly as in
+   v785/v805/v824/v825. Dismissing goes through each
+   viewer's own close button, whose click runs the viewer's
+   own close (display none) - no close logic is duplicated -
+   and any engaged drag swallows its release click (with
+   the programmatic close click exempted from the
+   suppression window), so a short drag can never fall
+   through to the viewer's background-tap close on release.
+   The viewers are built lazily when their profile's media
+   tab is first rendered, so the attach check polls lightly
+   (700ms, dataset-guarded one-time wiring per viewer, the
+   same cadence v825 uses). Images, captions, metrics,
+   identities, gates and the tap-to-close behaviour are
+   untouched. SMS untouched, per nao's 2026-11-14
+   instruction to move on from SMS. ===== */
+(function(){
+ if(window.__v827) return; window.__v827=1;
+ var css=document.createElement("style");
+ css.textContent=".v827-view.v827-snap{transition:transform .2s ease}";
+ document.head.appendChild(css);
+ var TARGETS=[["#v730-xphoto","#v730-close"],["#v735-xphoto","#v735-xclose"],["#v743-xphoto","#v743-xclose"]];
+ function setup(viewer, xSel){
+  if(!viewer || viewer.dataset.v827) return;
+  viewer.dataset.v827="1"; viewer.classList.add("v827-view");
+  var sx=0, sy=0, dragging=false, dismiss=false, lastTy="", suppressUntil=0;
+  function visible(){ return viewer.style.display==="flex"; }
+  function setTy(v){ if(lastTy!==v){ lastTy=v; viewer.style.transform=v; } }
+  viewer.addEventListener("touchstart",function(e){
+   if(!visible()||e.touches.length!==1){ dragging=false; return; }
+   if(e.target.closest&&e.target.closest("button,input,textarea")){ dragging=false; return; }
+   sx=e.touches[0].clientX; sy=e.touches[0].clientY; dragging=true; dismiss=false;
+  },{passive:true});
+  viewer.addEventListener("touchmove",function(e){
+   if(!dragging||e.touches.length!==1) return;
+   var dy=e.touches[0].clientY-sy, dx=e.touches[0].clientX-sx;
+   if(dy>14 && Math.abs(dx)<60 && dy>Math.abs(dx)*1.4){ setTy("translateY("+Math.round(dy*0.85)+"px)"); dismiss=dy>80; }
+   else { if(lastTy) setTy(""); dismiss=false; }
+  },{passive:true});
+  function end(){
+   if(!dragging) return; dragging=false;
+   if(dismiss){
+    setTy("");
+    var xBtn=viewer.querySelector(xSel);
+    suppressUntil=0;
+    if(xBtn) xBtn.click();
+    suppressUntil=Date.now()+450;
+   } else if(lastTy){
+    suppressUntil=Date.now()+450;
+    viewer.classList.add("v827-snap");
+    setTy("");
+    setTimeout(function(){ viewer.classList.remove("v827-snap"); },220);
+   }
+  }
+  viewer.addEventListener("touchend",end,{passive:true});
+  viewer.addEventListener("touchcancel",end,{passive:true});
+  viewer.addEventListener("click",function(e){
+   if(Date.now()<suppressUntil){ suppressUntil=0; e.preventDefault(); e.stopPropagation(); }
+  },true);
+ }
+ function attach(){
+  for(var i=0;i<TARGETS.length;i++){
+   var v=document.querySelector(TARGETS[i][0]);
+   if(v) setup(v, TARGETS[i][1]);
+  }
+ }
+ attach();
+ setInterval(attach,700);
 })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
