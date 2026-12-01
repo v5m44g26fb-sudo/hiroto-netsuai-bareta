@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v497</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v498</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -13425,6 +13425,18 @@ var __v483st=document.createElement("style"); __v483st.textContent="#v483-sp{pos
     });
   }
   setInterval(sweep, 1500); sweep();
+})();
+
+/* ===== v498: iOS paints buttons without an author color in system blue -- the IG chrome buttons (bottom nav, header, profile actions) only had UA-default color, so they render black in Chromium but blue on her iPhone. Pin them to IG dark; white over reels. ===== */
+(function(){
+  const css = document.createElement("style");
+  css.textContent = "#ig-bnav button{color:#262626}"
+   + "#ig-real-head button{color:#262626}"
+   + "#nao-edit-bio{color:#262626}"
+   + ".nao-carousel-btn{color:#262626}"
+   + ".cr2-btn{color:#262626}"
+   + "#v-ig.v496-reels-on #ig-bnav button{color:#f2f2f4}";
+  document.head.appendChild(css);
 })();
 
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
