@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v436</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v437</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -8523,7 +8523,7 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
       var row=document.createElement("div"); row.className="x-user-row";
       row.style.cssText="display:flex;gap:10px;align-items:center;padding:11px 14px;border-bottom:1px solid #f2f2f4;cursor:pointer;background:#fff";
       row.innerHTML='<img loading="lazy" decoding="async" src="assets/ig-avatar.jpg" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover"><span style="min-width:0"><b style="font-size:14px">井汲大翔</b> <span style="color:#536471;font-size:12.5px">@193hiroto</span><br><span style="color:#536471;font-size:12.5px">歌手・ダンサー｜公式アカウント</span></span>';
-      row.addEventListener("click",function(){ if(typeof openXProfile==="function") openXProfile("井汲大翔","@193hiroto"); });
+      row.addEventListener("click",function(){ if(typeof window.__openHisProf==="function") window.__openHisProf(); else if(typeof openXProfile==="function") openXProfile("井汲大翔","@193hiroto"); });
       res.prepend(row);
     };
   }
@@ -8642,7 +8642,7 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
   /* open triggers: body tap or reply icon (capture, ahead of the thread opener and the v415 toast) */
   document.addEventListener("click",function(e){
     const post=e.target.closest? e.target.closest("#v-x .post"): null;
-    if(!post || post.closest("#x-detail") || post.closest("#x-bm-panel") || post.closest("#x-prof-sheet")) return;
+    if(!post || post.closest("#x-detail") || post.closest("#x-bm-panel")) return;
     if(e.target.closest(".bm-btn")||e.target.closest(".like-btn")||e.target.closest(".rp-btn")||e.target.closest("button")) return;
     e.stopPropagation(); e.preventDefault();
     window.__openXDetail(post);
@@ -8724,6 +8724,103 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
     const col=b.classList.contains("like-btn")?"#f91880":"#00ba7c";
     b.style.color=on?"#536471":col; const sv=b.querySelector("svg"); if(sv&&b.classList.contains("like-btn")) sv.style.fill=on?"none":col;
   });
+})();
+
+/* ===== v437: X parity 3 -- his full profile (@193hiroto): tabs (posts/replies/media/highlights), follow state synced with hb_xfollow_v1 + follower count, follow/follower lists, media lightbox. The scoped v397 static sheet is swapped out via observer. ===== */
+(function(){
+  const vx=document.querySelector("#v-x"); if(!vx) return;
+  const FKEY="hb_xfollow_v1";
+  const loadF=()=>{ try{ return new Set(JSON.parse(localStorage.getItem(FKEY)||"[]")); }catch(e){ return new Set(); } };
+  const saveF=s=>{ try{ localStorage.setItem(FKEY,JSON.stringify([...s])); }catch(e){} };
+  const following=()=>!loadF().has("unf:@193hiroto");
+  const VER='<svg viewBox="0 0 24 24" style="width:15px;height:15px;vertical-align:-2px"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.2-.3 1.1 3 3 1.1-.3 3.2 2 2.5-2 2.5.3 3.2-3 1.1-1.1 3-3.2-.3-2.5 2-2.5-2-3.2.3-1.1-3-3-1.1.3-3.2-2-2.5 2-2.5-.3-3.2 3-1.1 1.1-3 3.2.3z"/><path fill="#fff" d="M10.9 15.7l-3-3 1.3-1.3 1.7 1.7 4-4 1.3 1.3z"/></svg>';
+  const POSTS_BASE=[
+    {pin:1,tm:"9月20日",t:"【お知らせ】ファンミーティング追加公演が決まりました！ みんなに会えるの、楽しみにしてます😎",m:["💬 842","🔁 3,204","❤️ 21,403"],imp:"48"},
+    {tm:"2時間",t:"レッスン終わり。今日もありがとう😎",m:["💬 96","🔁 412","❤️ 5,208"]},
+    {tm:"1日",t:"新曲のレコーディング、いい感じに進んでます。待っててな",m:["💬 154","🔁 689","❤️ 8,930"]},
+    {tm:"3日",t:"大阪帰ってきた。やっぱ落ち着くわ",m:["💬 88","🔁 301","❤️ 4,472"]},
+    {tm:"5日",t:"昨日のライブ、来てくれたみんなありがとう！ 最高の夜やった",m:["💬 203","🔁 1,024","❤️ 12,655"]}];
+  const POST_STATEMENT={tm:"11月2日",t:"この度は、私のプライベートな報道で、応援してくださる皆さまにご心配をおかけし、申し訳ありませんでした。温かく見守っていただけると幸いです。——井汲大翔",m:["💬 4,208","🔁 18,540","❤️ 42,318"],imp:"612"};
+  const POST_ACT2={tm:"11月3日",t:"今日からまた、普通に。ステージで返します",m:["💬 512","🔁 2,208","❤️ 15,904"]};
+  const REPLIES=[
+    {to:"@rottdan_love",t:"ありがとう。いつも力もらってます",m:["💬 12","🔁 48","❤️ 1,204"]},
+    {to:"@yun_o0",t:"また現場で会おな😎",m:["💬 4","🔁 21","❤️ 862"]}];
+  const MEDIA=[["assets/story-his-live.jpg","昨日のライブ😎","12,655"],["assets/selfie.jpg","レッスン終わり","5,208"],["assets/ig-sushi.jpg","🍣 また行こ","3,940"],["assets/story-his-drink.jpg","今日もありがとう😎","4,102"],["assets/story-his-night.jpg","帰り道","6,377"],["assets/stage.jpg","ステージ","9,845"]];
+  const HLS=[["assets/story-his-live.jpg","ライブ"],["assets/ig-food.jpg","ごはん"],["assets/story-maron.jpg","マロン"],["assets/story-his-selfie.jpg","レッスン"]];
+  const FANS=[["ロットダン💙","@rottdan_love"],["ゆん","@yun_o0"],["応援垢","@m_support"],["古参ファン","@old_fan"],["特定班","@tokutei_work"],["まとめ垢","@matome_jp"],["カフェ好き","@cafe_walk"],["推し活仲間","@oshi_fr"]];
+  const FOLG=[["所属事務所 公式","@office_official"],["ひろとスタッフ","@hiroto_staff"],["レーベル公式","@label_official"],["ダンスチーム","@dance_crew_x"],["先輩アーティスト","@senpai_music"]];
+  const sheet=document.createElement("div"); sheet.id="x-hisprof";
+  sheet.style.cssText="position:absolute;inset:0;background:#fff;z-index:292;display:none;flex-direction:column;color:#0f1419";
+  vx.appendChild(sheet);
+  const lb=document.createElement("div"); lb.id="x-media-lb";
+  lb.style.cssText="position:absolute;inset:0;background:#000;z-index:299;display:none;flex-direction:column;color:#fff";
+  lb.innerHTML='<button id="xmlb-x" style="align-self:flex-end;margin:52px 10px 0;border:none;background:rgba(255,255,255,.16);color:#fff;width:32px;height:32px;border-radius:50%;font-size:15px;cursor:pointer">✕</button><img id="xmlb-img" alt="" style="flex:1;width:100%;object-fit:contain;min-height:0"><div id="xmlb-cap" style="padding:12px 16px 30px;font-size:13.5px"></div>';
+  vx.appendChild(lb);
+  lb.querySelector("#xmlb-x").addEventListener("click",()=>{ lb.style.display="none"; });
+  const openLB=(src,cap,lk)=>{ lb.querySelector("#xmlb-img").src=src; lb.querySelector("#xmlb-cap").innerHTML=cap+'<br><span style="color:#f91880">❤️</span> <span style="color:#cfd9de">'+lk+'</span>'; lb.style.display="flex"; };
+  function folBtnHTML(on){ return on? '<button class="xhp-fol" style="border:1px solid #cfd9de;background:#fff;color:#0f1419;font-weight:700;border-radius:999px;padding:8px 18px;font-size:13.5px;cursor:pointer;font-family:inherit">フォロー中</button>' : '<button class="xhp-fol" style="border:none;background:#0f1419;color:#fff;font-weight:700;border-radius:999px;padding:8px 18px;font-size:13.5px;cursor:pointer;font-family:inherit">フォロー</button>'; }
+  function render(main){
+    const on=following();
+    const fers=81243+(on?0:-1);
+    sheet.innerHTML='<div style="display:flex;align-items:center;gap:12px;padding:54px 14px 6px"><button class="xhp-back" style="border:none;background:none;font-size:19px;cursor:pointer;color:#0f1419">‹</button><span style="min-width:0"><b style="font-size:15.5px">井汲大翔</b> '+VER+'<br><span style="color:#536471;font-size:12px">'+(state.started?"1,248":"986")+' ポスト</span></span><span style="margin-left:auto;display:flex;gap:6px"><button class="xhp-bell" style="border:none;background:none;font-size:17px;cursor:pointer">🔔</button><button class="xhp-menu" style="border:none;background:none;font-size:17px;cursor:pointer">⋯</button></span></div>'
+     +'<div style="height:96px;background:linear-gradient(120deg,#7db8e8,#4a90c4)"></div>'
+     +'<div style="padding:0 16px"><div style="display:flex;align-items:flex-end;margin-top:-34px"><img loading="lazy" decoding="async" src="assets/ig-avatar.jpg" alt="" style="width:68px;height:68px;border-radius:50%;border:3.5px solid #fff;object-fit:cover"><span style="margin-left:auto;padding-bottom:4px">'+folBtnHTML(on)+'</span></div>'
+     +'<div style="margin-top:6px"><b style="font-size:18px">井汲大翔</b> '+VER+'<br><span style="color:#536471;font-size:13.5px">@193hiroto</span></div>'
+     +'<div style="font-size:14px;line-height:1.55;margin-top:7px">歌手・ダンサー｜Hiroto Ikumi<br>contact📮: 193hiroto23@gmail.com</div>'
+     +'<div style="color:#536471;font-size:13px;margin-top:7px">📍 大阪府　🎂 2002年8月23日　📅 2019年9月から利用中</div>'
+     +'<div style="font-size:13.5px;margin-top:9px"><span class="xhp-list" data-l="ing" style="cursor:pointer"><b>132</b> <span style="color:#536471">フォロー中</span></span>　<span class="xhp-list" data-l="ers" style="cursor:pointer"><b id="xhp-fers">'+fers.toLocaleString("ja-JP")+'</b> <span style="color:#536471">フォロワー</span></span></div></div>'
+     +'<div class="xhp-tabs" style="display:flex;border-bottom:1px solid #eff3f4;margin-top:10px">'
+     +[["posts","ポスト"],["reps","返信"],["media","メディア"],["hls","ハイライト"]].map(t=>'<button data-t="'+t[0]+'" style="flex:1;border:none;background:none;padding:11px 0;font-size:13.5px;font-family:inherit;cursor:pointer;color:'+(main===t[0]?"#0f1419":"#536471")+';font-weight:'+(main===t[0]?"800":"400")+';border-bottom:'+(main===t[0]?"3px solid #1d9bf0":"3px solid transparent")+'">'+t[1]+'</button>').join("")
+     +'</div><div class="xhp-body" style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch"></div>';
+    sheet.querySelector(".xhp-back").addEventListener("click",()=>{ sheet.style.display="none"; });
+    sheet.querySelector(".xhp-bell").addEventListener("click",function(){ const k="hb_xbell193"; const on2=localStorage.getItem(k)==="1"; try{ localStorage.setItem(k,on2?"":"1"); }catch(e){} if(typeof toast==="function") toast(on2?"通知をオフにしたよ":"@193hiroto のポスト通知をオンにしたよ"); });
+    sheet.querySelector(".xhp-menu").addEventListener("click",()=>{ if(typeof toast==="function") toast("いまは開けないよ"); });
+    const fol=sheet.querySelector(".xhp-fol");
+    fol.addEventListener("click",()=>{
+      const s=loadF(); if(s.has("unf:@193hiroto")) s.delete("unf:@193hiroto"); else s.add("unf:@193hiroto"); saveF(s);
+      render(main);
+      if(typeof toast==="function") toast(following()?"@193hiroto をフォローしたよ":"フォローを外したよ");
+    });
+    sheet.querySelectorAll(".xhp-list").forEach(el=>el.addEventListener("click",()=>renderList(el.dataset.l)));
+    sheet.querySelectorAll(".xhp-tabs button").forEach(b=>b.addEventListener("click",()=>render(b.dataset.t)));
+    const body=sheet.querySelector(".xhp-body");
+    if(main==="posts"){
+      const arr=[...POSTS_BASE];
+      if(state.act2) arr.splice(1,0,POST_ACT2);
+      if(state.started) arr.splice(1,0,POST_STATEMENT);
+      arr.forEach(p=>{ const el=postEl({n:"井汲大翔",h:"@193hiroto",tm:p.tm,t:p.t,m:p.m,imp:p.imp},false); if(p.pin){ const tag=document.createElement("div"); tag.style.cssText="color:#536471;font-size:12px;padding:2px 0 0 42px"; tag.textContent="📌 固定ポスト"; const w=document.createElement("div"); w.appendChild(tag); w.appendChild(el); body.appendChild(w); } else body.appendChild(el); });
+    } else if(main==="reps"){
+      REPLIES.forEach(r=>{ const el=postEl({n:"井汲大翔",h:"@193hiroto",tm:"1日",t:r.t,m:r.m},false); const tag=document.createElement("div"); tag.style.cssText="color:#536471;font-size:12px;padding:8px 16px 0"; tag.textContent="返信先: "+r.to; body.appendChild(tag); body.appendChild(el); });
+    } else if(main==="media"){
+      const g=document.createElement("div"); g.style.cssText="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px";
+      MEDIA.forEach(m=>{ const im=document.createElement("img"); im.src=m[0]; im.alt=""; im.loading="lazy"; im.style.cssText="width:100%;aspect-ratio:1;object-fit:cover;cursor:pointer"; im.addEventListener("click",()=>openLB(m[0],m[1],m[2])); g.appendChild(im); });
+      body.appendChild(g);
+    } else if(main==="hls"){
+      const row=document.createElement("div"); row.style.cssText="display:flex;gap:16px;padding:16px";
+      HLS.forEach(h=>{ const d=document.createElement("div"); d.style.cssText="text-align:center;cursor:pointer;width:64px"; d.innerHTML='<img loading="lazy" decoding="async" src="'+h[0]+'" alt="" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid #dbdbdb;padding:2px"><div style="font-size:11.5px;margin-top:3px;color:#0f1419">'+h[1]+'</div>'; d.addEventListener("click",()=>openLB(h[0],h[1],"―")); row.appendChild(d); });
+      body.appendChild(row);
+    }
+  }
+  function renderList(kind){
+    const rows = kind==="ers"? FANS : (state.started? [["なお","@nao_0324"],...FOLG] : FOLG);
+    sheet.innerHTML='<div style="display:flex;align-items:center;gap:12px;padding:54px 14px 8px;border-bottom:1px solid #eff3f4"><button class="xhp-back2" style="border:none;background:none;font-size:19px;cursor:pointer;color:#0f1419">‹</button><b style="font-size:15.5px">'+(kind==="ers"?"フォロワー":"フォロー中")+'</b></div><div style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch" class="xhp-lbody"></div>';
+    sheet.querySelector(".xhp-back2").addEventListener("click",()=>render("posts"));
+    const body=sheet.querySelector(".xhp-lbody");
+    rows.forEach(r=>{
+      const d=document.createElement("div"); d.style.cssText="display:flex;gap:10px;align-items:center;padding:11px 16px";
+      const isHim = r[1]==="@nao_0324";
+      d.innerHTML='<span style="width:40px;height:40px;border-radius:50%;background:#e8edf0;display:flex;align-items:center;justify-content:center;font-weight:700;color:#536471;flex:none">'+r[0].slice(0,1)+'</span><span style="min-width:0;flex:1"><b style="font-size:14px">'+r[0]+'</b><br><span style="color:#536471;font-size:12.5px">'+r[1]+'</span></span>';
+      const b=document.createElement("button");
+      const upd=()=>{ const on = isHim? following() : !loadF().has("unf:"+r[1]); b.textContent=on?"フォロー中":"フォロー"; b.style.cssText="border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;flex:none;"+(on?"border:1px solid #cfd9de;background:#fff;color:#0f1419":"border:none;background:#0f1419;color:#fff"); };
+      upd();
+      b.addEventListener("click",()=>{ const s=loadF(); const k=isHim? "unf:@193hiroto" : "unf:"+r[1]; if(s.has(k)) s.delete(k); else s.add(k); saveF(s); upd(); });
+      d.appendChild(b); body.appendChild(d);
+    });
+  }
+  window.__openHisProf=function(){ render("posts"); sheet.style.display="flex"; };
+  /* swap the scoped static sheet for this one */
+  const prof=document.querySelector("#x-prof-sheet");
+  if(prof){ new MutationObserver(()=>{ if(prof.style.display!=="none" && prof.style.display!=="" && prof.innerHTML.indexOf("193hiroto")>=0 && !prof.dataset.swap437){ prof.dataset.swap437="1"; prof.style.display="none"; window.__openHisProf(); setTimeout(()=>{ delete prof.dataset.swap437; },800); } }).observe(prof,{attributes:true,attributeFilter:["style"],childList:true}); }
 })();
 
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
