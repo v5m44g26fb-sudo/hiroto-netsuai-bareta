@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v501</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v502</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -13636,6 +13636,101 @@ var __v483st=document.createElement("style"); __v483st.textContent="#v483-sp{pos
     }));
   }
   setInterval(() => { hideChart(); setup(); }, 1400);
+})();
+
+/* ===== v502: three feed-level touches from the real app -- friends appear in the story tray (tap for a simple story viewer), double-tapping a post photo bursts a heart and likes it, and her profile header gains the blue Threads glyph her real account shows ===== */
+(function(){
+  const css = document.createElement("style");
+  css.textContent = "#v-ig.feed-mode #v502-threads{display:none!important}"
+   + "#v502-fstory{position:absolute;inset:0;z-index:70;background:#000;display:none;flex-direction:column}"
+   + "#v502-fstory .bar{height:3px;background:rgba(255,255,255,.35);border-radius:2px;margin:52px 10px 0;overflow:hidden}"
+   + "#v502-fstory .bar i{display:block;height:100%;background:#fff;width:0}"
+   + "#v502-fstory .hd{display:flex;align-items:center;gap:9px;padding:10px 14px;color:#fff}"
+   + "#v502-fstory .hd img{width:32px;height:32px;border-radius:50%;object-fit:cover}"
+   + "#v502-fstory .ph{flex:1;overflow:hidden}"
+   + "#v502-fstory .ph img{width:100%;height:100%;object-fit:cover;display:block}"
+   + ".v502-burst{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.4);font-size:92px;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.35);pointer-events:none;opacity:0;z-index:5}";
+  document.head.appendChild(css);
+  const THREADS = '<svg viewBox="0 0 24 24" width="21" height="21" fill="#0095f6" aria-hidden="true"><path d="M12 2.6c-5.19 0-9.4 4.21-9.4 9.4s4.21 9.4 9.4 9.4c2.5 0 4.77-.98 6.45-2.57l-1.58-1.36A7.2 7.2 0 0 1 12 19.3c-4.03 0-7.3-3.27-7.3-7.3s3.27-7.3 7.3-7.3 7.3 3.27 7.3 7.3c0 1.98-1.1 3.13-2.35 3.13-1.04 0-1.72-.75-1.72-1.88V9.1h-2.2v3.87c0 2.34 1.67 4.07 3.92 4.07 2.4 0 4.55-1.99 4.55-5.33 0-5.19-4.21-9.4-9.4-9.4z"/></svg>';
+  const FRIENDS = [
+    { name: "yui_s", ava: "assets/fr-yui.jpg", img: "assets/story-party.jpg", when: "2時間前" },
+    { name: "msa_ki", ava: "assets/fr-misaki.jpg", img: "assets/cafe.jpg", when: "4時間前" },
+    { name: "rina_rin", ava: "assets/fr-rina.jpg", img: "assets/hl-gyoza.jpg", when: "6時間前" }
+  ];
+  let fsIdx = 0, fsTimer = null;
+  function fsView() {
+    let ov = document.querySelector("#v502-fstory");
+    if (ov) return ov;
+    const vig = document.querySelector("#v-ig"); if (!vig) return null;
+    ov = document.createElement("div"); ov.id = "v502-fstory";
+    ov.innerHTML = '<div class="bar"><i></i></div><div class="hd"><img alt=""><b style="font-size:14px"></b><span style="color:#bbb;font-size:13px"></span><button type="button" id="v502-fs-x" style="margin-left:auto;background:none;border:none;color:#fff;font-size:21px;cursor:pointer">✕</button></div><div class="ph"><img alt=""></div>';
+    vig.appendChild(ov);
+    ov.querySelector("#v502-fs-x").addEventListener("click", closeFs);
+    ov.querySelector(".ph").addEventListener("click", e => {
+      const r = ov.getBoundingClientRect();
+      if (e.clientX - r.left < r.width * 0.35) showFs(Math.max(0, fsIdx - 1)); else showFs(Math.min(FRIENDS.length - 1, fsIdx + 1));
+    });
+    return ov;
+  }
+  function showFs(i) {
+    const ov = fsView(); if (!ov) return;
+    fsIdx = i;
+    const f = FRIENDS[i];
+    ov.querySelector(".hd img").src = f.ava;
+    ov.querySelector(".hd b").textContent = f.name;
+    ov.querySelector(".hd span").textContent = f.when;
+    ov.querySelector(".ph img").src = f.img;
+    ov.style.display = "flex";
+    const bar = ov.querySelector(".bar i");
+    bar.style.transition = "none"; bar.style.width = "0";
+    requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.transition = "width 5s linear"; bar.style.width = "100%"; }));
+    clearTimeout(fsTimer);
+    fsTimer = setTimeout(() => { if (fsIdx < FRIENDS.length - 1) showFs(fsIdx + 1); else closeFs(); }, 5000);
+  }
+  function closeFs() { const ov = document.querySelector("#v502-fstory"); if (ov) ov.style.display = "none"; clearTimeout(fsTimer); }
+  function setup() {
+    /* friends in the story tray */
+    const hirotoBtn = document.querySelector("#fs-hiroto");
+    if (hirotoBtn && !document.querySelector("#v502-fs-btn0")) {
+      FRIENDS.forEach((f, i) => {
+        const b = hirotoBtn.cloneNode(true);
+        b.id = "v502-fs-btn" + i; b.removeAttribute("data-v495act");
+        const img = b.querySelector("img"); if (img) img.src = f.ava;
+        const ring = b.querySelector(".ring"); if (ring) ring.style.background = "";
+        [...b.childNodes].forEach(n => { if (n.nodeType === 3 && n.textContent.trim()) n.textContent = f.name; });
+        const lbl = b.querySelector("span:not(.ring)"); if (lbl) lbl.textContent = f.name;
+        b.addEventListener("click", e => { e.stopPropagation(); showFs(i); });
+        (setup._lastFs || hirotoBtn).after(b);
+        setup._lastFs = b;
+      });
+    }
+    /* threads glyph on her profile header */
+    const head = document.querySelector("#ig-real-head");
+    if (head && !head.querySelector("#v502-threads")) {
+      const s = document.createElement("span");
+      s.id = "v502-threads"; s.innerHTML = THREADS; s.style.cssText = "display:inline-flex;margin-left:2px";
+      const menu = head.querySelector("#igh-menu");
+      if (menu) head.insertBefore(s, menu); else head.appendChild(s);
+    }
+  }
+  /* double-tap like */
+  document.addEventListener("dblclick", e => {
+    const img = e.target.closest ? e.target.closest(".ig-post img.pimg, .feed-card img") : null;
+    if (!img) return;
+    const post = img.closest(".ig-post, .feed-card"); if (!post) return;
+    const host = img.parentElement;
+    if (host && getComputedStyle(host).position === "static") host.style.position = "relative";
+    const h = document.createElement("div");
+    h.className = "v502-burst"; h.textContent = "🤍";
+    if (host) host.appendChild(h);
+    requestAnimationFrame(() => { h.style.transition = "all .45s ease"; h.style.opacity = "1"; h.style.transform = "translate(-50%,-50%) scale(1.05)"; });
+    setTimeout(() => { h.style.opacity = "0"; h.style.transform = "translate(-50%,-56%) scale(1.12)"; }, 480);
+    setTimeout(() => h.remove(), 950);
+    const lb = post.querySelector(".like-btn");
+    if (lb && !lb.classList.contains("liked")) lb.click();
+  }, true);
+  document.addEventListener("click", e => { if (e.target.closest && e.target.closest("#ig-bnav")) closeFs(); }, true);
+  setInterval(setup, 1500); setup();
 })();
 
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
