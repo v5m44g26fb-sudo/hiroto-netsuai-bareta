@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v454</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v455</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -11257,6 +11257,60 @@ try{
     var pane=document.querySelector("#x-pane-trend");
     if(pane){ new MutationObserver(function(){ ensureChips(pane); stamp(pane); }).observe(pane,{childList:true}); clearInterval(iv); }
   }, 500);
+})();
+
+/* ===== v455: serious X collation (3) -- Grok joins the bottom nav as the fifth slot with its look-only pane, exactly as in the Tinder version (dark pane above the nav bar, chips and send answer with the display-only toast, close restores the previous tab selection) ===== */
+(function(){
+  var st=document.createElement("style");
+  st.textContent="#x-pane-grok{position:absolute;left:0;right:0;top:0;bottom:64px;background:#000;color:#fff;display:none;z-index:30}"
+   +"#x-pane-grok.on{display:block}"
+   +"#x-nav [data-xn=\"grok\"] span{display:inline-flex}"
+   +"#xg-send.dim{opacity:.45}";
+  document.head.appendChild(st);
+  var GROK_IC='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M5.2 18.8 18.8 5.2"/></svg>';
+  function build(){
+    var view=document.querySelector("#v-x"); if(!view) return false;
+    var nav=document.querySelector("#x-nav"); if(!nav) return false;
+    if(!document.querySelector("#x-pane-grok")){
+      var grok=document.createElement("div"); grok.id="x-pane-grok";
+      grok.innerHTML='<button id="xg-close" style="position:absolute;top:14px;right:14px;background:none;border:none;color:#fff;font-size:19px;cursor:pointer">✕</button>'
+       +'<div style="text-align:center;margin-top:52px"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M5.2 18.8 18.8 5.2" stroke-linecap="round"/></svg>'
+       +'<div style="font-size:23px;font-weight:900;margin-top:12px">Grok</div><div style="color:#a8a8b3;font-size:13px;margin-top:5px">Xのポストをふまえて答えるAI</div></div>'
+       +'<div style="display:flex;gap:8px;justify-content:center;margin-top:22px;flex-wrap:wrap"><button class="xg-chip" style="background:#1d1d20;color:#fff;border:1px solid #333;border-radius:999px;padding:8px 14px;font-size:12.5px;cursor:pointer;font-family:inherit">今日の話題は？</button><button class="xg-chip" style="background:#1d1d20;color:#fff;border:1px solid #333;border-radius:999px;padding:8px 14px;font-size:12.5px;cursor:pointer;font-family:inherit">いま炎上してる件を要約して</button></div>'
+       +'<div style="position:absolute;left:16px;right:16px;bottom:20px;display:flex;gap:8px"><input id="xg-q" placeholder="Grokに質問する" autocomplete="off" style="flex:1;background:#1d1d20;border:1px solid #333;border-radius:999px;padding:12px 16px;color:#fff;font-size:14px;font-family:inherit;min-width:0"><button id="xg-send" class="dim" style="background:#fff;color:#000;border:none;border-radius:999px;padding:0 18px;font-weight:800;cursor:pointer;font-family:inherit">送信</button></div>';
+      view.appendChild(grok);
+      var grokOff=function(){ if(window.toast) toast("🤖 Grokはこの物語では表示だけ（実機能なし）"); };
+      grok.querySelector("#xg-close").addEventListener("click",function(){
+        grok.classList.remove("on");
+        var key="home"; var sp=document.querySelector("#x-pane-search");
+        if(sp&&sp.style.display!=="none") key="search";
+        document.querySelectorAll("#x-nav [data-xn]").forEach(function(b){ b.classList.toggle("sel", b.dataset.xn===key); });
+      });
+      grok.querySelector("#xg-send").addEventListener("click",grokOff);
+      grok.querySelectorAll(".xg-chip").forEach(function(c){ c.addEventListener("click",grokOff); });
+      var xq=grok.querySelector("#xg-q"), xs=grok.querySelector("#xg-send");
+      xq.addEventListener("input",function(){ xs.classList.toggle("dim", !xq.value.trim()); });
+    }
+    if(!nav.querySelector('[data-xn="grok"]')){
+      var b=document.createElement("button");
+      b.dataset.xn="grok"; b.type="button";
+      b.innerHTML='<span>'+GROK_IC+'</span>';
+      b.style.cssText="flex:1;background:none;border:none;color:#0f1419;cursor:pointer;padding:7px 0 9px;display:flex;flex-direction:column;align-items:center;gap:1px";
+      var bell=nav.querySelector('[data-xn="bell"]');
+      if(bell) nav.insertBefore(b, bell); else nav.appendChild(b);
+      b.addEventListener("click",function(){
+        document.querySelectorAll("#x-nav [data-xn]").forEach(function(x){ x.classList.toggle("sel", x===b); });
+        var g=document.querySelector("#x-pane-grok"); if(g) g.classList.add("on");
+      });
+    }
+    return true;
+  }
+  var iv=setInterval(function(){ if(build()) clearInterval(iv); }, 600);
+  document.addEventListener("click",function(e){
+    if(!e.target.closest) return;
+    var nav=e.target.closest("#x-nav [data-xn]");
+    if(nav && nav.dataset.xn!=="grok"){ var g=document.querySelector("#x-pane-grok"); if(g) g.classList.remove("on"); }
+  },true);
 })();
 
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
