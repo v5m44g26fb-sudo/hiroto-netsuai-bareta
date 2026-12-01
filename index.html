@@ -13527,9 +13527,9 @@ var __v483st=document.createElement("style"); __v483st.textContent="#v483-sp{pos
       }
     }, true);
     /* third action button: user-plus */
-    const bio = document.querySelector("#v-ig .ig-bio");
-    const row = bio ? bio.nextElementSibling : null;
-    if (row) { const t = [...row.querySelectorAll("button")].find(x => !x.textContent.trim()); if (t && !t.dataset.v500) { t.dataset.v500 = "1"; t.innerHTML = UPLUS; } }
+    const eb = document.querySelector("#nao-edit-bio");
+    const row = eb ? eb.parentElement : null;
+    if (row) { const bs = [...row.querySelectorAll("button")].filter(x => !x.textContent.includes("編集") && !x.textContent.includes("シェア")); const t = bs[bs.length - 1]; if (t && !t.dataset.v500) { t.dataset.v500 = "1"; t.innerHTML = UPLUS; } }
     /* hamburger -> saved posts */
     const head = document.querySelector("#ig-real-head");
     if (head && !head.dataset.v500m) {
