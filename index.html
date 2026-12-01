@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v511</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v512</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -1162,7 +1162,7 @@ async function groupFlood(){ const seq=[["ゆい","なお！？"],["ゆい","ニ
   mk("assets/roses.jpg","🌹","3,863","2025年10月18日"); mk("assets/hoodie.jpg","寒くなってきた","4,023","2025年10月5日");
 })();
 /* ===== v5: photo viewer ===== */
-const PHOTO_DATES={"crown.jpg":"9月 ・ 神戸","crown-full.jpg":"9月 ・ 保存用","stage.jpg":"9月 ・ ライブ帰りの街","selfie.jpg":"10月 ・ ひろとから送信","insta-post.jpg":"11月1日 ・ Instagramの投稿","ig-drink.jpg":"10月4日 ・ 初デートのカフェ","two4-cafe.jpg":"10月4日 ・ 初デート","two4-necklace.jpg":"10月18日 ・ おそろいネックレスの日","ig-food.jpg":"本人の投稿 ・ 麺の日","ig-bday.jpg":"本人の投稿 ・ 誕生日","ig-sushi.jpg":"本人の投稿 ・ 寿司","roses.jpg":"本人の投稿 ・ バラ園","night.jpg":"11月1日 ・ 夜の散歩","glasses.jpg":"本人の投稿 ・ メガネの日","studio.jpg":"本人の投稿 ・ お仕事","cafe3.jpg":"本人の投稿 ・ カフェ","hoodie.jpg":"本人の投稿 ・ 寒い日","cafe.jpg":"なおの投稿写真","ig-meal.jpg":"本人の投稿 ・ カフェ","gift-glasses.jpg":"ひろとから送信 ・ メガネ","gift-jacket.jpg":"ひろとから送信 ・ 公園","gift-shanghai.jpg":"ひろとから送信 ・ 上海","gift-snow.jpg":"ひろとから送信 ・ 雪の日"};
+const PHOTO_DATES={"crown.jpg":"9月 ・ 神戸","crown-full.jpg":"9月 ・ 保存用","stage.jpg":"9月 ・ ライブ帰りの街","selfie.jpg":"10月 ・ ひろとから送信","insta-post.jpg":"11月1日 ・ Instagramの投稿","ig-drink.jpg":"10月4日 ・ 初デートのカフェ","two4-cafe.jpg":"10月4日 ・ 初デート","two4-necklace.jpg":"10月18日 ・ おそろいネックレスの日","two4-nov.jpg":"11月1日 ・ イルミの帰り道","ig-food.jpg":"本人の投稿 ・ 麺の日","ig-bday.jpg":"本人の投稿 ・ 誕生日","ig-sushi.jpg":"本人の投稿 ・ 寿司","roses.jpg":"本人の投稿 ・ バラ園","night.jpg":"11月1日 ・ 夜の散歩","glasses.jpg":"本人の投稿 ・ メガネの日","studio.jpg":"本人の投稿 ・ お仕事","cafe3.jpg":"本人の投稿 ・ カフェ","hoodie.jpg":"本人の投稿 ・ 寒い日","cafe.jpg":"なおの投稿写真","ig-meal.jpg":"本人の投稿 ・ カフェ","gift-glasses.jpg":"ひろとから送信 ・ メガネ","gift-jacket.jpg":"ひろとから送信 ・ 公園","gift-shanghai.jpg":"ひろとから送信 ・ 上海","gift-snow.jpg":"ひろとから送信 ・ 雪の日"};
 let pvIdx=0;
 function pvList(){ return $$("#ph-grid figure").filter(f=>f.style.display!=="none"); }
 function pvShow(i){ const list=pvList(); if(!list.length) return; pvIdx=Math.max(0,Math.min(i,list.length-1)); const img=list[pvIdx].querySelector("img"); const cap=list[pvIdx].querySelector("figcaption"); const base=(img.getAttribute("src")||"").split("/").pop();
@@ -8059,6 +8059,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
       ["two3-live.jpg","10月26日 ・ ライブの日","10月 ・ ライブ帰りの街",()=> (state.chapter||0)>=5],
       ["two4-cafe.jpg","10月4日 ・ 初デート","10月 ・ カフェ",()=> (state.chapter||0)>=5],
       ["two4-necklace.jpg","10月18日 ・ おそろいの日","10月 ・ カフェテラス",()=> (state.chapter||0)>=5],
+      ["two4-nov.jpg","11月1日 ・ イルミの日","11月 ・ 夜の街",()=> (state.chapter||0)>=5],
       ["two3-maron.jpg","10月27日 ・ 彼の部屋","10月 ・ 彼の部屋",()=> (state.chapter||0)>=5],
       ["two-konbini.jpg","10月30日 ・ 夜のコンビニ","10月 ・ 夜の街",()=> (state.chapter||0)>=5],
       ["two3-cafe.jpg","11月1日 ・ カフェ","11月 ・ カフェ",()=> (state.chapter||0)>=5]];
@@ -13927,7 +13928,8 @@ const SUBIG = [
     {g:4, img:'assets/sub-two-night.jpg', cap:'帰り道。この背中、すき'},
     {g:4, img:'assets/two4-necklace.jpg', cap:'おそろい、買った日'},
 {g:5, img:'assets/cafe-latte.jpg', cap:'ラテアート、ハートやった'}
-    ,{g:5, img:'assets/sub-two-illumi.jpg', cap:'イルミ、きれいやった'}
+    ,{g:5, img:'assets/sub-two-illumi.jpg', cap:'イルミ、きれいやった'},
+    {g:5, img:'assets/two4-nov.jpg', cap:'缶コーヒー、両手で持つ派'}
     ,{g:6, img:'assets/sub-two-hug.jpg', cap:'帰りたくなかった日'}
 ];
 const BEATS = {
