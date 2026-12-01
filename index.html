@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v512</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v513</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -1226,7 +1226,7 @@ document.addEventListener("dblclick",e=>{ const img=e.target.closest(".pimg"); i
 function findLikeBtn(img){ let el=img; for(let k=0;k<4;k++){ el=el.nextElementSibling; if(!el) break; if(el.classList&&el.classList.contains("acts")) return el.querySelector(".like-btn"); }
   const wrap=img.parentElement; if(wrap&&!wrap.classList.contains("scroll")){ const lb2=wrap.querySelector(".like-btn"); if(lb2) return lb2; } return null; }
 /* segmented stories */
-function buildSegs(){ if(state.act2) return [{img:"assets/story-hotpot.jpg",txt:"おなべ🍲 またやろ"},{img:"assets/story-his-live.jpg",txt:"昨日のライブ😎"},{img:"assets/story-his-drink.jpg",txt:"今日もありがとう😎"}];
+function buildSegs(){ if(state.act2) return [{img:"assets/story-hotpot.jpg",txt:"おなべ🍲 またやろ"},{img:"assets/story-his-live.jpg",txt:"昨日のライブ😎"},{img:"assets/story-his-drink.jpg",txt:"今日もありがとう😎"},{img:"assets/two4-necklace.jpg",txt:"おそろい📿 大事なやつ"}];
   if(state.started) return [{img:null,txt:"驚かせてしまって、ごめんね。\nいつも本当にありがとう。"},{img:"assets/ig-food.jpg",txt:"食べまくってる🍚"}];
   if(state.phase==="prologue"&&state.chapter>=4) return [{img:"assets/roses.jpg",txt:"ええ日やった🌹"},{img:"assets/story-maron.jpg",txt:"マロン🐶"},{img:"assets/story-his-night.jpg",txt:"帰り道"}];
   return [{img:"assets/story-his-drink.jpg",txt:"今日もありがとう😎"},{img:"assets/story-his-selfie.jpg",txt:"レッスン終わり😎"},{img:"assets/ig-sushi.jpg",txt:"🍣 また行こ"}]; }
@@ -1278,8 +1278,8 @@ const GEN_MEN_HOT=["@nao_0324 まだ信じたくない…","@nao_0324 説明し�
 const GEN_MEN_OK=["@nao_0324 応援してるよ、負けないで","@nao_0324 大翔のこと大事にしてあげてね","@nao_0324 幸せならそれが一番だと思う","@nao_0324 無理しないでね、味方もいるよ","@nao_0324 本人の言葉を信じて待ってます"];
 const GEN_IG_HOT=["やっぱり相手この人か…","匂わせだけはモヤる","説明まだ？","ネックレスの件、答えてほしい","ファンミの発言と矛盾してない？"];
 const GEN_IG_OK=["応援に来ました！","大翔さんを幸せにしてあげて","二人のペースでいいと思う"];
-const GEN_IG_OK_A2=["炎上落ち着いてきたね","最初は驚いたけど、今は応援派です","コメント欄、平和になってきた"];
-const GEN_MEN_OK_A2=["@nao_0324 応援してるよ、負けないで","@nao_0324 大翔のこと大事にしてあげてね","@nao_0324 幸せならそれが一番だと思う","@nao_0324 無理しないでね、味方もいるよ","@nao_0324 本人の言葉、信じてよかった"];
+const GEN_IG_OK_A2=["炎上落ち着いてきたね","最初は驚いたけど、今は応援派です","コメント欄、平和になってきた","2人とも笑顔でよかった","ネックレスおそろいなの、気づいた人いる？","もう普通に応援できる空気になってきた"];
+const GEN_MEN_OK_A2=["@nao_0324 応援してるよ、負けないで","@nao_0324 大翔のこと大事にしてあげてね","@nao_0324 幸せならそれが一番だと思う","@nao_0324 無理しないでね、味方もいるよ","@nao_0324 本人の言葉、信じてよかった","@nao_0324 昨日のストーリー、2人とも楽しそうで安心した","@nao_0324 大翔の笑顔が戻っててよかった","@nao_0324 ゆっくりでいいから、また投稿してね"];
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function genContent(){ if(state._genN>=16) return; state._genN=(state._genN||0)+1;
   const ok=Math.random()<(state.act2?0.85:0.45); const nm=pick(GEN_NAMES);
@@ -13916,10 +13916,12 @@ const SUBX = [
 {g:1, d:'9月28日', t:'昨日の人、なんか気になる。……終わり', m:['💬 0','🔁 0','❤️ 2']},
 {g:1, d:'9月29日', t:'推しの供給が多すぎる。幸せで忙しい', m:['💬 2','🔁 1','❤️ 9']},
 {g:3, d:'10月12日', t:'今日のことは、ここにだけ書く。……うれしい', m:['💬 0','🔁 0','❤️ 4']},
+    {g:3, d:'10月13日', t:'昨日から、世界ちがう。仕事の画面がぼやける', m:['💬 1','🔁 0','❤️ 6']},
 {g:4, d:'10月26日', t:'ライブの日、特別やった。推しとは、別で', m:['💬 1','🔁 0','❤️ 6']},
     {g:4, d:'10月19日', t:'帰り道、離れたくなかったな', m:['💬 0','🔁 0','❤️ 5']},
 {g:5, d:'11月1日', t:'カフェのラテ、過去いち美味しかった', m:['💬 0','🔁 0','❤️ 3']}
-    ,{g:5, d:'11月1日', t:'イルミの写真は、こっちにだけ置いとく', m:['💬 0','🔁 0','❤️ 7']}
+    ,{g:5, d:'11月1日', t:'イルミの写真は、こっちにだけ置いとく', m:['💬 0','🔁 0','❤️ 7']},
+    {g:5, d:'10月31日', t:'ハロウィン、なんもしてないけど楽しい日やった', m:['💬 0','🔁 0','❤️ 4']}
 ];
 const SUBIG = [
 {g:2, img:'assets/two4-cafe.jpg', cap:'初デート。緊張した'},
