@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v445</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v446</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -10059,6 +10059,633 @@ window.__v745inject=inject;
    +'<div style="color:#536471;font-size:14.5px;line-height:1.65;margin-top:10px">他のXユーザーから @ポストを受け取ると、通知がここに表示されます。</div>';
  }
 })();
+/* ===== v446: X 100% match port, Batch D -- her profile suite: v240 tab base (posts/replies/likes) + v739 follow lists + v740 replies tab + v741 tab unification + v742 meta/viewer/edit sheet + v743 media tab (generated images only) + v744 highlights + v825 viewer swipe-close ===== */
+/* ===== v240 (ported base): X polish toward the sakuya version's level (nao, 2026-11-06). The profile ('自分') pane gains the real app's working sub-tabs - ポスト / 返信 / いいね - with the active tab bolded over a blue underline. Posts is the existing list; Replies gathers her thread replies live from the thread view; Likes gathers every timeline post currently carrying her like, cloned at tap time so both lists always reflect the live state (the document-level like toggle keeps working on the clones). The v233/v234 header order (no top-right circles, SVG bottom nav, bell opens notifications) is untouched, as are the scandal hooks and the fan accounts. ===== */
+(function(){
+ if(window.__v240) return; window.__v240=true;
+ const pane=document.querySelector("#x-pane-me"); if(!pane) return;
+ const posts=document.querySelector("#x-me-posts"); if(!posts) return;
+ const css=document.createElement("style");
+ css.textContent=".x-ptabs{display:flex;border-bottom:1px solid #eff3f4;margin-top:10px}"
+ +".x-ptabs button{flex:1;background:none;border:none;padding:11px 0 9px;font-size:13.5px;font-weight:600;color:#536471;cursor:pointer;font-family:inherit;position:relative}"
+ +".x-ptabs button.act{color:#0f1419;font-weight:800}"
+ +".x-ptabs button.act::after{content:'';position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:52px;height:3.5px;border-radius:2px;background:#1d9bf0}"
+ +".x-ptab-empty{padding:26px 18px;color:#536471;font-size:13.5px}";
+ document.head.appendChild(css);
+ const bar=document.createElement("div"); bar.className="x-ptabs";
+ bar.innerHTML='<button data-t="posts" class="act">ポスト</button><button data-t="replies">返信</button><button data-t="likes">いいね</button>';
+ posts.before(bar);
+ const mkBox=id=>{ const d=document.createElement("div"); d.id=id; d.style.display="none"; posts.after(d); return d; };
+ const repBox=mkBox("x-ptab-replies"), likeBox=mkBox("x-ptab-likes");
+ const cloneInto=(box,els,emptyMsg)=>{
+  box.innerHTML="";
+  if(!els.length){ box.innerHTML='<div class="x-ptab-empty">'+emptyMsg+'</div>'; return; }
+  els.forEach(el=>box.appendChild(el.cloneNode(true)));
+ };
+ const collectReplies=()=>{ const th=document.querySelector("#thread-replies"); if(!th) return [];
+  return [...th.querySelectorAll(".post")]; };
+ const collectLikes=()=>{ const tl=document.querySelector("#x-pane-tl"); if(!tl) return [];
+  return [...tl.querySelectorAll(".post")].filter(p=>{ const lb=p.querySelector(".like-btn"); return lb&&(lb.dataset.on==="1"||lb.classList.contains("liked")); }); };
+ const select=t=>{
+  bar.querySelectorAll("button").forEach(b=>b.classList.toggle("act",b.dataset.t===t));
+  posts.style.display=t==="posts"?"":"none";
+  repBox.style.display=t==="replies"?"":"none";
+  likeBox.style.display=t==="likes"?"":"none";
+  if(t==="replies") cloneInto(repBox,collectReplies(),"まだ返信はない。ポストを開いて返信すると、ここに並ぶよ");
+  if(t==="likes") cloneInto(likeBox,collectLikes(),"いいねしたポストは、ここに出るよ");
+ };
+ bar.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>select(b.dataset.t)));
+})();
+/* ===== v739: her main X profile @nao_0324 - following/followers counts open real-X style lists ===== */
+(function(){
+ if(window.__v739) return; window.__v739=true;
+ var $=function(s){return document.querySelector(s);};
+ var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
+ var VER='<svg width="15" height="15" viewBox="0 0 24 24" fill="#1d9bf0" style="flex:none"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91C1.88 9.33 1 10.57 1 12s.88 2.67 2.19 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>';
+ var HIRO={name:"井汲大翔", h:"@193hiroto", img:"assets/ig-avatar.jpg", ver:true};
+ var FRIENDS=[
+  {name:"ゆい", h:"@yui_days", emoji:"🍓", col:"#e879a0"},
+  {name:"みさき", h:"@misaki_m", emoji:"🌊", col:"#7a9cc6"},
+  {name:"りな", h:"@rina_room", emoji:"🎀", col:"#b48ec9"},
+  {name:"サウナ友", h:"@sauna_m", emoji:"♨️", col:"#7ab648"},
+  {name:"高校の友達", h:"@hs_tomo", emoji:"📚", col:"#d9a441"}
+ ];
+ var FANS=[
+  {name:"大翔ファン", h:"@hiroto_ouen", emoji:"👑", col:"#e5c158"},
+  {name:"情報垢", h:"@scoop_watch", emoji:"👀", col:"#888888"},
+  {name:"考察班", h:"@kousatsu_jp", emoji:"🔍", col:"#5aa2d6"}
+ ];
+ var mode="following";
+ var pane=document.createElement("div"); pane.id="x-pane-mefol"; pane.style.display="none";
+ var scroll=$("#x-scroll"); if(!scroll) return; scroll.appendChild(pane);
+ function scandal(){ try{ return typeof state!=="undefined" && state.phase==="scandal"; }catch(e){ return false; } }
+ function avaHTML(it){
+  if(it.img) return '<img loading="lazy" decoding="async" src="'+it.img+'" width="44" height="44" alt="" style="border-radius:50%;object-fit:cover;flex:none">';
+  return '<span class="ava-txt" style="background:'+it.col+';width:44px;height:44px;font-size:19px;flex:none;border-radius:50%;display:inline-flex;align-items:center;justify-content:center">'+it.emoji+'</span>';
+ }
+ function pillHTML(kind){
+  if(kind==="back") return '<button data-v739fb="back" style="flex:none;background:#0f1419;color:#fff;border:none;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700;margin-top:2px;cursor:pointer;font-family:inherit">フォローバック</button>';
+  return '<button data-v739fb="fol" style="flex:none;background:#fff;color:#0f1419;border:1px solid #cfd9de;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700;margin-top:2px;cursor:pointer;font-family:inherit">フォロー中</button>';
+ }
+ function rowEl(it, kind){
+  var d=document.createElement("div");
+  d.style.cssText="display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border-bottom:1px solid #eff3f4";
+  d.innerHTML=avaHTML(it)
+   +'<span style="flex:1;min-width:0"><span style="display:flex;align-items:center;gap:4px"><b style="font-size:14.5px">'+it.name+'</b>'+(it.ver?VER:"")+'</span>'
+   +'<span style="display:block;color:#536471;font-size:12.5px;margin-top:1px">'+it.h+'</span></span>'
+   +pillHTML(kind);
+  var fb=d.querySelector("[data-v739fb]");
+  if(fb) fb.addEventListener("click",function(e){ e.stopPropagation();
+   var on=fb.dataset.on==="1"; fb.dataset.on=on?"":"1";
+   if(fb.dataset.v739fb==="back"){
+    fb.textContent=on?"フォローバック":"フォロー中";
+    fb.style.background=on?"#0f1419":"#fff"; fb.style.color=on?"#fff":"#0f1419"; fb.style.border=on?"none":"1px solid #cfd9de";
+   } else {
+    fb.textContent=on?"フォロー中":"フォローする";
+    fb.style.background=on?"#fff":"#0f1419"; fb.style.color=on?"#0f1419":"#fff"; fb.style.border=on?"1px solid #cfd9de":"none";
+   }
+  });
+  if(it.ver){ d.style.cursor="pointer"; d.addEventListener("click",function(){ openHis(); }); }
+  return d;
+ }
+ function openHis(){
+  var un=false; try{ un=(state.chapter||0)>=2 || scandal(); }catch(e){}
+  pane.style.display="none";
+  if(un && typeof window.__v735openHis==="function"){ window.__v735openHis(); }
+  else { var mp=$("#x-pane-me"); if(mp) mp.style.display="block"; try{ show("hisig"); }catch(e){} }
+ }
+ function render(){
+  pane.innerHTML='<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;background:rgba(255,255,255,.92);position:sticky;top:0;z-index:5">'
+   +'<button id="v739-back" style="background:none;border:none;font-size:19px;cursor:pointer;padding:2px 4px">‹</button>'
+   +'<span><b style="font-size:16px">なお</b><span style="display:block;color:#536471;font-size:12px">@nao_0324</span></span></div>'
+   +'<div style="display:flex;border-bottom:1px solid #eff3f4">'
+   +'<button data-v739tab="following" style="flex:1;background:none;border:none;padding:11px 0;font-family:inherit;font-size:14px;cursor:pointer;'+(mode==="following"?"font-weight:900;border-bottom:3px solid #1d9bf0":"color:#536471")+'">フォロー中</button>'
+   +'<button data-v739tab="followers" style="flex:1;background:none;border:none;padding:11px 0;font-family:inherit;font-size:14px;cursor:pointer;'+(mode==="followers"?"font-weight:900;border-bottom:3px solid #1d9bf0":"color:#536471")+'">フォロワー</button></div>'
+   +'<div id="v739-list"></div>';
+  var bk=$("#v739-back"); if(bk) bk.addEventListener("click", closeFol);
+  $$("#x-pane-mefol [data-v739tab]").forEach(function(b){ b.addEventListener("click",function(){ mode=b.dataset.v739tab; render(); }); });
+  var list=$("#v739-list"); if(!list) return;
+  if(mode==="following"){
+   list.appendChild(rowEl(HIRO,"fol"));
+   FRIENDS.forEach(function(it){ list.appendChild(rowEl(it,"fol")); });
+  } else {
+   if(scandal()){
+    var note=document.createElement("div");
+    note.style.cssText="padding:12px 14px 2px;color:#536471;font-size:12.5px;font-weight:700";
+    note.textContent="炎上後に増えたフォロワー";
+    list.appendChild(note);
+    FANS.forEach(function(it){ list.appendChild(rowEl(it,"back")); });
+    var note2=document.createElement("div");
+    note2.style.cssText="padding:12px 14px 2px;color:#536471;font-size:12.5px;font-weight:700";
+    note2.textContent="前からのフォロワー";
+    list.appendChild(note2);
+   }
+   FRIENDS.forEach(function(it){ list.appendChild(rowEl(it,"fol")); });
+  }
+ }
+ function openFol(m){
+  mode=m||"following";
+  ["tl","trend","mention","me","search","subprof","hisprof","subfol","hisfollist"].forEach(function(k){ var p=$("#x-pane-"+k); if(p) p.style.display="none"; });
+  var th=$("#x-thread"); if(th) th.style.display="none";
+  render(); pane.style.display="block";
+  var sc=$("#x-scroll"); if(sc) sc.scrollTop=0;
+ }
+ function closeFol(){
+  pane.style.display="none";
+  var mp=$("#x-pane-me"); if(mp) mp.style.display="block";
+ }
+ window.__v739openFol=openFol;
+ function wire(){
+  var prof=$("#x-pane-me"); if(!prof || prof.style.display==="none") return;
+  $$("#x-pane-me .counts span").forEach(function(sp){
+   if(sp.dataset.v739) return;
+   var t=sp.textContent||"";
+   var m=t.indexOf("フォロー中")>=0 ? "following" : (t.indexOf("フォロワー")>=0 ? "followers" : "");
+   if(!m) return;
+   sp.dataset.v739=m; sp.style.cursor="pointer";
+   sp.addEventListener("click",function(){ openFol(m); });
+  });
+ }
+ try{
+  $$("[data-xtab]").forEach(function(b){ b.addEventListener("click",function(){ if(pane.style.display!=="none") pane.style.display="none"; }, true); });
+  document.addEventListener("click",function(e){
+   var b=e.target && e.target.closest ? e.target.closest("#x-nav button") : null;
+   if(b && pane.style.display!=="none") pane.style.display="none";
+  }, true);
+  setInterval(wire, 1000);
+ }catch(e){}
+})();
+/* ===== v740: her main X profile @nao_0324 - Replies tab (real-X style; scandal replies go defiant) ===== */
+(function(){
+ if(window.__v740) return; window.__v740=true;
+ var $=function(s){return document.querySelector(s);};
+ var NORMAL=[
+  {to:"@yui_days", t:"サウナ3セット目で整いすぎて、返事が遅れただけだよ笑 今度は外気浴まで付き合って", tm:"2時間前", m:["3","1","18"]},
+  {to:"@193hiroto", t:"今日の投稿、保存しました…！ 次の現場も絶対いきます", tm:"5時間前", m:["1","0","12"]},
+  {to:"@misaki_m", t:"その店、今度つれてって！ 写真みたら絶対おいしいやつだった", tm:"昨日", m:["2","0","9"]},
+  {to:"@rina_room", t:"チケットの件、取れたらすぐ連絡するね。当たりますよーに", tm:"昨日", m:["1","0","7"]}
+ ];
+ var HOT=[
+  {to:"@hiroto_honmei", t:"わざわざ説教しに来てくれてご苦労さま。言ったことは引っ込めないし、鍵もかけないから", tm:"26分前", m:["2,314","8,930","31,204"], imp:"212"},
+  {to:"@tsuho_matsuri", t:"通報はご自由に。こっちは鍵もかけないし、逃げもしないから。何回でもどうぞ", tm:"41分前", m:["1,876","7,402","26,511"], imp:"187"},
+  {to:"@matome_hayai", t:"まとめに載せてくれてありがとう。おかげでフォロワー増えたよ。拡散って、止めたい側が一番がんばるんだね", tm:"1時間前", m:["3,052","11,208","38,940"], imp:"264"}
+ ];
+ var curTab="posts";
+ function scandal(){ try{ return typeof state!=="undefined" && state.phase==="scandal"; }catch(e){ return false; } }
+ function tabStyle(on){ return "flex:1;background:none;border:none;padding:11px 0;font-family:inherit;font-size:14px;cursor:pointer;"+(on?"font-weight:900;border-bottom:3px solid #1d9bf0":"color:#536471"); }
+ function build(){
+  var prof=$("#x-pane-me"); if(!prof) return false;
+  var posts=$("#x-me-posts"); if(!posts) return false;
+  if(document.getElementById("v740-tabs")) return true;
+  var bar=document.createElement("div");
+  bar.id="v740-tabs";
+  bar.style.cssText="display:flex;border-bottom:1px solid #eff3f4;border-top:1px solid #eff3f4;margin-top:6px";
+  bar.innerHTML='<button data-v740tab="posts">ポスト</button><button data-v740tab="replies">返信</button>';
+  prof.insertBefore(bar, posts);
+  var rbox=document.createElement("div");
+  rbox.id="v740-replies"; rbox.style.display="none";
+  prof.insertBefore(rbox, posts.nextSibling);
+  Array.prototype.forEach.call(bar.querySelectorAll("[data-v740tab]"), function(b){
+   b.addEventListener("click", function(){ curTab=b.dataset.v740tab; apply(); });
+  });
+  apply();
+  return true;
+ }
+ function apply(){
+  var bar=document.getElementById("v740-tabs"); if(!bar) return;
+  Array.prototype.forEach.call(bar.querySelectorAll("[data-v740tab]"), function(b){
+   b.style.cssText=tabStyle(b.dataset.v740tab===curTab);
+  });
+  var posts=$("#x-me-posts"), rbox=document.getElementById("v740-replies"), fl=document.getElementById("x-fl-btn");
+  if(curTab==="replies"){
+   if(posts) posts.style.display="none";
+   if(fl) fl.style.display="none";
+   if(rbox){ rbox.style.display="block"; renderReplies(rbox); }
+  } else {
+   if(posts) posts.style.display="";
+   if(fl) fl.style.display="";
+   if(rbox) rbox.style.display="none";
+  }
+ }
+ function renderReplies(rbox){
+  rbox.innerHTML="";
+  if(typeof postEl!=="function") return;
+  var list=scandal()? HOT.concat(NORMAL) : NORMAL;
+  list.forEach(function(R){
+   var wrap=document.createElement("div");
+   var ctx=document.createElement("div");
+   ctx.style.cssText="padding:10px 14px 0;color:#536471;font-size:12.5px";
+   ctx.textContent="返信先: "+R.to+" さん";
+   wrap.appendChild(ctx);
+   wrap.appendChild(postEl({n:"なお", h:"@nao_0324", tm:R.tm, t:R.to+" "+R.t, m:R.m, imp:R.imp}, !!R.imp));
+   rbox.appendChild(wrap);
+  });
+ }
+ function wire(){
+  var prof=$("#x-pane-me"); if(!prof) return;
+  if(prof.style.display==="none"){ if(curTab!=="posts"){ curTab="posts"; apply(); } return; }
+  build();
+ }
+ try{ setInterval(wire, 1000); }catch(e){}
+})();
+/* ===== v741: X fixes - one profile tab row (v240 row drives, v740 replies merge in), search-mode header hides the centered logo, tab taps always close the search pane ===== */
+(function(){
+ if(window.__v741) return; window.__v741=true;
+ var view=document.querySelector("#v-x"); if(!view) return;
+ var st=document.createElement("style");
+ st.textContent="#v740-tabs{display:none!important}"
+  +"#x-ptab-replies{display:none!important}"
+  +".appbar.v738-search>*:not(.x-searchbar):not(img.avatar){display:none!important}";
+ document.head.appendChild(st);
+ function v740btn(kind){
+  var bar=document.getElementById("v740-tabs"); if(!bar) return null;
+  return bar.querySelector('[data-v740tab="'+kind+'"]');
+ }
+ /* profile tabs: the original .x-ptabs row is the only visible row; sync v740's mode to it */
+ var ptabs=view.querySelector(".x-ptabs");
+ if(ptabs){
+  ptabs.addEventListener("click", function(e){
+   var b=e.target.closest("button"); if(!b) return;
+   var t=b.dataset.t;
+   var vb=v740btn(t==="replies"?"replies":"posts");
+   if(vb) vb.click();
+  }, true);
+  setInterval(function(){
+   var me=document.querySelector("#x-pane-me");
+   if(!me || me.style.display==="none") return;
+   var posts=document.querySelector("#x-me-posts");
+   var rep=document.getElementById("v740-replies");
+   var likes=document.getElementById("x-ptab-likes");
+   var act=ptabs.querySelector("button.act");
+   if(posts && posts.style.display!=="none" && rep && rep.style.display==="none" && likes && likes.style.display==="none" && act && act.dataset.t!=="posts"){
+    ptabs.querySelectorAll("button").forEach(function(x){ x.classList.toggle("act", x.dataset.t==="posts"); });
+   }
+  }, 800);
+ }
+ /* any tab tap closes the search pane (the Following sub-tab left it open) */
+ var xtabs=view.querySelector(".xtabs");
+ if(xtabs){
+  xtabs.addEventListener("click", function(){
+   var pane=document.querySelector("#x-pane-search");
+   if(pane) pane.style.display="none";
+  }, true);
+ }
+ var homeBtn=view.querySelector('#x-nav [data-xn="home"]');
+ if(homeBtn){
+  homeBtn.addEventListener("click", function(){
+   var pane=document.querySelector("#x-pane-search");
+   if(pane) pane.style.display="none";
+  }, true);
+ }
+})();
+/* ===== v742: her main X profile @nao_0324 - meta row (location/joined), header+avatar viewer, edit-profile sheet (real-X style) ===== */
+(function(){
+if(window.__v742) return; window.__v742 = true;
+var $=function(s){return document.querySelector(s);};
+var PIN='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#536471" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px"><path d="M12 21s-6.5-5.4-6.5-10.4a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.6" r="2.3"/></svg>';
+var CAL='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#536471" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 9.8h17M8 3v4M16 3v4"/></svg>';
+var viewer=null, sheet=null;
+function buildViewer(){
+ var vx=$("#v-x"); if(!vx || viewer) return;
+ viewer=document.createElement("div"); viewer.id="v742-viewer";
+ viewer.style.cssText="position:absolute;inset:0;background:rgba(0,0,0,.96);z-index:270;display:none;flex-direction:column;align-items:center;justify-content:center";
+ viewer.innerHTML='<button id="v742-vclose" style="position:absolute;top:12px;left:12px;width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center">✕</button>'
+  +'<img loading="lazy" decoding="async" id="v742-vimg" src="" alt="" style="max-width:100%;max-height:82%;object-fit:contain">'
+  +'<div style="color:#fff;font-size:13px;margin-top:14px;display:flex;align-items:center;gap:6px"><b>なお</b><span style="color:#71767b">@nao_0324</span></div>';
+ vx.appendChild(viewer);
+ viewer.addEventListener("click",function(e){ if(e.target!==document.getElementById("v742-vimg")) viewer.style.display="none"; });
+}
+function openViewer(srcImg, round){
+ buildViewer(); if(!viewer) return;
+ var im=document.getElementById("v742-vimg"); if(!im) return;
+ im.src=srcImg;
+ im.style.borderRadius=round?"50%":"0";
+ im.style.width=round?"240px":"";
+ im.style.height=round?"240px":"";
+ im.style.objectFit=round?"cover":"contain";
+ viewer.style.display="flex";
+}
+function parts(){
+ var pane=$("#x-pane-me"); if(!pane) return null;
+ var av=pane.querySelector('img[width="62"]'); if(!av) return null;
+ var info=av.parentNode; if(!info) return null;
+ var divs=info.querySelectorAll(":scope > div");
+ if(divs.length<3) return null;
+ return {pane:pane, info:info, av:av, name:divs[0], bio:divs[2], hdr:pane.querySelector(":scope > div")};
+}
+function buildSheet(){
+ var vx=$("#v-x"); if(!vx || sheet) return;
+ sheet=document.createElement("div"); sheet.id="v742-sheet";
+ sheet.style.cssText="position:absolute;inset:0;background:#fff;z-index:265;display:none;flex-direction:column";
+ sheet.innerHTML='<div style="display:flex;align-items:center;gap:14px;padding:12px 14px;border-bottom:1px solid #eff3f4">'
+  +'<button id="v742-sclose" style="border:none;background:none;font-size:17px;cursor:pointer;width:34px;height:34px">✕</button>'
+  +'<b style="font-size:16px;flex:1">プロフィールを編集</b>'
+  +'<button id="v742-ssave" style="border:none;background:#0f1419;color:#fff;border-radius:999px;padding:7px 18px;font-size:13.5px;font-weight:800;cursor:pointer;font-family:inherit">保存</button></div>'
+  +'<div style="padding:16px;overflow-y:auto">'
+  +'<div style="font-size:12.5px;color:#536471;font-weight:700;margin-bottom:6px">名前</div>'
+  +'<input id="v742-sname" type="text" maxlength="50" style="width:100%;box-sizing:border-box;border:1px solid #cfd9de;border-radius:8px;padding:10px 11px;font-family:inherit;font-size:14.5px;margin-bottom:16px">'
+  +'<div style="font-size:12.5px;color:#536471;font-weight:700;margin-bottom:6px">自己紹介</div>'
+  +'<textarea id="v742-sbio" rows="3" maxlength="160" style="width:100%;box-sizing:border-box;border:1px solid #cfd9de;border-radius:8px;padding:10px 11px;font-family:inherit;font-size:14.5px;line-height:1.55;resize:none"></textarea>'
+  +'<div style="font-size:12px;color:#536471;margin-top:12px;line-height:1.6">ヘッダーとアイコンは、今のものが使われます。</div>'
+  +'</div>';
+ vx.appendChild(sheet);
+ sheet.querySelector("#v742-sclose").addEventListener("click",function(){ sheet.style.display="none"; });
+ sheet.querySelector("#v742-ssave").addEventListener("click",function(){
+  var P=parts(); if(!P){ sheet.style.display="none"; return; }
+  var nv=sheet.querySelector("#v742-sname").value.trim();
+  var bv=sheet.querySelector("#v742-sbio").value.trim();
+  if(nv) P.name.textContent=nv;
+  if(bv) P.bio.textContent=bv;
+  sheet.style.display="none";
+  try{ toast("✔ <b>プロフィールを保存しました</b>"); }catch(e){}
+ });
+}
+function openSheet(){
+ buildSheet(); if(!sheet) return;
+ var P=parts(); if(!P) return;
+ sheet.querySelector("#v742-sname").value=P.name.textContent.trim();
+ sheet.querySelector("#v742-sbio").value=P.bio.textContent.trim();
+ sheet.style.display="flex";
+}
+function inject(){
+ var P=parts(); if(!P) return;
+ if(!document.getElementById("v742-meta")){
+  var meta=document.createElement("div"); meta.id="v742-meta";
+  meta.style.cssText="display:flex;gap:14px;flex-wrap:wrap;align-items:center;color:#536471;font-size:12.5px;margin-top:6px";
+  meta.innerHTML='<span>'+PIN+'大阪府</span><span>'+CAL+'2019年12月からXを利用しています</span>';
+  P.bio.parentNode.insertBefore(meta, P.bio.nextSibling);
+ }
+ if(!document.getElementById("v742-edit")){
+  var btn=document.createElement("button"); btn.id="v742-edit"; btn.textContent="プロフィールを編集";
+  btn.style.cssText="float:right;margin-top:4px;background:#fff;border:1px solid #cfd9de;color:#0f1419;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit";
+  btn.addEventListener("click",function(e){ e.stopPropagation(); openSheet(); });
+  P.info.insertBefore(btn, P.info.firstChild);
+ }
+ if(!P.av.dataset.v742){ P.av.dataset.v742="1"; P.av.style.cursor="pointer";
+  P.av.addEventListener("click",function(){ openViewer(P.av.getAttribute("src"), true); }); }
+ if(P.hdr && !P.hdr.dataset.v742){ P.hdr.dataset.v742="1"; P.hdr.style.cursor="pointer";
+  P.hdr.addEventListener("click",function(){ openViewer("assets/night.jpg", false); }); }
+}
+setInterval(inject, 700);
+window.__v742inject=inject;
+})();
+/* ===== v743: her main X profile @nao_0324 - Media tab (real-X style photo grid + viewer) ===== */
+(function(){
+if(window.__v743) return; window.__v743 = true;
+var $=function(s){return document.querySelector(s);};
+var MEDIA=[
+ {f:"ig-cafe2.jpg", t:"カフェでゆっくり。たまにはこういう日も", tm:"3日前", m:["6","14","92"], imp:"0.3"},
+ {f:"ig-gamcheon.jpg", t:"甘川文化村、色づかいがかわいすぎた", tm:"1週間前", m:["9","21","134"], imp:"0.4"},
+ {f:"ig-bridge2.jpg", t:"青沙浦のガラスの橋、風が強かった", tm:"2週間前", m:["12","30","187"], imp:"0.5"},
+ {f:"nao-hotel.jpg", t:"ホテルステイ、満喫した", tm:"2週間前", m:["15","42","263"], imp:"0.7"},
+ {f:"hl-hanok.jpg", t:"韓屋の路地、静かでよかった", tm:"3週間前", m:["5","11","78"], imp:"0.2"},
+ {f:"ig-fanmeet2.jpg", t:"KO1KEYZ 1stファンミーティング", tm:"1か月前", m:["8","19","121"], imp:"0.3"}
+];
+var ov=null;
+function ic(p){ return '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px"><path d="'+p+'"/></svg>'; }
+function buildViewer(){
+ var vx=$("#v-x"); if(!vx || ov) return;
+ ov=document.createElement("div"); ov.id="v743-xphoto";
+ ov.style.cssText="position:absolute;inset:0;background:#000;z-index:245;display:none;flex-direction:column";
+ ov.innerHTML='<div style="display:flex;align-items:center;padding:10px 12px">'
+  +'<button id="v743-xclose" style="background:rgba(255,255,255,.12);border:none;color:#fff;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer">✕</button>'
+  +'<span style="margin-left:12px;color:#fff;font-weight:800;font-size:14.5px">写真</span></div>'
+  +'<div style="flex:1;display:flex;align-items:center;justify-content:center;min-height:0"><img loading="lazy" decoding="async" id="v743-ximg" alt="" style="max-width:100%;max-height:100%;object-fit:contain;display:block"></div>'
+  +'<div style="padding:12px 16px 20px;color:#fff"><div style="display:flex;align-items:center;gap:8px"><img loading="lazy" decoding="async" src="assets/nao-avatar4.jpg" width="34" height="34" alt="" style="border-radius:50%;object-fit:cover"><span><b style="font-size:14px">なお</b><span id="v743-xmeta" style="display:block;color:#71767b;font-size:12px"></span></span></div>'
+  +'<div id="v743-xcap" style="font-size:14.5px;line-height:1.65;margin-top:9px"></div>'
+  +'<div id="v743-xmetrics" style="display:flex;gap:26px;color:#71767b;font-size:12.5px;margin-top:11px"></div></div>';
+ vx.appendChild(ov);
+ ov.querySelector("#v743-xclose").addEventListener("click",function(){ ov.style.display="none"; });
+ ov.addEventListener("click",function(e){ if(e.target===ov) ov.style.display="none"; });
+}
+function openPhoto(M){
+ buildViewer(); if(!ov) return;
+ $("#v743-ximg").src="assets/"+M.f;
+ $("#v743-xmeta").textContent="@nao_0324 ・ "+M.tm;
+ $("#v743-xcap").textContent=M.t;
+ $("#v743-xmetrics").innerHTML='<span>'+ic("M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z")+"<b>"+M.m[0]+"</b></span>"
+  +'<span>'+ic("M17 1.5 21 5.5l-4 4M3 12.5V11a3 3 0 0 1 3-3h15M7 22.5l-4-4 4-4M21 11.5V13a3 3 0 0 1-3 3H3")+"<b>"+M.m[1]+"</b></span>"
+  +'<span>'+ic("M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z")+"<b>"+M.m[2]+"</b></span>"
+  +'<span><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:4px"><rect x="3.5" y="11" width="3.4" height="9" rx="1"/><rect x="10.3" y="4" width="3.4" height="16" rx="1"/><rect x="17.1" y="8" width="3.4" height="12" rx="1"/></svg><b>'+M.imp+'万</b></span>';
+ ov.style.display="flex";
+}
+function mediaBox(){
+ var box=document.getElementById("v743-media");
+ if(box) return box;
+ var posts=$("#x-me-posts"); if(!posts) return null;
+ box=document.createElement("div"); box.id="v743-media"; box.style.display="none";
+ box.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;padding:2px">'
+  +MEDIA.map(function(M,i){ return '<img loading="lazy" decoding="async" src="assets/'+M.f+'" alt="" data-v743med="'+i+'" style="width:100%;aspect-ratio:1;object-fit:cover;cursor:pointer">'; }).join("")+'</div>';
+ posts.after(box);
+ box.querySelectorAll("[data-v743med]").forEach(function(im){ im.addEventListener("click",function(){ openPhoto(MEDIA[Number(im.dataset.v743med)||0]); }); });
+ return box;
+}
+function showMedia(bar){
+ var box=mediaBox(); if(!box) return;
+ bar.querySelectorAll("button").forEach(function(b){ b.classList.toggle("act", b.dataset.t==="media"); });
+ var posts=$("#x-me-posts"); if(posts) posts.style.display="none";
+ ["x-ptab-replies","x-ptab-likes","v740-replies"].forEach(function(id){ var el=document.getElementById(id); if(el) el.style.display="none"; });
+ var fl=document.getElementById("x-fl-btn"); if(fl) fl.style.display="none";
+ box.style.display="block";
+ var sc=$("#x-scroll"); if(sc) sc.scrollTop=0;
+}
+function hideMedia(){
+ var box=document.getElementById("v743-media"); if(box) box.style.display="none";
+}
+function resetToPosts(bar){
+ hideMedia();
+ var posts=$("#x-me-posts"); if(posts) posts.style.display="";
+ if(bar) bar.querySelectorAll("button").forEach(function(b){ b.classList.toggle("act", b.dataset.t==="posts"); });
+ var fl=document.getElementById("x-fl-btn"); if(fl) fl.style.display="";
+}
+function inject(){
+ var pane=$("#x-pane-me"); if(!pane) return;
+ var bar=pane.querySelector(".x-ptabs"); if(!bar) return;
+ if(!bar.dataset.v743wired){
+  bar.dataset.v743wired="1";
+  bar.addEventListener("click",function(e){
+   var b=e.target && e.target.closest ? e.target.closest("button") : null; if(!b) return;
+   if(b.dataset.t==="media") showMedia(bar); else hideMedia();
+  }, true);
+ }
+ if(bar.querySelector('[data-v743tab="media"]')) { mediaBox(); return; }
+ var btn=document.createElement("button");
+ btn.setAttribute("data-v743tab","media"); btn.setAttribute("data-t","media");
+ btn.textContent="メディア";
+ var likes=bar.querySelector('[data-t="likes"]');
+ if(likes) bar.insertBefore(btn, likes); else bar.appendChild(btn);
+ mediaBox();
+}
+function wire(){
+ var pane=$("#x-pane-me"); if(!pane) return;
+ if(pane.style.display==="none"){
+  var box=document.getElementById("v743-media");
+  if(box && box.style.display!=="none"){ var bar=pane.querySelector(".x-ptabs"); resetToPosts(bar); }
+  return;
+ }
+ inject();
+}
+setInterval(wire, 800);
+window.__v743inject=inject;
+})();
+/* ===== v744: her main X profile @nao_0324 - Highlights tab (real-X style, curated from her existing posts) ===== */
+(function(){
+if(window.__v744) return; window.__v744 = true;
+var $=function(s){return document.querySelector(s);};
+var HL=[
+ {tm:"9月20日", t:"整った〜〜 サウナのあとのカフェオレが優勝", m:["2","0","14"]},
+ {tm:"9月28日", t:"甘川文化村、色づかいがかわいすぎた🎨 坂はきつかったけど", m:["4","2","36"]},
+ {tm:"9月12日", t:"釜山のカンジャンケジャン、思い出してはため息", m:["3","1","21"]}
+];
+function hlBox(){
+ var box=document.getElementById("v744-highlights");
+ if(box) return box;
+ var posts=$("#x-me-posts"); if(!posts) return null;
+ box=document.createElement("div"); box.id="v744-highlights"; box.style.display="none";
+ var note=document.createElement("div");
+ note.style.cssText="padding:12px 14px 2px;color:#536471;font-size:12.5px;line-height:1.6";
+ note.textContent="なおさんがハイライトに選んだポスト";
+ box.appendChild(note);
+ if(typeof postEl==="function"){
+  HL.forEach(function(H){ box.appendChild(postEl({n:"なお", h:"@nao_0324", tm:H.tm, t:H.t, m:H.m}, false)); });
+ }
+ var med=document.getElementById("v743-media");
+ if(med && med.parentNode) med.after(box); else posts.after(box);
+ return box;
+}
+function showHL(bar){
+ var box=hlBox(); if(!box) return;
+ bar.querySelectorAll("button").forEach(function(b){ b.classList.toggle("act", b.dataset.t==="highlights"); });
+ var posts=$("#x-me-posts"); if(posts) posts.style.display="none";
+ ["x-ptab-replies","x-ptab-likes","v740-replies","v743-media"].forEach(function(id){ var el=document.getElementById(id); if(el) el.style.display="none"; });
+ var fl=document.getElementById("x-fl-btn"); if(fl) fl.style.display="none";
+ box.style.display="block";
+ var sc=$("#x-scroll"); if(sc) sc.scrollTop=0;
+}
+function hideHL(){
+ var box=document.getElementById("v744-highlights"); if(box) box.style.display="none";
+}
+function resetToPosts(bar){
+ hideHL();
+ var posts=$("#x-me-posts"); if(posts) posts.style.display="";
+ if(bar) bar.querySelectorAll("button").forEach(function(b){ b.classList.toggle("act", b.dataset.t==="posts"); });
+ var fl=document.getElementById("x-fl-btn"); if(fl) fl.style.display="";
+}
+function inject(){
+ var pane=$("#x-pane-me"); if(!pane) return;
+ var bar=pane.querySelector(".x-ptabs"); if(!bar) return;
+ if(!bar.dataset.v744wired){
+  bar.dataset.v744wired="1";
+  bar.addEventListener("click",function(e){
+   var b=e.target && e.target.closest ? e.target.closest("button") : null; if(!b) return;
+   if(b.dataset.t==="highlights") showHL(bar); else hideHL();
+  }, true);
+ }
+ if(bar.querySelector('[data-v744tab="highlights"]')) { hlBox(); return; }
+ var btn=document.createElement("button");
+ btn.setAttribute("data-v744tab","highlights"); btn.setAttribute("data-t","highlights");
+ btn.textContent="ハイライト";
+ var likes=bar.querySelector('[data-t="likes"]');
+ if(likes) bar.insertBefore(btn, likes); else bar.appendChild(btn);
+ hlBox();
+}
+function wire(){
+ var pane=$("#x-pane-me"); if(!pane) return;
+ if(pane.style.display==="none"){
+  var box=document.getElementById("v744-highlights");
+  if(box && box.style.display!=="none"){ var bar=pane.querySelector(".x-ptabs"); resetToPosts(bar); }
+  return;
+ }
+ inject();
+}
+setInterval(wire, 800);
+window.__v744inject=inject;
+})();
+/* ===== v825: the X profile image viewers gain the real app's
+   swipe-down-to-dismiss. v783 gave that gesture to the Photos
+   viewer, v785/v805/v824 to every Instagram story-format
+   player, but the three X profile viewers were left out of
+   every round: #v733-viewer (nao_ura's avatar/header, v733),
+   #v742-viewer (her own avatar/header, v742) and #v745-viewer
+   (his avatar/header, v745) could only be closed with their
+   x button or a background tap, and a downward drag on the
+   photo did nothing at all - unlike the real X, where pulling
+   a profile photo down follows the finger and dismisses it.
+   This layer adds the same gesture, in v805/v824's
+   display-based form: only a clearly vertical one-finger
+   pull engages (dy>14 to follow, dy>80 with |dx|<60 to
+   dismiss), drags starting on the close button or a form
+   control never start, and the transform writes are
+   change-guarded exactly as in v785/v805/v824. Dismissing
+   goes through each viewer's own close button, whose click
+   runs the viewer's own tap-outside close (display none) -
+   no close logic is duplicated - and any engaged drag
+   swallows its release click (with the programmatic close
+   click exempted from the suppression window), so a short
+   drag can never fall through to the viewer's background-tap
+   close on release. The viewers are built lazily when their
+   profile is first rendered, so the attach check polls
+   lightly (700ms, dataset-guarded one-time wiring per
+   viewer, the same cadence their own inject layers use).
+   Images, captions, identities, gates and the tap-to-close
+   behaviour are untouched. SMS untouched, per nao's
+   2026-11-14 instruction to move on from SMS. ===== */
+(function(){
+ if(window.__v825) return; window.__v825=1;
+ var css=document.createElement("style");
+ css.textContent=".v825-view.v825-snap{transition:transform .2s ease}";
+ document.head.appendChild(css);
+ var TARGETS=[["#v733-viewer","#v733-close"],["#v742-viewer","#v742-vclose"],["#v745-viewer","#v745-vclose"]];
+ function setup(viewer, xSel){
+  if(!viewer || viewer.dataset.v825) return;
+  viewer.dataset.v825="1"; viewer.classList.add("v825-view");
+  var sx=0, sy=0, dragging=false, dismiss=false, lastTy="", suppressUntil=0;
+  function visible(){ return viewer.style.display==="flex"; }
+  function setTy(v){ if(lastTy!==v){ lastTy=v; viewer.style.transform=v; } }
+  viewer.addEventListener("touchstart",function(e){
+   if(!visible()||e.touches.length!==1){ dragging=false; return; }
+   if(e.target.closest&&e.target.closest("button,input,textarea")){ dragging=false; return; }
+   sx=e.touches[0].clientX; sy=e.touches[0].clientY; dragging=true; dismiss=false;
+  },{passive:true});
+  viewer.addEventListener("touchmove",function(e){
+   if(!dragging||e.touches.length!==1) return;
+   var dy=e.touches[0].clientY-sy, dx=e.touches[0].clientX-sx;
+   if(dy>14 && Math.abs(dx)<60 && dy>Math.abs(dx)*1.4){ setTy("translateY("+Math.round(dy*0.85)+"px)"); dismiss=dy>80; }
+   else { if(lastTy) setTy(""); dismiss=false; }
+  },{passive:true});
+  function end(){
+   if(!dragging) return; dragging=false;
+   if(dismiss){
+    setTy("");
+    var xBtn=viewer.querySelector(xSel);
+    suppressUntil=0;
+    if(xBtn) xBtn.click();
+    suppressUntil=Date.now()+450;
+   } else if(lastTy){
+    suppressUntil=Date.now()+450;
+    viewer.classList.add("v825-snap");
+    setTy("");
+    setTimeout(function(){ viewer.classList.remove("v825-snap"); },220);
+   }
+  }
+  viewer.addEventListener("touchend",end,{passive:true});
+  viewer.addEventListener("touchcancel",end,{passive:true});
+  viewer.addEventListener("click",function(e){
+   if(Date.now()<suppressUntil){ suppressUntil=0; e.preventDefault(); e.stopPropagation(); }
+  },true);
+ }
+ function attach(){
+  for(var i=0;i<TARGETS.length;i++){
+   var v=document.querySelector(TARGETS[i][0]);
+   if(v) setup(v, TARGETS[i][1]);
+  }
+ }
+ attach();
+ setInterval(attach,700);
+})();
+/* ===== v446 glue: the legacy follower-panel button leaves her profile (v739 owns the lists now) ===== */
+(function(){ var st=document.createElement("style"); st.textContent="#x-fl-btn{display:none!important}"; document.head.appendChild(st); })();
+
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
  yui:{name:"ゆい",ini:"ゆ",color:"#e879a0",sub:"幹事担当🍻",log:[["f","次の飲み会の店、候補3つ絞ったよ！"],["f","なおの分も一緒に予約しとくね？"]],calm:["店はまかせて、私が押さえる！","それ採用〜","今度はサウナも行こ"],scandalLog:["なお、ニュース見た……あれ、なおのことやんな？","私たちは味方やからね"],scandal:["味方はここにおるよ","夜中でも、電話していいからね"]},
