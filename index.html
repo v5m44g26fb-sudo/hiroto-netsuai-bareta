@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v441</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v442</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -8822,6 +8822,455 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
   const prof=document.querySelector("#x-prof-sheet");
   if(prof){ new MutationObserver(()=>{ if(prof.style.display!=="none" && prof.style.display!=="" && prof.innerHTML.indexOf("193hiroto")>=0 && !prof.dataset.swap437){ prof.dataset.swap437="1"; prof.style.display="none"; window.__openHisProf(); setTimeout(()=>{ delete prof.dataset.swap437; },800); } }).observe(prof,{attributes:true,attributeFilter:["style"],childList:true}); }
 })();
+
+/* ===== v442: X 100% match port, Batch A -- groundwork (P1: data-xn on the v183 bottom nav) + independent real-X polish blocks ported from the Tinder edition (v788/v809/v810/v811/v795/v797/v794/v462/v529/v761). v399's X post dots are retired outside her own posts (v761 takes over; own posts keep the v399 menu). ===== */
+(function(){ const iv=setInterval(()=>{ const nav=document.querySelector("#x-nav"); if(!nav) return; const bs=[...nav.querySelectorAll("button")]; if(!bs.length) return; const order=["home","search","bell","msg"]; bs.forEach((b,i)=>{ if(!b.dataset.xn && order[i]) b.dataset.xn=order[i]; }); if(bs.length>=4) clearInterval(iv); },600); })();
+
+/* ===== v788: the X composer gains the real app's character ring.
+   Real X shows a small circular progress ring beside the Post button
+   that fills as you type, with the remaining count appearing near the
+   limit and the ring turning red past 280. This layer adds exactly
+   that to #x-compose's header row: an SVG ring plus a remaining-count
+   label, updated on input and change-guarded (attributes and text are
+   only written when they move). Visual only - the post flow, the
+   photo-post section and every gate stay untouched. ===== */
+(function(){
+ if(window.__v788) return; window.__v788=1;
+ var MAX=280, CIRC=2*Math.PI*9;
+ function bind(){
+  var post=document.querySelector("#xc-post"), ta=document.querySelector("#xc-text");
+  if(!post||!ta||post.dataset.v788) return;
+  post.dataset.v788="1";
+  var wrap=document.createElement("span");
+  wrap.id="v788-ring";
+  wrap.style.cssText="display:inline-flex;align-items:center;gap:6px;margin-right:10px;vertical-align:middle";
+  wrap.innerHTML='<span id="v788-num" style="font-size:12px;color:#f4212e;font-weight:700;min-width:24px;text-align:right"></span>'
+   +'<svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" fill="none" stroke="#e7e7ea" stroke-width="2.5"/>'
+   +'<circle id="v788-arc" cx="11" cy="11" r="9" fill="none" stroke="#1d9bf0" stroke-width="2.5" stroke-linecap="round" transform="rotate(-90 11 11)" stroke-dasharray="'+CIRC.toFixed(1)+'" stroke-dashoffset="'+CIRC.toFixed(1)+'"/></svg>';
+  post.parentNode.insertBefore(wrap, post);
+  var arc=wrap.querySelector("#v788-arc"), num=wrap.querySelector("#v788-num");
+  var lastOff=-1, lastNum="__", lastCol="";
+  function upd(){
+   var n=ta.value.length;
+   var off=CIRC*(1-Math.min(1,n/MAX));
+   if(Math.abs(off-lastOff)>0.01){ lastOff=off; arc.setAttribute("stroke-dashoffset", off.toFixed(1)); }
+   var col=n>MAX?"#f4212e":(n>=MAX-20?"#ffad1f":"#1d9bf0");
+   if(col!==lastCol){ lastCol=col; arc.setAttribute("stroke", col); }
+   var t=n>=MAX-20?String(MAX-n):"";
+   if(t!==lastNum){ lastNum=t; num.textContent=t; }
+  }
+  ta.addEventListener("input", upd);
+  document.addEventListener("click", function(e){ if(e.target&&e.target.id==="x-compose-btn") setTimeout(upd,60); }, false);
+  upd();
+ }
+ setInterval(bind, 700);
+ bind();
+})();
+
+/* ===== v809: the X composer gains the real app's empty state.
+   The reply composer under a post learned this in v795 (its
+   Post button sits pale and inactive while the field is empty),
+   but the main composer was left out: #xc-post, the "ポストする"
+   button in #x-compose's header, stayed solid #1d9bf0 blue even
+   with an empty textarea, offering a post the real app never
+   offers (its handler already refuses an empty post, so only
+   the look lied). This layer owns only that button's state:
+   opacity 0.5, disabled and a default cursor while #xc-text is
+   empty or whitespace; full opacity, enabled and a pointer
+   cursor once it holds text. The elements are re-resolved on
+   every check (the composer is built once, but the check stays
+   honest if it is ever rebuilt) and every write is
+   change-guarded, so the 300ms poll is churn-free. Posting is
+   untouched: the existing handler clears the field and closes
+   the composer after a post, so the button falls back to pale
+   by itself, and the v788 character ring beside it, the photo
+   post flow and every gate stay exactly as they were. No post
+   text, timeline, profile list or gate touched. ===== */
+(function(){
+ if(window.__v809) return; window.__v809=1;
+ function sync(){
+  var ta=document.querySelector("#xc-text"), btn=document.querySelector("#xc-post");
+  if(!ta || !btn) return;
+  var has=(ta.value||"").trim().length>0;
+  var op=has? "1" : "0.5";
+  if(btn.style.opacity!==op) btn.style.opacity=op;
+  if(btn.disabled===has) btn.disabled=!has;
+  var cur=has? "pointer" : "default";
+  if(btn.style.cursor!==cur) btn.style.cursor=cur;
+ }
+ setInterval(sync,300);
+ document.addEventListener("input",function(e){ if(e.target && e.target.id==="xc-text") sync(); },true);
+ document.addEventListener("click",function(){ setTimeout(sync,60); setTimeout(sync,400); },true);
+ sync();
+})();
+
+/* ===== v810: the X thread reply button gains the real app's
+   empty state. v795 gave this to the detail view's reply
+   composer (#xd-send) and v809 to the main composer, but the
+   thread view's own reply bar was left out: #th-send, the
+   "返信" button beside #th-text under a thread's post, stayed
+   solid #1d9bf0 blue even with an empty field, offering a
+   reply the real app never offers (its handler already refuses
+   empty sends, so only the look lied). This layer owns only
+   that button's state: opacity 0.5, disabled and a default
+   cursor while #th-text is empty or whitespace; full opacity,
+   enabled and a pointer cursor once it holds text. The
+   elements are re-resolved on every check (the row is built
+   once by the v8 thread layer, but the check stays honest if
+   it is ever rebuilt) and every write is change-guarded, so
+   the 300ms poll is churn-free. Sending is untouched: the
+   existing handler clears the field after a reply lands, so
+   the button falls back to pale by itself, and the thread's
+   like-surge effect, the replies list and every gate stay
+   exactly as they were. No post text, reply text or gate
+   touched. ===== */
+(function(){
+ if(window.__v810) return; window.__v810=1;
+ function sync(){
+  var inp=document.querySelector("#th-text"), btn=document.querySelector("#th-send");
+  if(!inp || !btn) return;
+  var has=(inp.value||"").trim().length>0;
+  var op=has? "1" : "0.5";
+  if(btn.style.opacity!==op) btn.style.opacity=op;
+  if(btn.disabled===has) btn.disabled=!has;
+  var cur=has? "pointer" : "default";
+  if(btn.style.cursor!==cur) btn.style.cursor=cur;
+ }
+ setInterval(sync,300);
+ document.addEventListener("input",function(e){ if(e.target && e.target.id==="th-text") sync(); },true);
+ document.addEventListener("click",function(){ setTimeout(sync,60); setTimeout(sync,400); },true);
+ sync();
+})();
+
+/* ===== v811: the X DM send button gains the real app's empty
+   state. v795 / v809 / v810 gave this to the X post and reply
+   composers, but the direct-message composer inside #xdm-panel
+   was left out: #xdm-send, the solid #1d9bf0 "送信" pill beside
+   #xdm-in, stayed full blue even with an empty field, offering
+   a message the real app never offers (its handler already
+   refuses empty sends, so only the look lied). This layer owns
+   only that button's state: opacity 0.5, disabled and a default
+   cursor while #xdm-in is empty or whitespace; full opacity,
+   enabled and a pointer cursor once it holds text. The
+   elements are re-resolved on every check (the thread row is
+   rebuilt on every open, but the check stays honest) and every
+   write is change-guarded, so the 300ms poll is churn-free.
+   Sending is untouched: the existing handler clears the field
+   after a message lands, so the button falls back to pale by
+   itself, and the thread logs, reply pools and every gate stay
+   exactly as they were. No message text, reply pool or gate
+   touched. ===== */
+(function(){
+ if(window.__v811) return; window.__v811=1;
+ function sync(){
+  var inp=document.querySelector("#xdm-in"), btn=document.querySelector("#xdm-send");
+  if(!inp || !btn) return;
+  var has=(inp.value||"").trim().length>0;
+  var op=has? "1" : "0.5";
+  if(btn.style.opacity!==op) btn.style.opacity=op;
+  if(btn.disabled===has) btn.disabled=!has;
+  var cur=has? "pointer" : "default";
+  if(btn.style.cursor!==cur) btn.style.cursor=cur;
+ }
+ setInterval(sync,300);
+ document.addEventListener("input",function(e){ if(e.target && e.target.id==="xdm-in") sync(); },true);
+ document.addEventListener("click",function(){ setTimeout(sync,60); setTimeout(sync,400); },true);
+ sync();
+})();
+
+/* ===== v795: the X detail reply button gains the real app's
+   empty-state. In the real X, the reply composer under a post shows
+   its Post ("返信") button pale and inactive while the field is
+   empty, and solid blue the moment text is present; here #xd-send
+   was solid blue even with nothing to send (its handler already
+   refused empty sends, so the look lied). This layer tracks #xd-in
+   and mirrors that state only: opacity and the disabled flag are
+   written change-guarded, it re-syncs when a detail view opens and
+   after a send clears the field, and it never touches the reply
+   text, the send handler, the replies list or any gate. ===== */
+(function(){
+ if(window.__v795) return; window.__v795=1;
+ var inp=document.querySelector("#xd-in"), btn=document.querySelector("#xd-send");
+ if(!inp||!btn) return;
+ var last=null;
+ function sync(){
+  var has=inp.value.trim().length>0;
+  if(has===last) return;
+  last=has;
+  btn.disabled=!has;
+  btn.style.opacity=has?"1":"0.5";
+  btn.style.cursor=has?"pointer":"default";
+ }
+ inp.addEventListener("input",sync);
+ btn.addEventListener("click",function(){ setTimeout(function(){ last=null; sync(); },30); });
+ document.addEventListener("click",function(e){
+  if(e.target&&e.target.closest&&e.target.closest(".post")) setTimeout(sync,80);
+ },false);
+ sync();
+})();
+
+/* ===== v797: X compose button gains the real app's scroll behaviour.
+   In the real X, the floating compose button slides away while you
+   scroll down through a feed and comes back the moment you scroll
+   up (or return near the top), so it never sits on top of the post
+   you are reading. Here it was pinned in place at all times. This
+   layer watches #x-scroll: past 120px and still moving down, the
+   button translates down and fades out (inert while hidden); any
+   upward move, or coming back near the top, restores it. Only the
+   button's transform/opacity are touched - its position, z-index,
+   the thread view's own hiding (v768) and the compose flow itself
+   are untouched. ===== */
+(function(){
+ if(window.__v797) return; window.__v797=1;
+ var btn=document.querySelector("#x-compose-btn"); var sc=document.querySelector("#x-scroll");
+ if(!btn||!sc) return;
+ var css=document.createElement("style");
+ css.textContent="#x-compose-btn{transition:transform .22s ease,opacity .22s ease}#x-compose-btn.v797-hide{transform:translateY(92px);opacity:0;pointer-events:none}";
+ document.head.appendChild(css);
+ var last=sc.scrollTop||0, hidden=false;
+ function setHidden(h){ if(h!==hidden){ hidden=h; btn.classList.toggle("v797-hide", h); } }
+ sc.addEventListener("scroll",function(){
+  var t=sc.scrollTop||0;
+  if(t<60) setHidden(false);
+  else if(t>120 && t-last>6) setHidden(true);
+  else if(last-t>4) setHidden(false);
+  last=t;
+ },{passive:true});
+})();
+
+/* ===== v794: X home gains the real app's pull-to-refresh.
+   On the real X, dragging the home timeline down past the top spins
+   a small loader that follows the finger, and releasing past the
+   threshold refreshes the feed. This layer adds exactly that feel to
+   the home pane only: the gesture engages solely when #x-scroll is
+   already at the very top and the home pane is the visible one, the
+   loader pill tracks the pull (capped), and releasing beyond the
+   threshold keeps it spinning briefly before it retracts. No posts
+   are added, removed or reordered - the feed itself, its order and
+   every other pane are untouched, and normal scrolling is never
+   intercepted once the list has moved off the top. ===== */
+(function(){
+ if(window.__v794) return; window.__v794=1;
+ var view=document.querySelector("#v-x"); var sc=document.querySelector("#x-scroll");
+ if(!view||!sc) return;
+ var css=document.createElement("style");
+ css.textContent=
+  "#v794-ptr{position:absolute;top:100px;left:50%;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;z-index:64;opacity:0;pointer-events:none;transform:translateY(-56px)}"+
+  "#v794-ptr svg{display:block}"+
+  "#v794-ptr.spin svg{animation:v794-rot .7s linear infinite}"+
+  "@keyframes v794-rot{to{transform:rotate(360deg)}}";
+ document.head.appendChild(css);
+ var pill=document.createElement("div"); pill.id="v794-ptr";
+ pill.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1d9bf0" stroke-width="2.6" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/></svg>';
+ view.appendChild(pill);
+ var sy=0, pull=0, active=false, busy=false;
+ function homeVisible(){ var tl=document.querySelector("#x-pane-tl"); return tl && tl.style.display!=="none"; }
+ function setPill(ty, op){ pill.style.transform="translateY("+ty+"px)"; pill.style.opacity=op; }
+ sc.addEventListener("touchstart",function(e){
+  if(busy||e.touches.length!==1||sc.scrollTop>0||!homeVisible()){ active=false; return; }
+  sy=e.touches[0].clientY; pull=0; active=true;
+ },{passive:true});
+ sc.addEventListener("touchmove",function(e){
+  if(!active||busy) return;
+  var dy=e.touches[0].clientY-sy;
+  if(dy<=0){ pull=0; setPill(-56,0); return; }
+  if(sc.scrollTop>0){ active=false; setPill(-56,0); return; }
+  e.preventDefault();
+  pull=Math.min(dy*0.55, 64);
+  setPill(-56+pull, Math.min(1, pull/40));
+  pill.querySelector("svg").style.transform="rotate("+(pull*5)+"deg)";
+ },{passive:false});
+ function end(){
+  if(!active) return; active=false;
+  if(pull>=44){
+   busy=true; pill.classList.add("spin"); setPill(6,1);
+   setTimeout(function(){ pill.classList.remove("spin"); setPill(-56,0); busy=false; },750);
+  } else setPill(-56,0);
+  pull=0;
+ }
+ sc.addEventListener("touchend",end);
+ sc.addEventListener("touchcancel",end);
+})();
+
+/* v462 pill CSS (lives in a following style tag in the source; ported with the block) */
+(function(){ const st=document.createElement("style"); st.textContent="#v462-pill{position:absolute;top:118px;white-space:nowrap;left:50%;transform:translate(-50%,-8px);z-index:60;background:#1d9bf0;color:#fff;border:none;border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:700;box-shadow:0 6px 18px rgba(29,155,240,.45);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;font-family:inherit}#v462-pill.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}"; document.head.appendChild(st); })();
+
+/* ===== v462: X's "see new posts" pill. Ambient and story posts
+   used to drop straight into the timeline even while she was
+   reading further down. Now, when new posts land while the
+   timeline is scrolled, they are held back and the blue pill
+   offers them; tapping it restores them at the top and scrolls
+   up. At the top of the feed, posts arrive as before. ===== */
+(function(){
+ if(window.__v462) return; window.__v462=true;
+ var vx=document.querySelector("#v-x"); if(!vx) return;
+ var pill=document.createElement("button"); pill.type="button"; pill.id="v462-pill"; pill.textContent="↑ 新しい投稿を見る";
+ vx.appendChild(pill);
+ var held=[];
+ var restoring=false;
+ function scroller(){
+   var el=document.querySelector("#x-pane-tl"); if(!el) return null;
+   var n=el;
+   while(n&&n!==vx){ var cs=getComputedStyle(n); if((cs.overflowY==="auto"||cs.overflowY==="scroll")&&n.scrollHeight>n.clientHeight+10) return n; n=n.parentElement; }
+   return vx;
+ }
+ function syncPill(){
+   if(held.length){ pill.textContent="↑ 新しい投稿を見る（"+held.length+"件）"; pill.classList.add("on"); }
+   else pill.classList.remove("on");
+ }
+ pill.addEventListener("click",function(){
+   var tl=document.querySelector("#x-pane-tl"); if(!tl) return;
+   restoring=true;
+   held.forEach(function(p){ tl.prepend(p); });
+   held=[]; syncPill();
+   var sc=scroller(); if(sc) sc.scrollTo({top:0,behavior:"smooth"});
+   setTimeout(function(){ restoring=false; },700);
+ });
+ function arm(){
+   var tl=document.querySelector("#x-pane-tl"); if(!tl) return false;
+   new MutationObserver(function(muts){
+     if(restoring) return;
+     var sc=scroller(); if(!sc) return;
+     var vxv=document.querySelector("#v-x");
+     if(!vxv||!vxv.offsetParent) return;
+     if(tl.style.display==="none") return;
+     if(sc.scrollTop<160) return;
+     muts.forEach(function(m){
+       m.addedNodes.forEach(function(n){
+         if(n.nodeType===1&&n.classList&&n.classList.contains("post")&&n.parentNode===tl){
+           held.push(n); tl.removeChild(n);
+         }
+       });
+     });
+     if(held.length) syncPill();
+   }).observe(tl,{childList:true});
+   return true;
+ }
+ if(!arm()){ var iv=setInterval(function(){ if(arm()) clearInterval(iv); },1200); }
+})();
+
+/* ===== v529: X fixes — bookmark tab collects the posts the bookmark
+   button actually saves (collector + icon state, in the sources),
+   post detail shows the post's own impressions count, Grok close
+   restores the nav selection; and the search pane's suggestion
+   chips are filled on first open, not only after a search. ===== */
+(function(){
+ if(window.__v529) return; window.__v529=true;
+ var nav=document.querySelector('#x-nav [data-xn="search"]'); if(!nav) return;
+ nav.addEventListener("click",function(){ setTimeout(function(){
+   var sug=document.querySelector("#x-sug"); if(!sug||sug.children.length) return;
+   var words=(typeof state!=="undefined"&&state.phase==="prologue")?X_SUGS_PRO:X_SUGS;
+   words.forEach(function(w){ var b=document.createElement("button"); b.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#536471" stroke-width="2.4" stroke-linecap="round" style="vertical-align:-2px;margin-right:5px"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>'+w;
+     b.addEventListener("click",function(){ var q=document.querySelector("#x-q"); if(q) q.value=w; doSearch(w); });
+     sug.appendChild(b); });
+ },80); });
+})();
+
+/* ===== v761: every X post gets the real app's top-right ... menu - a bottom sheet with
+   follow / not-interested / mute / block / report. Mute and block actually hide that
+   author's posts across the X view (and can be undone from the same sheet), "not
+   interested" hides just that post, follow toggles its label, report closes with the
+   real app's thanks toast. Own posts in #x-me-posts keep their v131 pin/delete menu;
+   no posts, texts, data or gates changed. ===== */
+(function(){
+ if(window.__v761) return; window.__v761=1;
+ var css=document.createElement("style");
+ css.textContent=".v761-post{position:relative!important}"+
+ ".v761-dots{position:absolute;top:6px;right:8px;width:30px;height:30px;border:none;background:transparent;border-radius:50%;color:#536471;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;z-index:5}"+
+ ".v761-dots:active{background:rgba(29,155,240,.12)}"+
+ "#v761-sheet{position:absolute;inset:0;z-index:300;background:rgba(36,47,56,.45);display:none}"+
+ "#v761-sheet.on{display:block}"+
+ "#v761-card{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;padding:10px 10px 6px;animation:v761up .22s ease}"+
+ "@keyframes v761up{from{transform:translateY(26px);opacity:.4}to{transform:none;opacity:1}}"+
+ ".v761-row{display:flex;align-items:center;gap:14px;width:100%;background:none;border:none;padding:13px 12px;font-size:15px;color:#0f1419;cursor:pointer;text-align:left;font-family:inherit;border-radius:10px}"+
+ ".v761-row:active{background:#f7f9f9}.v761-row svg{flex:none}"+
+ ".v761-row.red{color:#f4212e}"+
+ "#v761-cancel{display:block;width:100%;margin:8px 0 10px;background:#fff;border:1px solid #cfd9de;border-radius:999px;padding:12px;font-size:15px;font-weight:700;color:#0f1419;cursor:pointer;font-family:inherit}";
+ document.head.appendChild(css);
+ var muted={}, blocked={}, followed={};
+ var IC={
+  fol:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M18.5 5v6M15.5 8h6"/></svg>',
+  unfol:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M15.5 8h6"/></svg>',
+  meh:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 15.5c1-1 2.2-1.5 3.5-1.5s2.5.5 3.5 1.5"/><circle cx="9" cy="9.6" r=".4" fill="currentColor"/><circle cx="15" cy="9.6" r=".4" fill="currentColor"/></svg>',
+  mute:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>',
+  unmute:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 6a9 9 0 0 1 0 12"/></svg>',
+  block:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg>',
+  flag:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4.5c4-2 7 2 14 0v9c-7 2-10-2-14 0"/></svg>',
+  dots:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>'};
+ function notify(msg){
+  if(typeof toast==="function"){ toast(msg); return; }
+  var vx=document.querySelector("#v-x"); if(!vx) return;
+  var t=document.createElement("div");
+  t.style.cssText="position:absolute;left:50%;bottom:96px;transform:translateX(-50%);background:#0f1419;color:#fff;font-size:13px;padding:10px 16px;border-radius:999px;z-index:400;white-space:nowrap";
+  t.textContent=msg; vx.appendChild(t); setTimeout(function(){ t.remove(); },2200);
+ }
+ function handleOf(post){
+  var hd=post.querySelector(".hd"); if(!hd) return "";
+  var m=(hd.textContent||"").match(/@[A-Za-z0-9_.]+/); return m? m[0] : "";
+ }
+ function applyVisibility(){
+  document.querySelectorAll("#v-x .post").forEach(function(p){
+   var h=handleOf(p); if(!h) return;
+   if(muted[h]||blocked[h]) p.style.display="none";
+   else if(p.dataset.v761ni!=="1") p.style.display="";
+  });
+ }
+ var sheet=null, curPost=null, curHandle="";
+ function closeSheet(){ if(sheet) sheet.classList.remove("on"); curPost=null; }
+ function openSheet(post){
+  var vx=document.querySelector("#v-x"); if(!vx) return;
+  curPost=post; curHandle=handleOf(post);
+  if(!sheet){
+   sheet=document.createElement("div"); sheet.id="v761-sheet";
+   sheet.innerHTML='<div id="v761-card"></div>';
+   vx.appendChild(sheet);
+   sheet.addEventListener("click",function(e){ if(e.target===sheet) closeSheet(); });
+  }
+  var card=sheet.querySelector("#v761-card"); card.innerHTML="";
+  function row(icon,label,red,fn){
+   var b=document.createElement("button"); b.className="v761-row"+(red?" red":"");
+   b.innerHTML=icon+"<span></span>"; b.querySelector("span").textContent=label;
+   b.addEventListener("click",function(e){ e.stopPropagation(); fn(); });
+   card.appendChild(b);
+  }
+  var h=curHandle||"このアカウント";
+  if(muted[curHandle]) row(IC.unmute,h+" のミュートを解除",false,function(){ delete muted[curHandle]; applyVisibility(); closeSheet(); notify(h+" のミュートを解除しました"); });
+  if(blocked[curHandle]) row(IC.block,h+" のブロックを解除",true,function(){ delete blocked[curHandle]; applyVisibility(); closeSheet(); notify(h+" のブロックを解除しました"); });
+  if(!muted[curHandle]&&!blocked[curHandle]){
+   if(followed[curHandle]) row(IC.unfol,h+" のフォローを解除",false,function(){ delete followed[curHandle]; closeSheet(); notify(h+" のフォローを解除しました"); });
+   else row(IC.fol,h+" をフォロー",false,function(){ followed[curHandle]=1; closeSheet(); notify(h+" をフォローしました"); });
+   row(IC.meh,"このポストに興味がない",false,function(){ if(curPost){ curPost.dataset.v761ni="1"; curPost.style.display="none"; } closeSheet(); notify("フィードバックを送信しました。類似のポストは減ります"); });
+   row(IC.mute,h+" をミュート",false,function(){ muted[curHandle]=1; applyVisibility(); closeSheet(); notify(h+" をミュートしました"); });
+   row(IC.block,h+" をブロック",true,function(){ blocked[curHandle]=1; applyVisibility(); closeSheet(); notify(h+" をブロックしました"); });
+   row(IC.flag,"ポストを報告",true,function(){ closeSheet(); notify("報告を受け付けました。ご協力ありがとうございます"); });
+  }
+  var c=document.createElement("button"); c.id="v761-cancel"; c.textContent="キャンセル";
+  c.addEventListener("click",function(e){ e.stopPropagation(); closeSheet(); });
+  card.appendChild(c);
+  sheet.classList.add("on");
+ }
+ function arm(post){
+  if(post.dataset.v761) return;
+  if(post.closest("#x-me-posts")) return;
+  post.dataset.v761="1";
+  post.classList.add("v761-post");
+  var b=document.createElement("button"); b.className="v761-dots"; b.type="button";
+  b.setAttribute("aria-label","ポストのメニュー"); b.innerHTML=IC.dots;
+  b.addEventListener("click",function(e){ e.stopPropagation(); e.preventDefault(); openSheet(post); });
+  post.appendChild(b);
+  var h=handleOf(post);
+  if(h&&(muted[h]||blocked[h])) post.style.display="none";
+ }
+ function scan(){
+  var vx=document.querySelector("#v-x"); if(!vx) return;
+  vx.querySelectorAll(".post").forEach(arm);
+ }
+ new MutationObserver(function(){ scan(); }).observe(document.body,{childList:true,subtree:true});
+ setInterval(scan,1500); scan();
+})();
+
+/* v442: retire v399's X dots outside her own posts (v761 owns the menu now) */
+(function(){ const st=document.createElement("style"); st.textContent="#v-x .post .x-dots{display:none!important}#v-x #x-me-posts .post .x-dots{display:block!important}"; document.head.appendChild(st); })();
 
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
