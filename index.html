@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v463</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v464</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -11763,6 +11763,54 @@ try{
     var bub=e.target.closest ? e.target.closest("#xdm-msgs > div") : null;
     if(bub){ e.preventDefault(); open(bub); }
   });
+})();
+
+/* ===== v464: evolution -- on X, tapping a post's photo now opens the real app's fullscreen media viewer instead of the post detail (tapping the text still opens the detail). The viewer shows the photo over black with the author line, closes on tap, and swipes down to dismiss, like the real app ===== */
+(function(){
+  var st=document.createElement("style");
+  st.textContent="#v464-lightbox{position:fixed;inset:0;z-index:99995;background:#000;display:none;flex-direction:column}"
+   +"#v464-lightbox.on{display:flex}"
+   +"#v464-lightbox .lb-head{color:#fff;font-size:13.5px;padding:52px 16px 10px;display:flex;gap:9px;align-items:center}"
+   +"#v464-lightbox .lb-main{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}"
+   +"#v464-lightbox .lb-main img{max-width:100%;max-height:100%;object-fit:contain}"
+   +"#v464-lightbox .lb-cap{color:#d7dbdc;font-size:13px;line-height:1.6;padding:10px 16px 30px}";
+  document.head.appendChild(st);
+  var lb=document.createElement("div"); lb.id="v464-lightbox";
+  lb.innerHTML='<div class="lb-head"></div><div class="lb-main"><img alt=""></div><div class="lb-cap"></div>';
+  document.body.appendChild(lb);
+  var imgEl=lb.querySelector(".lb-main img");
+  function close(){ lb.classList.remove("on"); imgEl.style.transform=""; }
+  lb.addEventListener("click", close);
+  var ty=null;
+  lb.addEventListener("touchstart",function(e){ ty=e.touches[0].clientY; },{passive:true});
+  lb.addEventListener("touchmove",function(e){
+    if(ty===null) return;
+    var dy=e.touches[0].clientY-ty;
+    if(dy>0) imgEl.style.transform="translateY("+dy*0.6+"px)";
+  },{passive:true});
+  lb.addEventListener("touchend",function(e){
+    if(ty===null) return;
+    var dy=e.changedTouches[0].clientY-ty; ty=null;
+    if(dy>90) close(); else imgEl.style.transform="";
+  });
+  document.addEventListener("click",function(e){
+    var img=e.target.closest ? e.target.closest("#x-pane-tl .post img, #x-pane-search .post img") : null;
+    if(!img) return;
+    if(img.getBoundingClientRect().width<120) return; /* avatars keep their own behavior */
+    var post=img.closest(".post"); if(!post) return;
+    e.stopPropagation(); e.preventDefault();
+    var hd=post.querySelector(".hd");
+    var nm=post.querySelector(".nm");
+    var tx=post.querySelector(".tx");
+    lb.querySelector(".lb-head").textContent=((nm?nm.textContent.trim():"")+" "+(hd?hd.textContent.trim():"")).trim();
+    lb.querySelector(".lb-cap").textContent=tx?tx.textContent.trim():"";
+    imgEl.src=img.getAttribute("src");
+    lb.classList.add("on");
+    setTimeout(function(){
+      var det=document.querySelector("#x-detail");
+      if(det && det.style.display==="flex"){ var bk=document.querySelector("#xd-back"); if(bk) bk.click(); }
+    },0);
+  },true);
 })();
 
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
