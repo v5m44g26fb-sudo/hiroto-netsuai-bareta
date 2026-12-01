@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v513</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v514</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -14087,6 +14087,30 @@ startAct2 = async function(kind){ await _sa506(kind); later(digSequence, 24000);
 })();
 
 
+/* ===== v514: free chat - he reacts to the necklace, the illuminations and their photos ===== */
+(function(){
+ const iv=setInterval(()=>{ if(typeof himReply!=="function"||himReply._v514) return; clearInterval(iv);
+  const orig=himReply;
+  himReply=function(t,cb){ const done=()=>{ if(cb)cb(); };
+   const doneF=himReply._doneFactory? himReply._doneFactory(cb):done;
+   const s=t||"";
+   const pick=a=>a[Math.floor(Math.random()*a.length)];
+   if(/ネックレス/.test(s) && (state.chapter||0)>=4 && Math.random()<0.8){
+    setTimeout(()=>{ himMsg(pick(["ネックレス、今日も着けてる？","おそろいのやつ、俺もずっと着けてるで","あれ買った日、緊張したな……懐かしい"])); doneF(); },900);
+    return;
+   }
+   if(/イルミ/.test(s) && (state.chapter||0)>=5 && Math.random()<0.8){
+    setTimeout(()=>{ himMsg(pick(["イルミ、もう点いてたな","今度は手、繋いで歩こ","寒くなってきたから、風邪ひくなよ"])); doneF(); },900);
+    return;
+   }
+   if(/ツーショ|2人の写真|二人の写真/.test(s) && (state.chapter||0)>=2 && Math.random()<0.7){
+    setTimeout(()=>{ himMsg(pick(["写真、見返してた？","俺もたまに見返してる。内緒やけど","次の写真は、もっと普通に撮れる日がええな"])); doneF(); },900);
+    return;
+   }
+   return orig(t,cb); };
+  himReply._v514=true;
+ },400);
+})();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
  yui:{name:"ゆい",ini:"ゆ",color:"#e879a0",sub:"幹事担当🍻",log:[["f","次の飲み会の店、候補3つ絞ったよ！"],["f","なおの分も一緒に予約しとくね？"]],calm:["店はまかせて、私が押さえる！","それ採用〜","今度はサウナも行こ"],scandalLog:["なお、ニュース見た……あれ、なおのことやんな？","私たちは味方やからね"],scandal:["味方はここにおるよ","夜中でも、電話していいからね"]},
