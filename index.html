@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v450</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v452</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -9405,7 +9405,7 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
   try{ if(localStorage.getItem("hiroto_xfol193")===null) localStorage.setItem("hiroto_xfol193","1"); }catch(e){}
   var vx=document.querySelector("#v-x"); if(!vx) return;
   var st=document.createElement("style");
-  st.textContent="#v-x .x-searchbar{display:none!important}#v-x.search-mode .x-searchbar{display:flex!important}";
+  st.textContent="#v-x.search-mode .x-searchbar{display:flex!important}";
   document.head.appendChild(st);
   document.addEventListener("click",function(e){
     if(!e.target.closest) return;
@@ -10738,6 +10738,446 @@ window.__v744inject=inject;
     var p=document.querySelector("#xdm-panel");
     if(p){ new MutationObserver(fixTitle).observe(p,{childList:true}); clearInterval(iv); }
   }, 500);
+})();
+
+/* ===== v451: X 100% match port, Batch E -- header/drawer/explore: v738 search bar moves into the app bar (search mode only, sub-account rows removed, search button hidden - Enter still searches), v753 home tab row goes real-X (trend/mention/profile/bookmarks rerouted), v756 @tweet stays inside notifications, v750 explore tabs switch in place, v752 lists pane from the drawer ===== */
+/* ===== v738: X header rework (search bar into the top bar, search tab only), mood card removed, account drawer with sub-account ===== */
+(function(){
+ if(window.__v738) return; window.__v738=true;
+ var view=document.querySelector("#v-x"); if(!view) return;
+ var appbar=view.querySelector(".appbar"); if(!appbar) return;
+ /* 1) mood card (いまの世間) is retired */
+ var st=document.createElement("style");
+ st.textContent="#r4-mood{display:none!important}"
+  +".appbar .x-searchbar{display:none!important}"
+  +".appbar.v738-search .x-searchbar{display:flex!important;flex:1;margin-left:10px;padding:0!important}"
+  +".appbar.v738-search .back,.appbar.v738-search .t,.appbar.v738-search #x-head-note{display:none!important}"
+  +"#v738-drawer{position:absolute;inset:0;z-index:460;display:none}"+".appbar .x-searchbar #x-search-btn{display:none!important}"
+  +"#v738-drawer.on{display:block}"
+  +"#v738-drawer .bk{position:absolute;inset:0;background:rgba(15,20,25,.45)}"
+  +"#v738-drawer .pn{position:absolute;top:0;left:0;bottom:0;width:80%;max-width:320px;background:#fff;box-shadow:2px 0 14px rgba(0,0,0,.18);transform:translateX(-102%);transition:transform .25s ease;padding:20px 18px;overflow-y:auto}"
+  +"#v738-drawer.on .pn{transform:translateX(0)}"
+  +"#v738-drawer .mrow{display:flex;align-items:center;gap:16px;padding:13px 2px;font-size:16.5px;font-weight:700;color:#0f1419;cursor:pointer;background:none;border:none;width:100%;text-align:left;font-family:inherit}"
+  +"#v738-toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);background:#0f1419;color:#fff;font-size:12.5px;padding:8px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:470;white-space:nowrap}";
+ document.head.appendChild(st);
+ var toastEl=document.createElement("div"); toastEl.id="v738-toast"; view.appendChild(toastEl);
+ var toastT=null;
+ function toast(m){ toastEl.textContent=m; toastEl.style.opacity="1"; clearTimeout(toastT); toastT=setTimeout(function(){ toastEl.style.opacity="0"; },1900); }
+ /* 2) search bar: strip its avatar + gear, move it into the top app bar */
+ var bar=view.querySelector(".x-searchbar");
+ if(bar){
+  Array.prototype.slice.call(bar.children).forEach(function(ch){
+   var keep = ch.id==="x-search-btn" || ch.classList.contains("x-bmk-open") || (ch.querySelector && (ch.querySelector("#x-q") || ch.querySelector("#x-search-btn") || ch.querySelector(".x-bmk-open"))); if(!keep) ch.remove();
+  });
+  appbar.appendChild(bar);
+ }
+ function searchMode(){
+  var pane=document.querySelector("#x-pane-search");
+  var on=!!(pane&&pane.style.display!=="none"&&pane.offsetParent);
+  appbar.classList.toggle("v738-search", !!on);
+ }
+ setInterval(searchMode, 400);
+ /* 3) account drawer (real-X style), with the sub account for switching */
+ var unlocked=function(){ return (state.chapter||0)>=2 || !!state._subPublic || state.phase==="scandal"; };
+ var drawer=document.createElement("div"); drawer.id="v738-drawer";
+ view.appendChild(drawer);
+ var IC={
+  prof:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f1419" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.6 4.5-5 8-5s6.5 1.4 8 5"/></svg>',
+  bm:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f1419" stroke-width="1.8"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
+  list:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f1419" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>',
+  gear:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f1419" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8l1.2 2.7 2.9-.7 1 2.8 2.9.7-.4 3 2.3 1.9-1.9 2.3 1 2.8-2.9.7-1 2.8-2.9-.7L12 21.2l-1.2-2.7-2.9.7-1-2.8-2.9-.7.4-3L2.1 10.8l1.9-2.3-1-2.8 2.9-.7 1-2.8 2.9.7z" stroke-linejoin="round"/></svg>',
+  lock:'<svg width="13" height="13" viewBox="0 0 24 24" fill="#0f1419"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg>'
+ };
+ function renderDrawer(){
+  var un=unlocked();
+  var fol=(document.querySelector("#x-fol-n")||{}).textContent||"189";
+  var subTop="";
+  var subRow="";
+  drawer.innerHTML='<div class="bk"></div><div class="pn">'
+   +'<div style="display:flex;align-items:flex-start">'
+   +'<img loading="lazy" decoding="async" src="assets/nao-avatar4.jpg" width="52" height="52" alt="" style="border-radius:50%;object-fit:cover">'
+   +'<span style="margin-left:auto;display:flex;align-items:center;gap:10px">'+subTop
+   +'<button id="v738-dots" style="width:34px;height:34px;border-radius:50%;border:1.6px solid #0f1419;background:#fff;font-size:15px;font-weight:900;cursor:pointer;line-height:1">…</button></span></div>'
+   +'<div style="font-size:18px;font-weight:900;margin-top:10px">なお</div>'
+   +'<div style="color:#536471;font-size:13.5px">@nao_0324</div>'
+   +'<div style="font-size:13.5px;margin-top:9px"><b>96</b> <span style="color:#536471">フォロー中</span>　<b>'+fol+'</b> <span style="color:#536471">フォロワー</span></div>'
+   +'<div style="border-top:1px solid #eff3f4;margin:14px -18px 4px"></div>'
+   +'<button class="mrow" id="v738-prof">'+IC.prof+'<span>プロフィール</span></button>'
+   + subRow
+   +'<button class="mrow" id="v738-bm">'+IC.bm+'<span>ブックマーク</span></button>'
+   +'<button class="mrow" id="v738-list">'+IC.list+'<span>リスト</span></button>'
+   +'<button class="mrow" id="v738-gear">'+IC.gear+'<span>設定とプライバシー</span></button>'
+   +'</div>';
+  drawer.querySelector(".bk").addEventListener("click", closeDrawer);
+  var prof=drawer.querySelector("#v738-prof");
+  if(prof) prof.addEventListener("click", function(){ closeDrawer(); var b=view.querySelector('[data-xtab="me"]'); if(b) b.click(); });
+  var sr=drawer.querySelector("#v738-sub-row");
+  if(sr) sr.addEventListener("click", openSub);
+  var sa=drawer.querySelector("#v738-sub-ava");
+  if(sa) sa.addEventListener("click", openSub);
+  var dots=drawer.querySelector("#v738-dots");
+  if(dots) dots.addEventListener("click", function(){ toast("アカウントは本垢だけだよ"); });
+  ["#v738-bm","#v738-list","#v738-gear"].forEach(function(sel){
+   var b=drawer.querySelector(sel);
+   if(b) b.addEventListener("click", function(){ toast("この画面はまだ飾りだよ"); });
+  });
+ }
+ function openSub(){ closeDrawer(); if(typeof window.__v725openSub==="function") window.__v725openSub(); }
+ function openDrawer(){ renderDrawer(); drawer.classList.add("on"); }
+ function closeDrawer(){ drawer.classList.remove("on"); }
+ window.__v738openDrawer=openDrawer;
+ var ava=appbar.querySelector("img.avatar");
+ if(ava){ ava.style.cursor="pointer"; ava.addEventListener("click", function(e){ e.stopPropagation(); openDrawer(); }); }
+})();
+/* ===== v753: X home tab row matches real X (おすすめ/フォロー中/セレブ/ニュース/＋); trend, mentions, profile, bookmarks move to their real-X routes ===== */
+(function(){
+ if(window.__v753) return; window.__v753=true;
+ var view=document.querySelector("#v-x"); if(!view) return;
+ var xtabs=view.querySelector(".xtabs"); if(!xtabs) return;
+ function toast(m){
+  var t=document.querySelector("#v738-toast");
+  if(t){ t.textContent=m; t.style.opacity="1"; if(t._tt) clearTimeout(t._tt); t._tt=setTimeout(function(){ t.style.opacity="0"; },1900); }
+  else if(window.toast) window.toast(m);
+ }
+ var st=document.createElement("style");
+ st.textContent='.xtabs [data-xtab="trend"],.xtabs [data-xtab="mention"],.xtabs [data-xtab="me"],.xtabs [data-xtab="bmk"]{display:none!important}'
+ st.textContent+=".xtabs button.v753act{color:#0f1419;font-weight:900;border-bottom-color:#1d9bf0}";
+ st.textContent+=".xtabs{overflow-x:auto;scrollbar-width:none}.xtabs::-webkit-scrollbar{display:none}.xtabs button{white-space:nowrap}";
+ document.head.appendChild(st);
+ var fol=xtabs.querySelector('[data-xtab="fol"]');
+ function mkBtn(key, label){
+  var b=document.createElement("button");
+  b.dataset.v753=key; b.innerHTML=label;
+  return b;
+ }
+ var celeb=mkBtn("celeb", "セレブ");
+ var news=mkBtn("news", "ニュース");
+ var add=mkBtn("add", '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-3px"><path d="M12 4v16M4 12h16"/></svg>');
+ if(fol && fol.nextSibling){ xtabs.insertBefore(celeb, fol.nextSibling); xtabs.insertBefore(news, celeb.nextSibling); xtabs.insertBefore(add, news.nextSibling); }
+ else { xtabs.appendChild(celeb); xtabs.appendChild(news); xtabs.appendChild(add); }
+ var mineKey=null;
+ function clearMine(){ mineKey=null; xtabs.querySelectorAll("[data-v753]").forEach(function(b){ b.classList.remove("v753act"); }); }
+ var busy=false;
+ xtabs.addEventListener("click", function(e){
+  if(busy) return;
+  var mine=e.target.closest("[data-v753]");
+  var std=e.target.closest("[data-xtab]");
+  if(std && !mine) clearMine();
+  if(!mine) return;
+  if(mine.dataset.v753==="add"){ toast("タブの追加は飾りだよ"); return; }
+  clearMine(); mineKey=mine.dataset.v753; mine.classList.add("v753act");
+  var trend=xtabs.querySelector('[data-xtab="trend"]'); if(trend){ busy=true; trend.click(); busy=false; }
+  var cat=mine.dataset.v753==="news" ? "ニュース" : "エンタメ";
+  setTimeout(function(){
+   var chip=document.querySelector('#x-pane-trend [data-cat="'+cat+'"]');
+   if(chip) chip.click();
+   var vis=[...document.querySelectorAll("#x-pane-trend .trend")].filter(function(r){ return r.style.display!=="none"; }).length;
+   if(!vis){ var all=document.querySelector('#x-pane-trend [data-cat="すべて"]'); if(all) all.click(); }
+  }, 60);
+ });
+ setInterval(function(){
+  var tp=document.querySelector("#x-pane-trend");
+  var on=mineKey && tp && tp.style.display!=="none";
+  xtabs.querySelectorAll("[data-v753]").forEach(function(b){ b.classList.toggle("v753act", !!on && b.dataset.v753===mineKey); });
+  if(on){ var tb=xtabs.querySelector('[data-xtab="trend"]'); if(tb) tb.classList.remove("act"); }
+ }, 500);
+ /* drawer: bookmarks row opens the bookmarks pane (real-X route) */
+ var drawer=document.querySelector("#v738-drawer");
+ if(drawer) drawer.addEventListener("click", function(e){
+  var row=e.target.closest("div,button");
+  if(!row) return;
+  var txt=(row.textContent||"").trim();
+  if(txt!=="ブックマーク") return;
+  e.stopPropagation();
+  drawer.classList.remove("on");
+  var bmk=xtabs.querySelector('[data-xtab="bmk"]'); if(bmk) bmk.click();
+  clearMine();
+ }, true);
+ /* notifications: @ツイート opens the mentions pane (real @ツイート content) */
+ var menBtn=document.querySelector('#v747-ntabs [data-nt="men"]');
+ if(menBtn){
+  var clone=menBtn.cloneNode(true);
+  menBtn.replaceWith(clone);
+  clone.addEventListener("click", function(){
+   var notif=document.querySelector("#x-notif"); if(notif) notif.style.display="none";
+   var m=xtabs.querySelector('[data-xtab="mention"]'); if(m) m.click();
+   clearMine();
+   var bell=view.querySelector('#x-nav [data-xn="bell"]'); if(bell) bell.classList.remove("sel");
+   var home=view.querySelector('#x-nav [data-xn="home"]'); if(home) home.classList.add("sel");
+  });
+ }
+})();
+/* ===== v756: @ツイート stays inside the notifications screen (mentions shown in-panel, real X) ===== */
+(function(){
+ if(window.__v756) return; window.__v756=true;
+ var notif=document.querySelector("#x-notif"); if(!notif) return;
+ var list=document.querySelector("#x-notif-list");
+ var nhead=document.querySelector("#v747-nhead");
+ var menEmpty=document.querySelector("#x-men-empty");
+ var menList=document.querySelector("#x-men-list");
+ var menPane=document.querySelector("#x-pane-mention");
+ if(!list || !menList || !menPane) return;
+ var box=document.createElement("div");
+ box.id="v756-menbox"; box.style.cssText="display:none;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch";
+ if(nhead && nhead.nextSibling) notif.insertBefore(box, nhead.nextSibling); else notif.appendChild(box);
+ var allBtn=document.querySelector('#v747-ntabs [data-nt="all"]');
+ var menBtn=document.querySelector('#v747-ntabs [data-nt="men"]');
+ var mode="all";
+ function setAct(){
+  if(allBtn) allBtn.classList.toggle("act", mode==="all");
+  if(menBtn) menBtn.classList.toggle("act", mode==="men");
+ }
+ function enterMen(){
+  mode="men"; setAct();
+  if(menEmpty) box.appendChild(menEmpty);
+  box.appendChild(menList);
+  list.style.display="none"; box.style.display="block";
+ }
+ function exitMen(){
+  if(mode!=="men") return;
+  mode="all"; setAct();
+  if(menEmpty) menPane.appendChild(menEmpty);
+  menPane.appendChild(menList);
+  box.style.display="none"; list.style.display="";
+ }
+ if(menBtn){
+  var mc=menBtn.cloneNode(true); menBtn.replaceWith(mc); menBtn=mc;
+  menBtn.addEventListener("click", enterMen);
+ }
+ if(allBtn){
+  var ac=allBtn.cloneNode(true); allBtn.replaceWith(ac); allBtn=ac;
+  allBtn.addEventListener("click", exitMen);
+ }
+ setInterval(function(){
+  if(mode==="men" && notif.style.display==="none") exitMen();
+ }, 600);
+})();
+/* ===== v750: explore tabs switch inside the explore screen (no jump to the home tab system), with real-X active-tab icons ===== */
+(function(){
+ if(window.__v750) return; window.__v750=true;
+ var view=document.querySelector("#v-x"); if(!view) return;
+ var sp=document.querySelector("#x-pane-search");
+ var tp=document.querySelector("#x-pane-trend");
+ var etabs=document.querySelector("#v747-xtabs");
+ if(!sp || !tp || !etabs) return;
+ var st=document.createElement("style");
+ st.textContent="#v747-xtabs button svg{display:none;width:15px;height:15px;vertical-align:-2px;margin-right:4px}"
+  +"#v747-xtabs button.act svg{display:inline-block}";
+ document.head.appendChild(st);
+ var IC={
+  trend:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 7-8"/><path d="M14 7h6v6"/></svg>',
+  news:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="14.5" height="14" rx="2"/><path d="M17.5 9H20a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2h-1.5"/><path d="M6.5 9.5h7M6.5 13h7M6.5 16.5h7"/></svg>',
+  sports:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M6.2 5.6c2 1.8 2 11 0 12.8M17.8 5.6c-2 1.8-2 11 0 12.8"/></svg>',
+  ent:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6.5 10h11l-1.4 9.2a1.5 1.5 0 0 1-1.5 1.3H9.4a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M6.5 10C5 7.5 6.8 5 9 5.6 9.4 3.8 12 3.4 12.9 5.2c1.6-1 4 .3 3.9 2.3 1 .3 1.4 1.3.7 2.5"/></svg>'
+ };
+ etabs.querySelectorAll("[data-et]").forEach(function(b){
+  var ic=IC[b.dataset.et]; if(ic) b.insertAdjacentHTML("afterbegin", ic);
+ });
+ var mode="off";
+ function setAct(key){
+  etabs.querySelectorAll("[data-et]").forEach(function(b){
+   var on=b.dataset.et===key; b.classList.toggle("act", on);
+   if(on){ var sc=etabs.firstElementChild; if(sc) sc.scrollLeft=Math.max(0, b.offsetLeft-26); }
+  });
+ }
+ function softHide(){ sp.style.position="absolute"; sp.style.visibility="hidden"; sp.style.height="0px"; sp.style.overflow="hidden"; }
+ function softShow(){ sp.style.position=""; sp.style.visibility=""; sp.style.height=""; sp.style.overflow=""; }
+ var chipBtn0=tp.querySelector("[data-cat]"); var chipRow=chipBtn0? chipBtn0.parentElement : null;
+ var CATLBL={trend:"すべて", news:"ニュース", sports:"スポーツ", ent:"エンタメ"};
+ var catKey="";
+ function newsEl(){ return document.getElementById("v725-news"); }
+ function applyNewsVis(){ var ne=newsEl(); if(ne) ne.style.display=(catKey==="trend"||catKey==="sports")?"none":""; }
+ function toTop(){ softShow(); sp.style.display="block"; tp.style.display="none"; if(chipRow) chipRow.style.display=""; catKey=""; var ne=newsEl(); if(ne) ne.style.display=""; mode="top"; setAct("top"); }
+ function toCat(key){ softHide(); tp.style.display="block"; if(chipRow) chipRow.style.display="none"; catKey=key; var cb=tp.querySelector('[data-cat="'+(CATLBL[key]||"すべて")+'"]'); if(cb) cb.click(); var vis=[...tp.querySelectorAll(".trend")].filter(function(r){ return r.style.display!=="none"; }).length; if(!vis){ var all=tp.querySelector('[data-cat="すべて"]'); if(all) all.click(); } applyNewsVis(); mode="cat"; setAct(key); }
+ function exitExplore(){ softShow(); if(chipRow) chipRow.style.display=""; catKey=""; var ne=newsEl(); if(ne) ne.style.display=""; if(mode==="cat") tp.style.display="none"; mode="off"; }
+ etabs.addEventListener("click", function(e){
+  var b=e.target.closest("[data-et]"); if(!b) return;
+  e.stopPropagation();
+  if(mode==="off") mode="top";
+  if(b.dataset.et==="top") toTop(); else toCat(b.dataset.et);
+ }, true);
+ var nav=document.querySelector("#x-nav");
+ if(nav) nav.addEventListener("click", function(e){ if(e.target.closest("[data-xn]")) exitExplore(); }, true);
+ if(typeof window.doSearch==="function"){
+  var prev=window.doSearch;
+  window.doSearch=function(){ var r=prev.apply(this, arguments); if(mode!=="off") toTop(); return r; };
+ }
+ setInterval(function(){
+  var viewOn=view.classList.contains("on") || view.offsetParent!==null;
+  if(mode==="off" && viewOn && sp.style.display!=="none" && sp.style.visibility!=="hidden"){ mode="top"; setAct("top"); }
+  if(mode==="cat") applyNewsVis();
+  if(mode!=="off" && !viewOn) exitExplore();
+ }, 250);
+})();
+/* ===== v752: X account drawer - Lists row opens a real-X style Lists pane (pinned + your lists + member detail) ===== */
+(function(){
+if(window.__v752) return; window.__v752=true;
+var $=function(s){return document.querySelector(s);};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
+var VER='<svg width="15" height="15" viewBox="0 0 24 24" fill="#1d9bf0" style="flex:none"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91C1.88 9.33 1 10.57 1 12s.88 2.67 2.19 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>';
+var LOCK='<svg width="13" height="13" viewBox="0 0 24 24" fill="#536471" style="flex:none;vertical-align:-2px"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg>';
+var PIN='<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px;margin-right:5px"><path d="M16 3a1 1 0 0 1 1 1v5.2l2.3 3.4a1 1 0 0 1-.83 1.55H13v6.35l-2 2-2-2v-6.35H5.53A1 1 0 0 1 4.7 12.6L7 9.2V4a1 1 0 0 1 1-1h8z"/></svg>';
+var LISTS=[
+ {name:"推し活", desc:"大翔と公式のお知らせだけを追うリスト", cover:"assets/ig-gen-stage.jpg", sq:"assets/ig-avatar.jpg", members:[
+  {name:"井汲大翔", h:"@193hiroto", img:"assets/ig-avatar.jpg", ver:true, his:true},
+  {name:"井汲大翔スタッフ", h:"@193hiroto_staff", img:"assets/default-avatar.svg", ver:true},
+  {name:"ファンミーティング公式", h:"@193_fanmi_info", img:"assets/default-avatar.svg", ver:false}
+ ]},
+ {name:"いつもの3人", desc:"ゆい・みさき・りなの近況チェック用", cover:"", sq:"", members:[
+  {name:"ゆい", h:"@yui_days", emoji:"🍓", col:"#e879a0", ver:false},
+  {name:"みさき", h:"@misaki_m", emoji:"🌊", col:"#7a9cc6", ver:false},
+  {name:"りな", h:"@rina_room", emoji:"🎀", col:"#b48ec9", ver:false}
+ ]}
+];
+var pinned={}, view="index", cur=0, prevPane=null;
+var pane=document.createElement("div"); pane.id="x-pane-lists"; pane.style.display="none";
+var scroll=$("#x-scroll"); if(!scroll) return; scroll.appendChild(pane);
+var PANES=["tl","trend","mention","me","search","subprof","hisprof","mefol","hisfollist","subfol","fol","bmk","grok","msg"];
+function headHTML(title,sub,backId){
+ return '<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;background:rgba(255,255,255,.92);position:sticky;top:0;z-index:5">'
+  +'<button id="'+backId+'" style="background:none;border:none;font-size:19px;cursor:pointer;padding:2px 4px">‹</button>'
+  +'<span style="min-width:0"><b style="font-size:16px">'+title+'</b><span style="display:block;color:#536471;font-size:12px">'+sub+'</span></span></div>';
+}
+function listRow(L,i){
+ var d=document.createElement("div");
+ d.setAttribute("data-v752list",""+i);
+ d.style.cssText="display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid #eff3f4;cursor:pointer";
+ var sq=L.sq
+  ? '<img loading="lazy" decoding="async" src="'+L.sq+'" width="48" height="48" alt="" style="border-radius:12px;object-fit:cover;flex:none">'
+  : '<span style="width:48px;height:48px;border-radius:12px;flex:none;background:linear-gradient(135deg,#e879a0,#b48ec9);display:inline-flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><circle cx="9" cy="8.5" r="3.4"/><circle cx="17" cy="9.5" r="2.7"/><path d="M3.5 19.5c1-3.2 3-4.5 5.5-4.5s4.5 1.3 5.5 4.5M14.8 15.3c2.3.2 3.9 1.4 4.7 4"/></svg></span>';
+ d.innerHTML=sq+'<span style="flex:1;min-width:0"><span style="display:flex;align-items:center;gap:5px"><b style="font-size:15px">'+L.name+'</b>'+LOCK+'</span>'
+  +'<span style="display:block;color:#536471;font-size:12.5px;margin-top:2px">'+L.members.length+'人のメンバー ・ 非公開</span>'
+  +'<span style="display:block;font-size:13px;margin-top:2px;line-height:1.5;color:#0f1419">'+L.desc+'</span></span>'
+  +(pinned[i]?'<span style="flex:none;color:#1d9bf0">'+PIN+'</span>':"");
+ d.addEventListener("click",function(){ cur=i; view="detail"; render(); var sc=$("#x-scroll"); if(sc) sc.scrollTop=0; });
+ return d;
+}
+function memberRow(it){
+ var d=document.createElement("div");
+ d.style.cssText="display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border-bottom:1px solid #eff3f4";
+ var ava;
+ if(it.emoji) ava='<span style="background:'+it.col+';width:44px;height:44px;font-size:19px;flex:none;border-radius:50%;display:inline-flex;align-items:center;justify-content:center">'+it.emoji+'</span>';
+ else ava='<img loading="lazy" decoding="async" src="'+it.img+'" width="44" height="44" alt="" style="border-radius:50%;object-fit:cover;flex:none">';
+ d.innerHTML=ava+'<span style="flex:1;min-width:0"><span style="display:flex;align-items:center;gap:4px"><b style="font-size:14.5px">'+it.name+'</b>'+(it.ver?VER:"")+'</span>'
+  +'<span style="display:block;color:#536471;font-size:12.5px;margin-top:1px">'+it.h+'</span></span>'
+  +'<span style="flex:none;border:1px solid #cfd9de;color:#0f1419;border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:700;margin-top:2px">フォロー中</span>';
+ if(it.his){ d.style.cursor="pointer"; d.addEventListener("click",function(){ openHis(); }); }
+ return d;
+}
+function openHis(){
+ var un=false; try{ un=(state.chapter||0)>=2 || state.phase==="scandal" || !!state._subPublic; }catch(e){}
+ pane.style.display="none";
+ if(un && typeof window.__v735openHis==="function"){ window.__v735openHis(); }
+ else { var tl=$("#x-pane-tl"); if(tl) tl.style.display="block"; try{ show("hisig"); }catch(e){} }
+}
+function render(){
+ if(view==="detail"){ renderDetail(); return; }
+ pane.innerHTML=headHTML("リスト","@nao_0324","v752-back")
+  +'<div style="padding:14px 14px 4px;font-size:15px;font-weight:900">固定したリスト</div>'
+  +'<div id="v752-pinned"></div>'
+  +'<div style="padding:16px 14px 4px;font-size:15px;font-weight:900">あなたのリスト</div>'
+  +'<div id="v752-mine"></div>';
+ var bk=$("#v752-back"); if(bk) bk.addEventListener("click", closeLists);
+ var pinBox=$("#v752-pinned");
+ var any=false;
+ LISTS.forEach(function(L,i){ if(pinned[i]){ any=true; pinBox.appendChild(listRow(L,i)); } });
+ if(!any){
+  var em=document.createElement("div"); em.id="v752-pin-empty";
+  em.style.cssText="padding:8px 14px 2px;color:#536471;font-size:13px;line-height:1.65";
+  em.textContent="まだ固定したリストはありません。リストを開いて「固定する」を押すと、ここに並びます";
+  pinBox.appendChild(em);
+ }
+ var mine=$("#v752-mine");
+ LISTS.forEach(function(L,i){ mine.appendChild(listRow(L,i)); });
+}
+function renderDetail(){
+ var L=LISTS[cur];
+ var cover=L.cover
+  ? '<div style="height:88px;background:url('+L.cover+') center 45%/cover"></div>'
+  : '<div style="height:88px;background:linear-gradient(135deg,#e879a0,#b48ec9)"></div>';
+ var sq=L.sq
+  ? '<img loading="lazy" decoding="async" src="'+L.sq+'" width="56" height="56" alt="" style="border-radius:14px;object-fit:cover;margin-top:-26px;border:3px solid #fff">'
+  : '<span style="width:56px;height:56px;border-radius:14px;margin-top:-26px;border:3px solid #fff;background:linear-gradient(135deg,#e879a0,#b48ec9);display:inline-flex;align-items:center;justify-content:center"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><circle cx="9" cy="8.5" r="3.4"/><circle cx="17" cy="9.5" r="2.7"/><path d="M3.5 19.5c1-3.2 3-4.5 5.5-4.5s4.5 1.3 5.5 4.5M14.8 15.3c2.3.2 3.9 1.4 4.7 4"/></svg></span>';
+ pane.innerHTML=headHTML(L.name,"@nao_0324 のリスト","v752-dback")+cover
+  +'<div style="padding:0 14px"><div style="display:flex;align-items:flex-end;justify-content:space-between">'+sq
+  +'<button id="v752-pinbtn" style="'+(pinned[cur]
+    ? "background:#fff;color:#0f1419;border:1.5px solid #cfd9de"
+    : "background:#0f1419;color:#fff;border:1.5px solid #0f1419")
+    +';border-radius:999px;padding:7px 16px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer">'+(pinned[cur]?"固定を外す":"固定する")+'</button></div>'
+  +'<div style="display:flex;align-items:center;gap:5px;margin-top:4px"><span style="font-size:18px;font-weight:900">'+L.name+'</span>'+LOCK+'</div>'
+  +'<div style="font-size:13.5px;margin-top:5px;line-height:1.6">'+L.desc+'</div>'
+  +'<div style="color:#536471;font-size:12.5px;margin-top:5px">'+L.members.length+'人のメンバー ・ 非公開リスト</div></div>'
+  +'<div style="padding:16px 14px 4px;font-size:15px;font-weight:900;border-top:1px solid #eff3f4;margin-top:14px">メンバー</div>'
+  +'<div id="v752-members"></div>';
+ var bk=$("#v752-dback"); if(bk) bk.addEventListener("click",function(){ view="index"; render(); var sc=$("#x-scroll"); if(sc) sc.scrollTop=0; });
+ var pb=$("#v752-pinbtn"); if(pb) pb.addEventListener("click",function(){ pinned[cur]=!pinned[cur]; renderDetail(); });
+ var mb=$("#v752-members");
+ L.members.forEach(function(it){ mb.appendChild(memberRow(it)); });
+}
+function openLists(){
+ prevPane=null;
+ PANES.forEach(function(k){ var p=$("#x-pane-"+k); if(p && p.style.display!=="none" && !prevPane) prevPane=k; });
+ PANES.forEach(function(k){ var p=$("#x-pane-"+k); if(p) p.style.display="none"; });
+ var th=$("#x-thread"); if(th) th.style.display="none";
+ view="index"; render(); pane.style.display="block";
+ var sc=$("#x-scroll"); if(sc) sc.scrollTop=0;
+}
+function closeLists(){
+ pane.style.display="none";
+ var p=$("#x-pane-"+(prevPane||"tl")); if(p) p.style.display="block";
+ var sc=$("#x-scroll"); if(sc) sc.scrollTop=0;
+}
+window.__v752openLists=openLists;
+document.addEventListener("click",function(e){
+ var b=e.target && e.target.closest ? e.target.closest("#v738-list") : null;
+ if(!b) return;
+ e.preventDefault(); e.stopPropagation();
+ var dr=$("#v738-drawer"); if(dr) dr.classList.remove("on");
+ openLists();
+}, true);
+try{
+ $$("[data-xtab]").forEach(function(b){ b.addEventListener("click",function(){ if(pane.style.display!=="none") pane.style.display="none"; }, true); });
+}catch(e){}
+})();
+/* ===== v451 glue: the drawer's bookmarks row opens the bookmark panel, its settings row opens Settings ===== */
+(function(){
+  document.addEventListener("click",function(e){
+    if(!e.target.closest) return;
+    if(e.target.closest("#v738-bm")){
+      var dr=document.querySelector("#v738-drawer"); if(dr) dr.classList.remove("on");
+      var b=document.querySelector(".x-bmk-open"); if(b) b.click();
+    }
+    if(e.target.closest("#v738-gear")){
+      var dr2=document.querySelector("#v738-drawer"); if(dr2) dr2.classList.remove("on");
+      try{ show("settings"); }catch(err){}
+    }
+  },true);
+})();
+
+/* ===== v452: Batch E loose ends -- a dormant target rule hides the v753 tab buttons (force them visible), and the search suggestion chips get a delegation-based filler (v529's direct hookup was lost when the nav was rebuilt) ===== */
+(function(){
+  var st=document.createElement("style");
+  st.textContent=".xtabs [data-v753]{display:block!important}";
+  document.head.appendChild(st);
+  function fillSug(){
+    var sug=document.querySelector("#x-sug");
+    if(!sug || sug.children.length) return;
+    var words=(typeof state!=="undefined"&&state.phase==="prologue"&&typeof X_SUGS_PRO!=="undefined")?X_SUGS_PRO:(typeof X_SUGS!=="undefined"?X_SUGS:null);
+    if(!words) return;
+    words.forEach(function(w){
+      var b=document.createElement("button");
+      b.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#536471" stroke-width="2.4" stroke-linecap="round" style="vertical-align:-2px;margin-right:5px"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>'+w;
+      b.addEventListener("click",function(){ var q=document.querySelector("#x-q"); if(q) q.value=w; doSearch(w); });
+      sug.appendChild(b);
+    });
+  }
+  document.addEventListener("click",function(e){
+    if(e.target.closest && e.target.closest('#x-nav [data-xn="search"]')) setTimeout(fillSug,120);
+  },true);
+  setInterval(function(){
+    var sp=document.querySelector("#x-pane-search");
+    if(sp && sp.style.display!=="none" && sp.offsetParent) fillSug();
+  }, 900);
 })();
 
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
