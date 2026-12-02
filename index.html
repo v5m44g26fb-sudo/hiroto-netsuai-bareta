@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v522</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v523</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -872,30 +872,30 @@ function schedulePrologue(){ if(state._proStarted) return; state._proStarted=tru
 $("#skip-btn").addEventListener("click",()=>{ if(state.phase!=="prologue") return; state._token++; toScandal(); });
 function toScandal(){ if(state.phase==="scandal") return; state.phase="scandal"; $("#lock-date").textContent="11月2日 日曜日"; $("#news-note").textContent="11月2日（日）夜"; $("#skip-btn").style.display="none"; chapterCard("第6話","バレた日","11月2日（日）夜 —— 二人の秘密が、表に出た日。<br>LINEを開いて様子を見てね"); addDayChip("11月2日（日）"); scheduleFirstPush(); }
 function chapter(n){ if(state.phase!=="prologue") return; state.chapter=n; const LD={1:"9月27日 土曜日",2:"10月4日 土曜日",3:"10月12日 日曜日",4:"10月18日 土曜日",5:"11月1日 土曜日"}; if(LD[n]) $("#lock-date").textContent=LD[n]; const ND={1:"9月27日（土）夜",2:"10月4日（土）夜",3:"10月12日（日）夜",4:"10月18日（土）夜",5:"11月1日（土）夜"}; if(ND[n]) $("#news-note").textContent=ND[n]; const t=state._token; if(n===1) ch1(t); else if(n===2) ch2(t); else if(n===3) ch3(t); else if(n===4) ch4(t); else if(n===5) ch5(t); }
-async function ch1(t){ setChapterWidget("第1話『出会い』","9月27日、飲み会の夜に。"); chapterCard("第1話","出会い","9月27日（土）夜 —— 共通の友達の飲み会。<br>LINEを開いてね");
-  await himMsg("今日、来てよかった",900); if(!alive(t))return; await himMsg("改めて、井汲大翔。ひろと、って呼んで");
+async function ch1(t){ setChapterWidget("第1話『出会い』","9月27日。飲み会の夜"); chapterCard("第1話","出会い","9月27日（土）夜 —— 共通の友達の飲み会で出会った。<br>LINEを開いてね");
+  await himMsg("今日な、来てよかったって思ってる",900); if(!alive(t))return; await himMsg("改めて、井汲大翔。ひろとって呼んでな");
   if(!alive(t))return; askChoices("なおの返信を選んで",[
-    {label:"うん、ひろと。よろしくね",fn:async()=>{ if(!alive(t))return; await himMsg("おう。……じゃあ俺も、なお、でええか？"); ch1invite(t); }},
-    {label:"私も今日、楽しかった",fn:async()=>{ if(!alive(t))return; await himMsg("俺もや。……カラオケより、こっちで話す方がええな"); ch1invite(t); }},
+    {label:"うん、ひろと。よろしく",fn:async()=>{ if(!alive(t))return; await himMsg("おう。……俺も、なおって呼んでええ？"); ch1invite(t); }},
+    {label:"私も、今日たのしかった",fn:async()=>{ if(!alive(t))return; await himMsg("俺も。カラオケ行くより、こうして話す方がええな"); ch1invite(t); }},
   ]); }
-async function ch1invite(t){ if(!alive(t))return; await himMsg("なあ、今度さ。二人でごはん、行かん？");
+async function ch1invite(t){ if(!alive(t))return; await himMsg("なあ、こんど。二人でごはん、行かへん？");
   if(!alive(t))return; askChoices("なおの返信を選んで",[
-    {label:"行く！ 行きたい",fn:async()=>{ if(!alive(t))return; await himMsg("ほんまに？　……やった"); if(!alive(t))return; await himMsg("来週の土曜、空けといてな。約束やで"); later(async()=>{ addDayChip("9月28日（日）"); await himVoice("assets/vm-dayafter.mp3","0:02"); later(()=>chapter(2),1600); },2000); }},
-    {label:"うーん、もうちょっと考えたい",fn:async()=>{ if(!alive(t))return; await himMsg("ええよ、急がんし"); if(!alive(t))return; await himMsg("なおのペースで決めて"); later(async()=>{ addDayChip("9月28日（日）"); await himVoice("assets/vm-dayafter.mp3","0:02"); if(!alive(t))return; await himMsg("昨日から、頭の中ずっとそのことやねん"); if(!alive(t))return; await himMsg("次の土曜、昼だけでも……会えへんかな"); if(!alive(t))return; await himMsg("断るなら断ってええ。怒らん"); if(!alive(t))return; askChoices("なおの返信を選んで",[
-    {label:"昼だけなら、行く",fn:async()=>{ if(!alive(t))return; await himMsg("……ありがとう。ほんま、ありがとう"); if(!alive(t))return; await himMsg("待ち合わせ、土曜はどこがええ？"); state._hesitantDate=true; later(()=>chapter(2),1800); }},
-    {label:"やっぱり行く。気になるから",fn:async()=>{ if(!alive(t))return; await himMsg("……え、ほんまに？"); if(!alive(t))return; await himMsg("土曜な。……今から楽しみや"); state._hesitantDate=true; later(()=>chapter(2),1800); }},
+    {label:"行く、行きたい",fn:async()=>{ if(!alive(t))return; await himMsg("ほんまに？　……よっしゃ"); if(!alive(t))return; await himMsg("来週の土曜、空けといて。……約束やで"); later(async()=>{ addDayChip("9月28日（日）"); await himVoice("assets/vm-dayafter.mp3","0:02"); later(()=>chapter(2),1600); },2000); }},
+    {label:"うーん、少し考えたい",fn:async()=>{ if(!alive(t))return; await himMsg("ええよ。急いでへん"); if(!alive(t))return; await himMsg("なおのペースで、ゆっくり決めて"); later(async()=>{ addDayChip("9月28日（日）"); await himVoice("assets/vm-dayafter.mp3","0:02"); if(!alive(t))return; await himMsg("昨日からずっと、頭の中そればっかりやねん"); if(!alive(t))return; await himMsg("次の土曜、昼だけでもええから……会えへん？"); if(!alive(t))return; await himMsg("断るなら、断ってええねんで。怒らへん"); if(!alive(t))return; askChoices("なおの返信を選んで",[
+    {label:"昼だけなら、行ける",fn:async()=>{ if(!alive(t))return; await himMsg("……ありがとう。ほんまに"); if(!alive(t))return; await himMsg("土曜、待ち合わせはどこがええ？"); state._hesitantDate=true; later(()=>chapter(2),1800); }},
+    {label:"やっぱり行く。気になってきた",fn:async()=>{ if(!alive(t))return; await himMsg("……え、ほんま？"); if(!alive(t))return; await himMsg("土曜な。……もう楽しみやねんけど"); state._hesitantDate=true; later(()=>chapter(2),1800); }},
   ]); },2000); }},
   ]); }
-async function ch2(t){ addDayChip("10月4日（土）"); setChapterWidget("第2話『初デート』","カフェで待ち合わせ。"); chapterCard("第2話","初デート","10月4日（土） —— 初めての、二人きり。<br>LINEを開いてね");
-  await himMsg("一週間、長かった……やっと土曜",700); if(!alive(t))return; await himMsg("なおが好きそうな店、目星つけといた");
+async function ch2(t){ addDayChip("10月4日（土）"); setChapterWidget("第2話『初デート』","待ち合わせは、カフェ"); chapterCard("第2話","初デート","10月4日（土） —— 初めての二人きり。<br>LINEを開いてね");
+  await himMsg("一週間、長かったな……やっと土曜や",700); if(!alive(t))return; await himMsg("なおが好きそうな店、探しといたで");
   if(!alive(t))return; askChoices("なおの返信を選んで",[
-    {label:"私も、ずっと楽しみだった",fn:async()=>{ if(!alive(t))return; await himMsg("ほんま？　……じゃあ今日、時間気にせんといてな"); ch2after(t); }},
-    {label:"どんな店？ 楽しみ",fn:async()=>{ if(!alive(t))return; await himMsg("カフェオレ、甘めで頼んどく。……好みに合うといいけど"); ch2after(t); }},
+    {label:"私も楽しみにしてた",fn:async()=>{ if(!alive(t))return; await himMsg("ほんま？　……今日は時間、気にせんといてな"); ch2after(t); }},
+    {label:"どんな店？　たのしみ",fn:async()=>{ if(!alive(t))return; await himMsg("カフェオレ、甘めで頼んどくわ。口に合うといいけど"); ch2after(t); }},
   ]); }
-async function ch2after(t){ later(()=>{ addPhoto("assets/ig-drink.jpg","初デート☕️"); },9000); later(async()=>{ if(!alive(t))return; await himMsg("もう帰る時間か。……早すぎやろ"); if(!alive(t))return; await himMsg("カフェオレは甘め。……なおの好み、覚えた"); if(!alive(t))return; await himVoice("assets/vm-date.mp3","0:03");
+async function ch2after(t){ later(()=>{ addPhoto("assets/ig-drink.jpg","初デート☕️"); },9000); later(async()=>{ if(!alive(t))return; await himMsg("もう帰る時間か……早すぎるやろ"); if(!alive(t))return; await himMsg("カフェオレは甘め、と。……覚えたで、なおの好み"); if(!alive(t))return; await himVoice("assets/vm-date.mp3","0:03");
     if(!alive(t))return; askChoices("なおの返信を選んで",[
-      {label:"私もずっと楽しかった",fn:async()=>{ if(!alive(t))return; await himMsg("俺も、ずっとやった"); await himMsg("次、誘ってもいい？"); later(()=>chapter(3),2000); }},
-      {label:"次は映画でも行く？",fn:async()=>{ if(!alive(t))return; await himMsg("映画、ええな"); await himMsg("なおが観たいやつ、俺が当てるわ"); later(()=>chapter(3),2000); }},
+      {label:"私も、ずっと楽しかった",fn:async()=>{ if(!alive(t))return; await himMsg("俺もや。ずっと楽しかった"); await himMsg("次も、誘っていい？"); later(()=>chapter(3),2000); }},
+      {label:"次は映画、行く？",fn:async()=>{ if(!alive(t))return; await himMsg("映画ええな"); await himMsg("なおの観たいやつ、当てに行くわ"); later(()=>chapter(3),2000); }},
     ]); },8000); }
 async function ch3(t){ addDayChip("10月12日（日）"); setChapterWidget("第3話『告白』","帰り道、駅までの並木道で。"); chapterCard("第3話","告白","10月12日（日）夕方 —— 帰り道。<br>LINEを開いてね");
   const _ci=document.createElement("div"); _ci.innerHTML='<img loading="lazy" decoding="async" src="assets/scene-confess3.jpg" alt="" style="width:100%;border-radius:14px;display:block;margin:4px 0 8px">'; $("#chat").appendChild(_ci); $("#chat").scrollTop=$("#chat").scrollHeight;
