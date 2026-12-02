@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v538</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v539</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -14007,21 +14007,30 @@ const fmtN = n => n>=10000? (Math.round(n/100)/100).toLocaleString('ja-JP') : n.
 const tab = xp.dataset.tab || 'posts';
 const allPosts = SUBX.filter(x=>p>=x.g).concat(myPosts('x'));
 const cntEl = xp.querySelector('#v506-xcount'); if(cntEl) cntEl.textContent = '@n0324_ura ・ ' + allPosts.length + ' 件のポスト';
-let h = '<div style="height:86px;background:url(assets/night.jpg) center/cover"></div>'
+let h = '<div style="height:86px;background:url(assets/ig-gamcheon.jpg) center/cover"></div>'
 + '<div style="padding:0 16px"><img src="assets/cafe-latte.jpg" style="width:66px;height:66px;border-radius:50%;object-fit:cover;border:3px solid #fff;margin-top:-33px;background:#fff"><div style="display:flex;align-items:flex-start"><div style="flex:1"><div style="font-weight:800;font-size:19px;margin-top:4px">n</div><div style="font-size:13.5px;color:#536471">@n0324_ura</div></div><span style="margin-top:8px;border:1.5px solid #cfd9de;border-radius:999px;padding:5px 13px;font-size:13px;font-weight:700;color:#0f1419">フォロー中</span></div></div>'
 + '<div class="v506-bio" style="padding-top:8px">推し活と日常の本音。見つけても、内緒にしてほしい</div>'
 + '<div style="padding:0 16px 2px;font-size:13px;color:#536471">🔒 鍵アカウント ・ 2025年9月に登録</div>';
 h += '<div class="v506-stats"><span><b>41</b> フォロー中</span><span><b>'+fmtN(followers(23))+'</b> フォロワー</span></div>';
-h += '<div style="display:flex;border-bottom:1px solid #eee"><span data-subxtab="posts" style="flex:1;text-align:center;font-size:14px;padding:10px 0;cursor:pointer;'+(tab==='posts'?'font-weight:800;border-bottom:3px solid #1d9bf0':'color:#536471')+'">ポスト</span><span data-subxtab="media" style="flex:1;text-align:center;font-size:14px;padding:10px 0;cursor:pointer;'+(tab==='media'?'font-weight:800;border-bottom:3px solid #1d9bf0':'color:#536471')+'">メディア</span></div>';
+h += '<div style="display:flex;border-bottom:1px solid #eee"><span data-subxtab="posts" style="flex:1;text-align:center;font-size:14px;padding:10px 0;cursor:pointer;'+(tab==='posts'?'font-weight:800;border-bottom:3px solid #1d9bf0':'color:#536471')+'">ポスト</span><span data-subxtab="replies" style="flex:1;text-align:center;font-size:14px;padding:10px 0;cursor:pointer;'+(tab==='replies'?'font-weight:800;border-bottom:3px solid #1d9bf0':'color:#536471')+'">返信</span><span data-subxtab="media" style="flex:1;text-align:center;font-size:14px;padding:10px 0;cursor:pointer;'+(tab==='media'?'font-weight:800;border-bottom:3px solid #1d9bf0':'color:#536471')+'">メディア</span></div>';
 h += dugHTML() + composeHTML() + '<div id="v506-xposts"></div>';
 body.innerHTML = h;
 const list = body.querySelector('#v506-xposts');
+const fixAvas = root => { root.querySelectorAll('.ava-txt').forEach(a=>{ const im=document.createElement('img'); im.src='assets/cafe-latte.jpg'; im.style.cssText='width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none'; a.replaceWith(im); }); };
 if(tab==='media'){
 const imgs = SUBIG.filter(x=>p>=x.g).concat(myPosts('ig'));
 list.innerHTML = imgs.length? '<div class="v506-grid">' + imgs.map(x=>'<img loading="lazy" src="'+x.img+'">').join('') + '</div>' : '<div style="padding:26px;text-align:center;color:#8e8e93;font-size:13px">メディアはまだありません</div>';
+} else if(tab==='replies'){
+const REPLIES = [
+{g:1, to:'@yui_days', d:'9月29日', t:'わかる、供給の暴力。しあわせな悲鳴', m:['💬 0','🔁 0','❤️ 2']},
+{g:4, to:'@misaki_m', d:'10月19日', t:'それな。帰り道がいちばん長く感じた日', m:['💬 1','🔁 0','❤️ 3']},
+{g:5, to:'@rina_room', d:'11月1日', t:'内緒やで。ここで見たことは、ここだけ', m:['💬 0','🔁 0','❤️ 5']}
+];
+REPLIES.filter(r=>p>=r.g).slice().reverse().forEach(r=>{ const ctx=document.createElement('div'); ctx.style.cssText='padding:10px 16px 0 66px;font-size:12.5px;color:#536471'; ctx.textContent='↩ ' + r.to + ' さんへの返信'; list.appendChild(ctx); list.appendChild(postEl({n:'n', h:'@n0324_ura', t:r.t, tm:r.d, m:r.m}, false)); });
+fixAvas(list);
 } else {
-allPosts.slice().reverse().forEach((x,idx,arr)=>{ if(x.g===0 && idx===arr.length-1){ const pin=document.createElement('div'); pin.style.cssText='padding:8px 16px 0;font-size:12px;color:#536471'; pin.textContent='📌 固定済み'; list.appendChild(pin); } list.appendChild(postEl({n:'n', h:'@n0324_ura', t:x.t, tm:x.d||'9月27日', m:x.m}, false)); });
-list.querySelectorAll('img').forEach(im=>{ if((im.getAttribute('src')||'').indexOf('nao-avatar4')>=0) im.src='assets/cafe-latte.jpg'; });
+allPosts.slice().reverse().forEach((x,idx,arr)=>{ if(x.g===0 && idx===arr.length-1){ const pin=document.createElement('div'); pin.style.cssText='padding:8px 16px 0;font-size:12px;color:#536471'; pin.textContent='📌 固定済み'; list.appendChild(pin); } const el = postEl({n:'n', h:'@n0324_ura', t:x.t, tm:x.d||'9月27日', m:x.m}, false); const imgSrc = x.t.includes('イルミ')? 'assets/sub-two-illumi.jpg' : x.t.includes('ラテ、過去いち')? 'assets/ig-cafe3.jpg' : null; if(imgSrc){ const tx = el.querySelector('.tx'); if(tx){ const im = document.createElement('img'); im.src = imgSrc; im.loading='lazy'; im.style.cssText='width:100%;border-radius:14px;margin-top:8px;display:block;border:1px solid #eee'; tx.after(im); } } list.appendChild(el); });
+fixAvas(list);
 }
 }
 
@@ -14038,12 +14047,26 @@ const p = prog();
 const posts = SUBIG.filter(x=>p>=x.g).concat(myPosts('ig'));
 let h = '<div class="v506-prof" style="display:flex;align-items:center;gap:22px"><img src="assets/cafe-latte.jpg" style="width:74px;height:74px;border-radius:50%;object-fit:cover"><div style="display:flex;gap:24px;text-align:center"><span><b>'+posts.length+'</b><div style="font-size:12px">投稿</div></span><span><b>'+(followers(41)>=10000? (Math.round(followers(41)/100)/100).toLocaleString('ja-JP') : followers(41).toLocaleString('ja-JP'))+'</b><div style="font-size:12px">フォロワー</div></span><span><b>58</b><div style="font-size:12px">フォロー中</div></span></div></div>';
 h += '<div class="v506-bio"><b>n</b><br><span style="color:#8e8e93">個人ブログ</span><br>本音と推し活。ここだけの話<br><span style="color:#8e8e93">📍 osaka</span></div>';
+h += '<div style="display:flex;gap:6px;padding:2px 16px 10px"><span style="flex:1;text-align:center;background:#efefef;border-radius:8px;padding:7px 0;font-size:13.5px;font-weight:600;color:#262626">プロフィールを編集</span><span style="flex:1;text-align:center;background:#efefef;border-radius:8px;padding:7px 0;font-size:13.5px;font-weight:600;color:#262626">プロフィールをシェア</span></div>';
 h += '<div style="display:flex;gap:18px;padding:2px 16px 10px">' + [['assets/sakuya-post.jpg','推し活'],['assets/cafe-latte.jpg','カフェ'],['assets/sub-two-night.jpg','夜']].map(x=>'<span style="text-align:center"><img src="'+x[0]+'" style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:1px solid #ddd;padding:2px;background:#fff"><div style="font-size:11px;margin-top:2px">'+x[1]+'</div></span>').join('') + '</div>';
 h += dugHTML() + composeHTML();
 h += '<div style="display:flex;border-top:1px solid #eee"><span style="flex:1;text-align:center;padding:9px 0;border-bottom:1.5px solid #262626;font-size:15px">▦</span><span style="flex:1;text-align:center;padding:9px 0;color:#8e8e93;font-size:15px">🎬</span></div>';
-h += '<div class="v506-grid">' + posts.map(x=>'<img loading="lazy" src="'+x.img+'">').join('') + '</div>';
-h += posts.slice().reverse().map(x=>'<div class="v506-cap"><b>n0324.ura</b>'+x.cap+'</div>').join('');
+h += '<div class="v506-grid">' + posts.map((x,i)=>'<img loading="lazy" data-subig="'+i+'" src="'+x.img+'">').join('') + '</div>';
 body.innerHTML = h;
+ip._posts = posts;
+body.querySelectorAll('[data-subig]').forEach(im=>{ im.addEventListener('click', ()=>{ const x = ip._posts[parseInt(im.getAttribute('data-subig'),10)]; if(x) openSubIGPost(x); }); });
+}
+function openSubIGPost(x){
+let ov = ip.querySelector('#v539-igpost');
+if(!ov){ ov = document.createElement('div'); ov.id='v539-igpost'; ov.style.cssText='position:absolute;inset:0;background:#fff;z-index:90;display:none;flex-direction:column'; ip.appendChild(ov); }
+const likes = 12 + ((x.img.length * 7) % 60);
+ov.innerHTML = '<div class="v506-head"><button id="v539-back">‹</button><div><div style="font-weight:800">n0324.ura</div><div style="font-size:12px;color:#8e8e93">投稿</div></div></div>'
++ '<div style="flex:1;overflow-y:auto"><div style="display:flex;align-items:center;gap:10px;padding:10px 12px"><img src="assets/cafe-latte.jpg" style="width:32px;height:32px;border-radius:50%;object-fit:cover"><b style="font-size:13.5px">n0324.ura</b><span style="margin-left:auto;color:#262626">・・・</span></div>'
++ '<img src="'+x.img+'" style="width:100%;display:block">'
++ '<div style="display:flex;gap:16px;padding:10px 12px 4px;align-items:center"><svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.8" style="width:25px;height:25px"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.8" style="width:25px;height:25px"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.8" style="width:25px;height:25px"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.8" style="width:24px;height:24px;margin-left:auto"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>'
++ '<div style="padding:0 12px 14px;font-size:13.5px;line-height:1.55"><b>いいね！'+likes+'件</b><div style="margin-top:3px"><b>n0324.ura</b>'+x.cap+'</div></div></div>';
+ov.style.display='flex';
+ov.querySelector('#v539-back').addEventListener('click', ()=>{ ov.style.display='none'; });
 }
 
 /* ---- entry points ---- */
