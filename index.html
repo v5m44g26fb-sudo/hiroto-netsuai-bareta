@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v539</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v540</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -1013,18 +1013,18 @@ function buildTrends(){const w=$("#x-pane-trend"); w.innerHTML=""; TRENDS.forEac
 function bumpTrends(){ $$("#x-pane-trend .trend .cnt").forEach(el=>{ const n=parseInt(el.textContent.replace(/[^0-9]/g,"")); if(!isNaN(n)){ const add=state.started?Math.floor(Math.random()*2600+700):Math.floor(Math.random()*260+40); el.textContent=(n+add).toLocaleString("ja-JP")+" 件のポスト"; } }); }
 $$("[data-xtab]").forEach(b=>b.addEventListener("click",()=>{$$("[data-xtab]").forEach(x=>x.classList.remove("act"));b.classList.add("act");$("#x-thread").style.display="none";const cb=$("#x-compose-btn"); if(cb) cb.style.display="";["tl","trend","mention","me","search"].forEach(k=>$("#x-pane-"+k).style.display=k===b.dataset.xtab?"block":"none")}));
 const MENTIONS=[
-["ゆん@yun_o0","@nao_0324 あんたが大翔を奪ったの？ 説明して"],
-["応援垢@m_support","@nao_0324 叩かれてるけど、負けないで。幸せならそれでいい"],
-["特定班@tokutei_work","@nao_0324 そのネックレス、彼とお揃いだよね？"],
-["古参ファン@old_fan","@nao_0324 長く応援してきた者としてお願い。彼を泣かせないで"],
-["通りすがり@passer_by","@nao_0324 トレンドで見かけて来た。通知、すごい量だろうな…"],
-["アンチ@anti_02","@nao_0324 ファンの気持ちも、考えてほしい"],
-["記者気取り@scoop_mania","@nao_0324 事務所のコメント、まだ？ 続報待ち"],
-["通りすがり@pass_by","@nao_0324 フォローした。更新、楽しみにしてます（野次馬）"],
-["ロットダン💙@rottdan_love","@nao_0324 大翔のこと、大事にしてあげて"],
-["アンチ予備軍@anti_yobi","@nao_0324 匂わせだけは許せない。昨日の投稿、なに？"],
-["なおの友達@yui_days","@nao_0324 えっっっ、なお！？ LINE見て！？"],
-["まとめ垢@matome_jp","@nao_0324 コメント欄、地獄と天国の半々になってる"],
+["ゆん@yun_o0","@nao_0324 え、まって。彼女ってほんとにこの人なの？ まだ信じたくない"],
+["応援垢@m_support","@nao_0324 叩いてる人多いけど、私は二人の幸せを応援したいです"],
+["特定班@tokutei_work","@nao_0324 このネックレス、ひろとのと形が同じに見えるんだけど気のせい？"],
+["古参ファン@old_fan","@nao_0324 デビュー前から見てきたけど、こんな顔する大翔、初めて見た。……幸せなら、いいのかな"],
+["通りすがり@passer_by","@nao_0324 トレンドから来た。通知欄、すごいことになってそう"],
+["アンチ@anti_02","@nao_0324 ファンミの翌週にこれは、正直きつい"],
+["記者気取り@scoop_mania","@nao_0324 事務所のコメント、まだ出てないの？ そろそろだと思うけど"],
+["通りすがり@pass_by","@nao_0324 野次馬でフォローしました。すみません"],
+["ロットダン💙@rottdan_love","@nao_0324 大翔の選んだ人なら、信じたい。大事にしてあげてください"],
+["アンチ予備軍@anti_yobi","@nao_0324 昨日の投稿の写真、あれ何？ 説明してほしい"],
+["なおの友達@yui_days","@nao_0324 なお！？ これ、なおだよね！？ LINE見て！！"],
+["まとめ垢@matome_jp","@nao_0324 彼女の垢、コメント欄が応援と批判で真っ二つになってる"],
 ];
 function floodMentions(){const list=$("#x-men-list"); MENTIONS.forEach((m,i)=>later(()=>{const d=document.createElement("div");d.className="post";d.innerHTML=`${avaTxt(m[0])}<span style="min-width:0"><span class="nm">${m[0].split("@")[0]}</span> <span class="hd">@${m[0].split("@")[1]||""} ・ 今</span><div class="tx">${m[1]}</div><div class="mt"><span>💬</span><span>🔁</span><span>❤️</span></div></span>`;list.prepend(d);bump("x");},5000+i*7000))}
 /* ============ Instagram floods ============ */
@@ -1123,12 +1123,12 @@ $("#nao-story-btn").addEventListener("click",()=>{ const v=$("#nao-story-view");
 $("#nao-story-close").addEventListener("click",()=>$("#nao-story-view").classList.remove("on"));
 /* ===== v3: X thread ===== */
 const THREAD_REPLIES=[
- ["ロットダン💙@rottdan_love","ショックだけど…ステージの大翔は本物だった。それは変わらない"],
- ["ゆん@yun_o0","この前のファンミの笑顔が忘れられなくてきつい。タイミング…"],
- ["芸能ウォッチャー@geino_watch","続報待ち。お相手の特定合戦がもう始まってるのが現代"],
- ["さくらの推し活@sakura_act","叩く前に本人コメント待ちなよ、みんな"],
- ["まとめ速報@matome_soku","事務所「確認中」→「本人に任せております」に変わったのが答えな気がする"],
- ["通りすがり@pass_by","手つなぎ写真、彼が笑わせてる感じで微笑ましくはある"],
+ ["ロットダン💙@rottdan_love","うそ…って思ったけど、写真がほんとっぽい。しばらく立ち直れない"],
+ ["ゆん@yun_o0","ファンミで笑ってた大翔が頭から離れない。タイミングがつらい"],
+ ["芸能ウォッチャー@geino_watch","お相手の特定、もう始まってる。早すぎる"],
+ ["さくらの推し活@sakura_act","本人の言葉が出るまで、叩くのは待とうよ"],
+ ["まとめ速報@matome_soku","事務所のコメントが「確認中」から変わらないの、逆に怖い"],
+ ["通りすがり@pass_by","写真の大翔、めっちゃ笑ってるんだよな。それだけが救い"],
 ];
 function openThread(){ ["tl","trend","mention","me"].forEach(k=>$("#x-pane-"+k).style.display="none"); $("#x-thread").style.display="block"; const cb=$("#x-compose-btn"); if(cb) cb.style.display="none"; $("#x-scroll").scrollTop=0;
   const tm=$("#thread-main"); tm.innerHTML=""; tm.appendChild(postEl(X_POSTS[0],true));
@@ -14022,11 +14022,11 @@ const imgs = SUBIG.filter(x=>p>=x.g).concat(myPosts('ig'));
 list.innerHTML = imgs.length? '<div class="v506-grid">' + imgs.map(x=>'<img loading="lazy" src="'+x.img+'">').join('') + '</div>' : '<div style="padding:26px;text-align:center;color:#8e8e93;font-size:13px">メディアはまだありません</div>';
 } else if(tab==='replies'){
 const REPLIES = [
-{g:1, to:'@yui_days', d:'9月29日', t:'わかる、供給の暴力。しあわせな悲鳴', m:['💬 0','🔁 0','❤️ 2']},
-{g:4, to:'@misaki_m', d:'10月19日', t:'それな。帰り道がいちばん長く感じた日', m:['💬 1','🔁 0','❤️ 3']},
-{g:5, to:'@rina_room', d:'11月1日', t:'内緒やで。ここで見たことは、ここだけ', m:['💬 0','🔁 0','❤️ 5']}
+{g:1, pn:'ゆい', to:'@yui_days', pt:'推しの供給多すぎて今週ずっと幸せなんだけど、同じ人いる？', pm:['💬 4','🔁 1','❤️ 18'], d:'9月29日', t:'いる。ここにいる。しあわせで忙しい', m:['💬 0','🔁 0','❤️ 2']},
+{g:4, pn:'みさき', to:'@misaki_m', pt:'デートの帰り道って、なんであんなに短く感じるんだろ', pm:['💬 2','🔁 0','❤️ 11'], d:'10月19日', t:'わかる。今日それだった。ずっと歩いてたかった', m:['💬 1','🔁 0','❤️ 3']},
+{g:5, pn:'りな', to:'@rina_room', pt:'裏垢でしか言えないこと、増えた', pm:['💬 1','🔁 0','❤️ 9'], d:'11月1日', t:'ここで見たことは、ここだけの話やで', m:['💬 0','🔁 0','❤️ 5']}
 ];
-REPLIES.filter(r=>p>=r.g).slice().reverse().forEach(r=>{ const ctx=document.createElement('div'); ctx.style.cssText='padding:10px 16px 0 66px;font-size:12.5px;color:#536471'; ctx.textContent='↩ ' + r.to + ' さんへの返信'; list.appendChild(ctx); list.appendChild(postEl({n:'n', h:'@n0324_ura', t:r.t, tm:r.d, m:r.m}, false)); });
+REPLIES.filter(r=>p>=r.g).slice().reverse().forEach(r=>{ const wrap=document.createElement('div'); wrap.style.cssText='border-bottom:1px solid #eee'; const par=postEl({n:r.pn, h:r.to, t:r.pt, tm:r.d, m:r.pm}, false); par.style.borderBottom='none'; par.style.paddingBottom='2px'; wrap.appendChild(par); const rep=postEl({n:'n', h:'@n0324_ura', t:r.t, tm:r.d, m:r.m}, false); rep.style.borderBottom='none'; wrap.appendChild(rep); list.appendChild(wrap); });
 fixAvas(list);
 } else {
 allPosts.slice().reverse().forEach((x,idx,arr)=>{ if(x.g===0 && idx===arr.length-1){ const pin=document.createElement('div'); pin.style.cssText='padding:8px 16px 0;font-size:12px;color:#536471'; pin.textContent='📌 固定済み'; list.appendChild(pin); } const el = postEl({n:'n', h:'@n0324_ura', t:x.t, tm:x.d||'9月27日', m:x.m}, false); const imgSrc = x.t.includes('イルミ')? 'assets/sub-two-illumi.jpg' : x.t.includes('ラテ、過去いち')? 'assets/ig-cafe3.jpg' : null; if(imgSrc){ const tx = el.querySelector('.tx'); if(tx){ const im = document.createElement('img'); im.src = imgSrc; im.loading='lazy'; im.style.cssText='width:100%;border-radius:14px;margin-top:8px;display:block;border:1px solid #eee'; tx.after(im); } } list.appendChild(el); });
