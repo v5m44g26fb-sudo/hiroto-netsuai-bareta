@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v529</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v530</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -984,13 +984,13 @@ function openStatement(){ $("#news-list").style.display="none"; const a=$("#news
 function addNewsRow(img,h,m,cb){const d=document.createElement("div");d.className="newsrow";d.innerHTML=`<img loading="lazy" decoding="async" src="${img}" alt=""><span><span class="h">${h}</span><br><span class="m">${m}</span></span>`; if(cb){d.style.cursor="pointer";d.addEventListener("click",cb)} $("#news-list").prepend(d); bump("news")}
 /* ============ X ============ */
 const X_POSTS=[
-{n:"ニュース速報 @NewsFlash",h:"@news_flash_jp ☑",t:"人気アイドル・井汲大翔に熱愛報道。週刊誌が一般女性との手つなぎデート写真を配信。事務所は「確認中」",m:["💬 8,412","🔁 32,105","❤️ 41,208"],imp:312},
-{n:"芸能ウォッチャー",h:"@geino_watch",t:"大翔の熱愛、お相手のインスタもう特定されてるの早すぎる…。昨日のカフェ投稿が伏線だった説。",m:["💬 1,204","🔁 9,870","❤️ 12,400"]},
-{n:"ロットダン💙",h:"@rottdan_love",t:"正直ショックはある。でもステージでずっと頑張ってきた大翔が、プライベートで笑える相手がいるなら…複雑やけど応援したい",m:["💬 903","🔁 4,102","❤️ 18,930"]},
-{n:"ゆん",h:"@yun_o0",t:"裏切られた気持ち。ファンミのあの笑顔はなんだったの？　返金してほしいくらいモヤる",m:["💬 2,311","🔁 1,540","❤️ 3,208"]},
-{n:"特定班",h:"@tokutei_work",t:"①カフェの内装が本人の昨日の投稿と一致 ②ネックレスがお揃いっぽい ③「このまま時間が止まればいいのに」←誰との時間？匂わせだった？",m:["💬 5,671","🔁 21,340","❤️ 9,876"]},
-{n:"さくらの推し活",h:"@sakura_act",t:"23歳の大人に恋愛するなは無理があると思う。叩く方向じゃなくて、本人コメント待とうよ",m:["💬 432","🔁 3,987","❤️ 22,150"]},
-{n:"まとめ速報",h:"@matome_soku",t:"事務所コメント「プライベートは本人に任せております」＝事実上認めたと話題に #大翔熱愛",m:["💬 3,020","🔁 18,442","❤️ 7,650"]},
+{n:"ニュース速報 @NewsFlash",h:"@news_flash_jp ☑",t:"人気アイドル・井汲大翔に熱愛報道。週刊誌が、一般女性との手つなぎデート写真を配信。事務所は「確認中」",m:["💬 8,412","🔁 32,105","❤️ 41,208"],imp:312},
+{n:"芸能ウォッチャー",h:"@geino_watch",t:"大翔の熱愛、お相手のインスタがもう特定されてるの早すぎる…。昨日のカフェ投稿が伏線だった説",m:["💬 1,204","🔁 9,870","❤️ 12,400"]},
+{n:"ロットダン💙",h:"@rottdan_love",t:"正直、ショックはある。でも、ステージでずっと頑張ってきた大翔に、プライベートで笑える相手がいるなら…複雑やけど、応援したい",m:["💬 903","🔁 4,102","❤️ 18,930"]},
+{n:"ゆん",h:"@yun_o0",t:"裏切られた気持ち。ファンミのあの笑顔は、なんだったの？ 返金してほしいくらいモヤる",m:["💬 2,311","🔁 1,540","❤️ 3,208"]},
+{n:"特定班",h:"@tokutei_work",t:"①カフェの内装が、本人の昨日の投稿と一致 ②ネックレスがお揃いっぽい ③「このまま時間が止まればいいのに」←誰との時間？ 匂わせだった？",m:["💬 5,671","🔁 21,340","❤️ 9,876"]},
+{n:"さくらの推し活",h:"@sakura_act",t:"23歳の大人に「恋愛するな」は無理があると思う。叩く前に、本人コメント待とうよ",m:["💬 432","🔁 3,987","❤️ 22,150"]},
+{n:"まとめ速報",h:"@matome_soku",t:"事務所コメント「プライベートは本人に任せております」＝事実上認めた、と話題に #大翔熱愛",m:["💬 3,020","🔁 18,442","❤️ 7,650"]},
 ];
 function avaTxt(name){let h=0;for(const c of name)h=(h*31+c.charCodeAt(0))%360;return `<span class="ava-txt" style="background:hsl(${h},55%,55%)">${name.trim()[0]||"？"}</span>`}
 function postEl(p,hot){const d=document.createElement("div");d.className="post";
@@ -2124,7 +2124,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   panel.style.display="flex";
   panel.querySelector(".hp-close").addEventListener("click",()=>{ panel.style.display="none"; if(clockIv){ clearInterval(clockIv); clockIv=null; } }); };
  const CAL=[["9/27","🍻 出会いの日",()=>state.chapter>=1],["10/4","☕ 初デート",()=>state.chapter>=2],["10/12","💌 告白",()=>state.chapter>=3],["10/18","📿 お揃いの日",()=>state.chapter>=4],["11/1","🍜 何気ない日常",()=>state.chapter>=5],["11/2","🔥 バレた日",()=>state.chapter>=6||state.phase==="scandal"],["11/3","🌅 翌朝",()=>!!state.act2],["12/24","🎄 クリスマスの約束",()=>!!state.act2]];
- const MEMO=[["9/27 飲み会。なおって子、おもろかった",()=>state.chapter>=1],["カフェオレ、覚えた",()=>state.chapter>=2],["言えた。……震えたけど",()=>state.chapter>=3],["お揃い、つけてくれてるかな",()=>state.chapter>=4],["普通の日が、いちばんええ",()=>state.chapter>=5],["守る。決めた",()=>state.phase==="scandal"],["これからも、普通に",()=>!!state.act2],["なおの笑顔、守れたかな",()=>!!state.act2]];
+ const MEMO=[["9/27 飲み会。なおって子、気になる",()=>state.chapter>=1],["カフェオレは甘め、覚えた",()=>state.chapter>=2],["言えた。……声、震えたけど",()=>state.chapter>=3],["お揃い、つけてくれてるといいな",()=>state.chapter>=4],["普通の日が、いちばんいい",()=>state.chapter>=5],["守るって、決めた",()=>state.phase==="scandal"],["これからも、普通の日を",()=>!!state.act2],["なおの笑顔、守れてるかな",()=>!!state.act2]];
  p2.querySelectorAll("[data-hp]").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.hp;
   if(k==="cal") openPanel("📅 カレンダー", CAL.map(c=>{ const un=c[2](); return '<div class="cal-row'+(un?"":" lock")+'"><span class="cd">'+c[0]+'</span><span>'+(un?c[1]:"？？？")+'</span></div>'; }).join(""));
   if(k==="memo") openPanel("📝 メモ", MEMO.map(m=>{ const un=m[1](); return '<div class="memo-row'+(un?"":" lock")+'"><span>'+(un?("✏️ "+m[0]):"🔒 まだ書かれていない")+'</span></div>'; }).join("")+'<div style="color:#8e8e93;font-size:12px;padding:4px 2px">ひろとのメモ（物語が進むと増える）</div>');
@@ -13914,14 +13914,14 @@ const css = [
 const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
 const SUBX = [
-{g:0, d:'9月27日', t:'合コンとか二度と行かん。気が進まん…', m:['💬 1','🔁 0','❤️ 3']},
-{g:1, d:'9月28日', t:'昨日の人、なんか気になる。……終わり', m:['💬 0','🔁 0','❤️ 2']},
+{g:0, d:'9月27日', t:'合コンとか二度と行かん。気、進まん…', m:['💬 1','🔁 0','❤️ 3']},
+{g:1, d:'9月28日', t:'昨日の人、なんか気になる。……おわり', m:['💬 0','🔁 0','❤️ 2']},
 {g:1, d:'9月29日', t:'推しの供給が多すぎる。幸せで忙しい', m:['💬 2','🔁 1','❤️ 9']},
 {g:3, d:'10月12日', t:'今日のことは、ここにだけ書く。……うれしい', m:['💬 0','🔁 0','❤️ 4']},
-    {g:3, d:'10月13日', t:'昨日から、世界ちがう。仕事の画面がぼやける', m:['💬 1','🔁 0','❤️ 6']},
+    {g:3, d:'10月13日', t:'昨日から、世界がちがう。仕事の画面がぼやける', m:['💬 1','🔁 0','❤️ 6']},
 {g:4, d:'10月26日', t:'ライブの日、特別やった。推しとは、別で', m:['💬 1','🔁 0','❤️ 6']},
-    {g:4, d:'10月19日', t:'帰り道、離れたくなかったな', m:['💬 0','🔁 0','❤️ 5']},
-{g:5, d:'11月1日', t:'カフェのラテ、過去いち美味しかった', m:['💬 0','🔁 0','❤️ 3']}
+    {g:4, d:'10月19日', t:'帰り道、離れたくなかった', m:['💬 0','🔁 0','❤️ 5']},
+{g:5, d:'11月1日', t:'カフェのラテ、過去いちおいしかった', m:['💬 0','🔁 0','❤️ 3']}
     ,{g:5, d:'11月1日', t:'イルミの写真は、こっちにだけ置いとく', m:['💬 0','🔁 0','❤️ 7']},
     {g:5, d:'10月31日', t:'ハロウィン、なんもしてないけど楽しい日やった', m:['💬 0','🔁 0','❤️ 4']}
 ];
@@ -13930,7 +13930,7 @@ const SUBIG = [
 {g:2, img:'assets/ig-cafe3.jpg', cap:'ここのカフェ、すき'},
 {g:4, img:'assets/story-her-hotpot2.jpg', cap:'鍋の日'},
     {g:4, img:'assets/sub-two-night.jpg', cap:'帰り道。この背中、すき'},
-    {g:4, img:'assets/two4-necklace.jpg', cap:'おそろい、買った日'},
+    {g:4, img:'assets/two4-necklace.jpg', cap:'おそろい買った日'},
 {g:5, img:'assets/cafe-latte.jpg', cap:'ラテアート、ハートやった'}
     ,{g:5, img:'assets/sub-two-illumi.jpg', cap:'イルミ、きれいやった'},
     {g:5, img:'assets/two4-nov.jpg', cap:'缶コーヒー、両手で持つ派'}
@@ -13938,11 +13938,11 @@ const SUBIG = [
 ];
 const BEATS = {
 b1: { t:'サブ垢に投稿する？（10/18のこと）', opts:[
-{ label:'📷 おそろいネックレスの写真を載せる', risk:2, x:'おそろい、買ってもらった。……世界一うれしい', ig:{img:'assets/ig-necklace.jpg', cap:'おそろい'}},
-{ label:'💚 推し活のことだけ書く', risk:0, x:'次のライブも絶対行く。積む', ig:null}
+{ label:'📷 おそろいネックレスの写真を載せる', risk:2, x:'おそろい買ってもらった。……世界一うれしい', ig:{img:'assets/ig-necklace.jpg', cap:'おそろい'}},
+{ label:'💚 推し活のことだけ書く', risk:0, x:'次のライブも、絶対行く。積む', ig:null}
 ]},
 b2: { t:'サブ垢に投稿する？（昨日のカフェ）', opts:[
-{ label:'📷 カフェの写真を載せる', risk:2, x:'昨日のカフェ、また行きたいな', ig:{img:'assets/sub-two-crepe.jpg', cap:'内緒のクレープ'}},
+{ label:'📷 カフェの写真を載せる', risk:2, x:'昨日のカフェ、また行きたい', ig:{img:'assets/sub-two-crepe.jpg', cap:'内緒のクレープ'}},
 { label:'🍰 食べ物だけ載せる', risk:0, x:null, ig:{img:'assets/takoyaki.jpg', cap:'たこ焼き優勝'}}
 ]}
 };
@@ -14182,9 +14182,9 @@ startAct2 = async function(kind){ await _sa506(kind); later(digSequence, 24000);
 })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
- yui:{name:"ゆい",ini:"ゆ",color:"#e879a0",sub:"幹事担当🍻",log:[["f","次の飲み会の店、候補3つ絞ったよ！"],["f","なおの分も一緒に予約しとくね？"]],calm:["店はまかせて、私が押さえる！","それ採用〜","今度はサウナも行こ"],scandalLog:["なお、ニュース見た……あれ、なおのことやんな？","私たちは味方やからね"],scandal:["味方はここにおるよ","夜中でも、電話していいからね"]},
- misaki:{name:"みさき",ini:"み",color:"#7a9cc6",sub:"相談役",log:[["f","この前のカフェの写真、送るね"],["f","最近、無理してない？"]],calm:["うん、わかるよ","無理だけはせんといてね","今度ゆっくりお茶しよ"],scandalLog:["大丈夫？　騒ぎになってるけど","ネットの言葉、全部見なくていいからね"],scandal:["深呼吸、しよ","私は何も疑ってないよ"]},
- rina:{name:"りな",ini:"り",color:"#8fbf7a",sub:"テンション担当",log:[["f","見て見て、この前の写真のなお、可愛すぎん！？"],["f","次いつ会える〜"]],calm:["それな！！","最高すぎん！？","早く会いたい〜"],scandalLog:["なお！？　トレンド見たんやけど！？","大丈夫なん！？　返事して！？"],scandal:["なおは何も悪くない！！","ずっと味方！！"]}
+ yui:{name:"ゆい",ini:"ゆ",color:"#e879a0",sub:"幹事担当🍻",log:[["f","次の飲み会の店、候補3つに絞ったよ！"],["f","なおの分も一緒に予約しとく？"]],calm:["店はまかせて。私が押さえる！","それ、採用〜","今度サウナも行こ"],scandalLog:["なお、ニュース見た。……あれ、なおのことやんな？","私ら、味方やからね"],scandal:["味方は、ここにおるよ","夜中でも電話していいからね"]},
+ misaki:{name:"みさき",ini:"み",color:"#7a9cc6",sub:"相談役",log:[["f","こないだのカフェの写真、送るね"],["f","最近、無理してへん？"]],calm:["うん、わかる","無理だけは、せんといてね","今度、ゆっくりお茶しよ"],scandalLog:["大丈夫？ 騒ぎになってるけど","ネットの言葉、全部は見なくていいからね"],scandal:["深呼吸しよ","私は、何も疑ってへんよ"]},
+ rina:{name:"りな",ini:"り",color:"#8fbf7a",sub:"テンション担当",log:[["f","見て見て！ この前の写真のなお、可愛すぎん！？"],["f","次、いつ会える〜"]],calm:["それな！！","最高すぎん！？","早く会いたい〜"],scandalLog:["なお！？ トレンド見たんやけど！？","大丈夫なん！？ 返事して！？"],scandal:["なおは、何も悪くない！！","ずっと味方！！"]}
 };
 let fCur=null;
 function fRender(){ const box=$("#fchat"); box.innerHTML='<div class="daychip">トーク</div>'; const fc=FCHATS[fCur]; if(!fc) return;
@@ -14249,7 +14249,7 @@ $("#f-text").addEventListener("keydown",e=>{ if(e.key==="Enter") fSend(); });
   /* --- after-send hooks --- */
   function afterGroup(){ upgradeReads("#gchat",3,1,[4000,9000]); const ty=grpTyping("#gchat",null); setTimeout(()=>ty.remove(),1350);
     if(Math.random()<0.6){ const bs=$$("#gchat .msg.me .bub"); const b=bs[bs.length-1]; setTimeout(()=>attachRxn(b,pick(["❤️","😆","👍"])),2600+Math.random()*1600); }
-    if(Math.random()<0.45){ setTimeout(()=>gMsg(pick(Object.keys(FRIENDS)), pick(state.phase==="scandal"?["ほんとそれ","味方だからね","無理しないで"]:["わかる〜","それで？それで？","今度あそぼ🍻","まじか笑"])),3400); } }
+    if(Math.random()<0.45){ setTimeout(()=>gMsg(pick(Object.keys(FRIENDS)), pick(state.phase==="scandal"?["ほんとそれ","味方やからね","無理しないでね"]:["わかる〜","それで？ それで？","今度あそぼ🍻","まじか笑"])),3400); } }
   function afterParty(){ upgradeReads("#pchat",6,2,[4000,9000]); const ty=grpTyping("#pchat","ゆい"); setTimeout(()=>ty.remove(),2150);
     if(Math.random()<0.6){ const bs=$$("#pchat .msg.me .bub"); const b=bs[bs.length-1]; setTimeout(()=>attachRxn(b,pick(["❤️","😆","👍"])),2800+Math.random()*1600); }
     partyExtras(); }
@@ -14261,15 +14261,15 @@ $("#f-text").addEventListener("keydown",e=>{ if(e.key==="Enter") fSend(); });
   let partyExtraDone=false;
   function pPhoto(name,src){ pMsg(name," ",nowTime()); const ms=$$("#pchat .msg.him"); const last=ms[ms.length-1]; if(!last) return; const bub=last.querySelector(".bub"); if(bub) bub.innerHTML=`<img loading="lazy" decoding="async" class="ph-img" src="${src}" alt="ゆいが送った写真">`; $("#pchat").scrollTop=$("#pchat").scrollHeight; }
   function partyExtras(){ if(partyExtraDone) return; if(state.phase==="prologue"&&(state.chapter||0)<2) return; partyExtraDone=true;
-    later(()=>{ if($("#party-chat").style.display==="none") return; pMsg("ゆい","写真送るね！これ、ひろとくん盗撮したやつ笑",nowTime());
+    later(()=>{ if($("#party-chat").style.display==="none") return; pMsg("ゆい","写真送るね！ これ、ひろとくん盗撮したやつ笑",nowTime());
       later(()=>{ pPhoto("ゆい","assets/cafe3.jpg");
-        later(()=>pMsg("かず","いい写真〜！めっちゃ楽しそう",nowTime()),1500);
+        later(()=>pMsg("かず","いい写真〜！ めっちゃ楽しそう",nowTime()),1500);
       },1200);
     },5200); }
   $("#talk-party").addEventListener("click",()=>later(partyExtras,400));
   /* --- phase-aware friend reply pool for itsumen --- */
-  const WORRIED=["え、落ち着いて聞くよ","大丈夫なの！？","電話する？","とりあえず深呼吸！","あんたは悪くないからね"];
-  const CASUAL=["まじで〜？","わかる笑","今度の飲みいつにする？","それあとで詳しく聞かせて！","👍","いいね〜"];
+  const WORRIED=["え、落ち着いて聞くよ","大丈夫なの！？","電話する？","とりあえず深呼吸！","なおは悪くないからね"];
+  const CASUAL=["まじで〜？","わかる笑","今度の飲み、いつにする？","それ、あとで詳しく聞かせて！","👍","いいね〜"];
   setInterval(()=>{ const want=state.phase==="scandal"?WORRIED:CASUAL; if(FRIEND_REPLIES[0]!==want[0]){ FRIEND_REPLIES.length=0; FRIEND_REPLIES.push(...want); } },1000);
 })();
 function attachRxn(bub,emoji){ if(!bub) return; let r=bub.querySelector(".rxn"); if(!r){ r=document.createElement("span"); r.className="rxn"; bub.appendChild(r); } r.textContent=emoji; const m=bub.closest(".msg"); if(m) m.classList.add("rxn-on"); }
