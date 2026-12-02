@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v541</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v542</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -7571,7 +7571,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   return s; }
  var appbarAva=document.querySelector("#v-x .appbar img.avatar");
  if(appbarAva){ appbarAva.style.cursor="pointer";
-  appbarAva.addEventListener("click",function(){ if(!prof) prof=buildProf(); if(prof){ prof.style.display="flex"; prof._render("posts"); } }); }
+  appbarAva.addEventListener("click",function(){ var xp=document.querySelector("#x-prof"); if(xp) xp.style.display="none"; ["tl","trend","mention","hisprof","search"].forEach(function(k){ var e=document.querySelector("#x-pane-"+k); if(e) e.style.display="none"; }); var th=document.querySelector("#x-thread"); if(th) th.style.display="none"; var me=document.querySelector("#x-pane-me"); if(me) me.style.display="block"; var sc=document.querySelector("#x-scroll"); if(sc) sc.scrollTop=0; }); }
  /* persistent own posts */
  var MKEY="hb_xmine_v1", armed=false;
  var xcPost=document.querySelector("#xc-post");
@@ -14227,6 +14227,27 @@ startAct2 = async function(kind){ await _sa506(kind); later(digSequence, 24000);
     const first=host.querySelector(".post"); if(first) host.insertBefore(el, first); else host.appendChild(el); } }catch(e){}
  },1400);
 })();
+
+/* ===== v542: her own posts on her main X profile, unlocked with the story ===== */
+(function(){
+var POSTS=[
+ {g:0, d:'9月20日', t:'ファンミの余韻、まだ抜けない。楽しかったなあ', m:['💬 2','🔁 1','❤️ 24']},
+ {g:0, d:'9月26日', t:'サウナでととのった。明日もがんばろ', m:['💬 1','🔁 0','❤️ 12']},
+ {g:2, d:'9月28日', t:'昨日の合コン、思いのほか楽しかった', m:['💬 3','🔁 0','❤️ 15']},
+ {g:3, d:'10月4日', t:'カフェオレ甘めが正解だった日', m:['💬 1','🔁 0','❤️ 18']},
+ {g:4, d:'10月12日', t:'今日は忘れられない日になった', m:['💬 2','🔁 0','❤️ 21']},
+ {g:5, d:'10月26日', t:'ライブ、最高だった。余韻で眠れない', m:['💬 1','🔁 0','❤️ 17']},
+ {g:6, d:'11月1日', t:'お昼の麺が美味しすぎた日🍜', m:['💬 4','🔁 1','❤️ 31']}
+];
+function prog542(){ if(state.act2) return 99; if(state.started) return 90; return state.chapter||0; }
+function tick(){
+ var box=document.querySelector('#x-me-posts'); if(!box) return;
+ var p=prog542();
+ POSTS.forEach(function(x,i){ if(p>=x.g && !box.dataset['v542_'+i]){ box.dataset['v542_'+i]='1'; box.insertBefore(postEl({n:'なお', h:'@nao_0324', t:x.t, tm:x.d, m:x.m}, false), box.firstChild); } });
+}
+setInterval(tick, 1500); tick();
+})();
+
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
  yui:{name:"ゆい",ini:"ゆ",color:"#e879a0",sub:"幹事担当🍻",log:[["f","次の飲み会の店、候補3つに絞ったよ！"],["f","なおの分も一緒に予約しとく？"]],calm:["店はまかせて。私が押さえる！","それ、採用〜","今度サウナも行こ"],scandalLog:["なお、ニュース見た。……あれ、なおのことやんな？","私ら、味方やからね"],scandal:["味方は、ここにおるよ","夜中でも電話していいからね"]},
