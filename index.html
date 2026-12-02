@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v544</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v545</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -3720,73 +3720,80 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  if(!sc||!vs) return;
  const EPS=[
   {t:"幕間 ― 雨の日の傘", sub:"第3話と第4話のあいだ", un:()=>state.chapter>=4, lines:[
-   ["n","告白の帰り道。駅が見えてきた頃、ぽつりと雨が落ちてきた。"],
-   ["him","あ、降ってきた"],
-   ["him","傘、1本しか持ってないねん"],
-   ["me","私はいいよ、駅まで近いし"],
-   ["him","風邪ひくやろ"],
-   ["him","ほら、こっち入って"],
-   ["n","傘は小さくて、肩と肩が触れる距離だった。"],
-   ["him","……なお"],
-   ["me","ん？"],
-   ["him","今日から、彼女やからな"],
-   ["him","改めて口に出すと、なんか変な感じやな"],
-   ["me","……うん、私も"],
-   ["him","駅まで、もうちょっとゆっくり歩こ"],
-   ["n","雨の音と、二人分の足音だけが聞こえた。"]]},
+   ["n","告白の帰り。駅まであと少し、というところで雨が降り出した。"],
+   ["him","うわ、来たな"],
+   ["n","二人でコンビニの軒下に駆け込んだ。"],
+   ["him","なお、袖ぬれてる"],
+   ["me","平気、すぐ止むよ"],
+   ["him","止まへん顔してるで、この雨"],
+   ["n","彼は傘と、温かいお茶を買ってきた。"],
+   ["him","ほら。温かいの、両手で持って"],
+   ["me","傘、1本でいいの？"],
+   ["him","俺は端っこでええ。……なおが濡れる方が嫌や"],
+   ["n","帰り道、彼はずっと車道側を歩いた。"],
+   ["him","今日から、こういうの増えるで"],
+   ["me","こういうの？"],
+   ["him","なおを守る口実。……彼女やからな"],
+   ["n","雨の日の帰り道が、少し好きになった。"]
+  ]},
   {t:"その後 ― 初めての朝ごはん", sub:"翌朝編のあと", un:()=>!!state._act2MorningDone, lines:[
-   ["n","公表のあと、初めての休日の朝。彼の家で、目が覚めた。"],
-   ["him","おはよ"],
-   ["him","朝ごはん、作ったで"],
-   ["me","え、作れるの？"],
-   ["him","目玉焼きくらいは、な"],
-   ["him","……ちょっと焦げたけど"],
-   ["me","ふふ、十分おいしいよ"],
-   ["him","今日、どこ行く？"],
-   ["him","もう、隠れんくてええから"],
-   ["me","じゃあ、堂々とカフェ行こ"],
-   ["him","カフェオレの店な"],
-   ["him","決まりや"],
-   ["n","焦げた目玉焼きと、カフェオレの朝。何でもない朝が、特別だった。"]]},
+   ["n","公表の翌週、初めての休日。彼の家で目が覚めた。"],
+   ["him","……起きた？"],
+   ["me","ひろとこそ、寝ぼけてる"],
+   ["him","味噌汁、作ってみた。……しょっぱかったら言って"],
+   ["n","一口飲むと、少しだけしょっぱかった。"],
+   ["me","……おいしい"],
+   ["him","顔に出てる。しょっぱいんやろ"],
+   ["me","ふふ。でも、嬉しい味"],
+   ["him","次は薄めにする。……次も、作らせて"],
+   ["n","朝ごはんのあと、二人でコメント欄を眺めた。"],
+   ["him","怖くなくなったな、見るの"],
+   ["me","うん。二人だとね"],
+   ["n","何でもない朝ごはんが、少しずつ増えていく予感がした。"]
+  ]},
   {t:"幕間 ― 首もとの秘密", sub:"第4話と第5話のあいだ", un:()=>state.chapter>=5, lines:[
-   ["n","お揃いのネックレスをもらった日。帰り道、胸元でそれが小さく光っていた。"],
-   ["him","なお、それ"],
-   ["me","ん？　ネックレス？"],
-   ["him","表に出して歩いたら、あかんで"],
-   ["him","……バレたら困るやろ"],
-   ["me","わかってる。服の下に隠すよ"],
-   ["him","ちゃうねん"],
-   ["me","え？"],
-   ["him","隠すのは、仕事のときだけな"],
-   ["him","俺の前では、出してて"],
-   ["n","彼の指が、チェーンにそっと触れた。"],
-   ["him","……似合ってる"],
-   ["me","……ありがと"],
-   ["n","二人だけの秘密が、首もとで小さく光った。"]]},
+   ["n","ネックレスをもらった翌日の夜。帰り道、彼が足を止めた。"],
+   ["him","なお、ちょっと待って"],
+   ["me","どうしたの？"],
+   ["him","チェーン、ねじれてる"],
+   ["n","彼の指が、首もとのチェーンをそっと直した。"],
+   ["him","……はい、直った"],
+   ["me","ありがとう。気づかなかった"],
+   ["him","俺は、すぐ気づくで"],
+   ["him","なおのこと、見てるからな"],
+   ["me","……ずるい"],
+   ["him","なんか言うた？"],
+   ["me","なんでもない。……帰ろ"],
+   ["n","小さなチェーンひとつで、こんなに嬉しいなんて。"]
+  ]},
   {t:"その後 ― クリスマスの相談", sub:"翌朝編のあと", un:()=>!!state._callDdone, lines:[
-   ["n","11月3日の夜。帰り道の電話で、朝の約束の続きの話になった。"],
-   ["him","なあ、なお"],
-   ["him","なあ、朝約束したクリスマスやけど"],
-   ["me","え、急にどうしたの"],
-   ["him","……聞いただけや"],
-   ["him","なおの希望、聞いときたくて"],
-   ["me","もしかして、何か考えてる？"],
-   ["him","内緒"],
-   ["him","期待しててええよ"],
-   ["n","電話の向こうで、彼が笑った気がした。"],
-   ["him","……絶対、楽しませるから"],
-   ["n","冬の約束が、ひとつ増えた。"]]},
+   ["n","11月3日の夜。帰り道の電話で、彼が妙なことを聞いてきた。"],
+   ["him","なあ、なお。靴のサイズ、なんぼやっけ"],
+   ["me","え、なんで急に"],
+   ["him","……別に。ただの確認"],
+   ["me","もしかして、プレゼント？"],
+   ["him","ちゃう。……ちゃうって"],
+   ["n","電話の向こうで、明らかに動揺していた。"],
+   ["me","ふーん。じゃあ期待しないでおく"],
+   ["him","……期待は、しててええよ"],
+   ["me","どっちなん"],
+   ["him","当日のお楽しみ、ってことで"],
+   ["n","冬の約束が、ひとつ増えた。"]
+  ]},
   {t:"その後 ― はじめての鍋パ", sub:"年明け", un:()=>!!state._act2MorningDone, lines:[
-   ["n","年明けの土曜日。新年会の鍋パに、彼も来た。"],
-   ["him","……なんか、緊張するな"],
-   ["me","みんな、いい子たちだよ"],
-   ["him","なおの大事な人らやからな"],
-   ["n","最初は固かった彼も、締めの雑炊の頃には笑っていた。"],
-   ["him","なおの友達、みんなおもろいな"],
+   ["n","年明けの土曜日。友達の新年会に、彼も来た。"],
+   ["him","……やっぱ、緊張する"],
+   ["me","大丈夫。みんな、会いたがってたよ"],
+   ["n","鍋奉行を任された彼は、出汁の味見で真剣そのものだった。"],
+   ["him","なおの友達、出汁にうるさいな……"],
+   ["me","おいしいって、みんな言ってたよ"],
+   ["him","ほんま？　……よかった"],
+   ["n","帰り道、彼はほっとした顔で笑った。"],
    ["him","誘ってくれて、ありがとな"],
-   ["me","また来てね"],
-   ["him","うん。……次は、俺が雑炊作るわ"],
-   ["n","隠さない日常は、こうして少しずつ広がっていく。"]]}];
+   ["him","なおの世界に、俺もおれるんやな"],
+   ["me","当たり前でしょ"],
+   ["n","隠さない日常は、こうして少しずつ広がっていく。"]
+  ]}];
  const row=document.createElement("div"); row.className="setrow"; row.style.cursor="pointer";
  row.innerHTML='<span>📖 おまけエピソード</span><b style="color:#8e8e93">5本</b>';
  sc.appendChild(row);
@@ -4046,11 +4053,11 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   hiroto:{name:"井汲大翔",h:"@193hiroto",ava:"assets/ig-avatar.jpg",log:[["f","いつも応援ありがとうございます！"]],
    calm:["メッセージありがとうございます！","応援が力になっています","次のライブで会いましょう！"],
    scandal:["現在、DMへの個別の返信は控えさせていただいております"],
-   act2:["いつもありがとうございます。これからも見守ってください"]},
+   act2:["いつもありがとうございます。これからも、よろしくお願いします"]},
   sakura:{name:"さくらの推し活",h:"@sakura_act",ava:"assets/default-avatar.svg",log:[["f","なおちゃん、今日のライブ映像見た！？"]],
    calm:["わかる、尊すぎる","チケット当たりますように🙏","次の現場、一緒に行こ！","グッズ、交換しよ〜"],
-   scandal:["ねえ、ニュース見た…？","信じて待ちたいよね…","叩いてる人、放っておこ"],
-   act2:["認めてくれてよかったよね…！","むしろ応援したくなった","二人の幸せが一番だよ"]}};
+   scandal:["ねえ、ニュース見た…？ 大丈夫？","本人の言葉、待とう","叩いてる人は、放っておこ"],
+   act2:["公表、びっくりしたけど嬉しい","むしろ応援したくなった","二人の幸せが一番だよ"]}};
  let cur=null;
  const esc=s=>s.replace(/</g,"&lt;");
  const head=t=>'<div style="padding:56px 14px 10px;display:flex;align-items:center;border-bottom:1px solid #eee"><button id="xdm-back" style="border:none;background:none;font-size:19px;cursor:pointer">‹</button><b style="font-size:16px;margin-left:4px">'+t+'</b><button id="xdm-x" style="margin-left:auto;border:none;background:none;font-size:18px;cursor:pointer">✕</button></div>';
