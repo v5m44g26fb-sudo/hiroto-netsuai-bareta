@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v556</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v557</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -14390,6 +14390,30 @@ setInterval(tick, 1500); tick();
  }catch(e){} }
  window.__ambTick=tick;
  setInterval(()=>tick(false),15000);
+}catch(e){} })();
+
+/* ===== v557: her IG messages panel gains a real thread list above the requests ===== */
+(function(){ try{
+ const ROWS=[
+  {img:"assets/line-avatar.jpg", nm:"193.hiroto_jixiang", pv:"\u3044\u3064\u3082\u5fdc\u63f4\u3042\u308a\u304c\u3068\u3046\u3054\u3056\u3044\u307e\u3059\uFF01", tm:"2\u6642\u9593", act:"him"},
+  {img:"assets/fr-yui.jpg", nm:"yui_s", pv:"\u30b5\u30a6\u30ca\u306e\u4e88\u5b9a\u3001\u6c7a\u3081\u3061\u3083\u304a", tm:"5\u6642\u9593", act:"yui"},
+  {img:"assets/fr-misaki.jpg", nm:"msa_ki", pv:"\u5b9f\u5bb6\u306e\u732b\u3001\u4eca\u65e5\u3082\u5143\u6c17\u3084\u3067", tm:"\u6628\u65e5", act:"out"},
+  {img:"assets/fr-rina.jpg", nm:"rina_rin", pv:"\u65b0\u4f5c\u306e\u30d5\u30a1\u30f3\u30c7\u3001\u6c17\u306b\u306a\u3063\u3066\u308b", tm:"\u6628\u65e5", act:"out"}
+ ];
+ function build(){ const body=document.querySelector("#v258-dmbody"); const dms=document.querySelector("#ig-dms"); if(!body||!dms||body.querySelector("#v557-threads")) return;
+  const wrap=document.createElement("div"); wrap.id="v557-threads";
+  ROWS.forEach(r=>{ const d=document.createElement("div");
+   d.style.cssText="display:flex;align-items:center;gap:11px;padding:9px 14px;cursor:pointer";
+   d.innerHTML='<img loading="lazy" decoding="async" src="'+r.img+'" style="width:48px;height:48px;border-radius:50%;object-fit:cover" alt=""><span style="min-width:0;flex:1"><span style="font-size:13.5px;font-weight:600;color:#111">'+r.nm+'</span><br><span style="font-size:12.5px;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block">'+r.pv+'</span></span><span style="font-size:11px;color:#8e8e93">\u30FB '+r.tm+'</span>';
+   d.addEventListener("click",()=>{ const panel=document.querySelector("#v258-dmpanel"); if(panel) panel.style.display="none";
+    if(r.act==="him"){ const b=document.querySelector("#fs-hiroto"); if(b) b.click(); setTimeout(()=>{ const btn=document.querySelector("#his-dm-btn"); if(btn) btn.click(); },600); }
+    else if(r.act==="yui"){ const th=document.querySelector("#dm-thread"); if(th) th.classList.add("on"); }
+    else if(window.toast) toast("\u3053\u306e\u30b9\u30ec\u30c3\u30c9\u306f\u3001\u7269\u8a9e\u306e\u5916\u3060\u3088"); });
+   wrap.appendChild(d); });
+  const head=document.createElement("div"); head.textContent="\u30ea\u30af\u30a8\u30b9\u30c8"; head.style.cssText="padding:12px 14px 2px;font-size:12.5px;color:#8e8e93;font-weight:700";
+  body.insertBefore(wrap, dms); body.insertBefore(head, dms);
+ }
+ setInterval(build, 1200); build();
 }catch(e){} })();
 
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
