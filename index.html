@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v551</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v552</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -1151,7 +1151,7 @@ function gMsg(name,text){ const f=FRIENDS[name]; const d=document.createElement(
   $("#gchat").appendChild(d); $("#g-preview").textContent=name+"："+text; $("#gchat").scrollTop=$("#gchat").scrollHeight;
   if($("#group-chat").style.display==="none"){ state.gUnread=(state.gUnread||0)+1; const u=$("#g-unread"); u.style.display="inline-flex"; u.textContent=state.gUnread; bump("line"); } }
 function gMe(text){ const d=document.createElement("div"); d.className="msg me"; d.innerHTML=`<span class="bub"></span><span class="meta">既読<br>${nowTime()}</span>`; d.querySelector(".bub").textContent=text; $("#gchat").appendChild(d); $("#gchat").scrollTop=$("#gchat").scrollHeight }
-const FRIEND_REPLIES=["え、落ち着いて聞くよ","大丈夫なの！？","電話する？","とりあえず深呼吸！","あんたは悪くないからね"];
+const FRIEND_REPLIES=["え、なになに","それで？ それで？","まじか笑","今度あそぼ🍻","わかる〜","写真まってる"];
 function sendGroup(){ pop(); const inp=$("#g-text"); const v=inp.value.trim(); if(!v) return; inp.value=""; gMe(v); setTimeout(()=>gMsg(pick(Object.keys(FRIENDS)),pick(FRIEND_REPLIES)),1400); }
 $("#g-send").addEventListener("click",sendGroup);
 $("#g-text").addEventListener("keydown",e=>{ if(e.key==="Enter") sendGroup(); });
@@ -4337,7 +4337,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   if(!ok) return; clearInterval(iv);
   try{
    FCHATS.yui.log.push(["f","釜山のホテル、候補しぼったよ"],["me","どこどこ？"],["f","西面のほう！　オリヤンも近いねん"],["f","カンジャンセウ、絶対食べよな"]);
-   FCHATS.yui.calm.push("釜山の件、また相談しよ","幹事はまかせて","店、もう押さえたよ");
+   FCHATS.yui.calm.push("釜山の件、また相談しよ","店、もう押さえたよ");
    FCHATS.misaki.log.push(["f","実家の猫、今日は膝の上で寝たらしい"],["f","母から写真きた、癒し"],["me","見たい！"],["f","あとで送るね"]);
    FCHATS.misaki.calm.push("猫の写真、送ったよ","無理な日は休んでいいんやで","話、聞くからね");
    FCHATS.rina.log.push(["f","ライブの当落、来週やねん"],["f","当たりますように…！"],["me","祈っとく"],["f","当たったら、なおの分もグッズ買う！"]);
@@ -4356,7 +4356,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   if(!ok) return; clearInterval(iv);
   try{
    FCHATS.yuta.log.push(["f","この前の飲み、楽しかったわ"],["f","なおちゃん、近いとドキドキするねん"],["me","ゆうた、飲みすぎ笑"],["f","……酒のせいだけ、ちゃうけどな"]);
-   FCHATS.yuta.calm.push("なおちゃん、今日の服かわいかったで","二人で飲みに行かん？","……ひろとくんには、内緒な","俺やったら、もっと大事にするけどな");
+   FCHATS.yuta.calm.push("なおちゃん、今日の服かわいかったで","俺やったら、もっと大事にするけどな");
   }catch(e){}
  },600);
  /* (b) the late-night tipsy sequence, once a night */
@@ -4483,7 +4483,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   try{
    FCHATS.yui.log.push(["f","釜山のホテル、3つまで絞った！"],["f","西面のやつ、朝食のビュッフェが強いらしい"],["me","いいね、決めよ"],["f","チムジルバンも絶対いくよ。アカスリ予約しよ"]);
    FCHATS.yui.calm.push("釜山のホテル、絞った3つ送るね","チムジルバンでアカスリしよ〜");
-   FCHATS.misaki.log.push(["f","実家の猫、名前決まったって"],["f","「むぎ」だって。可愛くない？"],["me","むぎ！いい名前"],["f","今度帰ったら写真撮ってくる"]);
+   FCHATS.misaki.log.push(["f","実家で子猫、飼い始めたって"],["f","「むぎ」だって。可愛くない？"],["me","むぎ！いい名前"],["f","今度帰ったら写真撮ってくる"]);
    FCHATS.misaki.calm.push("むぎの写真、今度送るね","猫吸いたい…");
    FCHATS.rina.log.push(["f","グッズ列、2時間並んだ甲斐あった"],["f","ペンラ買えた！"],["me","おつかれ！"],["f","当日は双眼鏡も持ってく"]);
    FCHATS.rina.calm.push("ペンラ、無事に買えたよ","当日の双眼鏡、忘れないようにしなきゃ");
@@ -14427,9 +14427,9 @@ $("#f-text").addEventListener("keydown",e=>{ if(e.key==="Enter") fSend(); });
   function afterParty(){ upgradeReads("#pchat",6,2,[4000,9000]); const ty=grpTyping("#pchat","ゆい"); setTimeout(()=>ty.remove(),2150);
     if(Math.random()<0.6){ const bs=$$("#pchat .msg.me .bub"); const b=bs[bs.length-1]; setTimeout(()=>attachRxn(b,pick(["❤️","😆","👍"])),2800+Math.random()*1600); }
     partyExtras(); }
-  $("#g-send").addEventListener("click",()=>setTimeout(afterGroup,60));
+  $("#g-send").addEventListener("click",()=>{ const v=($("#g-text").value||"").trim(); if(v) setTimeout(afterGroup,60); },true);
   $("#g-text").addEventListener("keydown",e=>{ if(e.key==="Enter") setTimeout(afterGroup,60); });
-  $("#p-send").addEventListener("click",()=>setTimeout(afterParty,60));
+  $("#p-send").addEventListener("click",()=>{ const v=($("#p-text").value||"").trim(); if(v) setTimeout(afterParty,60); },true);
   $("#p-text").addEventListener("keydown",e=>{ if(e.key==="Enter") setTimeout(afterParty,60); });
   /* --- yui's promised photo in the party group --- */
   let partyExtraDone=false;
