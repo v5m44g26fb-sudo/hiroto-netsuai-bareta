@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v557</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v558</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -13941,11 +13941,18 @@ const SUBX = [
     {g:5, d:'10月31日', t:'ハロウィン、なんもしてないけど楽しい日やった', m:['💬 0','🔁 0','❤️ 4']}
 ];
 const SUBIG = [
+{g:0, img:'assets/sakuya-post.jpg', cap:'積んだ。かわいいがすぎる'},
+{g:0, img:'assets/ig-gamcheon.jpg', cap:'また行きたい場所'},
+{g:0, img:'assets/ig-kejang.jpg', cap:'これのためだけに釜山いける'},
+{g:0, img:'assets/takoyaki.jpg', cap:'屋台のたこ焼き、優勝'},
+{g:0, img:'assets/ig-teishoku2.jpg', cap:'今日のごはん、ちゃんとした'},
+{g:1, img:'assets/ig-matcha2.jpg', cap:'抹茶、濃いめがすき'},
 {g:2, img:'assets/two4-cafe.jpg', cap:'初デート。緊張した'},
 {g:2, img:'assets/ig-cafe3.jpg', cap:'ここのカフェ、すき'},
 {g:4, img:'assets/story-her-hotpot2.jpg', cap:'鍋の日'},
     {g:4, img:'assets/sub-two-night.jpg', cap:'帰り道。この背中、すき'},
     {g:4, img:'assets/two4-necklace.jpg', cap:'おそろい買った日'},
+{g:3, img:'assets/story-her-selfie2.jpg', cap:'最近、顔つき変わったって言われる'},
 {g:5, img:'assets/cafe-latte.jpg', cap:'ラテアート、ハートやった'}
     ,{g:5, img:'assets/sub-two-illumi.jpg', cap:'イルミ、きれいやった'},
     {g:5, img:'assets/two4-nov.jpg', cap:'缶コーヒー、両手で持つ派'}
@@ -14039,17 +14046,17 @@ fixAvas(list);
 /* ---- IG sub panel ---- */
 const iv = document.querySelector('#v-ig');
 const ip = document.createElement('div'); ip.className='v506-panel'; ip.id='v506-igsub';
-ip.innerHTML = '<div class="v506-head" style="justify-content:space-between"><div style="display:flex;align-items:center;gap:2px"><button id="v506-igback">‹</button><span style="font-weight:800;font-size:16.5px">n0324.ura</span><span style="font-size:10px;margin-left:2px">▾</span></div><div style="display:flex;gap:22px;align-items:center;padding-right:4px"><span style="font-size:21px;line-height:1">＋</span><span style="font-size:17px">☰</span></div></div><div class="v506-body" id="v506-igbody"></div><div style="flex:none;display:flex;justify-content:space-around;align-items:center;padding:9px 6px calc(9px + env(safe-area-inset-bottom));border-top:1px solid #e5e5e5;background:#fff"><span style="font-size:20px">⌂</span><span style="font-size:19px">⌕</span><span style="font-size:19px">▣</span><span style="font-size:19px">✈</span><img src="assets/cafe-latte.jpg" style="width:27px;height:27px;border-radius:50%;object-fit:cover;border:2px solid #262626;padding:1px;background:#fff"></div>';
+ip.innerHTML = '<div class="v506-head" style="justify-content:space-between"><div style="display:flex;align-items:center;gap:2px"><button id="v506-igback">‹</button><span style="font-weight:800;font-size:16.5px">n0324.ura</span><span style="font-size:10px;margin-left:2px">▾</span></div><div style="display:flex;gap:22px;align-items:center;padding-right:4px"><span style="font-size:21px;line-height:1">＋</span><span style="font-size:17px">☰</span></div></div><div class="v506-body" id="v506-igbody"></div><div style="flex:none;display:flex;justify-content:space-around;align-items:center;padding:9px 6px calc(9px + env(safe-area-inset-bottom));border-top:1px solid #e5e5e5;background:#fff"><span style="font-size:20px">⌂</span><span style="font-size:19px">⌕</span><span style="display:inline-flex"><svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="1.8" style="width:23px;height:23px"><rect x="2.5" y="2.5" width="19" height="19" rx="4"/><path d="M2.5 8.5h19M7 2.5l3 6M14 2.5l3 6"/><path d="M10.5 12.2v5.3l4.8-2.65z" fill="#262626" stroke="none"/></svg></span><span style="font-size:19px">✈</span><img src="assets/cafe-latte.jpg" style="width:27px;height:27px;border-radius:50%;object-fit:cover;border:2px solid #262626;padding:1px;background:#fff"></div>';
 iv.appendChild(ip);
 window.openIGSub = function(){ ip.classList.add('on'); renderIGSub();};
 ip.querySelector('#v506-igback').addEventListener('click', ()=>ip.classList.remove('on'));
 function renderIGSub(){
 const body = ip.querySelector('#v506-igbody'); if(!body) return;
 const p = prog();
-const posts = SUBIG.filter(x=>p>=x.g).concat(myPosts('ig'));
+const posts = SUBIG.filter(x=>p>=x.g).concat(myPosts('ig')).slice().reverse();
 const folN = followers(41)>=10000? (Math.round(followers(41)/100)/100).toLocaleString('ja-JP') : followers(41).toLocaleString('ja-JP');
 let h = '<div class="ig-prof"><img class="avatar" src="assets/cafe-latte.jpg" width="76" height="76" alt=""><div class="ig-stats"><div><div class="n">'+posts.length+'</div><div class="l">投稿</div></div><div><div class="n">'+folN+'</div><div class="l">フォロワー</div></div><div><div class="n">58</div><div class="l">フォロー中</div></div></div></div>';
-h += '<div class="ig-bio"><b>n</b><br><span style="color:#8e8e93">個人ブログ</span><br>本音と推し活。ここだけの話<br>📍 osaka</div>';
+h += '<div class="ig-bio"><b>n</b><br><span style="color:#8e8e93">個人ブログ</span><br>本音と推し活。ここだけの話<br>🔒 知り合いだけ通してます<br>📍 osaka</div>';
 h += '<div style="display:flex;gap:6px;padding:2px 16px 10px"><span style="flex:1;text-align:center;background:#efefef;border-radius:8px;padding:7px 0;font-size:13.5px;font-weight:600;color:#262626">プロフィールを編集</span><span style="flex:1;text-align:center;background:#efefef;border-radius:8px;padding:7px 0;font-size:13.5px;font-weight:600;color:#262626">プロフィールをシェア</span></div>';
 h += '<div class="hl-row">' + [['assets/sakuya-post.jpg','推し活'],['assets/cafe-latte.jpg','カフェ'],['assets/sub-two-night.jpg','夜']].map(x=>'<button class="hl-btn"><span class="hl-ring"><img loading="lazy" src="'+x[0]+'" alt=""></span>'+x[1]+'</button>').join('') + '</div>';
 h += dugHTML() + composeHTML();
