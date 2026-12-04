@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v564</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v565</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -13955,6 +13955,8 @@ const SUBIG = [
     {g:4, img:'assets/sub-two-night.jpg', cap:'帰り道。この背中、すき'},
     {g:4, img:'assets/two4-necklace.jpg', cap:'おそろい買った日'},
 {g:3, img:'assets/story-her-selfie2.jpg', cap:'最近、顔つき変わったって言われる'},
+{g:3, img:'assets/sub-rain-night.jpg', cap:'雨の日の帰り道'},
+{g:4, img:'assets/sub-cafe-two.jpg', cap:'いつもの席、ふたり分'},
 {g:5, img:'assets/cafe-latte.jpg', cap:'ラテアート、ハートやった'}
     ,{g:5, img:'assets/sub-two-illumi.jpg', cap:'イルミ、きれいやった'},
     {g:5, img:'assets/two4-nov.jpg', cap:'缶コーヒー、両手で持つ派'}
@@ -14081,7 +14083,7 @@ function openSubIGPost(x){
 let ov = ip.querySelector('#v539-igpost');
 if(!ov){ ov = document.createElement('div'); ov.id='v539-igpost'; ov.style.cssText='position:absolute;inset:0;background:#fff;z-index:90;display:none;flex-direction:column'; ip.appendChild(ov); }
 const likes = 12 + ((x.img.length * 7) % 60);
-const SUBDATES = {'sakuya-post.jpg':'9\u670826\u65e5','ig-gamcheon.jpg':'9\u670827\u65e5','ig-kejang.jpg':'9\u670828\u65e5','takoyaki.jpg':'10\u67081\u65e5','ig-teishoku2.jpg':'10\u67082\u65e5','two4-cafe.jpg':'10\u67084\u65e5','ig-matcha2.jpg':'10\u67085\u65e5','ig-cafe3.jpg':'10\u67089\u65e5','story-her-selfie2.jpg':'10\u670813\u65e5','two4-necklace.jpg':'10\u670818\u65e5','story-her-hotpot2.jpg':'10\u670824\u65e5','sub-two-night.jpg':'10\u670826\u65e5'};
+const SUBDATES = {'sakuya-post.jpg':'9\u670826\u65e5','ig-gamcheon.jpg':'9\u670827\u65e5','ig-kejang.jpg':'9\u670828\u65e5','takoyaki.jpg':'10\u67081\u65e5','ig-teishoku2.jpg':'10\u67082\u65e5','two4-cafe.jpg':'10\u67084\u65e5','ig-matcha2.jpg':'10\u67085\u65e5','ig-cafe3.jpg':'10\u67089\u65e5','story-her-selfie2.jpg':'10\u670813\u65e5','two4-necklace.jpg':'10\u670818\u65e5','story-her-hotpot2.jpg':'10\u670824\u65e5','sub-two-night.jpg':'10\u670826\u65e5','sub-rain-night.jpg':'10\u670811\u65e5','sub-cafe-two.jpg':'10\u670825\u65e5'};
 const subDt = SUBDATES[x.img.split('/').pop()] || '';
 const subDtHtml = subDt? '<div style="color:#8e8e93;font-size:12px;margin-top:5px">' + subDt + '</div>' : '';
 const SUBCM = {'sakuya-post.jpg':[['yui_s','\u7a4d\u307f\u3059\u304ew \u308f\u304b\u308b\u3051\u3069']],'ig-kejang.jpg':[['msa_ki','\u3053\u308c\u3001\u307b\u3093\u307e\u306b\u98df\u3079\u305f\u3044']],'two4-cafe.jpg':[['rina_rin','\u3044\u3044\u306a\u30fc\u3002\u8a73\u3057\u304f\u306f\u4eca\u5ea6']],'ig-matcha2.jpg':[['yui_s','\u6fc3\u3044\u306e\u3001\u308f\u304b\u308b']],'sub-two-night.jpg':[['msa_ki','\u2026\u2026\u8ab0\u306e\u80cc\u4e2d\uff1f\u3000\u306f\u805e\u304b\u306a\u3044\u3067\u304a\u304f\u306d']],'two4-necklace.jpg':[['rina_rin','\u304a\u305d\u308d\u3044\u3060\u30fc\u3002\u5927\u4e8b\u306b\u3057\u306a']]};
@@ -14551,6 +14553,7 @@ setInterval(tick, 1500); tick();
  const ip=document.querySelector("#v506-igsub");
  function storyView(){ if(!ip) return; const p=(state&&state.chapter)||0;
   const segs=[["assets/cafe-latte.jpg","\u4eca\u65e5\u306e\u30ab\u30d5\u30a7"]];
+  if(p>=3) segs.push(["assets/sub-rain-night.jpg","\u96e8\u306e\u5e30\u308a\u9053"]);
   if(p>=4) segs.push(["assets/sub-two-night.jpg","\u591c\u306e\u5e30\u308a\u9053"]);
   if(state&&state.act2) segs.push(["assets/two4-nov.jpg","\u671d"]);
   let ov=ip.querySelector("#v564-story"); if(ov) ov.remove();
