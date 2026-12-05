@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v571</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v572</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -14697,6 +14697,32 @@ setInterval(tick, 1500); tick();
  var st=document.createElement("style"); st.textContent="#fw-sheet{display:none!important}"; document.head.appendChild(st);
  function mark(){ var spans=document.querySelectorAll("#x-pane-me .counts span"); spans.forEach(function(sp){ if(!sp.dataset.v739) sp.dataset.v739="v571"; }); }
  mark(); var n=0; var iv=setInterval(function(){ mark(); if(++n>10) clearInterval(iv); },400);
+}catch(e){} })();
+
+/* ===== v572: his IG DM gains his voice messages (nv-d1..d3, phase-gated, appended once per phase) ===== */
+(function(){ try{
+ const dm=document.querySelector("#his-dm"); const box=document.querySelector("#hdm-msgs"); if(!dm||!box||dm._v572) return; dm._v572=1;
+ let aud=null, curBtn=null;
+ function vBub(src,label){ const d=document.createElement("div"); d.setAttribute("data-v572","1");
+  d.style.cssText="align-self:flex-start;display:flex;align-items:center;gap:9px;background:#262626;color:#fff;border-radius:999px;padding:8px 14px 8px 9px;max-width:75%";
+  d.innerHTML='<button type="button" style="width:30px;height:30px;border-radius:50%;border:none;background:#fff;color:#262626;font-size:12px;cursor:pointer;flex:none">\u25b6</button><span style="letter-spacing:2px;font-size:13px;opacity:.85">\u2013 \u2013 \u2013 \u2013 \u2013</span><span style="font-size:12px;opacity:.8">'+label+'</span>';
+  const btn=d.querySelector("button");
+  btn.addEventListener("click",function(){
+   if(aud&&curBtn===btn){ aud.pause(); aud=null; curBtn=null; btn.textContent="\u25b6"; return; }
+   if(aud){ aud.pause(); if(curBtn) curBtn.textContent="\u25b6"; }
+   aud=new Audio(src); curBtn=btn; btn.textContent="\u275a\u275a";
+   aud.addEventListener("ended",function(){ btn.textContent="\u25b6"; aud=null; curBtn=null; });
+   aud.play().catch(function(){ btn.textContent="\u25b6"; });
+  });
+  box.appendChild(d); box.scrollTop=box.scrollHeight; }
+ function phaseKey(){ const s=window.state||{}; if(s.act2) return "a2"; if(s.phase==="scandal") return "sc"; if((s.chapter||0)>=4) return "d1"; return ""; }
+ const done={};
+ function maybe(){ if(dm.style.display!=="flex") return; const k=phaseKey(); if(!k||done[k]) return; done[k]=1;
+  if(k==="d1") vBub("assets/nv-d1.mp3","0:03");
+  else if(k==="sc") vBub("assets/nv-d2.mp3","0:02");
+  else if(k==="a2") vBub("assets/nv-d3.mp3","0:02"); }
+ new MutationObserver(maybe).observe(dm,{attributes:true,attributeFilter:["style"]});
+ setInterval(maybe,1500);
 }catch(e){} })();
 
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
