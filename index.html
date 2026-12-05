@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v590</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v591</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -14869,6 +14869,29 @@ setInterval(tick, 1500); tick();
  const st=document.createElement("style");
  st.textContent="#ph-view #pv-play,#ph-view #pv-share,#ph-view #pv-fav,#ph-view #pv-close{color:#111!important}#ph-view .pv-nav{color:#111!important;background:rgba(255,255,255,.8)!important}";
  document.head.appendChild(st);
+}catch(e){} })();
+
+/* ===== v591: the news feed had only two articles before the scandal; add a living general-news feed with readable articles ===== */
+(function(){ try{
+ const ARTS=[
+  {img:"assets/ig-busan.jpg", h:"釜山行きの船と飛行機、秋の増便が決定　週末旅の予約が急増", m:"旅デスク ・ 16:40", b:["秋の行楽シーズンに合わせ、関西と韓国・釜山を結ぶ航空便とフェリーの増便が発表された。週末を中心に予約が急増しており、旅行会社では「食と買い物を楽しむ短期旅行の人気が続いている」としている。","釜山は海鮮市場や屋台、カフェ巡りが人気で、若い女性の旅行先として定番化しているという。"]},
+  {img:"assets/cafe-latte.jpg", h:"梅田に大型コスメフロアがオープン　初日から長い列", m:"生活通信 ・ 15:12", b:["大阪・梅田の商業施設に大型のコスメフロアがオープンし、初日から多くの買い物客でにぎわった。韓国コスメの限定セットや、SNSで話題のチークなどが人気を集めている。","担当者は「実際に色を試してから買いたいという声が多く、スウォッチ用のカウンターを広く取った」と話す。"]},
+  {img:"assets/ig-gen-stage.jpg", h:"年末の音楽特番、出演アーティストの第1弾が発表", m:"エンタメ通信 ・ 14:03", b:["年末の大型音楽特番の出演アーティスト第1弾が発表され、SNSでは早くもタイムテーブル予想が盛り上がっている。今年デビューのグループからベテランまで、幅広い顔ぶれが揃った。","第2弾の発表は来週の予定で、ファンの間では推しの出演を願う投稿が相次いでいる。"]},
+  {img:"assets/ig-seafood2.jpg", h:"秋の海鮮が豊漁　カニとエビが平年より安く", m:"グルメデスク ・ 12:47", b:["秋の味覚の代表格、海鮮が今年は豊漁だ。市場関係者によると、カニやエビの水揚げが安定し、店頭価格は平年より1割ほど安いという。","大阪市内の飲食店では海鮮の醤油漬けや鍋のコースが人気で、週末は予約が取りにくい店も出ている。"]},
+  {img:"assets/cafe3.jpg", h:"中崎町のカフェ巡りが人気　週末は予約必須の店も", m:"生活通信 ・ 11:30", b:["レトロな街並みで知られる大阪・中崎町のカフェ巡りが、若い女性を中心に人気を集めている。古民家を改装した店や、季節限定のスイーツを出す店が点在し、休日は行列ができることも。","地元の商店会は「静かな住宅街でもあるので、マナーを守って楽しんでほしい」と呼びかけている。"]},
+  {img:"assets/ig-gen-backstage.jpg", h:"若手アイドルの単独ライブ、関西公演の追加席が発売", m:"エンタメ通信 ・ 10:15", b:["人気若手アイドルの単独ライブツアーで、関西公演の追加席の発売が決まった。注釈付き席と立見席が対象で、ファンクラブ先行で完売していた公演だけに注目が集まっている。","主催者は転売対策として、入場時の本人確認を徹底するとしている。"]}
+ ];
+ function openGen(a){ const list=document.querySelector("#news-list"); const art=document.querySelector("#news-article"); if(!list||!art) return;
+  list.style.display="none"; art.style.display="block";
+  art.innerHTML='<div class="article"><button class="btn-main" style="background:#f2f2f7;width:auto;padding:7px 14px;margin:0 0 12px" onclick="newsBack()">‹ 一覧に戻る</button><button class="btn-main" style="background:#111;color:#fff;width:auto;padding:7px 14px;margin:0 0 12px 6px" onclick="toast(\'🔗 <b>記事のリンクをコピーしました</b>\')">共有</button><h2>'+a.h+'</h2><div class="m">'+a.m+'配信</div><img src="'+a.img+'" alt="" style="width:100%;border-radius:12px;margin:6px 0 12px">'+a.b.map(p=>"<p>"+p+"</p>").join("")+'</div>';
+  const sc=document.querySelector("#news-scroll"); if(sc) sc.scrollTop=0; }
+ function build(){ const list=document.querySelector("#news-list"); if(!list||list.querySelector(".v591-row")) return;
+  const note=[...list.children].find(c=>/嵐の前/.test(c.textContent||""));
+  ARTS.forEach(a=>{ const d=document.createElement("div"); d.className="newsrow v591-row"; d.style.cursor="pointer";
+   d.innerHTML='<img loading="lazy" decoding="async" src="'+a.img+'" alt=""><span><span class="h">'+a.h+'</span><br><span class="m">'+a.m+'</span></span>';
+   d.addEventListener("click",()=>openGen(a));
+   if(note) list.insertBefore(d,note); else list.appendChild(d); }); }
+ setInterval(build,3000); build();
 }catch(e){} })();
 
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
