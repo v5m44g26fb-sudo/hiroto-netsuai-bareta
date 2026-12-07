@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v609</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v610</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -15016,6 +15016,25 @@ setInterval(tick, 1500); tick();
   if(rl&&rl.style.display!=="none"){ rl.style.display="none"; rl.querySelectorAll("video").forEach(function(v){ v.pause(); }); }
   if(vig) vig.classList.remove("v496-reels-on");
  },true);
+}catch(e){} })();
+
+/* ===== v610: her own post opened in the X detail view had no menu; add one that hops to the real v131 menu in the list ===== */
+(function(){ try{
+ var det=document.querySelector("#x-detail"); if(!det) return;
+ function arm(){ var head=det.querySelector(".xd-head"); if(!head||head.querySelector(".v610-dots")) return;
+  var main=det.querySelector("#xd-main"); if(!main) return;
+  if(main.textContent.indexOf("nao_0324")===-1) return;
+  var b=document.createElement("button"); b.type="button"; b.className="v610-dots"; b.textContent="\u22ef";
+  b.style.cssText="margin-left:auto;background:none;border:none;font-size:19px;font-weight:900;color:#0f1419;cursor:pointer;padding:2px 6px";
+  b.addEventListener("click",function(){ var tx=(det.querySelector(".xd-tx")||{}).textContent||"";
+   var mine=document.querySelector("#x-me-posts"); var cand=null;
+   if(mine&&tx){ cand=[...mine.querySelectorAll(".post")].find(function(p){ return p.textContent.indexOf(tx.slice(0,18))!==-1; }); }
+   var back=det.querySelector("#xd-back"); if(back) back.click();
+   setTimeout(function(){ if(cand){ var mb=[...cand.querySelectorAll("button")].find(function(x){ return (x.textContent||"").trim()==="\u22ef"; }); if(mb) mb.click(); else if(typeof toast==="function") toast("メニューはプロフィールの一覧から開けるよ"); } },350);
+  });
+  head.appendChild(b); }
+ new MutationObserver(function(){ arm(); }).observe(det,{childList:true,subtree:true});
+ setInterval(arm,1500);
 }catch(e){} })();
 
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
