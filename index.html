@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v615</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v616</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -15189,6 +15189,36 @@ setInterval(tick, 1500); tick();
   box.querySelectorAll("div").forEach(function(row){ var t=row.textContent||""; var b=row.querySelector("b"); if(!b) return;
    if(t.indexOf("クリスマス")!==-1) b.textContent="あと "+xmas+" 日";
    else if(t.indexOf("お揃いの記念日")!==-1) b.textContent=ann===0?"今日":"あと "+ann+" 日"; });
+ }
+ setInterval(paint,1500);
+}catch(e){} })();
+
+/* ===== v616: the weather panel follows the story day too (rain on the rainy day, seasonal temps) ===== */
+(function(){ try{
+ function storyDate(){ var s=(typeof state!=="undefined"?state:{});
+  if(s.act2) return [2025,11,3]; if(s.started) return [2025,11,2];
+  var c=s.chapter||0; if(c>=5) return [2025,11,1]; if(c>=4) return [2025,10,18];
+  if(c>=3) return [2025,10,12]; if(c>=2) return [2025,10,4]; if(s._inter&&s._inter._k) return [2025,10,11]; return [2025,9,27]; }
+ var WX={"9-27":["\u2600\ufe0f",26,19],"10-4":["\u26c5",24,16],"10-11":["\ud83c\udf27",20,15],"10-12":["\u2600\ufe0f",22,14],"10-18":["\u26c5",21,13],"11-1":["\u2600\ufe0f",19,10],"11-2":["\u26c5",18,10],"11-3":["\u2600\ufe0f",18,9],"11-4":["\u2600\ufe0f",17,9]};
+ var WD=["日","月","火","水","木","金","土"];
+ function key(d){ return d[1]+"-"+d[2]; }
+ function plus(d,n){ var t=new Date(Date.UTC(d[0],d[1]-1,d[2])+n*86400000); return [t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate()]; }
+ function iconFor(base,hour){ if(base==="\ud83c\udf27") return "\ud83c\udf27"; if(hour>=21||hour===0) return "\ud83c\udf19"; return base; }
+ var lastKey="";
+ function paint(){ var box=document.querySelector("#wx-box"); if(!box) return;
+  var sd=storyDate(); var k=key(sd); if(k===lastKey&&box.dataset.v616===k) return;
+  box.dataset.v616=k; lastKey=k;
+  var w=WX[k]||["\u2600\ufe0f",22,14]; var base=w[0],hi=w[1],lo=w[2];
+  var hours=[["今",12,hi-2],["15時",15,hi],["18時",18,hi-4],["21時",21,lo+2],["24時",0,lo]];
+  var htm='<div style="font-weight:800;font-size:14px;margin-bottom:7px">\ud83d\udd50 時間ごとの予報（大阪）</div>';
+  htm+=hours.map(function(r){ return '<span style="display:inline-block;text-align:center;width:19%;font-size:12.5px;color:#444">'+r[0]+'<br><span style="font-size:19px">'+iconFor(base,r[1])+'</span><br><b style="color:#111">'+r[2]+'\u00b0</b></span>'; }).join("");
+  htm+='<div style="font-weight:800;font-size:14px;margin:13px 0 5px">\ud83d\udcc5 週間</div>';
+  for(var i=1;i<=4;i++){ var d=plus(sd,i); var dw=new Date(Date.UTC(d[0],d[1]-1,d[2])).getUTCDay();
+   var label=i===1?"明日":(i===2?"明後日":WD[dw]+"曜");
+   var w2=WX[key(d)]||[i%2?"\u26c5":"\u2600\ufe0f",hi-(i-1),lo-(i-1)];
+   htm+='<div style="display:flex;font-size:13.5px;padding:5px 0;border-bottom:1px solid #f4f4f6"><span style="width:52px">'+label+'</span><span>'+w2[0]+'</span><b style="margin-left:auto">'+w2[1]+'\u00b0 / '+w2[2]+'\u00b0</b></div>'; }
+  htm+='<div style="font-size:12px;color:#888;margin-top:9px">\ud83e\uddf3 釜山はだいたい大阪より1〜2\u00b0低め。海風対策に薄手の上着を。</div>';
+  box.innerHTML=htm;
  }
  setInterval(paint,1500);
 }catch(e){} })();
