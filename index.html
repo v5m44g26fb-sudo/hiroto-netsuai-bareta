@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v618</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v619</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -15251,7 +15251,7 @@ setInterval(tick, 1500); tick();
   b.innerHTML='<span class="ic" style="background:linear-gradient(180deg,#3d8bdb,#2f6fb4)"><svg viewBox="0 0 58 58" style="width:100%;height:100%;display:block"><circle cx="24" cy="23" r="9" fill="#FFD94D"/><g fill="#fff"><ellipse cx="33" cy="36" rx="13" ry="8"/><ellipse cx="24" cy="39" rx="10" ry="6.5"/></g></svg></span><span class="lb">天気</span>';
   grid.appendChild(b);
   b.addEventListener("click",function(){ var panel=document.querySelector("#hp-panel"); if(!panel) return;
-   var sd=storyDate(); var w=WX[key(sd)]||["\u2600\ufe0f","晴れ",22,14]; var base=w[0],hi=w[3],lo=w[4];
+   var sd=storyDate(); var w=WX[key(sd)]||["\u2600\ufe0f","晴れ",22,14]; var base=w[0],hi=w[2],lo=w[3];
    var hours=[["今",12,hi-2],["15時",15,hi],["18時",18,hi-4],["21時",21,lo+2],["24時",0,lo]];
    var htm='<div class="hp-head"><button class="hp-close" id="v618-x">\u2039</button><b style="font-size:17px">\ud83c\udf24 天気</b></div>';
    htm+='<div style="background:linear-gradient(160deg,#4a90d9,#7ab648);border-radius:18px;color:#fff;padding:22px"><div style="font-size:15px">\ud83d\udccd 大阪市</div><div style="font-size:52px;font-weight:800;margin:6px 0">'+base+" "+hi+'\u00b0</div><div style="font-size:14.5px">'+w[1]+' \u30fb '+lo+'\u00b0 / '+hi+'\u00b0</div></div>';
