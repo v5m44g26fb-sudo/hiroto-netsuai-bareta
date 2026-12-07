@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v610</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v612</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -15035,6 +15035,72 @@ setInterval(tick, 1500); tick();
   head.appendChild(b); }
  new MutationObserver(function(){ arm(); }).observe(det,{childList:true,subtree:true});
  setInterval(arm,1500);
+}catch(e){} })();
+
+/* ===== v611: the LINE group members panel gets the real LINE group-profile layout ===== */
+(function(){ try{
+ var st=document.createElement("style");
+ st.textContent="#member-panel{background:#fff!important}"
+  +".mp-sec{padding:16px 16px 4px!important;font-size:12.5px!important;color:#8e8e93!important;font-weight:700!important}"
+  +".mp-row{padding:8px 16px!important;border-bottom:none!important;font-size:15px!important}"
+  +".mp-row .avatar,.mp-row img.mp-ava{width:44px!important;height:44px!important;border-radius:50%!important;object-fit:cover}"
+  +".mp-note{margin:6px 16px 4px!important;border-radius:0!important;padding:8px 0!important;font-size:13.5px!important}"
+  +".mp-album{margin:6px 16px!important;border-radius:0!important;padding:0!important;display:flex;gap:3px}"
+  +".mp-album img{flex:1;min-width:0;aspect-ratio:1;object-fit:cover;border-radius:6px!important}"
+  +"#v611-prof{padding:18px 16px 6px;text-align:center}"
+  +"#v611-prof .gp-ava{width:76px;height:76px;border-radius:50%;overflow:hidden;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1.5px;background:#eee}"
+  +"#v611-prof .gp-ava img{width:100%;height:100%;object-fit:cover}"
+  +"#v611-prof .gp-name{font-size:17px;font-weight:800;margin-top:9px;color:#111}"
+  +"#v611-prof .gp-sub{font-size:12.5px;color:#8e8e93;margin-top:2px}"
+  +"#v611-acts{display:flex;justify-content:space-around;padding:12px 26px 4px;border-bottom:8px solid #f6f6f8}"
+  +"#v611-acts .ga{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:none;font-size:11px;color:#111;cursor:pointer;font-family:inherit}"
+  +"#v611-acts .ga .ic{width:44px;height:44px;border-radius:50%;background:#f6f6f8;display:flex;align-items:center;justify-content:center}"
+  +".mp-invite{display:flex;align-items:center;gap:11px;padding:8px 16px;font-size:15px;cursor:pointer}"
+  +".mp-invite .pl{width:44px;height:44px;border-radius:50%;border:1.5px solid #06c755;color:#06c755;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:300}";
+ document.head.appendChild(st);
+ var FACES={"ゆい":"assets/fr-yui.jpg","みさき":"assets/fr-misaki.jpg","りな":"assets/fr-rina.jpg","ゆうた":"assets/fr-yuta.jpg","かず":"assets/fr-kazu2.jpg"};
+ var EXTRA={party:["assets/scene-gokon2.jpg","assets/two2-goukon3.jpg"],group:["assets/ig-cafe3.jpg","assets/cafe-latte.jpg"]};
+ var IC={invite:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 19.5c.8-3.2 3.4-4.8 6.5-4.8s5.7 1.6 6.5 4.8"/><path d="M18.5 5.5v6M15.5 8.5h6"/></svg>',
+  note:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9L19 7.5v13H6z"/><path d="M14.5 3.5v4.5H19"/><path d="M9 12h6M9 15.5h6"/></svg>',
+  album:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-4.5 3.5 3L16 13l4 3.5"/></svg>',
+  bell:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3.5h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg>'};
+ var tries=0; var iv=setInterval(function(){ if(typeof window.openMembers!=="function"){ if(++tries>40) clearInterval(iv); return; } clearInterval(iv); wrap(window.openMembers); },500);
+ function wrap(orig){ window.openMembers=function(kind){ orig(kind);
+  var M_list=document.querySelectorAll("#mp-list .mp-row"); var names=[];
+  M_list.forEach(function(r){ var nm=(r.querySelector("span")||{}).textContent||""; names.push(nm);
+   if(FACES[nm]){ var old=r.querySelector(".avatar, .ava, span"); var img=document.createElement("img"); img.className="mp-ava"; img.src=FACES[nm]; img.alt="";
+    var first=r.firstElementChild; if(first) r.replaceChild(img,first); } });
+  var panel=document.querySelector("#member-panel"); var scroll=panel.querySelector("div[style*='overflow-y']")||panel.children[1];
+  var title=(document.querySelector("#mp-title")||{}).textContent||""; var gname=title.replace(/\s*・\s*メンバー$/,"");
+  var prof=document.querySelector("#v611-prof");
+  if(!prof){ prof=document.createElement("div"); prof.id="v611-prof"; scroll.insertBefore(prof,scroll.firstChild);
+   var acts=document.createElement("div"); acts.id="v611-acts";
+   acts.innerHTML='<button class="ga" data-ga="invite"><span class="ic">'+IC.invite+'</span>招待</button><button class="ga" data-ga="note"><span class="ic">'+IC.note+'</span>ノート</button><button class="ga" data-ga="album"><span class="ic">'+IC.album+'</span>アルバム</button><button class="ga" data-ga="bell"><span class="ic">'+IC.bell+'</span>通知オン</button>';
+   acts.addEventListener("click",function(e){ var g=e.target.closest(".ga"); if(!g) return; var a=g.dataset.ga;
+    if(a==="invite"){ if(typeof toast==="function") toast("招待リンクをコピーしたよ"); }
+    else if(a==="bell"){ if(typeof toast==="function") toast("通知はオンになってるよ"); }
+    else { var secs=document.querySelectorAll(".mp-sec"); var t=a==="note"?secs[1]:secs[2]; if(t) t.scrollIntoView({behavior:"smooth"}); } });
+   scroll.insertBefore(acts,prof.nextSibling); }
+  var avas=names.slice(0,4).map(function(n){ return FACES[n]||(n==="ひろと"?"assets/line-avatar.jpg":"assets/nao-avatar4.jpg"); });
+  prof.innerHTML='<div class="gp-ava">'+avas.map(function(s){ return '<img src="'+s+'" alt="">'; }).join("")+'</div><div class="gp-name">'+gname+'</div><div class="gp-sub">'+names.length+'人のメンバー</div>';
+  var secs=panel.querySelectorAll(".mp-sec"); if(secs[0]) secs[0].textContent="メンバー "+names.length;
+  var list=document.querySelector("#mp-list");
+  if(list&&!list.querySelector(".mp-invite")){ var iv=document.createElement("div"); iv.className="mp-invite"; iv.innerHTML='<span class="pl">+</span><span>友だちを招待</span>';
+   iv.addEventListener("click",function(){ if(typeof toast==="function") toast("招待リンクをコピーしたよ"); });
+   list.insertBefore(iv,list.firstChild); }
+  var alb=document.querySelector(".mp-album"); var main=document.querySelector("#mp-album-img");
+  if(alb&&main){ var srcs=[main.getAttribute("src")].concat(EXTRA[kind]||[]).filter(Boolean);
+   alb.innerHTML=srcs.map(function(s){ return '<img src="'+s+'" alt="">'; }).join(""); }
+ }; }
+}catch(e){} })();
+
+/* ===== v612: leaving the IG DM inbox via the bottom tabs - other tabs now close the panel (it stayed open and swallowed the tab switch) ===== */
+(function(){ try{
+ document.addEventListener("click",function(e){ var b=e.target.closest?e.target.closest("#ig-bnav button"):null; if(!b) return;
+  if(b.dataset.bn==="dm") return;
+  var dm=document.querySelector("#v258-dmpanel");
+  if(dm&&dm.style.display!=="none") dm.style.display="none";
+ },true);
 }catch(e){} })();
 
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
