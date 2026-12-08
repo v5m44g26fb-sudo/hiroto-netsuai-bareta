@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v626</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v627</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -1073,7 +1073,7 @@ function startCall(customLines){ show("call"); state.callSec=0; $("#call-time").
 const lines=customLines||["「…なお？　声、聞きたかってん」","「大丈夫やで。俺、逃げへん」","「ファンのみんなも、大事やけどな」","「なおは、それと同じくらい大事や」","「今日はもう、寝られへんかも」","「明日も、電話していいか？」"];
 let i=0; $("#call-sub").textContent=lines[0];
 state.callTimer=setInterval(()=>{state.callSec++;$("#call-time").textContent=String(Math.floor(state.callSec/60)).padStart(2,"0")+":"+String(state.callSec%60).padStart(2,"0")},1000);
-if(customLines){ const playN=n=>{ if(state.caller!=="manager") return; if(state._mgrAud){ try{state._mgrAud.pause()}catch(e){} } state._mgrAud=new Audio("assets/mgr-"+n+".mp3"); const pr=state._mgrAud.play(); if(pr&&pr.catch) pr.catch(()=>{}); }; playN(1);
+if(customLines){ const playN=n=>{ if(state.caller!=="manager") return; if(state._mgrAud){ try{state._mgrAud.pause()}catch(e){} } state._mgrAud=new Audio("assets/mgr2-"+n+".mp3"); const pr=state._mgrAud.play(); if(pr&&pr.catch) pr.catch(()=>{}); }; playN(1);
  const iv=setInterval(()=>{i++; if(i<lines.length){$("#call-sub").textContent=lines[i]; playN(i+1);} else {clearInterval(iv)}},4200); timers.push(iv); }
 else { startCallVoice(); }
 }
@@ -1349,7 +1349,7 @@ function showIncomingCall(caller){ state.caller=caller||"hiroto"; const mgr=stat
   $("#call-inc-img").src=mgr?"assets/default-avatar.svg":"assets/line-avatar.jpg";
   $("#call-inc-sub").textContent=mgr?"事務所からの着信。何の話だろう…":"ドキドキの着信。応答する？";
   show("call"); $("#call-incoming").style.display="flex"; $("#call-active").style.display="none"; ringStart(); }
-const MGR_LINES=["「…もしもし、なおさんですか」","「彼は今、事務所で待機しています」","「今日はどうか、静かに過ごしてください」","「彼のことは、私たちが守ります」","「…彼が『心配させるな』と、何度も言うものですから」"];
+const MGR_LINES=["「…もしもし、なおさんですか」","「彼は今、事務所で待機しています」","「知らない方からの連絡も増えていると思います。無理に対応なさらなくて大丈夫です」","「なおさんのお名前や連絡先は、事務所の外には出しません」","「…彼が『心配させるな』と、何度も言うものですから」"];
 $("#call-answer").addEventListener("click",()=>{ ringStop(); $("#call-incoming").style.display="none"; $("#call-active").style.display="flex"; const mgr=state.caller==="manager";
   $("#call-act-name").textContent=mgr?"マネージャー（事務所）":"ひろと"; $("#call-act-img").src=mgr?"assets/default-avatar.svg":"assets/line-avatar.jpg";
   startCall(mgr?MGR_LINES:null); state._answered=true; state._callWho=mgr?"マネージャー（事務所）":"ひろと"; });
