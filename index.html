@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v651</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v652</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -13476,6 +13476,7 @@ var __v483st=document.createElement("style"); __v483st.textContent="#v483-sp{pos
   vig.appendChild(ex);
   /* ---- reels ---- */
   const REELS = [["tt-shinee.mp4","SHINeeのカバー。振り、やっと揃った","1.2万","842","312"],["tt-seventeen.mp4","SEVENTEEN カバー。揃うまでが一番長い","9,431","618","204"],["tt-steady.mp4","steady カバーしてみた","2.1万","1,204","486"],["tt-ng.mp4","NG集。最後まで見てほしい","3.6万","2,031","659"]];
+  window.__igReels = REELS;
   const rl = document.createElement("div"); rl.className = "v496-pane"; rl.id = "v496-reels";
   rl.innerHTML = '<div class="v496-reels-head"><span style="font-size:22px;margin-right:10px">＋</span><span style="font-weight:800">リール</span><span style="color:#a8a8ad;margin-left:14px">友達</span></div>'
     + '<div class="v496-reels-scroll">' + REELS.map(r => '<div class="v496-reel"><video src="assets/' + r[0] + '" loop muted playsinline preload="metadata"></video>'
@@ -13691,7 +13692,8 @@ var __v483st=document.createElement("style"); __v483st.textContent="#v483-sp{pos
 (function(){
   const GRID_SVG = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>';
   const REELS_SVG = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 8.6l6 3.4-6 3.4z" fill="currentColor" stroke="none"/></svg>';
-  const HIS_REELS = [["tt-shinee.mp4","12.4万"],["tt-seventeen.mp4","9.8万"],["tt-steady.mp4","21万"],["tt-ng.mp4","36万"]];
+  const HIS_VIEWS = {"tt-shinee.mp4":"12.4万","tt-seventeen.mp4":"9.8万","tt-steady.mp4":"21万","tt-ng.mp4":"36万"};
+    const HIS_REELS = (window.__igReels || [["tt-shinee.mp4"],["tt-seventeen.mp4"],["tt-steady.mp4"],["tt-ng.mp4"]]).map(r => [r[0], HIS_VIEWS[r[0]] || ""]);
   function hideChart() {
     const v = document.querySelector("#v-hisig"); if (!v) return;
     [...v.querySelectorAll("div")].forEach(d => {
@@ -15916,6 +15918,81 @@ window.__copyLink=function(post){ var url="https://www.instagram.com/"; try{ var
      if(typeof toast==="function") toast("📩 DMに送ったよ");
    }catch(err){} },550);
  },true);
+}catch(e){} })();
+/* ===== v652: reels get real actions (like/comment persist, share delivers the video), explore grows with the story ===== */
+(function(){ try{
+ var LK="hb_ig_reel_like_v1", CK="hb_ig_reel_cmt_v1";
+ function loadArr(k){ try{ return JSON.parse(localStorage.getItem(k)||"[]")||[]; }catch(e){ return []; } }
+ function loadMap(k){ try{ return JSON.parse(localStorage.getItem(k)||"{}")||{}; }catch(e){ return {}; } }
+ function parseN(t){ if(!t) return 0; t=(""+t).replace(/,/g,""); if(t.indexOf("万")>=0) return Math.round(parseFloat(t)*10000); var n=parseInt(t,10); return isNaN(n)?0:n; }
+ function fmtN(n){ if(n>=10000){ var v=(n/10000); return (Math.round(v*10)/10).toString().replace(/\.0$/,"")+"万"; } return n.toLocaleString("ja-JP"); }
+ function reelData(src){ var R=window.__igReels||[]; for(var i=0;i<R.length;i++) if("assets/"+R[i][0]===src) return R[i]; return null; }
+ function countNode(ric){ for(var i=ric.childNodes.length-1;i>=0;i--){ if(ric.childNodes[i].nodeType===3) return ric.childNodes[i]; } return null; }
+ function paintReels(){ var likes=loadArr(LK), cm=loadMap(CK);
+   document.querySelectorAll("#v496-reels .v496-reel").forEach(function(reel){
+     var v=reel.querySelector("video"); if(!v) return; var src=v.getAttribute("src");
+     var d=reelData(src); if(!d) return;
+     var rics=reel.querySelectorAll(".v496-rail .ric"); if(rics.length<3) return;
+     var liked=likes.indexOf(src)>=0;
+     var hsvg=rics[0].querySelector("svg"); if(hsvg){ var want=liked?"#ff3040":"none"; if(hsvg.getAttribute("fill")!==want) hsvg.setAttribute("fill",want); if(liked) hsvg.setAttribute("stroke","#ff3040"); else if(hsvg.getAttribute("stroke")==="#ff3040") hsvg.setAttribute("stroke","currentColor"); }
+     var cn=countNode(rics[0]); if(cn){ var want0=fmtN(parseN(d[2])+(liked?1:0)); if(cn.textContent!==want0) cn.textContent=want0; }
+     var cn2=countNode(rics[1]); if(cn2){ var want2=fmtN(parseN(d[4])+((cm[src]||[]).length)); if(cn2.textContent!==want2) cn2.textContent=want2; }
+   }); }
+ setInterval(paintReels,1600);
+ /* comment sheet for reels */
+ var curSrc=null;
+ function sheet(){ var s=document.querySelector("#v652-csheet"); if(s) return s;
+   var vig=document.querySelector("#v-ig"); if(!vig) return null;
+   s=document.createElement("div"); s.id="v652-csheet";
+   s.style.cssText="position:absolute;inset:0;z-index:88;display:none";
+   s.innerHTML='<div class="bk" style="position:absolute;inset:0;background:rgba(0,0,0,.45)"></div><div style="position:absolute;left:0;right:0;bottom:0;height:58%;background:#fff;border-radius:16px 16px 0 0;display:flex;flex-direction:column;color:#111"><div style="padding:10px 0 8px;text-align:center;font-weight:800;font-size:15px">コメント</div><div class="ls" style="flex:1;overflow-y:auto;padding:4px 14px"></div><div style="display:flex;gap:9px;align-items:center;padding:9px 14px;border-top:1px solid #eee"><input type="text" placeholder="コメントを追加..." style="flex:1;border:1px solid #ddd;border-radius:999px;padding:9px 14px;font-size:14px;outline:none"><button type="button" style="border:none;background:none;color:#0095f6;font-weight:700;font-size:14px;cursor:pointer">投稿</button></div></div>';
+   vig.appendChild(s);
+   s.querySelector(".bk").addEventListener("click",function(){ s.style.display="none"; });
+   var inp=s.querySelector("input");
+   var send=function(){ var t=inp.value.trim(); if(!t||!curSrc) return; var cm=loadMap(CK); if(!cm[curSrc]) cm[curSrc]=[]; cm[curSrc].push(t); try{ localStorage.setItem(CK,JSON.stringify(cm)); }catch(e){} inp.value=""; fillSheet(); paintReels(); };
+   s.querySelector("button").addEventListener("click",send);
+   inp.addEventListener("keydown",function(e){ if(e.key==="Enter") send(); });
+   return s; }
+ function fillSheet(){ var s=sheet(); if(!s||!curSrc) return; var ls=s.querySelector(".ls");
+   var cm=loadMap(CK); var mine=cm[curSrc]||[];
+   var base=[["lot_dan","かっこよすぎる…"],["dance_watch","振り完璧"],["daily_hiroto","何回も見てる"]];
+   ls.innerHTML=base.map(function(c){ return '<div style="padding:7px 0;font-size:13.5px"><b>'+c[0]+'</b> '+c[1]+'</div>'; }).join("")
+     + mine.map(function(t){ return '<div style="padding:7px 0;font-size:13.5px"><b>nao_0324</b> '+t.replace(/</g,"&lt;")+'</div>'; }).join(""); }
+ document.addEventListener("click",function(e){ var ric=e.target.closest?e.target.closest("#v496-reels .v496-rail .ric"):null; if(!ric) return;
+   var reel=ric.closest(".v496-reel"); if(!reel) return; var v=reel.querySelector("video"); if(!v) return;
+   var src=v.getAttribute("src"); var rics=[...reel.querySelectorAll(".v496-rail .ric")]; var idx=rics.indexOf(ric);
+   e.stopPropagation();
+   if(idx===0){ var likes=loadArr(LK); var i=likes.indexOf(src);
+     if(i>=0) likes.splice(i,1); else likes.push(src);
+     try{ localStorage.setItem(LK,JSON.stringify(likes)); }catch(err){} paintReels(); }
+   else if(idx===1){ curSrc=src; var s=sheet(); if(s){ fillSheet(); s.style.display="block"; } }
+   else if(idx===2){ window.__igShareReel=src; var dm=document.querySelector("#v258-dmpanel"); if(dm) dm.style.display="flex"; if(typeof toast==="function") toast("送る相手を選んでね"); }
+ },true);
+ /* reel share delivery: a video bubble lands in the picked thread (session-only, like a real video DM) */
+ document.addEventListener("click",function(e){ var src=window.__igShareReel; if(!src) return;
+   var row=e.target.closest?e.target.closest("#v557-threads > *, #ig-dms .dmrow"):null; if(!row) return;
+   var tx=row.textContent||""; var who=null;
+   if(/ひろと|193\.hiroto/.test(tx)) who="his"; else if(/ゆい|yui_s/.test(tx)) who="yui";
+   else if(/みさき|msa_ki/.test(tx)) who="msa_ki"; else if(/りな|rina_rin/.test(tx)) who="rina_rin";
+   if(!who) return;
+   window.__igShareReel=null;
+   setTimeout(function(){ try{
+     var mk=function(w){ var d=document.createElement("div"); d.style.cssText="align-self:flex-end;max-width:65%";
+       d.innerHTML='<video src="'+src+'" muted loop playsinline controls style="width:100%;border-radius:14px;display:block;background:#000"></video>'; return d; };
+     if(who==="his"){ var box=document.querySelector("#hdm-msgs"); if(box){ box.appendChild(mk()); box.scrollTop=box.scrollHeight; } }
+     else if(who==="yui"){ var sc=document.querySelector("#dm-scroll"); if(sc){ var d2=mk(); d2.style.maxWidth="55%"; sc.appendChild(d2); sc.scrollTop=sc.scrollHeight; } }
+     else { var vb=document.querySelector("#v586-msgs"); if(vb){ vb.appendChild(mk()); vb.scrollTop=vb.scrollHeight; } }
+     if(typeof toast==="function") toast("📩 DMに送ったよ");
+   }catch(err){} },550);
+ },true);
+ /* explore grows with the story */
+ function paintExplore(){ var grid=document.querySelector("#v496-explore .v496-grid"); if(!grid) return;
+   var st=(typeof state!=="undefined")?state:{};
+   function tile(f,tall,views){ var d=document.createElement("div"); d.className="v496-tile"+(tall?" tall":"");
+     d.innerHTML='<img loading="lazy" decoding="async" src="assets/'+f+'" alt="">'+(tall?'<span class="v496-views"><svg viewBox="0 0 24 24" width="11" height="11" style="vertical-align:-1px"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg> '+views+"</span>":""); return d; }
+   if(st.started && !grid.dataset.v652a){ grid.dataset.v652a="1"; grid.appendChild(tile("two4-cafe.jpg",1,"5.1万")); grid.appendChild(tile("scene-gokon2.jpg",0,"")); }
+   if(st.act2 && !grid.dataset.v652b){ grid.dataset.v652b="1"; grid.appendChild(tile("sub-two-hug.jpg",1,"7.7万")); grid.appendChild(tile("two4-necklace.jpg",0,"")); } }
+ setInterval(paintExplore,1600);
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
