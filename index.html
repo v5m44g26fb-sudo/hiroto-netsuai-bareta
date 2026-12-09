@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v633</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v634</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -8618,8 +8618,8 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
   };
   const renderReplies=()=>{
     const box=det.querySelector("#xd-replies"); box.innerHTML="";
-    const mine=loadMine()[curKey]||[];
-    mine.forEach(t=>{ const el=postEl({n:"なお",h:"@nao_0324",tm:"今",t:t,m:["💬 0","🔁 0","❤️ 0"]},false); el.dataset.mineR="1"; box.appendChild(el); });
+    const mine=(window.__xRep?window.__xRep(curKey):(loadMine()[curKey]||[]));
+    mine.forEach(t=>{ const el=postEl({n:"なお",h:"@nao_0324",tm:"今",t:t,m:["💬 0","🔁 0","❤️ 0"]},false); el.dataset.mineR="1"; el.classList.add("v980-mine"); box.appendChild(el); });
     let reps=replyData(cur);
     if(sortMode==="new") reps=[...reps].reverse();
     if(sortMode==="like") reps=[...reps].sort((a,b)=>(b.lk||0)-(a.lk||0));
@@ -8633,7 +8633,7 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
     if(C&&cm){ const xc=cm.querySelector(".xc"); C.textContent=xc?xc.textContent:""; }
   };
   window.__openXDetail=function(post){
-    if(!post) return; cur=post; curKey=keyOf(post); sortMode="rel";
+    if(!post) return; cur=post; curKey=keyOf(post); window.__xdCurKey=curKey; sortMode="rel";
     det.querySelectorAll(".xd-sort button").forEach(b=>b.classList.toggle("on",b.dataset.s==="rel"));
     const nm=(post.querySelector(".nm")||{}).textContent||"", hd=(post.querySelector(".hd")||{}).textContent||"";
     const tx=(post.querySelector(".tx")||{}).textContent||"";
@@ -8652,7 +8652,7 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
     det.querySelector("#xd-like").addEventListener("click",()=>{ const b=cur.querySelector(".like-btn"); if(b) b.click(); setTimeout(syncActs,30); });
     det.querySelector("#xd-rp").addEventListener("click",()=>{ const b=cur.querySelector(".rp-btn"); if(!b) return; window.__rpBypass=true; b.click(); setTimeout(()=>{ window.__rpBypass=false; syncActs(); },30); });
     det.querySelector("#xd-bm").addEventListener("click",()=>{ const b=cur.querySelector(".bm-btn"); if(b) b.click(); });
-    det.querySelector("#xd-sh").addEventListener("click",()=>{ if(typeof toast==="function") toast("リンクをコピーしたよ"); });
+    det.querySelector("#xd-sh").addEventListener("click",()=>{ if(window.__copyText){ var h=(cur.querySelector(".hd")||{}).textContent||""; var m=h.match(/@[\w]+/); window.__copyText("https://x.com/"+(m?m[0].slice(1):"nao_0324")+"/status/"+Math.abs(hash(curKey))); } else if(typeof toast==="function") toast("リンクをコピーしたよ"); });
     det.querySelector("#xd-cmt").addEventListener("click",()=>{ const i=det.querySelector("#xd-in"); if(i) i.focus(); });
   };
   det.querySelector("#xd-back").addEventListener("click",()=>{ det.style.display="none"; });
@@ -9331,7 +9331,8 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
    },0);
  },true);
  /* detail + thread replies */
- function detailKey(){ var p=document.querySelector("#xd-main-post .post")||document.querySelector("#x-detail .post"); return p?postKey(p):""; }
+ window.__xRep=function(k){ return (S.rep[k]||[]).slice(); };
+ function detailKey(){ if(window.__xdCurKey) return window.__xdCurKey; var p=document.querySelector("#x-detail .post"); return p?postKey(p):""; }
  function threadKey(){ var p=document.querySelector("#thread-main .post"); if(!p) return ""; return postKey(p); }
  function addReply(key,v){ if(!key||!v) return; (S.rep[key]=S.rep[key]||[]).push(v); save();
    document.querySelectorAll("#x-pane-tl .post, #x-pane-search .post, #x-pane-mention .post, #x-me-posts .post").forEach(function(p){ if(postKey(p)===key){ var mt=p.querySelector(".mt"); if(mt) bumpB(mt.children[0],1); } }); }
@@ -15377,6 +15378,7 @@ setInterval(tick, 1500); tick();
  setInterval(arm,1500);
 }catch(e){} })();
 /* ===== v633: real clipboard copy for the IG post menus (the toast used to lie) ===== */
+window.__copyText=function(txt){ function done(){ if(typeof toast==="function") toast("🔗 <b>リンクをコピーしました</b>"); } function fallback(){ try{ var ta=document.createElement("textarea"); ta.value=txt; ta.style.cssText="position:fixed;opacity:0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }catch(e){} done(); } if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done).catch(fallback); } else fallback(); };
 window.__copyLink=function(post){ var url="https://www.instagram.com/"; try{ var im=post&&post.querySelector?post.querySelector("img"):null; var f=im?(im.getAttribute("src")||"").split("/").pop().replace(/\.\w+$/,""):""; if(f) url="https://www.instagram.com/p/"+f+"/"; }catch(e){}
  function done(){ if(typeof toast==="function") toast("🔗 <b>リンクをコピーしました</b>"); }
  function fallback(){ try{ var ta=document.createElement("textarea"); ta.value=url; ta.style.cssText="position:fixed;opacity:0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }catch(e){} done(); }
