@@ -183,10 +183,6 @@ transform:translateY(-190%);transition:transform.55s cubic-bezier(.2,.9,.25,1);c
 .article .m{font-size:11.5px;color:var(--sub);margin-bottom:13px}
 .article .box{background:#f2f2f7;border-radius:10px;padding:11px 13px;font-size:13.5px;line-height:1.8;margin:13px 0}
 /* ===== photos / call / misc ===== */
-.ph-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-.ph-grid figure{position:relative}
-.ph-grid img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
-.ph-grid figcaption{position:absolute;left:0;right:0;bottom:0;font-size:9.5px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65));padding:12px 6px 4px}
 #v-call{background:linear-gradient(180deg,#3a4152,#14161d);color:#fff;align-items:center}
 .call-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:70px 24px 30px;text-align:center;width:100%}
 .call-wrap img{width:118px;height:118px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.35)}
@@ -295,13 +291,6 @@ transform:translateY(-190%);transition:transform.55s cubic-bezier(.2,.9,.25,1);c
 #chapter-card .cc-title{font-size:30px;font-weight:900;margin-top:8px}
 #chapter-card .cc-sub{font-size:13.5px;color:#c9cfdd;margin-top:10px;line-height:1.8}
 #skip-btn{display:none;margin-top:9px;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:13px;padding:5px 12px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
-#ph-view{position:absolute;inset:0;background:#000;z-index:210;display:none;flex-direction:column}
-#ph-view.on{display:flex}
-#ph-view img.main{flex:1;width:100%;object-fit:contain;min-height:0;background:#000}
-#ph-view .pv-meta{color:#fff;padding:12px 16px 26px}
-#ph-view .pv-cap{font-size:16px;font-weight:800}
-#ph-view .pv-date{font-size:12px;color:#aeb6c6;margin-top:3px}
-.pv-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.14);color:#fff;border:none;width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer;z-index:2}
 .x-searchbar{display:flex;gap:8px;padding:10px 12px 2px}
 .x-searchbar input{flex:1;border:1px solid #cfd9de;background:#eff3f4;border-radius:999px;padding:8px 14px;font-size:13.5px;font-family:inherit}
 .x-searchbar button{background:#1d9bf0;color:#fff;border:none;border-radius:999px;padding:8px 15px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}
@@ -346,9 +335,6 @@ button,input,textarea{touch-action:manipulation}
 #x-compose{position:absolute;inset:0;background:#fff;z-index:220;display:none;flex-direction:column;padding:64px 16px 16px}
 #x-compose.on{display:flex}
 #x-compose textarea{flex:1;border:none;font-size:17px;font-family:inherit;resize:none;outline:none;line-height:1.6}
-.album-tabs{display:flex;gap:7px;padding:10px 12px 8px}
-.album-tabs button{border:1px solid #d9d9de;background:#fff;border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
-.album-tabs button.act{background:#111;color:#fff;border-color:#111}
 .foot{font-size:11px;color:#8b93a5;padding:0 16px 18px;text-align:center;line-height:1.7;max-width:560px}
 
 /* v8 polish */
@@ -360,8 +346,6 @@ button,input,textarea{touch-action:manipulation}
 #th-text{flex:1;border:1px solid #cfd9de;border-radius:999px;padding:8px 14px;font-size:13.5px;font-family:inherit;outline:none;min-width:0}
 #th-send{background:#1d9bf0;color:#fff;border:none;border-radius:999px;padding:8px 14px;font-weight:800;font-size:12.5px;cursor:pointer;font-family:inherit}
 .endstats{background:#f7f9fb;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.7;color:#536471}
-.fav-badge{position:absolute;top:6px;right:6px;color:#ff3040;font-size:15px;text-shadow:0 1px 4px rgba(0,0,0,.45);z-index:2}
-#pv-fav.fav-on{color:#ff3040}
 #mute-btn{margin-top:10px;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
 
 /* v9 polish */
@@ -452,7 +436,6 @@ input,textarea{font-size:16px!important}
 <button class="appicon" data-open="x"><span class="ic ic-x">𝕏<span class="badge" id="bd-x"></span></span><span class="lb">X</span></button>
 <button class="appicon" data-open="ig"><span class="ic ic-ig">📷<span class="badge" id="bd-ig"></span></span><span class="lb">Instagram</span></button>
 <button class="appicon" data-open="news"><span class="ic ic-news"><svg viewBox="0 0 60 60" style="display:block;width:100%;height:100%"><defs><linearGradient id="s15gNews" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f43f5e"></stop><stop offset="1" stop-color="#be123c"></stop></linearGradient></defs><rect width="60" height="60" rx="13.5" fill="url(#s15gNews)"></rect><rect x="18" y="12.5" width="31" height="31" rx="3" fill="#fff" opacity=".45"></rect><rect x="12" y="16" width="31" height="31" rx="3" fill="#fff"></rect><rect x="16" y="20.5" width="10.5" height="8.5" rx="1.2" fill="#f43f5e"></rect><g fill="#a8a8b3"><rect x="29" y="21" width="10" height="2.4" rx="1.2"></rect><rect x="29" y="25.4" width="10" height="2.4" rx="1.2"></rect><rect x="16" y="32.5" width="23" height="2.4" rx="1.2"></rect><rect x="16" y="37" width="23" height="2.4" rx="1.2"></rect><rect x="16" y="41.5" width="15" height="2.4" rx="1.2"></rect></g></svg><span class="badge" id="bd-news"><span class="badge" id="bd-news"></span></span><span class="lb">ニュース</span></button>
-<button class="appicon" data-open="photos"><span class="ic ic-photo">🌼</span><span class="lb">写真</span></button>
 <button class="appicon" data-open="settings"><span class="ic" style="background:linear-gradient(180deg,#9a9aa0,#636366)">⚙️</span><span class="lb">設定</span></button>
 
 </div>
@@ -716,35 +699,6 @@ input,textarea{font-size:16px!important}
 </section>
 
 <!-- ===== PHOTOS ===== -->
-<section class="view" id="v-photos">
-<div id="ph-view"><button id="pv-play" style="position:absolute;top:52px;right:96px;background:rgba(255,255,255,.14);color:#fff;border:none;width:34px;height:34px;border-radius:50%;font-size:13px;cursor:pointer;z-index:2">▶</button><button id="pv-share" style="position:absolute;top:52px;right:54px;background:rgba(255,255,255,.14);color:#fff;border:none;width:34px;height:34px;border-radius:50%;font-size:15px;cursor:pointer;z-index:2">↗</button><button id="pv-fav" style="position:absolute;top:52px;right:12px;background:rgba(255,255,255,.14);color:#fff;border:none;width:34px;height:34px;border-radius:50%;font-size:15px;cursor:pointer;z-index:2">♡</button><button id="pv-close" style="position:absolute;top:52px;left:12px;background:rgba(255,255,255,.14);color:#fff;border:none;width:34px;height:34px;border-radius:50%;font-size:15px;cursor:pointer;z-index:2">✕</button><button class="pv-nav" id="pv-prev" style="left:8px">‹</button><button class="pv-nav" id="pv-next" style="right:8px">›</button><img loading="lazy" decoding="async" class="main" id="pv-img" src="" alt=""><div class="pv-meta"><div class="pv-cap" id="pv-cap"></div><div class="pv-date" id="pv-date"></div></div></div>
-<div class="appbar"><button class="back" data-home>‹</button><span class="t">写真</span><span class="s">ひろと＋思い出</span></div>
-<div class="scroll">
-<div class="album-tabs" id="album-tabs"><button data-album="all" class="act">すべて</button><button data-album="him">彼</button><button data-album="date">デート</button><button data-album="post">投稿</button></div>
-<div class="ph-grid" id="ph-grid">
-<figure><img loading="lazy" decoding="async" src="assets/crown.jpg" alt=""><figcaption>ファンミの日🤴</figcaption></figure>
-<figure><img loading="lazy" decoding="async" src="assets/stage.jpg" alt=""><figcaption>ステージ</figcaption></figure>
-<figure><img loading="lazy" decoding="async" src="assets/selfie.jpg" alt=""><figcaption>送ってくれた自撮り</figcaption></figure>
-<figure><img loading="lazy" decoding="async" src="assets/insta-post.jpg" alt=""><figcaption>例の投稿（1日前）</figcaption></figure>
-<figure><img loading="lazy" decoding="async" src="assets/crown-full.jpg" alt=""><figcaption>保存用</figcaption></figure>
-<figure><img loading="lazy" decoding="async" src="assets/ig-meal.jpg" alt=""><figcaption>カフェの彼☕</figcaption></figure>
-                    <figure><img loading="lazy" decoding="async" src="assets/ig-bday.jpg" alt=""><figcaption>HBD to me🎂</figcaption></figure>
-          <figure><img loading="lazy" decoding="async" src="assets/ig-sushi.jpg" alt=""><figcaption>寿司🍣</figcaption></figure>
-          <figure><img loading="lazy" decoding="async" src="assets/roses.jpg" alt=""><figcaption>バラと彼🌹</figcaption></figure>
-                    <figure><img loading="lazy" decoding="async" src="assets/glasses.jpg" alt=""><figcaption>メガネの日</figcaption></figure>
-          <figure><img loading="lazy" decoding="async" src="assets/studio.jpg" alt=""><figcaption>お仕事ショット</figcaption></figure>
-          <figure><img loading="lazy" decoding="async" src="assets/cafe3.jpg" alt=""><figcaption>カフェで腕組み</figcaption></figure>
-          <figure><img loading="lazy" decoding="async" src="assets/hoodie.jpg" alt=""><figcaption>フーディ彼氏</figcaption></figure>
-<figure><img loading="lazy" decoding="async" src="assets/gift-glasses.jpg" alt=""><figcaption>メガネの自撮り👓</figcaption></figure>
-<figure><img loading="lazy" decoding="async" src="assets/gift-jacket.jpg" alt=""><figcaption>公園の彼</figcaption></figure>
-<figure><img loading="lazy" decoding="async" src="assets/gift-shanghai.jpg" alt=""><figcaption>上海の夜景と彼🌃</figcaption></figure>
-<figure><img loading="lazy" decoding="async" src="assets/gift-snow.jpg" alt=""><figcaption>雪の日の彼❄️</figcaption></figure>
-</div>
-<div style="padding:14px 16px;font-size:13px;line-height:1.8;color:#3a3a3c">
-※お気に入りの写真を集めた場所。彼の投稿の写真も、ここに保存されていく。
-</div>
-</div>
-</section>
 
 
 <!-- ===== TIKTOK ===== -->
@@ -784,7 +738,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v657</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v658</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -866,7 +820,6 @@ function chapterCard(no,title,sub){ $("#cc-no").textContent=no+(no.includes("話
 function addDayChip(t){ const d=document.createElement("div"); d.className="daychip"; d.textContent=t; $("#chat").appendChild(d); }
 function setChapterWidget(no,main){ $("#w-title").textContent="📖 "+no; $("#w-main").textContent=main; }
 function alive(t){ return t===state._token && state.phase==="prologue"; }
-function addPhoto(src,cap){ const f=document.createElement("figure"); f.dataset.cat="date"; f.innerHTML=`<img loading="lazy" decoding="async" src="${src}" alt=""><figcaption>${cap}</figcaption>`; $("#ph-grid").prepend(f); }
 function schedulePrologue(){ if(state._proStarted) return; state._proStarted=true; $("#skip-btn").style.display="inline-block"; later(()=>chapter(1),1300); }
 $("#skip-btn").addEventListener("click",()=>{ if(state.phase!=="prologue") return; state._token++; toScandal(); });
 function toScandal(){ if(state.phase==="scandal") return; state.phase="scandal"; $("#lock-date").textContent="11月2日 日曜日"; $("#news-note").textContent="11月2日（日）夜"; $("#skip-btn").style.display="none"; chapterCard("第6話","バレた日","11月2日（日）夜 —— 二人の秘密が、表に出た日。<br>LINEを開いて様子を見てね"); addDayChip("11月2日（日）"); scheduleFirstPush(); }
@@ -891,7 +844,7 @@ async function ch2(t){ addDayChip("10月4日（土）"); setChapterWidget("第2�
     {label:"私も楽しみにしてた",fn:async()=>{ if(!alive(t))return; await himMsg("ほんま？　……俺だけやなかったんや"); ch2after(t); }},
     {label:"窓側、うれしい",fn:async()=>{ if(!alive(t))return; await himMsg("気づいた？　……なおの横顔、光で見たかってん"); ch2after(t); }},
   ]); }
-async function ch2after(t){ later(()=>{ addPhoto("assets/ig-drink.jpg","初デート☕️"); },9000); later(async()=>{ if(!alive(t))return; const _c2=document.querySelector("#chat"); const _si=document.createElement("div"); _si.style.cssText="margin:10px 4px"; _si.innerHTML='<img src="assets/scene-date.jpg" style="width:100%;border-radius:14px;display:block">'; _c2.appendChild(_si); _c2.scrollTop=_c2.scrollHeight; await himMsg("もう夕方か……。時間、溶けたな"); if(!alive(t))return; await himMsg("なおのカフェオレ、甘めにした。……合ってた？"); if(!alive(t))return; await himVoice("assets/vm-date.mp3","0:03");
+async function ch2after(t){ later(async()=>{ if(!alive(t))return; const _c2=document.querySelector("#chat"); const _si=document.createElement("div"); _si.style.cssText="margin:10px 4px"; _si.innerHTML='<img src="assets/scene-date.jpg" style="width:100%;border-radius:14px;display:block">'; _c2.appendChild(_si); _c2.scrollTop=_c2.scrollHeight; await himMsg("もう夕方か……。時間、溶けたな"); if(!alive(t))return; await himMsg("なおのカフェオレ、甘めにした。……合ってた？"); if(!alive(t))return; await himVoice("assets/vm-date.mp3","0:03");
     if(!alive(t))return; askChoices("なおの返信を選んで",[
       {label:"私も、ずっと楽しかった",fn:async()=>{ if(!alive(t))return; await himMsg("俺もや。……帰りたくないくらい"); await himMsg("次も、会ってくれる？"); later(()=>chapter(3),2000); }},
       {label:"次は映画、行く？",fn:async()=>{ if(!alive(t))return; await himMsg("映画、ええな"); await himMsg("なおの隣で観る映画、絶対寝られへんわ"); later(()=>chapter(3),2000); }},
@@ -924,7 +877,6 @@ async function ch4gift(t){ if(!alive(t))return; await himMsg("今日、渡した
   ]); }
 async function ch5(t){ addDayChip("11月1日（土）"); setChapterWidget("第5話『何気ない日常』","こんな日が、続けばいい"); chapterCard("第5話","何気ない日常","11月1日（土） —— いつものカフェで、いつもの二人。<br>LINEを開いてね");
   await himVoice("assets/vm-morning.mp3","0:02"); if(!alive(t))return; const _c5=document.querySelector("#chat"); const _si5=document.createElement("div"); _si5.style.cssText="margin:10px 4px"; _si5.innerHTML='<img src="assets/scene-daily2.jpg" style="width:100%;border-radius:14px;display:block">'; _c5.appendChild(_si5); _c5.scrollTop=_c5.scrollHeight; await himMsg("今日の麺、当たりやったな。なおの顔見て、選んでよかったと思った");
-  later(()=>{ addPhoto("assets/night.jpg","夜の散歩"); },5000);
   later(()=>toast("📷 ひろとが投稿したよ「このまま時間が止まればいいのに🙃」（彼の垢）"),4000);
   if(!alive(t))return; askChoices("なおの返信を選んで",[
     {label:"当たりやったね",fn:async()=>{ if(!alive(t))return; await himMsg("なおのスープ、一口もらえばよかった"); ch5pick(t); }},
@@ -1161,15 +1113,6 @@ async function groupFlood(){ const seq=[["ゆい","なお！？"],["ゆい","ニ
   mk("assets/roses.jpg","🌹","3,863","2025年10月18日"); mk("assets/hoodie.jpg","寒くなってきた","4,023","2025年10月5日");
 })();
 /* ===== v5: photo viewer ===== */
-const PHOTO_DATES={"crown.jpg":"9月 ・ 神戸","crown-full.jpg":"9月 ・ 保存用","stage.jpg":"9月 ・ ライブ帰りの街","selfie.jpg":"10月 ・ ひろとから送信","insta-post.jpg":"11月1日 ・ Instagramの投稿","ig-drink.jpg":"10月4日 ・ 初デートのカフェ","two4-cafe.jpg":"10月4日 ・ 初デート","two4-necklace.jpg":"10月18日 ・ おそろいネックレスの日","two4-nov.jpg":"11月1日 ・ イルミの帰り道","ig-food.jpg":"本人の投稿 ・ 麺の日","ig-bday.jpg":"本人の投稿 ・ 誕生日","ig-sushi.jpg":"本人の投稿 ・ 寿司","roses.jpg":"本人の投稿 ・ バラ園","night.jpg":"11月1日 ・ 夜の散歩","glasses.jpg":"本人の投稿 ・ メガネの日","studio.jpg":"本人の投稿 ・ お仕事","cafe3.jpg":"本人の投稿 ・ カフェ","hoodie.jpg":"本人の投稿 ・ 寒い日","cafe.jpg":"なおの投稿写真","ig-meal.jpg":"本人の投稿 ・ カフェ","gift-glasses.jpg":"ひろとから送信 ・ メガネ","gift-jacket.jpg":"ひろとから送信 ・ 公園","gift-shanghai.jpg":"ひろとから送信 ・ 上海","gift-snow.jpg":"ひろとから送信 ・ 雪の日"};
-let pvIdx=0;
-function pvList(){ return $$("#ph-grid figure").filter(f=>f.style.display!=="none"); }
-function pvShow(i){ const list=pvList(); if(!list.length) return; pvIdx=Math.max(0,Math.min(i,list.length-1)); const img=list[pvIdx].querySelector("img"); const cap=list[pvIdx].querySelector("figcaption"); const base=(img.getAttribute("src")||"").split("/").pop();
-  $("#pv-img").src=img.getAttribute("src"); $("#pv-cap").textContent=cap?cap.textContent:"思い出"; $("#pv-date").textContent=(PHOTO_DATES[base]||"思い出")+" ・ "+(pvIdx+1)+" / "+list.length; const fb=$("#pv-fav"); if(fb){ const on=FAVS.has(base); fb.textContent=on?"♥":"♡"; fb.classList.toggle("fav-on",on); } }
-$("#ph-grid").addEventListener("click",e=>{ const f=e.target.closest("figure"); if(!f) return; $("#ph-view").classList.add("on"); pvShow(pvList().indexOf(f)); });
-$("#pv-close").addEventListener("click",()=>$("#ph-view").classList.remove("on"));
-$("#pv-prev").addEventListener("click",()=>pvShow(pvIdx-1));
-$("#pv-next").addEventListener("click",()=>pvShow(pvIdx+1));
 /* ===== v5: X search ===== */
 const X_SUGS=["大翔 熱愛","大翔 彼女","大翔 ネックレス","大翔 一般女性 誰","ひろと なお","大翔 事務所コメント"];
 const X_SEARCH_POSTS=[
@@ -1260,11 +1203,6 @@ function mentionV7(name,text){ const list=$("#x-men-list"); const empty=$("#x-me
   });
 })();
 /* photo albums */
-const PHOTO_CATS={"ig-drink.jpg":"date","night.jpg":"date","cafe.jpg":"post","insta-post.jpg":"post"};
-function tagPhotos(){ $$("#ph-grid figure").forEach(f=>{ if(f.dataset.cat) return; const img=f.querySelector("img"); const base=(img.getAttribute("src")||"").split("/").pop(); f.dataset.cat=PHOTO_CATS[base]||"him"; }); }
-tagPhotos();
-$$("#album-tabs button").forEach(b=>b.addEventListener("click",()=>{ $$("#album-tabs button").forEach(x=>x.classList.remove("act")); b.classList.add("act"); const c=b.dataset.album; tagPhotos();
-  $$("#ph-grid figure").forEach(f=>{ f.style.display=(c==="all"||f.dataset.cat===c)?"":"none"; }); }));
 /* his follow toggle */
 (function(){ const prof=$("#v-hisig .ig-prof"); if(!prof) return; const row=document.createElement("div"); row.style.cssText="display:flex;gap:8px;padding:10px 14px 2px";
   const b1=document.createElement("button"); b1.textContent="フォロー中"; b1.style.cssText="flex:1;background:#efefef;border:none;border-radius:10px;padding:8px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit";
@@ -1384,16 +1322,7 @@ async function startAct2(kind){ if(state._act2) return; kind=kind||state.ending|
 function showEnding(box){ if($("#endcard")) return; const d=document.createElement("div"); d.className="endcard"; d.id="endcard"; d.innerHTML=`<h3>${box.h}</h3><p>${box.t}</p><p class="endstats">📊 この夜の記録<br>Instagram フォロワー 342 → ${$("#w-ig").textContent} ／ X フォロワー 189 → ${$("#w-x").textContent}<br>炎上度ピーク ${state._heatPeak||state.heat}% ・ 電池は ${$("#batt-n").textContent}% まで減った</p><button class="btn-main" style="background:#1d9bf0;color:#fff" onclick="shareRecord()">📤 この夜の記録をシェア</button><button class="btn-main" style="background:#06c755;color:#fff" onclick="startAct2(state.ending||'wait')">🌅 翌朝を見る</button><button class="btn-main" style="background:#111;color:#fff" onclick="hbReset();location.reload()">🔁 最初からもう一度</button>`; $("#news-scroll").prepend(d); show("news");}
 
 /* ===== v8: polish pass ===== */
-const FAVS=new Set();
-$("#pv-fav").addEventListener("click",()=>{ const list=pvList(); const f=list[pvIdx]; if(!f) return; const img=f.querySelector("img"); const base=(img.getAttribute("src")||"").split("/").pop(); let on;
-  if(FAVS.has(base)){ FAVS.delete(base); on=false; const bd=f.querySelector(".fav-badge"); if(bd) bd.remove(); }
-  else { FAVS.add(base); on=true; const bd=document.createElement("span"); bd.className="fav-badge"; bd.textContent="♥"; f.appendChild(bd); }
-  const fb=$("#pv-fav"); fb.textContent=on?"♥":"♡"; fb.classList.toggle("fav-on",on); pop(); });
-(function(){ const pv=$("#ph-view"); let sx=null;
-  pv.addEventListener("touchstart",e=>{ sx=e.touches[0].clientX; },{passive:true});
-  pv.addEventListener("touchend",e=>{ if(sx===null) return; const dx=e.changedTouches[0].clientX-sx; sx=null; if(Math.abs(dx)>42){ if(dx<0) pvShow(pvIdx+1); else pvShow(pvIdx-1); } },{passive:true});
-  document.addEventListener("keydown",e=>{ if(!pv.classList.contains("on")) return; if(e.key==="ArrowRight") pvShow(pvIdx+1); if(e.key==="ArrowLeft") pvShow(pvIdx-1); if(e.key==="Escape") pv.classList.remove("on"); });
-})();
+
 /* LINE sticker panel */
 (function(){ const chat=$("#line-chat"); if(!chat) return; const panel=document.createElement("div"); panel.className="stk-panel"; panel.style.display="none";
   ["🥺","❤️","🍮","🍺","✨","😎","🐱","🙏"].forEach(em=>{ const b=document.createElement("button"); b.className="stk-btn"; b.textContent=em; b.title="スタンプを送信";
@@ -1430,8 +1359,6 @@ $$(".acts").forEach(a=>{ if(a.querySelector(".save-btn")) return; const s=docume
 document.addEventListener("click",e=>{ const s=e.target.closest?e.target.closest(".save-btn"):null; if(!s) return; const on=s.classList.toggle("save-on"); s.textContent=on?"📌":"🔖"; toast(on?"🔖 <b>保存しました</b>":"保存を取り消しました"); });
 /* lock screen notifications open their app */
 $$(".lock-notif").forEach((n,i)=>{ n.addEventListener("click",ev=>{ ev.stopPropagation(); unlock(); setTimeout(()=>{ if(i===0){ show("line"); openGroup(); } else { show("hisig"); } },380); }); });
-/* photo share */
-$("#pv-share").addEventListener("click",()=>{ toast("🔗 <b>共有リンクをコピーしました</b>（物語の中だけ）"); pop(); });
 /* call mute / speaker */
 (function(){ const mb=$("#call-mute"), sb=$("#call-spk");
   if(mb) mb.addEventListener("click",()=>{ const on=mb.classList.toggle("on"); toast(on?"🔇 <b>ミュート中</b>： こっちの声は届いてない設定":"🎙️ <b>ミュート解除</b>"); });
@@ -1535,18 +1462,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   const _oa=openArticle; openArticle=function(){ _oa(); const art=$("#news-article .article"); if(art&&!art.querySelector(".nc-wrap")){ const w=document.createElement("div"); w.className="nc-wrap"; w.innerHTML=`<h3 style="margin-top:22px;font-size:15.5px">コメント <span style="color:#8e8e93;font-size:12.5px">8,412件</span></h3>`+NC.map(c=>`<div style="padding:10px 0;border-bottom:1px solid #f2f2f7"><div style="font-size:14px;line-height:1.75">${c[0]}</div><div style="font-size:12.5px;color:#8e8e93;margin-top:3px"><span class="nc-like" style="cursor:pointer">♡ ${c[1]}</span> ・ 返信</div></div>`).join(""); art.appendChild(w); } };
   document.addEventListener("click",e=>{ const l=e.target.closest(".nc-like"); if(!l) return; const on=l.dataset.on==="1"; const num=parseInt(l.textContent.replace(/[^0-9]/g,""))||0; l.textContent=(on?"♡ ":"❤️ ")+(on?Math.max(0,num-1):num+1).toLocaleString("ja-JP"); l.dataset.on=on?"":"1"; l.style.color=on?"":"#e0245e"; l.style.fontWeight=on?"":"700"; });
 })();
-/* ===== v44: photos - his TikTok videos join the album (tap to watch) ===== */
-(function(){ const grid=$("#ph-grid"); if(!grid) return;
- return; /* v396: TikTok removed at her request */
-  const VIDS=[["tt-poster-shinee.jpg","SHINee「누나 너무 예뻐」🎵",0],["tt-poster-ng.jpg","NGバージョン🙅‍♀️",1],["tt-poster-steady.jpg","NCT WISH「Steady」🎵",2],["tt-poster-seventeen.jpg","SEVENTEEN練習曲🎵",3],["tt-poster-treasure.jpg","TREASUREチャレンジ🎵",4]];
-  VIDS.forEach(([img,cap,idx])=>{ const f=document.createElement("figure"); f.dataset.cat="video"; f.dataset.vidx=idx;
-    f.innerHTML=`<img loading="lazy" decoding="async" src="assets/${img}" alt=""><span style="position:absolute;top:6px;right:6px;background:rgba(0,0,0,.55);color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px">▶</span><figcaption>${cap}</figcaption>`;
-    grid.appendChild(f); });
-  const tabs=$("#album-tabs"); const b=document.createElement("button"); b.dataset.album="video"; b.textContent="動画"; tabs.appendChild(b);
-  b.addEventListener("click",()=>{ $$("#album-tabs button").forEach(x=>x.classList.remove("act")); b.classList.add("act"); tagPhotos(); $$("#ph-grid figure").forEach(f=>{ f.style.display=(f.dataset.cat==="video")?"":"none"; }); });
-  grid.addEventListener("click",e=>{ const f=e.target.closest("figure"); if(!f||f.dataset.vidx===undefined) return; e.stopPropagation(); e.preventDefault();
-    show("tiktok"); const cards=$$("#v-tiktok .tt-card"); const card=cards[Number(f.dataset.vidx)]; if(card){ setTimeout(()=>{ card.scrollIntoView({block:"start"}); const v=card.querySelector("video"); if(v){ const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{}); } },80); } },true);
-})();
+
 /* ===== v45: settings - live stats refresh whenever settings opens ===== */
 (function(){ function refresh(){ const pr=$("#set-progress"); if(pr) pr.textContent=state.phase==="scandal"?(state.act2?(state._epiDone?"エピローグ":"翌朝編"):state.ended?"エンディング後":"炎上編"):"第"+(state.chapter||1)+"話";
     const ig=$("#set-ig"); if(ig) ig.textContent=$("#w-ig").textContent; const x=$("#set-x"); if(x) x.textContent=$("#w-x").textContent;
@@ -1573,10 +1489,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   POSTS.forEach(([img,cap,likes])=>{ const d=document.createElement("div"); d.className="ig-post";
     d.innerHTML=`<div class="ph"><img loading="lazy" decoding="async" class="avatar" src="assets/nao-avatar4.jpg" width="30" height="30" alt=""> nao_0324</div><img loading="lazy" decoding="async" class="pimg" src="${img}" alt=""><div class="acts"><span class="like-btn">❤️</span><span>💬</span><span>✈️</span><span class="save-btn">🔖</span></div><div class="cap"><b>nao_0324</b> ${cap} <span style="color:#8e8e93">いいね！：${likes}件</span></div>`;
     if(anchor&&anchor.parentNode===scroll){ anchor.after(d); anchor=d; } else scroll.appendChild(d); });
-  const grid=$("#ph-grid");
-  if(grid){ [["assets/hl-gyutan.jpg","牛タン🐮"],["assets/ig-fanmeet2.jpg","推し活の遠征💚"],["assets/ig-bridge2.jpg","釜山の景色🌊"]].forEach(([img,cap])=>{ const f=document.createElement("figure"); f.dataset.cat="post"; f.innerHTML=`<img loading="lazy" decoding="async" src="${img}" alt=""><figcaption>${cap}</figcaption>`; grid.appendChild(f); }); }
-  Object.assign(PHOTO_DATES,{"hl-gyutan.jpg":"ごはん ・ 牛タン","ig-fanmeet2.jpg":"推し活 ・ 遠征","ig-bridge2.jpg":"釜山 ・ おでかけ"});
-})();
+  })();
 /* ===== v50: more of nao's photos as IG posts + album entries ===== */
 (function(){ const scroll=$("#v-ig .scroll"); if(!scroll) return;
   const POSTS=[
@@ -1588,10 +1501,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   POSTS.forEach(([img,cap,likes])=>{ const d=document.createElement("div"); d.className="ig-post";
     d.innerHTML=`<div class="ph"><img loading="lazy" decoding="async" class="avatar" src="assets/nao-avatar4.jpg" width="30" height="30" alt=""> nao_0324</div><img loading="lazy" decoding="async" class="pimg" src="${img}" alt=""><div class="acts"><span class="like-btn">❤️</span><span>💬</span><span>✈️</span><span class="save-btn">🔖</span></div><div class="cap"><b>nao_0324</b> ${cap} <span style="color:#8e8e93">いいね！：${likes}件</span></div>`;
     if(v18first) scroll.insertBefore(d,v18first); else scroll.appendChild(d); });
-  const grid=$("#ph-grid");
-  if(grid){ [["assets/hl-hanok.jpg","韓屋の路地"],["assets/ig-chicken.jpg","韓国のチキン🍗"],["assets/hl-path.jpg","散歩道🌿"],["assets/hl-samoyed.jpg","わんこ🐶"]].forEach(([img,cap])=>{ const f=document.createElement("figure"); f.dataset.cat="post"; f.innerHTML=`<img loading="lazy" decoding="async" src="${img}" alt=""><figcaption>${cap}</figcaption>`; grid.appendChild(f); }); }
-  Object.assign(PHOTO_DATES,{"hl-hanok.jpg":"韓国 ・ 韓屋の路地","ig-chicken.jpg":"韓国 ・ チキン","hl-path.jpg":"おでかけ ・ 散歩道","hl-samoyed.jpg":"わんこ ・ もふもふ"});
-})();
+  })();
 /* ===== v51: nao's cooking & cafe photos complete the highlight set ===== */
 (function(){ const scroll=$("#v-ig .scroll"); if(!scroll) return;
   const POSTS=[
@@ -1603,10 +1513,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   POSTS.forEach(([img,cap,likes])=>{ const d=document.createElement("div"); d.className="ig-post";
     d.innerHTML=`<div class="ph"><img loading="lazy" decoding="async" class="avatar" src="assets/nao-avatar4.jpg" width="30" height="30" alt=""> nao_0324</div><img loading="lazy" decoding="async" class="pimg" src="${img}" alt=""><div class="acts"><span class="like-btn">❤️</span><span>💬</span><span>✈️</span><span class="save-btn">🔖</span></div><div class="cap"><b>nao_0324</b> ${cap} <span style="color:#8e8e93">いいね！：${likes}件</span></div>`;
     if(v18first) scroll.insertBefore(d,v18first); else scroll.appendChild(d); });
-  const grid=$("#ph-grid");
-  if(grid){ [["assets/hl-xmas.jpg","去年のクリスマスのお菓子🎄"],["assets/hl-gyoza.jpg","手作りワンタン🥟"],["assets/hl-steam.jpg","蒸籠蒸し"],["assets/hl-potf.jpg","ポトフ🍲"]].forEach(([img,cap])=>{ const f=document.createElement("figure"); f.dataset.cat="post"; f.innerHTML=`<img loading="lazy" decoding="async" src="${img}" alt=""><figcaption>${cap}</figcaption>`; grid.appendChild(f); }); }
-  Object.assign(PHOTO_DATES,{"hl-xmas.jpg":"カフェ ・ クリスマス","hl-gyoza.jpg":"ごはん ・ 手作り","hl-steam.jpg":"ごはん ・ 蒸籠","hl-potf.jpg":"ごはん ・ ポトフ"});
-})();
+  })();
 /* ===== v53: manager call gets a real (preset) voice, synced to subtitles ===== */
 (function(){ const _scv=stopCallVoice; stopCallVoice=function(){ _scv(); if(state._mgrAud){ try{state._mgrAud.pause()}catch(e){} state._mgrAud=null; } }; })();
 /* ===== v54: three more real posts (May-Jul 2023, incl. his 100K-like post) ===== */
@@ -1631,17 +1538,8 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
 (function(){
  const btn=document.querySelector("#hiroto-prof-btn"), st=document.querySelector("#hp-status");
  if(btn&&st) btn.addEventListener("click",()=>{ st.textContent = state.act2 ? "普通に、話そな" : (state.started ? "…心配かけて、ごめん" : ((state.chapter||0)>=3 ? "…なおだけ、特別やねん" : "…今日もありがとう😎")); });
- const hp=document.querySelector("#hp-photos");
- if(hp) hp.addEventListener("click",()=>{ document.querySelector("#hiroto-prof").classList.remove("on"); show("photos"); const t=document.querySelector('#album-tabs button[data-album="him"]'); if(t) t.click(); });
-})();
-/* ===== v59: photo viewer slideshow ===== */
-(function(){ let pvTimer=null;
- function pvPlay(on){ const b=document.querySelector("#pv-play");
-  if(on&&!pvTimer){ pvTimer=setInterval(()=>{ if(!document.querySelector("#ph-view").classList.contains("on")){ pvPlay(false); return; } pvShow(pvIdx+1); },2800); if(b) b.textContent="⏸"; }
-  else if(!on&&pvTimer){ clearInterval(pvTimer); pvTimer=null; if(b) b.textContent="▶"; } }
- const b=document.querySelector("#pv-play"); if(b) b.addEventListener("click",()=>pvPlay(!pvTimer));
- const c=document.querySelector("#pv-close"); if(c) c.addEventListener("click",()=>pvPlay(false),true);
-})();
+ })();
+
 /* ===== v60: LINE + call big pass - reactions, wallpapers, stamps, video call, redial ===== */
 (function(){
  const css=document.createElement("style"); css.textContent=
@@ -1734,15 +1632,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    document.querySelector("#news-list").style.display="none"; artBox.style.display="block"; artBox.innerHTML=saved[t]; window.scrollTo(0,0); const ns=document.querySelector("#news-scroll"); if(ns) ns.scrollTop=0; decorate(); })); }
  if(artBox){ new MutationObserver(()=>decorate()).observe(artBox,{childList:true}); } /* nc-like toggling is handled by the v43 document-level listener - do not double-handle */
 
- /* --- photos: favorites tab --- */
- const tabs=document.querySelector("#album-tabs");
- if(tabs&&!tabs.querySelector('[data-album="fav"]')){ const b=document.createElement("button"); b.dataset.album="fav"; b.textContent="♥ お気に入り";
-  b.addEventListener("click",()=>{ tabs.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
-   let shown=0;
-   document.querySelectorAll("#ph-grid figure").forEach(f=>{ const img=f.querySelector("img"); const base=img?(img.getAttribute("src")||"").split("/").pop():"";
-    const on=FAVS.has(base); f.style.display=on?"":"none"; if(on) shown++; });
-   if(!shown) toast("♡ まだお気に入りがないよ（写真を開いて♡を押してね）"); });
-  tabs.appendChild(b); }
+
 
  /* --- settings: font size + home wallpaper --- */
  const fb=document.querySelector("#set-font");
@@ -1802,12 +1692,6 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  if(anchorPost) sc.insertBefore(post,anchorPost); else sc.appendChild(post);
  /* her profile count 20 -> 21 */
  document.querySelectorAll("#v-ig b, #v-ig span").forEach(el=>{ if(el.textContent.trim()==="20"&&el.closest(".ig-prof")) el.textContent="21"; });
- /* album */
- const grid=document.querySelector("#ph-grid");
- if(grid){ const f=document.createElement("figure"); f.dataset.cat="date";
-  f.innerHTML='<img loading="lazy" decoding="async" src="assets/ig-cafe3.jpg" alt=""><figcaption>初デートの日☕</figcaption>';
-  const first=grid.querySelector('figure[data-cat="post"]'); if(first) grid.insertBefore(f,first); else grid.appendChild(f); }
- if(typeof PHOTO_DATES!=="undefined") PHOTO_DATES["ig-cafe3.jpg"]="10月4日 ・ 初デートの日";
 })();
 /* ===== v66: home layout compaction for short screens (quote card no longer crowds the icons) ===== */
 (function(){ const css=document.createElement("style"); css.textContent=
@@ -1841,7 +1725,6 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   const badge=ic.querySelector(".badge"); ic.textContent=""; ic.appendChild(node); if(badge) ic.appendChild(badge); }
  swapIcon("line", svg(BUBBLE));
  swapIcon("ig", svg(IG));
- swapIcon("photos", svg(petals()));
  swapIcon("tiktok", svg(NOTE));
  swapIcon("settings", svg(GEAR));
  const his=document.querySelector('[data-open="hisig"] .ic');
@@ -1863,7 +1746,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   const hint=document.querySelector(".lock-hint"); if(hint) hint.textContent="タップして開く";
   const fl=document.createElement("div"); fl.id="lock-flash"; lock.appendChild(fl);
   const mk=(right,inner,label)=>{ const b=document.createElement("button"); b.className="lock-tool"; b.style[right?"right":"left"]="42px"; b.innerHTML=inner; b.setAttribute("aria-label",label);
-   b.addEventListener("click",e=>{ e.stopPropagation(); if(label==="flashlight"){ fl.style.opacity="0.92"; setTimeout(()=>fl.style.opacity="0",130); pop(); } else { unlock(); setTimeout(()=>show("photos"),350); } });
+   b.addEventListener("click",e=>{ e.stopPropagation(); if(label==="flashlight"){ fl.style.opacity="0.92"; setTimeout(()=>fl.style.opacity="0",130); pop(); } else { unlock(); } });
    lock.appendChild(b); return b; };
   mk(false,'<svg width="21" height="21" viewBox="0 0 24 24"><path fill="#fff" d="M9 2h6v3H9zM10 5h4l-.6 4.2A3.5 3.5 0 1 1 10.6 9z"/></svg>',"flashlight");
   mk(true,'<svg width="22" height="22" viewBox="0 0 24 24"><path fill="#fff" d="M4 7h3l2-2.5h6L17 7h3a1.5 1.5 0 0 1 1.5 1.5V18A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V8.5A1.5 1.5 0 0 1 4 7zm8 3.2A3.6 3.6 0 1 0 12 17.4a3.6 3.6 0 0 0 0-7.2z"/></svg>',"camera");
@@ -1976,20 +1859,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   art.appendChild(w);
  }).observe(box,{childList:true});
 })();
-/* ===== v74: photo viewer swipe + set-as-wallpaper ===== */
-(function(){
- const view=document.querySelector("#ph-view"); if(!view) return;
- const b=document.createElement("button"); b.id="pv-wall"; b.textContent="🖼";
- b.style.cssText="position:absolute;top:52px;right:138px;background:rgba(255,255,255,.14);color:#fff;border:none;width:34px;height:34px;border-radius:50%;font-size:14px;cursor:pointer;z-index:2";
- b.setAttribute("aria-label","壁紙にする");
- b.addEventListener("click",()=>{ const list=pvList(); const f=list[pvIdx]; if(!f) return;
-  const img=f.querySelector("img"); const src=img?img.getAttribute("src"):""; if(!src) return;
-  const home=document.querySelector("#v-home");
-  if(home){ home.style.backgroundImage='url("'+src+'")'; home.style.backgroundSize="cover"; home.style.backgroundPosition="center"; }
-  const wb=document.querySelector("#set-wall"); if(wb) wb.textContent="カスタム";
-  toast("🖼 <b>ホーム画面の壁紙にしたよ</b>"); pop(); });
- view.appendChild(b);
-})();
+
 /* ===== v76: memories collection (settings) ===== */
 (function(){
  const css=document.createElement("style"); css.textContent=
@@ -2045,12 +1915,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    card.addEventListener("click",()=>{ const a=document.querySelector("#hq-alt"); if(!a) return;
     const on=a.style.display==="block"; a.style.display=on?"none":"block"; if(!on) a.textContent="💭 "+ALT(); }); }
  },1200);
- setInterval(()=>{ const tabs=document.querySelectorAll("#album-tabs [data-album]"); if(!tabs.length) return;
-  const figs=document.querySelectorAll("#ph-grid figure");
-  tabs.forEach(t=>{ const k=t.dataset.album; if(!t.dataset.base) t.dataset.base=t.textContent.trim();
-   let n=0; figs.forEach(f=>{ if(k==="all"||f.dataset.cat===k) n++; });
-   t.textContent=t.dataset.base+" "+n; });
- },1600);
+
 })();
 /* ===== v78: lock screen notifications follow the story ===== */
 (function(){
@@ -2088,10 +1953,6 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    box.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ const q=b.dataset.h; const inp=document.querySelector("#x-q"); if(inp) inp.value=q; doSearch(q); })); };
   const _ds=doSearch; doSearch=function(q){ q=(q||"").trim(); if(q){ hist.unshift(q); for(let i=hist.length-1;i>=0;i--) if(hist.indexOf(hist[i])!==i) hist.splice(i,1); if(hist.length>5) hist.length=5; render(); } return _ds(q); };
  }
- document.addEventListener("click",e=>{ const img=e.target.closest("#chat .bub img"); if(!img) return;
-  const base=(img.getAttribute("src")||"").split("/").pop(); if(!base) return;
-  const fig=Array.from(document.querySelectorAll("#ph-grid figure")).find(f=>{ const im=f.querySelector("img"); return im&&(im.getAttribute("src")||"").endsWith(base); });
-  if(fig){ show("photos"); setTimeout(()=>fig.click(),80); } });
 })();
 /* ===== v80: home screen page 2 (calendar / clock / memo / weather) ===== */
 (function(){
@@ -2530,27 +2391,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   "#lb-panel,#ig-fl-panel,#his-fl-panel,#mem-panel,#hp-panel{color:#111}";
  document.head.appendChild(css);
 })();
-/* ===== v98: send the photo you are viewing straight into his LINE ===== */
-(function(){
- const pv=document.querySelector("#ph-view"); if(!pv) return;
- const b=document.createElement("button"); b.id="pv-send"; b.textContent="💬 LINEで送る";
- b.style.cssText="position:absolute;top:104px;right:12px;z-index:5;background:#06c755;color:#fff;border:none;border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)";
- pv.appendChild(b);
- b.addEventListener("click",()=>{ let src=null;
-  try{ const L=pvList(); const f=L[pvIdx]; if(f){ const im=f.querySelector("img"); if(im) src=im.getAttribute("src"); } }catch(e){}
-  if(!src){ const im=pv.querySelector("img"); if(im) src=im.getAttribute("src"); }
-  if(!src) return;
-  pv.classList.remove("on"); show("line"); openChat();
-  const d=document.createElement("div"); d.className="msg me";
-  d.innerHTML='<span class="bub" style="padding:4px"><img loading="lazy" decoding="async" src="'+src+'" style="width:170px;border-radius:10px;display:block" alt=""></span><span class="meta">既読<br>'+nowTime()+'</span>';
-  const chat=document.querySelector("#chat"); chat.appendChild(d); chat.scrollTop=chat.scrollHeight;
-  if(typeof toast==="function") toast("LINEに送ったよ");
-  if(state._vmCalm||state._vmA2){ setTimeout(()=>{ if(!state.started&&typeof himReply==="function") himReply("(写真を送った)"); },1300); }
-  else if(!state._pvBusy){ state._pvBusy=true;
-   const R=state.phase==="scandal"?["……ありがとう","大事にする"]:["その写真、好き","ええ写真","保存した"];
-   setTimeout(()=>{ himMsg(R[Math.floor(Math.random()*R.length)]); state._pvBusy=false; },1500); }
- });
-})();
+
 /* ===== v99: video call goes truly full-screen ===== */
 (function(){
  const css=document.createElement("style"); css.textContent=
@@ -2632,10 +2473,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   panel.querySelector("#cam-shuffle").addEventListener("click",()=>{ si=(si+1)%SCENES.length; img.src=SCENES[si][0]; panel.querySelector("#cam-cap").textContent=SCENES[si][1]; });
   panel.querySelector("#cam-shutter").addEventListener("click",()=>{ const fl=panel.querySelector("#cam-flash"); fl.style.opacity="1";
    setTimeout(()=>{ fl.style.opacity="0";
-    const g=document.querySelector("#ph-grid"); if(g){ const fig=document.createElement("figure");
-     const d=new Date();
-     fig.innerHTML='<img loading="lazy" decoding="async" src="'+SCENES[si][0]+'" style="filter:'+FILTERS[fi][1]+'" alt=""><figcaption>📸 '+(d.getMonth()+1)+'/'+d.getDate()+' 撮影</figcaption>';
-     g.prepend(fig); }
+    
     if(typeof toast==="function") toast("アルバムに保存したよ📸"); },180); });
  };
  btn.addEventListener("click",openCam);
@@ -2692,44 +2530,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  }
  btn.addEventListener("click",()=>{ qi=0; score=0; ask(); });
 })();
-/* ===== v109: photos overhaul - multi-select and collage wallpaper maker ===== */
-(function(){
- const grid=document.querySelector("#ph-grid"); const tabs=document.querySelector("#album-tabs");
- if(!grid||!tabs) return;
- const css=document.createElement("style");
- css.textContent="#ph-grid figure.sel{outline:4px solid #06c755;outline-offset:-4px}#ph-grid figure.sel img{opacity:.82}";
- document.head.appendChild(css);
- let selecting=false; const picked=[];
- const tbtn=document.createElement("button"); tbtn.textContent="✔ 選ぶ"; tbtn.style.marginLeft="auto";
- tabs.appendChild(tbtn);
- const view=grid.closest("section")||grid.parentElement;
- const bar=document.createElement("div"); bar.id="alb-selbar";
- bar.style.cssText="position:absolute;left:12px;right:12px;bottom:16px;z-index:40;display:none;gap:9px";
- bar.innerHTML='<button id="alb-collage" style="flex:1;background:#111;color:#fff;border:none;border-radius:999px;padding:12px;font-size:14px;font-weight:700;cursor:pointer">🖼 コラージュを壁紙にする（0枚）</button><button id="alb-selx" style="background:#fff;border:1px solid #ddd;border-radius:999px;padding:12px 16px;font-size:13.5px;cursor:pointer">やめる</button>';
- view.appendChild(bar);
- const sync=()=>{ bar.querySelector("#alb-collage").textContent="🖼 コラージュを壁紙にする（"+picked.length+"枚）"; };
- const exit=()=>{ selecting=false; picked.length=0; grid.querySelectorAll("figure.sel").forEach(f=>f.classList.remove("sel")); bar.style.display="none"; tbtn.textContent="✔ 選ぶ"; };
- tbtn.addEventListener("click",()=>{ selecting=!selecting; if(selecting){ bar.style.display="flex"; tbtn.textContent="✔ 選択中…"; sync(); if(typeof toast==="function") toast("写真を2〜4枚選んでね"); } else exit(); });
- grid.addEventListener("click",e=>{ if(!selecting) return; const f=e.target.closest("figure"); if(!f) return;
-  e.stopPropagation(); e.stopImmediatePropagation(); e.preventDefault();
-  const i=picked.indexOf(f);
-  if(i>=0){ picked.splice(i,1); f.classList.remove("sel"); }
-  else { if(picked.length>=4){ if(typeof toast==="function") toast("4枚までだよ"); return; } picked.push(f); f.classList.add("sel"); }
-  sync(); },true);
- bar.querySelector("#alb-selx").addEventListener("click",exit);
- bar.querySelector("#alb-collage").addEventListener("click",()=>{ if(picked.length<2){ if(typeof toast==="function") toast("2枚以上選んでね"); return; }
-  const S=720, cv=document.createElement("canvas"); cv.width=S; cv.height=S; const cx=cv.getContext("2d");
-  const cells=picked.length===2?[[0,0,S/2,S],[S/2,0,S/2,S]]:picked.length===3?[[0,0,S,S/2],[0,S/2,S/2,S/2],[S/2,S/2,S/2,S/2]]:[[0,0,S/2,S/2],[S/2,0,S/2,S/2],[0,S/2,S/2,S/2],[S/2,S/2,S/2,S/2]];
-  Promise.all(picked.map(f=>new Promise(res=>{ const im=new Image(); im.onload=()=>res([im,f.querySelector("img")]); im.onerror=()=>res(null); im.src=f.querySelector("img").getAttribute("src"); })))
-  .then(list=>{ list.forEach((pair,k)=>{ if(!pair) return; const [im,tag]=pair; const [x,y,w,h]=cells[k];
-    const sc=Math.max(w/im.naturalWidth,h/im.naturalHeight); const dw=im.naturalWidth*sc, dh=im.naturalHeight*sc;
-    try{ cx.filter=getComputedStyle(tag).filter||"none"; }catch(e){}
-    cx.drawImage(im,x+(w-dw)/2,y+(h-dh)/2,dw,dh); cx.filter="none"; });
-   const url=cv.toDataURL("image/jpeg",0.85);
-   const home=document.querySelector("#v-home"); if(home){ home.style.backgroundImage='url("'+url+'")'; home.style.backgroundSize="cover"; home.style.backgroundPosition="center"; }
-   exit(); if(typeof toast==="function") toast("コラージュを壁紙にしたよ🖼"); show("home"); });
- });
-})();
+
 /* ===== v111: her Instagram grid, rebuilt lazily so late-added posts are in ===== */
 (function(){
  const vig=document.querySelector("#v-ig"); if(!vig) return;
@@ -3037,11 +2838,10 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   ["🔥 炎上を生き延びた", state.ended||!!state.act2],
   ["🌅 翌朝を迎えた", !!state.act2],
   ["👥 フォロワー1万人突破", num((document.querySelector("#ig-fol-n")||{}).textContent)>=10000],
-  ["🖼 アルバム25枚", document.querySelectorAll("#ph-grid figure").length>=25],
   ["🔖 Xでブックマークした", !!state._bmUsed],
   ["💬 ニュースにコメントした", !!state._newsCmt],
   ["🤫 サブ垢に投稿した", !!((state._subPosts&&state._subPosts.length)||(state._subRisk||0)>0)],
-  ["📸 アルバム35枚", document.querySelectorAll("#ph-grid figure").length>=35]];
+];
  const render=()=>{ const L=ACH(); const got=L.filter(a=>a[1]).length;
   sec.querySelector("#ach-list").innerHTML='<div style="font-size:12.5px;color:#888;margin-bottom:7px">'+got+' ／ '+L.length+' 解放</div>'+
    L.map(([t,ok])=>'<div style="display:flex;gap:9px;align-items:center;background:'+(ok?"#fff8e6":"#f4f4f6")+';border:1px solid '+(ok?"#f0e2ac":"#e8e8ec")+';border-radius:11px;padding:9px 12px;margin-bottom:6px;font-size:13.5px;'+(ok?"":"opacity:.55")+'"><span>'+(ok?"🔓":"🔒")+'</span><span>'+t+'</span></div>').join(""); };
@@ -3188,35 +2988,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  bp.querySelector("#nb-save").addEventListener("click",()=>{ const t=bp.querySelector("#nb-text").value.trim(); if(t) bio.innerHTML=t.replace(/</g,"&lt;").replace(/\n/g,"<br>");
   bp.style.display="none"; if(typeof toast==="function") toast("プロフィールを更新したよ"); });
 })();
-/* ===== v125: photo viewer gains an info bar and favorites ===== */
-(function(){
- const pv=document.querySelector("#ph-view"); if(!pv||typeof pvShow!=="function") return;
- state._favs=state._favs||[];
- const bar=document.createElement("div"); bar.id="pv-info";
- bar.style.cssText="position:absolute;left:12px;bottom:16px;z-index:6;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:7px 13px;font-size:12.5px;display:flex;gap:8px;align-items:center;max-width:72%";
- pv.appendChild(bar);
- const fav=document.createElement("button"); fav.id="pv-fav"; fav.textContent="🤍";
- fav.style.cssText="position:absolute;right:12px;bottom:16px;z-index:6;width:44px;height:44px;border-radius:50%;border:none;background:rgba(0,0,0,.55);font-size:19px;cursor:pointer";
- pv.appendChild(fav);
- const cur=()=>{ try{ const L=pvList(); const f=L[pvIdx]; if(!f) return null;
-  const im=f.querySelector("img"); return {f,src:im?im.getAttribute("src"):null,cap:(f.querySelector("figcaption")||{}).textContent||"",i:pvIdx,n:L.length}; }catch(e){ return null; } };
- const badge=(f,on)=>{ if(!f) return; f.style.position="relative";
-  let b=f.querySelector(".fav-badge");
-  if(on&&!b){ b=document.createElement("span"); b.className="fav-badge"; b.textContent="⭐";
-   b.style.cssText="position:absolute;top:5px;right:5px;font-size:15px;text-shadow:0 1px 4px rgba(0,0,0,.6)"; f.appendChild(b); }
-  if(!on&&b) b.remove(); };
- const sync=()=>{ const c=cur(); if(!c||!c.src) return;
-  bar.textContent=(c.i+1)+" / "+c.n+"　・　"+c.cap;
-  const on=state._favs.includes(c.src);
-  fav.textContent=on?"⭐":"🤍"; };
- fav.addEventListener("click",()=>{ const c=cur(); if(!c||!c.src) return;
-  const i=state._favs.indexOf(c.src);
-  if(i>=0){ state._favs.splice(i,1); badge(c.f,false); if(typeof toast==="function") toast("お気に入りを外したよ"); }
-  else { state._favs.push(c.src); badge(c.f,true); if(typeof toast==="function") toast("お気に入りに追加⭐"); }
-  sync(); });
- const _pv=pvShow; pvShow=function(i){ _pv(i); setTimeout(sync,30); };
- setTimeout(sync,600);
-})();
+
 /* ===== v126: mini-apps overhaul - calendar countdowns and a fuller weather panel ===== */
 (function(){
  const panel=document.querySelector("#hp-panel"); if(!panel) return;
@@ -3469,7 +3241,6 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   if(b&&b.textContent.includes("LIVE")) state._liveWatched=true; },true);
  const panel=document.querySelector("#mem-panel"); if(!panel) return;
  const EXTRA=[
-  ["📸","はじめての撮影",()=>[...document.querySelectorAll("#ph-grid figcaption")].some(f=>f.textContent.includes("撮影"))],
   ["🔴","LIVEを見た夜",()=>!!state._liveWatched]];
  new MutationObserver(()=>{ if(panel.style.display==="none"||panel.querySelector("#mem-extra")) return;
   const box=document.createElement("div"); box.id="mem-extra";
@@ -3620,42 +3391,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  btn.addEventListener("click",e=>{ e.stopPropagation(); e.stopImmediatePropagation(); e.preventDefault();
   app.style.display="flex"; },true);
 })();
-/* ===== v143: a memories movie in the photos app ===== */
-(function(){
- const tabs=document.querySelector("#album-tabs"); const grid=document.querySelector("#ph-grid");
- if(!tabs||!grid) return;
- const view=grid.closest("section")||grid.parentElement;
- const btn=document.createElement("button"); btn.textContent="🎬 思い出ムービー"; btn.style.marginLeft="8px";
- tabs.appendChild(btn);
- const ov=document.createElement("div"); ov.id="mem-movie";
- ov.style.cssText="position:absolute;inset:0;z-index:65;background:#000;display:none;flex-direction:column;color:#fff;overflow:hidden";
- ov.innerHTML='<img loading="lazy" decoding="async" id="mm-img" style="width:100%;flex:1;object-fit:cover;min-height:0" alt="">'+
-  '<div style="padding:14px 18px 26px;background:linear-gradient(transparent,#000 40%)"><div id="mm-cap" style="font-size:16.5px;font-weight:700;text-shadow:0 1px 8px #000"></div>'+
-  '<div id="mm-sub" style="font-size:12px;color:#ccc;margin-top:3px">🎬 思い出ムービー ・ タップで閉じる</div>'+
-  '<div style="height:3px;background:#333;border-radius:2px;margin-top:11px"><div id="mm-bar" style="height:100%;width:0;background:#ffd94d;border-radius:2px;transition:width .3s"></div></div></div>';
- view.appendChild(ov);
- const bgm=document.createElement("video"); bgm.src="assets/tt-steady.mp4"; bgm.loop=true; bgm.playsInline=true; bgm.style.display="none"; view.appendChild(bgm);
- let bgmOn=false;
- const bgmBtn=document.createElement("button"); bgmBtn.type="button"; bgmBtn.textContent="🎵 BGM OFF";
- bgmBtn.style.cssText="margin-left:10px;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 12px;font-size:11.5px;cursor:pointer";
- bgmBtn.addEventListener("click",e=>{ e.stopPropagation(); bgmOn=!bgmOn; bgmBtn.textContent=bgmOn?"🎵 BGM ON":"🎵 BGM OFF";
-  if(bgmOn) bgm.play().catch(()=>{}); else bgm.pause(); });
- ov.querySelector("#mm-sub").appendChild(bgmBtn);
- let timer=null, idx=0, figs=[];
- const css=document.createElement("style"); css.textContent="@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.13)}}#mm-img.kb{animation:kenburns 3.4s ease-out forwards}";
- document.head.appendChild(css);
- const step=()=>{ if(idx>=figs.length){ stop(); return; }
-  const f=figs[idx]; const im=f.querySelector("img"); const img=ov.querySelector("#mm-img");
-  img.src=im.getAttribute("src"); img.classList.remove("kb"); void img.offsetWidth; img.classList.add("kb");
-  ov.querySelector("#mm-cap").textContent=(f.querySelector("figcaption")||{}).textContent||"";
-  ov.querySelector("#mm-bar").style.width=Math.round((idx+1)/figs.length*100)+"%";
-  idx++; timer=setTimeout(step,3000); };
- const stop=()=>{ clearTimeout(timer); ov.style.display="none"; bgm.pause(); };
- ov.addEventListener("click",stop);
- btn.addEventListener("click",()=>{ figs=[...grid.querySelectorAll("figure")].filter(f=>f.style.display!=="none").slice(0,12);
-  if(figs.length<2){ if(typeof toast==="function") toast("写真が足りないみたい"); return; }
-  idx=0; ov.style.display="flex"; if(bgmOn) bgm.play().catch(()=>{}); step(); });
-})();
+
 /* ===== v144: a newspaper extra edition flashes when you open news mid-scandal ===== */
 (function(){
  const v=document.querySelector("#v-news"); if(!v) return;
@@ -3834,8 +3570,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   ["到達した章", "第"+((state.phase==="scandal"||state.ended||state.act2)?6:(state.chapter||0))+"話 / 全6話"],
   ["通話した回数", (state._callN||0)+"回"],
   ["Instagram フォロワー", (document.querySelector("#ig-fol-n")||{}).textContent||"―"],
-  ["アルバムの写真", document.querySelectorAll("#ph-grid figure").length+"枚"],
-  ["お気に入りの写真", ((state._favs||[]).length)+"枚"]];
+];
  const render=()=>{ panel.innerHTML='<div style="padding:58px 16px 10px;display:flex;align-items:center"><b style="font-size:16.5px">💾 セーブデータ</b><button id="sv-x" style="margin-left:auto;border:none;background:none;font-size:19px;cursor:pointer">✕</button></div>'+
   '<div style="overflow-y:auto;padding:8px 16px">'+stats().map(s=>'<div style="background:#fff;border-radius:13px;padding:13px 15px;margin-bottom:9px;display:flex;align-items:center"><span style="font-size:13.5px;color:#555">'+s[0]+'</span><b style="margin-left:auto;font-size:14.5px">'+s[1]+'</b></div>').join("")+
   '<button id="sv-copy" style="width:100%;background:#111;color:#fff;border:none;border-radius:999px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;margin-top:4px">📋 記録をコピーする</button>'+
@@ -3930,20 +3665,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
      if(inp&&snd){ inp.value="今日の相性占い、"+pct+"%やった！"; snd.click(); } },700); });
    panel.appendChild(sb); } });
 })();
-/* ===== v155: photo of the day banner in the photos app ===== */
-(function(){
- const grid=document.querySelector("#ph-grid"); if(!grid) return;
- const figs=[...grid.querySelectorAll("figure")]; if(!figs.length) return;
- const d=new Date(); const seed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
- const f=figs[seed%figs.length]; const img=f.querySelector("img"); if(!img) return;
- const cap=(f.querySelector("figcaption")||{}).textContent||"";
- const bn=document.createElement("div");
- bn.style.cssText="margin:10px 12px 2px;border-radius:14px;overflow:hidden;position:relative;cursor:pointer";
- bn.innerHTML='<img loading="lazy" decoding="async" src="'+img.getAttribute("src")+'" style="width:100%;height:118px;object-fit:cover;display:block" alt="">'+
-  '<div style="position:absolute;left:0;right:0;bottom:0;padding:16px 12px 8px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff"><div style="font-size:11px;letter-spacing:1.5px">✨ 今日の1枚</div><div style="font-size:13.5px;font-weight:700">'+cap.replace(/</g,"&lt;")+'</div></div>';
- bn.addEventListener("click",()=>{ const im=f.querySelector("img"); if(im) im.click(); });
- grid.before(bn);
-})();
+
 /* ===== v156: a follower-growth card on his IG profile ===== */
 (function(){
  const bio=document.querySelector("#v-hisig .ig-bio"); if(!bio) return;
@@ -4513,10 +4235,8 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  const row=(e,t,v)=>'<div style="display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #eee;border-radius:12px;padding:11px 13px;margin-bottom:8px;font-size:13.5px"><span style="font-size:17px">'+e+'</span><span>'+t+'</span><b style="margin-left:auto">'+v+'</b></div>';
  new MutationObserver(()=>{ if(panel.style.display==="none"||panel.querySelector("#rec-extra")) return;
   const box=document.createElement("div"); box.id="rec-extra";
-  const photos=document.querySelectorAll("#ph-grid figure").length;
   box.innerHTML='<div style="font-weight:800;font-size:14.5px;margin:14px 0 8px">📌 もっと記録</div>'+
    row("🔥","炎上のピーク熱量",(state._heatPeak||0)+"%")+
-   row("📸","アルバムの写真",photos+"枚")+
    row("🎂","彼が覚えている日","3月24日");
   panel.appendChild(box);
  }).observe(panel,{attributes:true,attributeFilter:["style"]});
@@ -4725,28 +4445,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   }catch(e){} })();
  },2500);
 })();
-/* ===== v202: the Photos app goes clean iOS-style - edge-to-edge squares, segmented tabs, item count ===== */
-(function(){
- const view=document.querySelector("#v-photos"); if(!view) return;
- const css=document.createElement("style");
- css.textContent="#v-photos .album-tabs{gap:0;background:#ececf0;border-radius:11px;padding:2px;margin:10px 12px 6px}"+
-  "#v-photos .album-tabs button{flex:1;border:none;background:transparent;border-radius:9px;padding:6px 4px;color:#111}"+
-  "#v-photos .album-tabs button.act{background:#fff;color:#111;box-shadow:0 1px 4px rgba(0,0,0,.22)}"+
-  "#ph-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px;background:#fff}"+
-  "#ph-grid figure{margin:0;position:relative}"+
-  "#ph-grid figure img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:0}"+
-  "#ph-grid figure video{width:100%;aspect-ratio:1;object-fit:cover;display:block}"+
-  "#ph-grid figcaption{display:none}";
- document.head.appendChild(css);
- const grid=document.querySelector("#ph-grid");
- const foot=document.createElement("div"); foot.id="ph-count";
- foot.style.cssText="flex:none;text-align:center;font-size:12px;color:#8e8e93;padding:7px 0 10px;background:#fff;border-top:1px solid #f2f2f4";
- const upd=()=>{ const n=grid?[...grid.querySelectorAll("figure")].filter(f=>f.style.display!=="none").length:0;
-  foot.textContent=n+"項目"; };
- view.appendChild(foot);
- if(grid) new MutationObserver(upd).observe(grid,{childList:true,subtree:true,attributes:true,attributeFilter:["style"]});
- upd();
-})();
+
 /* ===== v203: her Instagram tidy-up - the DM requests section moves to the bottom of the feed where it belongs ===== */
 (function(){
  const sc=document.querySelector("#ig-scroll"); if(!sc) return;
@@ -4799,13 +4498,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    addNewsRow("assets/crown.jpg","ライブレポ：新曲の振り付けが『過去いちばん』とファンの間で話題に","音楽ニュース ・ 2日前",null);
   }catch(e){} };
 })();
-/* ===== v214: the photo album gains today's wink selfie ===== */
-(function(){
- const grid=document.querySelector("#ph-grid"); if(!grid||grid.querySelector("img[src='assets/ig-selfie2.jpg']")) return;
- const f=document.createElement("figure");
- f.innerHTML='<img loading="lazy" decoding="async" src="assets/ig-selfie2.jpg" alt=""><figcaption>✨ 今日の自撮り</figcaption>';
- grid.insertBefore(f, grid.firstChild);
-})();
+
 /* ===== v215: the shared notebook gains two more pages - her new icon, and ordinary mornings ===== */
 (function(){
  const vline=document.querySelector("#v-line"); if(!vline) return;
@@ -4964,7 +4657,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    if(hit&&Math.random()<0.65) setTimeout(()=>{ try{ himMsg(hit[1]); }catch(e){} },1600); };
   return prev.call(this,t,done); };
 })();
-/* ===== v230: removed in v412 - ig-drink is defined once by the ch2 addPhoto ===== */
+/* ===== v230: removed in v412 ===== */
 /* ===== v231: timeline locks - features stay unusable until the story reaches them ===== */
 (function(){
  if(state._v231) return; state._v231=true;
@@ -5986,29 +5679,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  const iv=setInterval(()=>{ run(); if(ig.querySelector("[data-v266]")||Date.now()-t0>25000) clearInterval(iv); },900);
  run();
 })();
-/* ===== v267: the photo album follows the timeline too, and Sakuya joins it ===== */
-(function(){
- const grid=document.querySelector("#ph-grid"); if(!grid) return;
- if(!grid.querySelector("[data-v267]")){
-  const f=document.createElement("figure"); f.dataset.v267="1";
-  f.innerHTML='<img loading="lazy" decoding="async" src="assets/sakuya-post.jpg" alt=""><figcaption>サクヤ💚</figcaption>';
-  grid.appendChild(f); }
- const RULES=[["初デート",()=> (state.chapter||0)>=2],
-              ["送ってくれた",()=> (state.chapter||0)>=2],
-              ["カフェの彼",()=> (state.chapter||0)>=2],
-              ["カフェで腕組み",()=> (state.chapter||0)>=2],
-              ["彼氏",()=> (state.chapter||0)>=3],
-              ["バラと彼",()=> (state.chapter||0)>=3],
-              ["公園の彼",()=> (state.chapter||0)>=4],
-             ["夜景と彼",()=> (state.chapter||0)>=4],
-             ["雪の日の彼",()=> (state.chapter||0)>=4],
-             ["メガネの自撮り",()=> (state.chapter||0)>=4],
-             ["例の投稿",()=> state.phase==="scandal"||!!state.act2||!!state.ended]];
- const gate=()=>{ grid.querySelectorAll("figure").forEach(f=>{
-  const cap=(f.querySelector("figcaption")||{}).textContent||"";
-  for(const [key,ok] of RULES){ if(cap.includes(key)){ f.style.display=ok()?"":"none"; break; } } }); };
- setInterval(gate,2000); gate();
-})();
+
 /* ===== v268: her friends talk about the fandom life too ===== */
 (function(){
  let tries=0;
@@ -6928,7 +6599,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   const nodes=[]; while(tw.nextNode()) nodes.push(tw.currentNode);
   nodes.forEach(swapText);
  }
- const SEL=".appicon .ic,#ig-bnav button,#his-bnav button,.ig-post .acts>span,.ig-post .acts>b,.feed-card>div:first-child,.ph,.like-btn,.rp-btn,.save-btn,.tt-likes,.tt-cmt-open,.cmt-like,.toast,#push-ic,.setrow,[data-ti],.call-btns .cb,#ig-sheet button,.post-menu>div,#nao-story-viewers,.page-head h1,#w-title,#line-call-btn,.mt>span,.mt>b,.vw-n,#v-ig button,#v-hisig button,.line-head,.lh-acts,#album-tabs button,.ltab,.talkrow .nm,#x-nav button,.verified,#ach-list,#set-endings,.widget,.btn-main,#v-settings .scroll>div,#home-quote,.ig-bio,#ig-real-head";
+ const SEL=".appicon .ic,#ig-bnav button,#his-bnav button,.ig-post .acts>span,.ig-post .acts>b,.feed-card>div:first-child,.ph,.like-btn,.rp-btn,.save-btn,.tt-likes,.tt-cmt-open,.cmt-like,.toast,#push-ic,.setrow,[data-ti],.call-btns .cb,#ig-sheet button,.post-menu>div,#nao-story-viewers,.page-head h1,#w-title,#line-call-btn,.mt>span,.mt>b,.vw-n,#v-ig button,#v-hisig button,.line-head,.lh-acts,.ltab,.talkrow .nm,#x-nav button,.verified,#ach-list,#set-endings,.widget,.btn-main,#v-settings .scroll>div,#home-quote,.ig-bio,#ig-real-head";
  function process(root){
   if(!root||root.nodeType!==1) return;
   const els=new Set();
@@ -7148,8 +6819,6 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  ".bub.stk-on{font-size:0!important;padding:2px!important}"+
  ".bub.stk-on svg,.stk-sent svg{width:74px;height:74px;display:block}"+
  ".rxn.stk-on svg{width:17px;height:17px;display:inline-block;vertical-align:-3px}"+
- "#v-photos .album-tabs{flex-wrap:wrap!important}"+
- "#v-photos .album-tabs button{flex:1 1 26%!important;white-space:nowrap}"+
  ".ph-leaf-ic svg{width:1.15em;height:1.15em;vertical-align:-.18em}";
  document.head.appendChild(css);
  function swapEl(el){
@@ -7162,9 +6831,6 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   root.querySelectorAll(".stk-btn,.f-stamp,#stamp-bar button,#rxn-picker button,.bub.stamp,.bub.stk,.rxn").forEach(swapEl);
   root.querySelectorAll(".bub").forEach(b=>{ const t=(b.textContent||"").trim(); if(t.length<=3) swapEl(b); });
   root.querySelectorAll(".msg > span").forEach(sp=>{ if((sp.getAttribute("style")||"").includes("38px")){ sp.classList.add("stk-sent"); swapEl(sp); } });
-  root.querySelectorAll("#v-photos *").forEach(el=>{ if(el.children.length===0&&!el.dataset.phFx){ const t=el.textContent||"";
-   if(t.includes("🎬")||t.includes("✨")){ el.dataset.phFx="1"; el.classList.add("ph-leaf-ic");
-    el.innerHTML=t.replace(/🎬/g,'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9.2l5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg>').replace(/✨/g,'<svg viewBox="0 0 24 24"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z" fill="#FFC93B"/></svg>'); } } });
   const fb=document.querySelector("#f-stamp-btn");
   if(fb&&!fb.dataset.stkDone&&(fb.textContent||"").trim()==="😊"){ fb.dataset.stkDone="1"; fb.innerHTML='<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#8e8e93" stroke-width="1.8"><circle cx="12" cy="12" r="9.2"/><path d="M8.5 14.5q3.5 3 7 0" stroke-linecap="round"/><circle cx="9" cy="10" r="1.15" fill="#8e8e93" stroke="none"/><circle cx="15" cy="10" r="1.15" fill="#8e8e93" stroke="none"/></svg>'; }
  }
@@ -8072,21 +7738,6 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  let tries=0;
  const iv=setInterval(()=>{ tries++;
   /* album: 8 two-shots, each added once the story has reached its date */
-  if(typeof addPhoto==="function" && typeof PHOTO_DATES!=="undefined"){
-    state._v402done=state._v402done||{};
-    const ALB=[["two-karaoke.jpg","9月27日 ・ 二次会のカラオケ","9月 ・ カラオケ",()=> (state.chapter||0)>=1],
-      ["two3-izakaya.jpg","10月24日 ・ 居酒屋","10月 ・ 居酒屋",()=> (state.chapter||0)>=5],
-      ["two-cooking.jpg","10月19日 ・ 彼の部屋で料理","10月 ・ 彼の部屋",()=> (state.chapter||0)>=5],
-      ["two-sea.jpg","10月25日 ・ 海辺ドライブ","10月 ・ 海辺",()=> (state.chapter||0)>=5],
-      ["two3-live.jpg","10月26日 ・ ライブの日","10月 ・ ライブ帰りの街",()=> (state.chapter||0)>=5],
-      ["two4-cafe.jpg","10月4日 ・ 初デート","10月 ・ カフェ",()=> (state.chapter||0)>=5],
-      ["two4-necklace.jpg","10月18日 ・ おそろいの日","10月 ・ カフェテラス",()=> (state.chapter||0)>=5],
-      ["two4-nov.jpg","11月1日 ・ イルミの日","11月 ・ 夜の街",()=> (state.chapter||0)>=5],
-      ["two3-maron.jpg","10月27日 ・ 彼の部屋","10月 ・ 彼の部屋",()=> (state.chapter||0)>=5],
-      ["two-konbini.jpg","10月30日 ・ 夜のコンビニ","10月 ・ 夜の街",()=> (state.chapter||0)>=5],
-      ["two3-cafe.jpg","11月1日 ・ カフェ","11月 ・ カフェ",()=> (state.chapter||0)>=5]];
-    ALB.forEach(([img,cap,date,ok])=>{ if(state._v402done[img]||!ok()) return; state._v402done[img]=1; state._v402albN=(state._v402albN||0)+1; addPhoto("assets/"+img,cap); PHOTO_DATES[img]=date; try{ PHOTO_CATS[img]="date"; }catch(e){} });
-  }
   /* his IG: Maron family post (11/3, after the scandal) */
   const hv=document.querySelector("#v-hisig");
   if(hv&&!hv.dataset.v402&&(state.act2||state.ended)){ const fp=hv.querySelector(".ig-post");
@@ -8321,7 +7972,7 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
   const st = document.createElement("style");
   st.textContent = "#phone{-webkit-font-smoothing:antialiased}"
     + "#cc-title{text-wrap:balance}"
-    + ".pimg,#ph-grid img{animation:v420fin .35s ease both}"
+    + ".pimg{animation:v420fin .35s ease both}"
     + "@keyframes v420fin{from{opacity:.2}}"
     + ".chat-scroll,#ig-scroll,#x-scroll{overscroll-behavior:contain}";
   document.head.appendChild(st);
@@ -8387,7 +8038,7 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
 (function(){
   const KEY = "hb_save_v1";
   const $q = s => document.querySelector(s);
-  const domIds = { chat: "#chat", gchat: "#gchat", pchat: "#pchat", fchat: "#fchat", news: "#news-list", photos: "#ph-grid" };
+  const domIds = { chat: "#chat", gchat: "#gchat", pchat: "#pchat", fchat: "#fchat", news: "#news-list" };
   const clean = (k, v) => {
     if (typeof v === "function") return undefined;
     if (v instanceof Set) return { __set: [...v] };
@@ -14327,9 +13978,6 @@ startAct2 = async function(kind){ await _sa506(kind); later(digSequence, 24000);
 (function(){
  let tries=0;
  const iv=setInterval(()=>{ tries++;
-  if(typeof addPhoto==="function" && typeof PHOTO_DATES!=="undefined" && !state._v516alb && (state.chapter||0)>=4){
-   state._v516alb=1; addPhoto("assets/scene-confess3.jpg","10月12日 ・ 告白の日"); PHOTO_DATES["scene-confess3.jpg"]="10月 ・ 並木道"; try{ PHOTO_CATS["scene-confess3.jpg"]="date"; }catch(e){}
-  }
   const hv=document.querySelector("#v-hisig");
   if(hv&&!hv.dataset.v516&&(state.act2||state.ended)){ const fp=hv.querySelector(".ig-post");
    if(fp&&fp.parentNode){ hv.dataset.v516="1";
@@ -14972,12 +14620,7 @@ setInterval(tick, 1500); tick();
  },2000);
 }catch(e){} })();
 
-/* ===== v589: photo viewer went light in a later restyle but its chrome buttons kept white glyphs on white circles (invisible); darken them ===== */
-(function(){ try{
- const st=document.createElement("style");
- st.textContent="#ph-view #pv-play,#ph-view #pv-share,#ph-view #pv-fav,#ph-view #pv-close{color:#111!important}#ph-view .pv-nav{color:#111!important;background:rgba(255,255,255,.8)!important}";
- document.head.appendChild(st);
-}catch(e){} })();
+
 
 /* ===== v591: the news feed had only two articles before the scandal; add a living general-news feed with readable articles ===== */
 (function(){ try{
@@ -16945,19 +16588,15 @@ function shareRecord(){ const t="『熱愛バレた件』この夜の記録🔥\
 
 
 
-.ph-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
 
 
 
-.ph-grid figure { position: relative; }
 
 
 
-.ph-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
 
 
 
-.ph-grid figcaption { position: absolute; left: 0px; right: 0px; bottom: 0px; font-size: 9.5px; color: rgb(255, 255, 255); background: linear-gradient(transparent, rgba(0, 0, 0, 0.65)); padding: 12px 6px 4px; }
 
 
 
@@ -17443,31 +17082,24 @@ function shareRecord(){ const t="『熱愛バレた件』この夜の記録🔥\
 
 
 
-#ph-view { position: absolute; inset: 0px; background: rgb(0, 0, 0); z-index: 140; display: none; flex-direction: column; }
 
 
 
-#ph-view.on { display: flex; }
 
 
 
-#ph-view img.main { flex: 1 1 0%; width: 100%; object-fit: contain; min-height: 0px; background: rgb(0, 0, 0); }
 
 
 
-#ph-view .pv-meta { color: rgb(255, 255, 255); padding: 12px 16px 26px; }
 
 
 
-#ph-view .pv-cap { font-size: 16px; font-weight: 800; }
 
 
 
-#ph-view .pv-date { font-size: 12px; color: rgb(174, 182, 198); margin-top: 3px; }
 
 
 
-.pv-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255, 255, 255, 0.14); color: rgb(255, 255, 255); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; width: 38px; height: 38px; border-radius: 50%; font-size: 18px; cursor: pointer; z-index: 2; }
 
 
 
@@ -17663,15 +17295,12 @@ button, input, textarea { touch-action: manipulation; }
 
 
 
-.album-tabs { display: flex; gap: 7px; padding: 10px 12px 8px; }
 
 
 
-.album-tabs button { border: 1px solid rgb(217, 217, 222); background: rgb(255, 255, 255); border-radius: 999px; padding: 6px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
 
 
 
-.album-tabs button.act { background: rgb(17, 17, 17); color: rgb(255, 255, 255); border-color: rgb(17, 17, 17); }
 
 
 
@@ -17711,11 +17340,9 @@ button, input, textarea { touch-action: manipulation; }
 
 
 
-.fav-badge { position: absolute; top: 6px; right: 6px; color: rgb(255, 48, 64); font-size: 15px; text-shadow: rgba(0, 0, 0, 0.45) 0px 1px 4px; z-index: 2; }
 
 
 
-#pv-fav.fav-on { color: rgb(255, 48, 64); }
 
 
 
@@ -18653,35 +18280,27 @@ input, textarea { font-size: 16px !important; }
 
 
 
-#v-photos .album-tabs { gap: 0px; background: rgb(236, 236, 240); border-radius: 11px; padding: 2px; margin: 10px 12px 6px; }
 
 
 
-#v-photos .album-tabs button { flex: 1 1 0%; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; background: transparent; border-radius: 9px; padding: 6px 4px; color: rgb(17, 17, 17); }
 
 
 
-#v-photos .album-tabs button.act { background: rgb(255, 255, 255); color: rgb(17, 17, 17); box-shadow: rgba(0, 0, 0, 0.22) 0px 1px 4px; }
 
 
 
-#ph-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 2px; background: rgb(255, 255, 255); }
 
 
 
-#ph-grid figure { margin: 0px; position: relative; }
 
 
 
-#ph-grid figure img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; border-radius: 0px; }
 
 
 
-#ph-grid figure video { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
 
 
 
-#ph-grid figcaption { display: none; }
 
 
 
@@ -18924,11 +18543,11 @@ input, textarea { font-size: 16px !important; }
 
 
 
-.ig-grid img, .ph-grid img { transition: filter 0.12s; }
+.ig-grid img { transition: filter 0.12s; }
 
 
 
-.ig-grid img:active, .ph-grid img:active { filter: brightness(0.8); }
+.ig-grid img:active { filter: brightness(0.8); }
 
 
 
@@ -19584,19 +19203,15 @@ img { -webkit-user-drag: none; }
 
 
 
-#pv-strip { position: absolute; left: 0px; right: 0px; bottom: 88px; z-index: 3; display: none; gap: 6px; overflow-x: auto; padding: 6px 10px; scrollbar-width: none; }
 
 
 
-#pv-strip.on { display: flex; }
 
 
 
-#pv-strip img { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; flex: 0 0 auto; cursor: pointer; opacity: 0.65; border: 2px solid transparent; }
 
 
 
-#pv-strip img.cur { opacity: 1; border-color: rgb(253, 38, 125); }
 
 
 
@@ -21788,7 +21403,6 @@ img { -webkit-user-drag: none; }
 
 
 
-#v-photos #ph-grid figure img { transition: transform 0.16s; }
 
 
 
@@ -22727,159 +22341,120 @@ img { -webkit-user-drag: none; }
 
 
 
-#v-photos .scroll { padding-bottom: 96px; }
 
 
 
-#v-photos .ph-grid figcaption { display: none; }
 
 
 
-#v-photos .album-tabs { padding: 0px 14px 10px; gap: 6px; overflow-x: auto; scrollbar-width: none; }
 
 
 
-#v-photos .album-tabs::-webkit-scrollbar { display: none; }
 
 
 
-#v-photos .album-tabs button { flex: 0 0 auto; white-space: nowrap; }
 
 
 
-#v-photos .album-tabs button { border-width: medium; border-style: none; border-color: currentcolor; border-image: none; background: rgb(242, 242, 247); }
 
 
 
-#v-photos .album-tabs button.act { background: rgb(22, 24, 35); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; color: rgb(255, 255, 255); }
 
 
 
-#v-photos .album-tabs button.act * { color: rgb(255, 255, 255) !important; }
 
 
 
-#v-photos .ph-lib-head { display: flex; justify-content: space-between; align-items: flex-start; padding: 52px 16px 8px; }
 
 
 
-#v-photos .ph-big { font-size: 33px; font-weight: 800; color: rgb(22, 24, 35); line-height: 1.15; }
 
 
 
-#v-photos .ph-sync { background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; color: rgb(142, 142, 147); font-size: 13.5px; font-weight: 600; padding: 3px 0px 0px; cursor: pointer; font-family: inherit; display: flex; gap: 2px; align-items: center; }
 
 
 
-#v-photos .ph-lib-btns { display: flex; gap: 8px; padding-top: 8px; }
 
 
 
-#v-photos .ph-frost { width: 40px; height: 40px; border-radius: 50%; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; background: rgba(120, 120, 128, 0.14); font-size: 17px; color: rgb(22, 24, 35); cursor: pointer; display: flex; align-items: center; justify-content: center; font-family: inherit; padding: 0px; }
 
 
 
-#v-photos .ph-frost.wide { width: auto; padding: 0px 15px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
 
 
 
-#v-photos #ph-coll { background: rgb(255, 255, 255); }
 
 
 
-#v-photos .ph-coll-head { display: flex; justify-content: space-between; align-items: flex-start; padding: 52px 16px 2px; }
 
 
 
-#v-photos .ph-coll-btns { display: flex; gap: 8px; align-items: center; padding-top: 8px; }
 
 
 
-#v-photos .ph-ava { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
 
 
 
-#v-photos .ph-sec-h { display: flex; align-items: center; padding: 22px 16px 10px; }
 
 
 
-#v-photos .ph-sec-t { font-size: 22px; font-weight: 800; color: rgb(22, 24, 35); }
 
 
 
-#v-photos .ph-sec-t span { color: rgb(199, 199, 204); }
 
 
 
-#v-photos .ph-edit { margin-left: auto; background: rgb(242, 242, 247); color: rgb(10, 108, 255); border-width: medium; border-style: none; border-color: currentcolor; border-image: none; border-radius: 999px; padding: 6px 14px; font-size: 13.5px; font-weight: 600; cursor: pointer; font-family: inherit; }
 
 
 
-#v-photos .ph-chev { margin-left: auto; width: 32px; height: 32px; border-radius: 50%; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; background: rgb(242, 242, 247); color: rgb(10, 108, 255); font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-family: inherit; padding: 0px; }
 
 
 
-#v-photos .ph-edit + .ph-chev { margin-left: 8px; }
 
 
 
-#v-photos .ph-memrow { display: flex; gap: 10px; overflow-x: auto; padding: 2px 14px 4px; scrollbar-width: none; }
 
 
 
-#v-photos .ph-memrow::-webkit-scrollbar { display: none; }
 
 
 
-#v-photos .ph-mem { position: relative; flex: 0 0 auto; width: 232px; height: 300px; border-radius: 26px; overflow: hidden; cursor: pointer; background: rgb(232, 232, 237); }
 
 
 
-#v-photos .ph-pin { position: relative; flex: 0 0 auto; width: 148px; height: 148px; border-radius: 20px; overflow: hidden; cursor: pointer; background: rgb(232, 232, 237); }
 
 
 
-#v-photos .ph-mem img, #v-photos .ph-pin img { position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; }
 
 
 
-#v-photos .ph-lab { position: absolute; left: 13px; bottom: 11px; color: rgb(255, 255, 255); font-weight: 800; font-size: 17px; text-shadow: rgba(0, 0, 0, 0.45) 0px 1px 8px; line-height: 1.3; text-align: left; }
 
 
 
-#v-photos .ph-lab small { display: block; font-size: 12px; font-weight: 600; opacity: 0.94; }
 
 
 
-#v-photos .ph-pin .ph-lab { font-size: 14px; left: 11px; bottom: 9px; }
 
 
 
-#v-photos .ph-heart { position: absolute; top: 8px; right: 10px; color: rgb(255, 255, 255); font-size: 16px; text-shadow: rgba(0, 0, 0, 0.4) 0px 1px 6px; }
 
 
 
-#v-photos .ph-tabbar { position: absolute; left: 0px; right: 0px; bottom: 12px; display: flex; justify-content: space-between; align-items: center; padding: 0px 16px; z-index: 60; pointer-events: none; }
 
 
 
-#v-photos .ph-tabbar > * { pointer-events: auto; }
 
 
 
-#v-photos .ph-segwrap { display: flex; background: rgba(248, 248, 250, 0.86); backdrop-filter: blur(14px); border-radius: 999px; padding: 4px; box-shadow: rgba(0, 0, 0, 0.15) 0px 10px 30px; }
 
 
 
-#v-photos .ph-seg { display: flex; flex-direction: column; align-items: center; gap: 1px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; background: none; padding: 7px 19px; border-radius: 999px; font-size: 11.5px; font-weight: 600; color: rgb(22, 24, 35); cursor: pointer; font-family: inherit; }
 
 
 
-#v-photos .ph-seg.act { background: rgb(233, 233, 238); color: rgb(10, 108, 255); }
 
 
 
-#v-photos .ph-search { width: 52px; height: 52px; border-radius: 50%; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; background: rgba(248, 248, 250, 0.9); backdrop-filter: blur(14px); box-shadow: rgba(0, 0, 0, 0.15) 0px 10px 30px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0px; }
 
 
 
@@ -23151,27 +22726,21 @@ input, textarea, [contenteditable="true"] { user-select: text; }
 
 
 
-#ph-view .pv-meta { display: none !important; }
 
 
 
-#ph-view #pv-date { top: 50px; left: 50%; transform: translateX(-50%); background: rgba(32, 32, 38, 0.55); backdrop-filter: blur(10px); font-weight: 700; padding: 7px 13px; pointer-events: none; border-radius: 999px; white-space: nowrap; z-index: 6; position: absolute !important; color: rgb(255, 255, 255) !important; font-size: 11.5px !important; margin: 0px !important; }
 
 
 
-#ph-view #pv-cap { font-weight: 800; color: rgb(255, 255, 255); bottom: 62px; left: 20px; z-index: 5; text-shadow: rgba(0, 0, 0, 0.6) 0px 1px 8px; font-size: 15.5px !important; position: absolute !important; }
 
 
 
-#ph-view #pv-close, #ph-view #pv-wall, #ph-view #pv-play, #ph-view #pv-dl { backdrop-filter: blur(10px); align-items: center; justify-content: center; font-size: 16px; z-index: 6; width: 38px !important; height: 38px !important; border-radius: 50% !important; background: rgba(32, 32, 38, 0.55) !important; display: flex !important; }
 
 
 
-#ph-view #pv-fav { bottom: 12px; margin-left: -56px; width: 44px; height: 44px; border-radius: 50%; background: rgba(32, 32, 38, 0.55); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; font-size: 19px; z-index: 6; top: auto !important; left: 50% !important; }
 
 
 
-#ph-view .pvbtn-ic svg { display: block; }
 
 
 
@@ -23403,7 +22972,6 @@ input, textarea, [contenteditable="true"] { user-select: text; }
 
 
 
-#ph-view #pv-wall, #ph-view #pv-play, #ph-view #pv-dl { top: 100px !important; }
 
 
 
@@ -23814,7 +23382,6 @@ input, textarea, [contenteditable="true"] { user-select: text; }
 
 
 
-#ph-grid { gap: 2px !important; }
 
 
 
@@ -23834,51 +23401,39 @@ input, textarea, [contenteditable="true"] { user-select: text; }
 
 
 
-#ph-view { background: rgb(246, 246, 244) !important; }
 
 
 
-#ph-view #pv-img { object-fit: contain !important; background: transparent !important; }
 
 
 
-#ph-view .pv-nav { display: none !important; }
 
 
 
-#ph-view #pv-close, #ph-view #pv-fav, #ph-view #pv-wall, #ph-view #pv-play, #ph-view #pv-dl, #ph-view #v445-share, #ph-view #v445-info, #ph-view #v445-trash { backdrop-filter: blur(14px); background: rgba(255, 255, 255, 0.85) !important; box-shadow: rgba(0, 0, 0, 0.13) 0px 2px 10px !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important; }
 
 
 
-#ph-view #pv-close svg, #ph-view #pv-wall svg, #ph-view #pv-play svg, #ph-view #pv-dl svg, #ph-view #v445-share svg, #ph-view #v445-info svg, #ph-view #v445-trash svg { filter: brightness(0) !important; }
 
 
 
-#ph-view .pv-meta { backdrop-filter: blur(14px); background: rgba(255, 255, 255, 0.85) !important; color: rgb(17, 17, 17) !important; box-shadow: rgba(0, 0, 0, 0.12) 0px 2px 10px !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important; }
 
 
 
-#ph-view .pv-meta * { color: rgb(17, 17, 17) !important; }
 
 
 
-#ph-view #pv-date { font-weight: 700; color: rgb(17, 17, 17) !important; text-shadow: none !important; background: transparent !important; backdrop-filter: none !important; padding: 0px !important; border-radius: 0px !important; }
 
 
 
-#ph-view #pv-cap { color: rgb(17, 17, 17) !important; text-shadow: none !important; }
 
 
 
-#ph-view #pv-strip { background: transparent !important; }
 
 
 
-#ph-view #pv-strip img { border-radius: 4px; }
 
 
 
-#ph-view #pv-strip img.cur { box-shadow: rgb(246, 246, 244) 0px 0px 0px 2px, rgb(34, 34, 34) 0px 0px 0px 4px !important; outline: none !important; }
 
 
 
@@ -23922,19 +23477,15 @@ input, textarea, [contenteditable="true"] { user-select: text; }
 
 
 
-#ph-view #v445-share { left: 16px !important; right: auto !important; bottom: 16px !important; }
 
 
 
-#ph-view #v445-trash { right: 16px !important; left: auto !important; bottom: 16px !important; }
 
 
 
-#ph-view #v477-cpill #pv-fav, #ph-view #v477-cpill #v445-info { background: transparent !important; box-shadow: none !important; border-radius: 0px !important; }
 
 
 
-#ph-view #pv-strip img.cur { border: 2px solid rgb(34, 34, 34) !important; }
 
 
 
@@ -24174,15 +23725,12 @@ input, textarea, [contenteditable="true"] { user-select: text; }
 
 
 
-#ph-view #pv-img { position: absolute !important; inset: 104px 0px 158px !important; width: 100% !important; height: calc(100% - 262px) !important; max-height: none !important; object-fit: contain !important; background: transparent !important; }
 
 
 
-#ph-view #pv-strip { bottom: 98px !important; }
 
 
 
-#ph-view #pv-cap { bottom: 68px !important; max-width: 78%; }
 
 
 
@@ -24190,11 +23738,9 @@ input, textarea, [contenteditable="true"] { user-select: text; }
 
 
 
-#ph-view #v445-share { bottom: 14px !important; }
 
 
 
-#ph-view #v445-trash { bottom: 14px !important; }
 
 
 
@@ -24300,7 +23846,6 @@ input, textarea, [contenteditable="true"] { user-select: text; }
 
 
 
-#ph-view #pv-close, #ph-view #pv-fav, #ph-view #pv-play, #ph-view .pv-nav, #ph-view .pv-meta, #ph-view #pv-strip { transition: opacity 0.25s; }
 
 
 
