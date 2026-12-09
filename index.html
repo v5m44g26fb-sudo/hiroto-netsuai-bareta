@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v631</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v632</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -1602,7 +1602,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
     d.innerHTML=`<div class="ph"><img loading="lazy" decoding="async" class="avatar" src="assets/nao-avatar4.jpg" width="30" height="30" alt=""> nao_0324</div><img loading="lazy" decoding="async" class="pimg" src="${img}" alt=""><div class="acts"><span class="like-btn">❤️</span><span>💬</span><span>✈️</span><span class="save-btn">🔖</span></div><div class="cap"><b>nao_0324</b> ${cap} <span style="color:#8e8e93">いいね！：${likes}件</span></div>`;
     if(v18first) scroll.insertBefore(d,v18first); else scroll.appendChild(d); });
   const grid=$("#ph-grid");
-  if(grid){ [["assets/hl-xmas.jpg","クリスマスのお菓子🎄"],["assets/hl-gyoza.jpg","手作りワンタン🥟"],["assets/hl-steam.jpg","蒸籠蒸し"],["assets/hl-potf.jpg","ポトフ🍲"]].forEach(([img,cap])=>{ const f=document.createElement("figure"); f.dataset.cat="post"; f.innerHTML=`<img loading="lazy" decoding="async" src="${img}" alt=""><figcaption>${cap}</figcaption>`; grid.appendChild(f); }); }
+  if(grid){ [["assets/hl-xmas.jpg","去年のクリスマスのお菓子🎄"],["assets/hl-gyoza.jpg","手作りワンタン🥟"],["assets/hl-steam.jpg","蒸籠蒸し"],["assets/hl-potf.jpg","ポトフ🍲"]].forEach(([img,cap])=>{ const f=document.createElement("figure"); f.dataset.cat="post"; f.innerHTML=`<img loading="lazy" decoding="async" src="${img}" alt=""><figcaption>${cap}</figcaption>`; grid.appendChild(f); }); }
   Object.assign(PHOTO_DATES,{"hl-xmas.jpg":"カフェ ・ クリスマス","hl-gyoza.jpg":"ごはん ・ 手作り","hl-steam.jpg":"ごはん ・ 蒸籠","hl-potf.jpg":"ごはん ・ ポトフ"});
 })();
 /* ===== v53: manager call gets a real (preset) voice, synced to subtitles ===== */
@@ -7873,7 +7873,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
        phone.appendChild(sh);
        sh.addEventListener("click",ev=>{ if(ev.target===sh) sh.style.display="none"; });
        sh.querySelector(".sv-x").addEventListener("click",()=>{ sh.style.display="none"; }); }
-     sh.querySelector(".sv-list").innerHTML=VIEWERS().map(v=>'<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f4f4f6"><img loading="lazy" decoding="async" src="'+v[1]+'" style="width:38px;height:38px;border-radius:50%;object-fit:cover" alt=""><span style="font-size:14px"><b>'+v[0]+'</b></span><span style="margin-left:auto;color:#8e8e93;font-size:12px">'+v[2]+'</span></div>').join("");
+     var L2=VIEWERS(); var tot=(function(){ var e=document.querySelector("#nao-story-viewers"); var m=e&&e.textContent.match(/([\d,]+)人/); return m?parseInt(m[1].replace(/,/g,""),10):L2.length; })(); sh.querySelector(".sv-list").innerHTML=L2.map(v=>'<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f4f4f6"><img loading="lazy" decoding="async" src="'+v[1]+'" style="width:38px;height:38px;border-radius:50%;object-fit:cover" alt=""><span style="font-size:14px"><b>'+v[0]+'</b></span><span style="margin-left:auto;color:#8e8e93;font-size:12px">'+v[2]+'</span></div>').join("")+(tot>L2.length?'<div style="padding:10px 0 2px;color:#8e8e93;font-size:12.5px;text-align:center">ほか '+(tot-L2.length).toLocaleString("ja-JP")+' 人</div>':"");
      sh.style.display="flex"; });
    nsv.appendChild(bar); }
  /* ---- X: repost persistence (same key scheme as v393 likes) ---- */
@@ -15334,6 +15334,23 @@ setInterval(tick, 1500); tick();
    else if(t.indexOf("2025年10月5日")!==-1){ var v2=c>=2?"":"none"; if(p.style.display!==v2) p.style.display=v2; } }); }
  setInterval(paint,1500);
 }catch(e){} })();
+/* ===== v632: DM requests finally get their entrance - a toggle row for the req-mode the CSS always expected ===== */
+(function(){ try{
+ function arm(){ var panel=document.querySelector("#v258-dmpanel"); if(!panel||panel.dataset.v632) return;
+  var dms=panel.querySelector("#ig-dms"); if(!dms) return; panel.dataset.v632="1";
+  var row=document.createElement("div"); row.id="v632-reqrow";
+  row.style.cssText="display:none;margin:2px 0 8px;padding:11px 13px;background:#f6f6f8;border-radius:12px;font-size:13.5px;font-weight:700;color:#262626;cursor:pointer";
+  dms.insertBefore(row, dms.firstChild);
+  var title=panel.querySelector("b");
+  function sync(){ var n=(typeof state!=="undefined"&&state.igDm)||0; var on=panel.classList.contains("req-mode");
+   row.style.display=(n>0||on)?"block":"none";
+   row.textContent=on?"← スレッド一覧に戻る":"メッセージリクエスト "+n+"件";
+   if(title) title.textContent=on?"リクエスト":"メッセージ"; }
+  row.addEventListener("click",function(){ panel.classList.toggle("req-mode"); sync(); });
+  panel.addEventListener("click",function(e){ if(!panel.classList.contains("req-mode")) return; var bk=panel.querySelector("#v258-dmback"); if(bk&&(e.target===bk||bk.contains(e.target))){ e.stopPropagation(); panel.classList.remove("req-mode"); sync(); } },true);
+  setInterval(sync,1500); sync(); }
+ setInterval(arm,1500);
+}catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
  yui:{name:"ゆい",ini:"ゆ",color:"#e879a0",sub:"幹事担当🍻",log:[["f","次の飲み会の店、候補3つに絞ったよ！"],["f","なおの分も一緒に予約しとく？"]],calm:["店はまかせて。私が押さえる！","それ、採用〜","今度サウナも行こ"],scandalLog:["なお、ニュース見た。……あれ、なおのことやんな？","私ら、味方やからね"],scandal:["味方は、ここにおるよ","夜中でも電話していいからね"]},
@@ -15492,7 +15509,7 @@ function attachRxn(bub,emoji){ if(!bub) return; let r=bub.querySelector(".rxn");
 })();
 /* ===== v25: nao highlights (real, from her Instagram) ===== */
 const HL_SETS={
- food:[["assets/hl-gyutan.jpg","初ねぎし。\n人生で一番美味しい牛タンでした"],["assets/ig-chicken.jpg","ヤンニョムチキン🍗"],["assets/hl-gyoza.jpg","ドラマに影響されたにょ"],["assets/hl-steam.jpg","毎日蒸籠にしたいなあ"],["assets/hl-potf.jpg","ぐつぐつ"],["assets/hl-xmas.jpg","クリスマスのお菓子🎄"]],
+ food:[["assets/hl-gyutan.jpg","初ねぎし。\n人生で一番美味しい牛タンでした"],["assets/ig-chicken.jpg","ヤンニョムチキン🍗"],["assets/hl-gyoza.jpg","ドラマに影響されたにょ"],["assets/hl-steam.jpg","毎日蒸籠にしたいなあ"],["assets/hl-potf.jpg","ぐつぐつ"],["assets/hl-xmas.jpg","去年のクリスマスのお菓子🎄"]],
  trip:[["assets/hl-hanok.jpg","韓屋の街並み"],["assets/ig-bridge2.jpg","釜山の景色🌊"],["assets/hl-path.jpg","森の小道🌿"]],
  oshi:[["assets/ig-fanmeet2.jpg","会社のオンニと遠征行けると思って無かった😭"]],
  dog:[["assets/hl-samoyed.jpg","サモエド🤍"]],
