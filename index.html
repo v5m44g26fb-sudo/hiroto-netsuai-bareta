@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v634</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v635</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -1185,14 +1185,16 @@ const X_PRO_POSTS=[
  {n:"大翔くん布教bot",h:"@hiroto_fukyo",tm:"2時間",t:"今日も大翔くんのダンス動画を布教します。キレッキレなのに笑顔が優しいのが沼",m:["💬 58","🔁 764","❤️ 5,377"]}];
 const X_NECK_PRO={n:"ファッション好き",h:"@fash_suki",tm:"4時間",t:"大翔が最近つけてるネックレス、シンプルでかわいい。どこのブランドだろ？",m:["💬 23","🔁 118","❤️ 964"]};
 function doSearch(q){ q=(q||"").trim()||"大翔"; ["tl","trend","mention","me"].forEach(k=>$("#x-pane-"+k).style.display="none"); $("#x-thread").style.display="none"; const pane=$("#x-pane-search"); pane.style.display="block";
-  const sug=$("#x-sug"); sug.innerHTML=""; (state.phase==="prologue"?X_SUGS_PRO:X_SUGS).forEach(w=>{ const b=document.createElement("button"); b.textContent="🔍 "+w; b.addEventListener("click",()=>{ $("#x-q").value=w; doSearch(w); }); sug.appendChild(b); });
+  const sug=$("#x-sug"); sug.innerHTML=""; (!state.started?X_SUGS_PRO:X_SUGS).forEach(w=>{ const b=document.createElement("button"); b.textContent="🔍 "+w; b.addEventListener("click",()=>{ $("#x-q").value=w; doSearch(w); }); sug.appendChild(b); });
   const res=$("#x-search-results"); res.innerHTML=""; const h=document.createElement("div"); h.style.cssText="padding:4px 14px 8px;font-weight:800;font-size:14.5px"; h.textContent="「"+q+"」の検索結果"; res.appendChild(h);
-  if(state.phase==="prologue"){
+  if(!state.started){
     if(/熱愛|彼女|匂わせ|なお|事務所コメント|熱愛バレた件/.test(q)){ const e=document.createElement("div"); e.style.cssText="padding:22px 16px;color:#536471;font-size:13.5px;line-height:1.8"; e.textContent="「"+q+"」に一致するポストは見つかりませんでした。（…今のところは）"; res.appendChild(e); }
     else if(q.includes("ネックレス")) res.appendChild(postEl(X_NECK_PRO,false));
     else X_PRO_POSTS.forEach(pst=>res.appendChild(postEl(pst,false)));
   } else {
     if(q.includes("ネックレス")) res.appendChild(postEl({n:"特定班",h:"@tokutei_jp",tm:"26分",t:"【検証】お揃いネックレス、ブランド特定。彼の10月の投稿と、彼女の投稿に同じものが…",m:["💬 2,314","🔁 18,540","❤️ 9,208"]},false));
+    if(/熱愛|彼女|匂わせ/.test(q)) res.appendChild(postEl({n:"まとめ垢",h:"@matome_jp",tm:"12分",t:"【速報】人気アイドル井汲大翔に熱愛報道。お相手は一般女性とされる。事務所は「プライベートは本人に任せている」とコメント",m:["💬 4,812","🔁 32,540","❤️ 21,308"]},false));
+    else if(q.includes("事務所")) res.appendChild(postEl({n:"芸能デスク",h:"@geino_desk",tm:"8分",t:"事務所コメント全文：「一部報道について、プライベートな事柄は本人に任せております。今後の活動に変更はありません」",m:["💬 1,204","🔁 9,812","❤️ 6,540"]},false));
     X_SEARCH_POSTS.forEach(pst=>res.appendChild(postEl(pst,false)));
   }
   $("#x-scroll").scrollTop=0; }
@@ -9188,7 +9190,7 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
  var nav=document.querySelector('#x-nav [data-xn="search"]'); if(!nav) return;
  nav.addEventListener("click",function(){ setTimeout(function(){
    var sug=document.querySelector("#x-sug"); if(!sug||sug.children.length) return;
-   var words=(typeof state!=="undefined"&&state.phase==="prologue")?X_SUGS_PRO:X_SUGS;
+   var words=(typeof state!=="undefined"&&!state.started)?X_SUGS_PRO:X_SUGS;
    words.forEach(function(w){ var b=document.createElement("button"); b.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#536471" stroke-width="2.4" stroke-linecap="round" style="vertical-align:-2px;margin-right:5px"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>'+w;
      b.addEventListener("click",function(){ var q=document.querySelector("#x-q"); if(q) q.value=w; doSearch(w); });
      sug.appendChild(b); });
@@ -10958,6 +10960,7 @@ window.__v744inject=inject;
  }
  function enterMen(){
   mode="men"; setAct();
+  state.xMen=0; var mn=document.querySelector("#x-men-n"); if(mn) mn.textContent="";
   if(menEmpty) box.appendChild(menEmpty);
   box.appendChild(menList);
   list.style.display="none"; box.style.display="block";
@@ -11191,7 +11194,7 @@ try{
   function fillSug(){
     var sug=document.querySelector("#x-sug");
     if(!sug || sug.children.length) return;
-    var words=(typeof state!=="undefined"&&state.phase==="prologue"&&typeof X_SUGS_PRO!=="undefined")?X_SUGS_PRO:(typeof X_SUGS!=="undefined"?X_SUGS:null);
+    var words=(typeof state!=="undefined"&&!state.started&&typeof X_SUGS_PRO!=="undefined")?X_SUGS_PRO:(typeof X_SUGS!=="undefined"?X_SUGS:null);
     if(!words) return;
     words.forEach(function(w){
       var b=document.createElement("button");
@@ -11241,7 +11244,7 @@ try{
   function catOf(row){
     var c=row.querySelector(".cat");
     var t=c?c.textContent:"";
-    if(t.indexOf("エンターテイメント")>=0||t.indexOf("音楽")>=0) return "エンタメ";
+    if(t.indexOf("エンターテイメント")>=0||t.indexOf("エンタメ")>=0||t.indexOf("音楽")>=0) return "エンタメ";
     if(t.indexOf("スポーツ")>=0) return "スポーツ";
     return "ニュース";
   }
