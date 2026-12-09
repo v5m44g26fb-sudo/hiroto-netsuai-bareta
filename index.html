@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v641</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v642</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -849,7 +849,7 @@ function toast(html){const t=document.createElement("div");t.className="toast";t
 /* badges */
 function setBadge(k,n){const b=$("#bd-"+k); if(!b)return; if(n>0){b.textContent=n>99?"99+":n;b.classList.add("on")}else b.classList.remove("on")}
 function bump(k){ if(k==="line"){state.lineUnread++; $("#line-unread").style.display="inline-flex"; $("#line-unread").textContent=state.lineUnread; if(!$("#v-line").classList.contains("on")) setBadge("line",state.lineUnread);}
-if(k==="x"){state.xMen++; $("#x-men-n").textContent="("+state.xMen+")"; const tb=$("#x-men-empty"); if(tb) tb.style.display="none"; if(!$("#v-x").classList.contains("on")) setBadge("x",state.xMen);}
+if(k==="x"){state.xMen++; try{ localStorage.setItem("hb_x_men_v1",String(state.xMen)); }catch(e){} $("#x-men-n").textContent="("+state.xMen+")"; const tb=$("#x-men-empty"); if(tb) tb.style.display="none"; if(!$("#v-x").classList.contains("on")) setBadge("x",state.xMen);}
 if(k==="ig"){ if(!$("#v-ig").classList.contains("on")) setBadge("ig",1);}
 if(k==="news"){state.news++; if(!$("#v-news").classList.contains("on")) setBadge("news",state.news);}}
 function clearBadge(k){setBadge(k,0); if(k==="line"){state.lineUnread=0;$("#line-unread").style.display="none"} if(k==="news"){state.news=0}}
@@ -8538,7 +8538,7 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
 (function(){
   document.addEventListener("click",function(e){
     var t=e.target.closest? e.target.closest('[data-xtab="mention"]'): null;
-    if(t){ state.xMen=0; var n=document.querySelector("#x-men-n"); if(n) n.textContent=""; }
+    if(t){ state.xMen=0; try{ localStorage.setItem("hb_x_men_v1","0"); }catch(e){} var n=document.querySelector("#x-men-n"); if(n) n.textContent=""; }
   });
   var sb=document.querySelector(".x-searchbar");
   if(sb && !sb.querySelector(".x-bmk-open")){
@@ -10986,7 +10986,7 @@ window.__v744inject=inject;
  }
  function enterMen(){
   mode="men"; setAct();
-  state.xMen=0; var mn=document.querySelector("#x-men-n"); if(mn) mn.textContent="";
+  state.xMen=0; try{ localStorage.setItem("hb_x_men_v1","0"); }catch(e){} var mn=document.querySelector("#x-men-n"); if(mn) mn.textContent="";
   if(menEmpty) box.appendChild(menEmpty);
   box.appendChild(menList);
   list.style.display="none"; box.style.display="block";
@@ -12638,7 +12638,9 @@ var __v478st=document.createElement("style"); __v478st.textContent="#nc-ov{posit
 (function(){
  if(window.__v417) return; window.__v417=true;
  window.__notiHist=[];
- try{ var saved=JSON.parse(localStorage.getItem("hb_noti_v1")||"[]"); if(Array.isArray(saved)) window.__notiHist=saved.slice(0,30).map(function(n){ return {app:n.app,color:n.color,icon:n.icon,title:n.title,body:n.body,cb:null,tm:n.tm}; }); }catch(e){}
+ try{ var saved=JSON.parse(localStorage.getItem("hb_noti_v1")||"[]"); if(Array.isArray(saved)) window.__notiHist=saved.slice(0,30).map(function(n){ return {app:n.app,color:n.color,icon:n.icon,title:n.title,body:n.body,cb:null,tm:n.tm,id:n.id||0}; }); }catch(e){}
+ (function(){ var mx=0; window.__notiHist.forEach(function(n){ if(n.id>mx) mx=n.id; }); for(var i=window.__notiHist.length-1;i>=0;i--){ if(!window.__notiHist[i].id) window.__notiHist[i].id=++mx; } try{ var sq=parseInt(localStorage.getItem("hb_noti_seq_v1")||"0",10)||0; if(mx>sq) localStorage.setItem("hb_noti_seq_v1",String(mx)); }catch(e){} })();
+ function notiNextId(){ try{ var sq=(parseInt(localStorage.getItem("hb_noti_seq_v1")||"0",10)||0)+1; localStorage.setItem("hb_noti_seq_v1",String(sq)); return sq; }catch(e){ return Date.now(); } }
  var ov=document.createElement("div"); ov.id="nc-ov";
  ov.innerHTML='<h3>通知センター</h3><div id="nc-list" style="overflow-y:auto"></div><button id="nc-close">閉じる</button>';
  document.body.appendChild(ov);
@@ -12647,12 +12649,17 @@ var __v478st=document.createElement("style"); __v478st.textContent="#nc-ov{posit
    var L=ov.querySelector("#nc-list");
    if(!window.__notiHist.length){ L.innerHTML='<div style="color:#dfe3e8;font-size:13.5px;padding:8px 4px">通知はまだ届いてない</div>'; return; }
    L.innerHTML="";
+   var seenId=0; try{ seenId=parseInt(localStorage.getItem("hb_noti_seenid_v1")||"0",10)||0; }catch(e){}
+   var unseenN=window.__notiHist.filter(function(n){ return (n.id||0)>seenId; }).length;
+   if(unseenN>0){ var bd=document.createElement("div"); bd.style.cssText="color:#fff;font-size:12.5px;font-weight:700;padding:2px 4px 8px"; bd.textContent="新着の通知が "+unseenN+" 件あります"; L.appendChild(bd); }
    window.__notiHist.forEach(function(n){
      var d=document.createElement("div"); d.className="nc-item";
      d.innerHTML='<span class="nc-ic" style="background:'+n.color+'">'+n.icon+'</span><span style="min-width:0"><span class="a">'+n.app+'</span><div class="t"></div><div class="b"></div></span><span class="tm">'+n.tm+'</span>';
      d.querySelector(".t").textContent=n.title; d.querySelector(".b").textContent=n.body;
-     if(!n.cb){ d.style.cursor="default"; d.style.opacity=".72"; var hg=document.createElement("div"); hg.style.cssText="font-size:10.5px;color:#999;margin-top:2px"; hg.textContent="履歴（前回までの通知）"; d.children[1].appendChild(hg); }
-     d.addEventListener("click",function(){ if(!n.cb) return; ov.classList.remove("on"); try{n.cb();}catch(e){} });
+     var route=null;
+     if(!n.cb){ var a=n.app||""; if(a.indexOf("LINE")>=0) route=function(){ show("line"); }; else if(a.indexOf("Instagram")>=0) route=function(){ show("ig"); }; else if(a.indexOf("ニュース")>=0) route=function(){ show("news"); }; else if(a==="X") route=function(){ show("x"); };
+       d.style.opacity=".85"; var hg=document.createElement("div"); hg.style.cssText="font-size:10.5px;color:#999;margin-top:2px"; hg.textContent=route?"履歴（タップでアプリを開く）":"履歴（前回までの通知）"; d.children[1].appendChild(hg); if(!route) d.style.cursor="default"; }
+     d.addEventListener("click",function(){ if(n.cb){ ov.classList.remove("on"); try{n.cb();}catch(e){} } else if(route){ ov.classList.remove("on"); try{route();}catch(e){} } });
      L.appendChild(d);
    });
  }
@@ -12662,9 +12669,9 @@ var __v478st=document.createElement("style"); __v478st.textContent="#nc-ov{posit
  if(typeof push==="function"&&!push.__v417){
    var orig=push;
    var wrapped=function(app,color,icon,title,body,cb){
-     window.__notiHist.unshift({app:app,color:color,icon:icon,title:title,body:body,cb:cb||null,tm:nowT()});
+     window.__notiHist.unshift({app:app,color:color,icon:icon,title:title,body:body,cb:cb||null,tm:nowT(),id:notiNextId()});
      if(window.__notiHist.length>30) window.__notiHist.length=30;
-     try{ localStorage.setItem("hb_noti_v1", JSON.stringify(window.__notiHist.map(function(n){ return {app:n.app,color:n.color,icon:n.icon,title:n.title,body:n.body,tm:n.tm}; }))); }catch(e){}
+     try{ localStorage.setItem("hb_noti_v1", JSON.stringify(window.__notiHist.map(function(n){ return {app:n.app,color:n.color,icon:n.icon,title:n.title,body:n.body,tm:n.tm,id:n.id}; }))); }catch(e){}
      return orig(app,color,icon,title,body,cb);
    };
    wrapped.__v417=true;
@@ -12679,8 +12686,10 @@ var __v478st=document.createElement("style"); __v478st.textContent="#nc-ov{posit
 /* ===== v421: a Notifications app icon on the home screen, with an unread badge ===== */
 (function(){
  if(window.__v421) return; window.__v421=true;
- function seenGet(){ try{ return parseInt(localStorage.getItem("hb_noti_seen_v1")||"0",10)||0; }catch(e){ return 0; } }
- function seenSet(n){ try{ localStorage.setItem("hb_noti_seen_v1",String(n)); }catch(e){} }
+ function seenGet(){ try{ var v=localStorage.getItem("hb_noti_seenid_v1"); if(v!==null) return parseInt(v,10)||0;
+   var cnt=parseInt(localStorage.getItem("hb_noti_seen_v1")||"0",10)||0; var h=window.__notiHist||[];
+   if(cnt>0&&h.length){ var idx=Math.max(0,h.length-cnt); var id=h[Math.min(idx,h.length-1)].id||0; localStorage.setItem("hb_noti_seenid_v1",String(id)); return id; } return 0; }catch(e){ return 0; } }
+ function seenSet(n){ try{ localStorage.setItem("hb_noti_seenid_v1",String(n)); }catch(e){} }
  var xIcon=document.querySelector('.appicon[data-open="x"]');
  var btn=null, badge=null;
  if(xIcon&&xIcon.parentNode){
@@ -12692,13 +12701,13 @@ var __v478st=document.createElement("style"); __v478st.textContent="#nc-ov{posit
  }
  function sync(){
    if(!badge) return;
-   var total=(window.__notiHist||[]).length;
-   var unseen=Math.max(0,total-seenGet());
+   var seenId=seenGet();
+   var unseen=(window.__notiHist||[]).filter(function(n){ return (n.id||0)>seenId; }).length;
    if(unseen>0){ badge.textContent=unseen>99?"99+":unseen; badge.classList.add("on"); }
    else badge.classList.remove("on");
  }
  var nc=document.querySelector("#nc-ov");
- if(nc&&window.MutationObserver) new MutationObserver(function(){ if(nc.classList.contains("on")){ seenSet((window.__notiHist||[]).length); setTimeout(sync,60); } }).observe(nc,{attributes:true,attributeFilter:["class"]});
+ if(nc&&window.MutationObserver) new MutationObserver(function(){ if(nc.classList.contains("on")){ var h=window.__notiHist||[]; seenSet(h.reduce(function(a,n){ return Math.max(a,n.id||0); },0)); setTimeout(sync,60); } }).observe(nc,{attributes:true,attributeFilter:["class"]});
  setInterval(sync,1500); setTimeout(sync,800);
 })();
 /* ===== v422: notification center gets a clear-all button ===== */
@@ -12711,7 +12720,7 @@ var __v478st=document.createElement("style"); __v478st.textContent="#nc-ov{posit
    close.parentNode.insertBefore(b, close);
    b.addEventListener("click",function(){
      window.__notiHist=[];
-     try{ localStorage.removeItem("hb_noti_v1"); localStorage.setItem("hb_noti_seen_v1","0"); }catch(e){}
+     try{ localStorage.removeItem("hb_noti_v1"); localStorage.setItem("hb_noti_seen_v1","0"); localStorage.removeItem("hb_noti_seenid_v1"); localStorage.removeItem("hb_noti_seq_v1"); }catch(e){}
      ov.classList.remove("on");
      var c=document.querySelector("#clock"); if(c) setTimeout(function(){ c.dispatchEvent(new MouseEvent("click",{bubbles:true})); },80);
    });
@@ -15515,6 +15524,43 @@ window.__copyLink=function(post){ var url="https://www.instagram.com/"; try{ var
    watch(vb, function(){ return ov?ov.dataset.nm:null; }, function(el){ return (el.style.cssText||"").indexOf("flex-end")>=0?"me":"f"; }, friendBubble);
    if(ov && ov.style.display==="flex" && ov.dataset.nm && vb.dataset.v641r!==ov.dataset.nm){ vb.dataset.v641r=ov.dataset.nm; restoreInto(vb, ov.dataset.nm, friendBubble); } }
  },1200);
+}catch(e){} })();
+/* ===== v642: mention unread restores; X notifications gain DM event rows and tappable navigation ===== */
+(function(){ try{
+ var iv=setInterval(function(){ try{ var v=parseInt(localStorage.getItem("hb_x_men_v1")||"0",10)||0;
+   if(v>0 && typeof state!=="undefined" && !state.xMen){ state.xMen=v; var mn=document.querySelector("#x-men-n"); if(mn) mn.textContent="("+v+")"; if(typeof setBadge==="function" && !document.querySelector("#v-x").classList.contains("on")) setBadge("x",v); }
+   if(state && state.xMen) clearInterval(iv); }catch(e){} },1500);
+ function dynLoad(){ try{ return JSON.parse(localStorage.getItem("hb_xnoti_dyn_v1")||"[]")||[]; }catch(e){ return []; } }
+ window.__xNotiPush=function(icon,text,route){ try{ var a=dynLoad(); a.unshift({i:icon,t:text,r:route||""}); localStorage.setItem("hb_xnoti_dyn_v1",JSON.stringify(a.slice(0,10))); }catch(e){} };
+ var lastUnread={};
+ setInterval(function(){ try{ var u=JSON.parse(localStorage.getItem("hb_xdm_unread_v1")||"{}")||{};
+   Object.keys(u).forEach(function(k){ var prev=lastUnread[k]||0; if(u[k]>prev){ window.__xNotiPush("✉️",(k==="hiroto"?"井汲大翔 @193hiroto":"さくらの推し活 @sakura_act")+" からDMが届きました","dm:"+k); } lastUnread[k]=u[k]; });
+ }catch(e){} },2000);
+ function goMen(){ var b=document.querySelector('#v747-ntabs [data-nt="men"]'); if(b) b.click(); }
+ function goMe(){ var b=document.querySelector('[data-xtab="me"]'); if(b) b.click(); }
+ function goHis(){ if(typeof window.__v735openHis==="function") window.__v735openHis(); }
+ function goPost(){ goMe(); setTimeout(function(){ var p=document.querySelector("#x-me-posts .post"); var tx=p?p.querySelector(".tx"):null; if(tx) tx.click(); },450); }
+ function goDm(k){ show("x"); var nav=document.querySelectorAll("#x-nav button, #x-nav [data-xnav]"); if(nav[4]) nav[4].click();
+   setTimeout(function(){ var row=document.querySelector('.xdm-row[data-k="'+k+'"]'); if(row) row.click(); },500); }
+ function routeFor(text, route){
+   if(route){ if(route.indexOf("dm:")===0) return function(){ goDm(route.slice(3)); }; if(route==="his") return goHis; if(route==="men") return goMen; if(route==="me") return goMe; if(route==="post") return goPost; }
+   if(text.indexOf("井汲大翔")>=0) return goHis;
+   if(text.indexOf("返信")>=0||text.indexOf("メンション")>=0) return goMen;
+   if(text.indexOf("フォロ")>=0) return goMe;
+   if(text.indexOf("いいね")>=0||text.indexOf("リポスト")>=0) return goPost;
+   return null;
+ }
+ function paint(){
+   var list=document.querySelector("#x-notif-list"); if(!list) return;
+   var dyn=dynLoad();
+   if(dyn.length && !list.querySelector(".v642-dyn")){ dyn.slice().reverse().forEach(function(d){ var row=document.createElement("div"); row.className="v642-dyn"; row.style.cssText="display:flex;gap:11px;padding:11px 16px;border-bottom:1px solid #f2f2f4;font-size:13.5px;line-height:1.5;cursor:pointer;background:#f0f8ff"; row.innerHTML='<span style="font-size:17px"></span><span></span>'; row.children[0].textContent=d.i; row.children[1].textContent=d.t; row.dataset.route=d.r||""; list.prepend(row); }); }
+   list.querySelectorAll(":scope > div").forEach(function(row){ if(row.dataset.v642) return; row.dataset.v642="1"; row.style.cursor="pointer";
+     row.addEventListener("click",function(){ var f=routeFor(row.textContent||"", row.dataset.route||""); if(f) f(); });
+   });
+ }
+ var nl=document.querySelector("#x-notif-list");
+ if(nl && window.MutationObserver) new MutationObserver(function(){ setTimeout(paint,80); }).observe(nl,{childList:true});
+ setInterval(paint,3000);
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
