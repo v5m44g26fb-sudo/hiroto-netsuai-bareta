@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v639</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v641</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -4046,36 +4046,47 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  const THREADS={
   hiroto:{name:"井汲大翔",h:"@193hiroto",ava:"assets/ig-avatar.jpg",log:[["f","いつも応援ありがとうございます！"]],
    calm:["メッセージありがとうございます！","応援が力になっています","次のライブで会いましょう！"],
-   scandal:["現在、DMへの個別の返信は控えさせていただいております"],
+   scandal:["【自動返信】現在、DMへの個別の返信は控えさせていただいております。ご了承ください"],
    act2:["いつもありがとうございます。これからも、よろしくお願いします"]},
   sakura:{name:"さくらの推し活",h:"@sakura_act",ava:"assets/default-avatar.svg",log:[["f","なおちゃん、今日のライブ映像見た！？"]],
    calm:["わかる、尊すぎる","チケット当たりますように🙏","次の現場、一緒に行こ！","グッズ、交換しよ〜"],
    scandal:["ねえ、ニュース見た…？ 大丈夫？","本人の言葉、待とう","叩いてる人は、放っておこ"],
    act2:["公表、びっくりしたけど嬉しい","むしろ応援したくなった","二人の幸せが一番だよ"]}};
- let cur=null;
+ let cur=null; let curKey=null;
+ try{ const sv=JSON.parse(localStorage.getItem("hb_xdm_v1")||"null"); if(sv){ Object.keys(THREADS).forEach(k=>{ if(Array.isArray(sv[k])&&sv[k].length) THREADS[k].log=sv[k]; }); } }catch(e){}
+ const saveDm=()=>{ try{ const o={}; Object.keys(THREADS).forEach(k=>{ o[k]=THREADS[k].log.slice(-120); }); localStorage.setItem("hb_xdm_v1",JSON.stringify(o)); }catch(e){} };
+ let unread={}; try{ unread=JSON.parse(localStorage.getItem("hb_xdm_unread_v1")||"{}")||{}; }catch(e){ unread={}; }
+ const saveUnread=()=>{ try{ localStorage.setItem("hb_xdm_unread_v1",JSON.stringify(unread)); }catch(e){} };
+ const btnBadge=document.createElement("span"); btnBadge.style.cssText="position:absolute;top:-4px;right:-4px;background:#1d9bf0;color:#fff;border-radius:999px;font-size:10.5px;font-weight:800;padding:1px 6px;display:none"; btn.appendChild(btnBadge);
+ const syncBtnBadge=()=>{ const tot=Object.values(unread).reduce((a,b)=>a+(b||0),0); btnBadge.textContent=tot; btnBadge.style.display=tot?"block":"none"; };
+ syncBtnBadge();
  const esc=s=>s.replace(/</g,"&lt;");
  const head=t=>'<div style="padding:56px 14px 10px;display:flex;align-items:center;border-bottom:1px solid #eee"><button id="xdm-back" style="border:none;background:none;font-size:19px;cursor:pointer">‹</button><b style="font-size:16px;margin-left:4px">'+t+'</b><button id="xdm-x" style="margin-left:auto;border:none;background:none;font-size:18px;cursor:pointer">✕</button></div>';
  const wire=backFn=>{ panel.querySelector("#xdm-x").addEventListener("click",()=>panel.style.display="none");
   panel.querySelector("#xdm-back").addEventListener("click",backFn); };
  const list=()=>{ panel.innerHTML=head("✉️ ダイレクトメッセージ")+
-  '<div style="overflow-y:auto;padding:6px 0">'+Object.entries(THREADS).map(([k,t])=>'<div class="xdm-row" data-k="'+k+'" style="display:flex;gap:11px;align-items:center;padding:12px 16px;cursor:pointer;border-bottom:1px solid #f4f4f6"><img loading="lazy" decoding="async" src="'+t.ava+'" style="width:46px;height:46px;border-radius:50%;object-fit:cover" alt=""><div style="min-width:0"><div style="font-weight:800;font-size:14.5px">'+t.name+' <span style="color:#71767b;font-weight:400;font-size:12.5px">'+t.h+'</span></div><div style="font-size:13px;color:#536471;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(t.log[t.log.length-1][1])+'</div></div></div>').join("")+'</div>';
+  '<div style="overflow-y:auto;padding:6px 0">'+Object.entries(THREADS).map(([k,t])=>'<div class="xdm-row" data-k="'+k+'" style="display:flex;gap:11px;align-items:center;padding:12px 16px;cursor:pointer;border-bottom:1px solid #f4f4f6"><img loading="lazy" decoding="async" src="'+t.ava+'" style="width:46px;height:46px;border-radius:50%;object-fit:cover" alt=""><div style="min-width:0"><div style="font-weight:800;font-size:14.5px">'+t.name+' <span style="color:#71767b;font-weight:400;font-size:12.5px">'+t.h+'</span></div><div style="font-size:13px;color:#536471;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(t.log[t.log.length-1][1].indexOf("IMG:")===0?"📷 写真":esc(t.log[t.log.length-1][1]))+'</div></div>'+(unread[k]?'<span style="flex:none;background:#1d9bf0;color:#fff;border-radius:999px;font-size:11px;font-weight:800;padding:2px 7px">'+unread[k]+'</span>':"")+'</div>').join("")+'</div>';
   wire(()=>panel.style.display="none");
   panel.querySelectorAll(".xdm-row").forEach(r=>r.addEventListener("click",()=>open(r.dataset.k))); };
- const open=k=>{ cur=THREADS[k]; const t=cur;
+ const open=k=>{ cur=THREADS[k]; curKey=k; if(unread[k]){ unread[k]=0; saveUnread(); syncBtnBadge(); } const t=cur;
   panel.innerHTML=head(t.name+" "+t.h)+
   '<div id="xdm-msgs" style="flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:8px;background:#fff"></div>'+
-  '<div style="display:flex;gap:8px;padding:10px 12px 20px;border-top:1px solid #eee"><input id="xdm-in" placeholder="メッセージを入力" maxlength="120" style="flex:1;border:1px solid #cfd9de;border-radius:999px;padding:9px 14px;font-size:14px;outline:none"><button id="xdm-send" style="background:#1d9bf0;color:#fff;border:none;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer">送信</button></div>';
+  '<div id="xdm-pick" style="display:none;gap:8px;padding:8px 12px;border-top:1px solid #eee"></div><div style="display:flex;gap:8px;padding:10px 12px 20px;border-top:1px solid #eee;align-items:center"><button id="xdm-photo" style="border:none;background:none;font-size:19px;cursor:pointer;padding:2px">📷</button><input id="xdm-in" placeholder="メッセージを入力" maxlength="120" style="flex:1;border:1px solid #cfd9de;border-radius:999px;padding:9px 14px;font-size:14px;outline:none"><button id="xdm-send" style="background:#1d9bf0;color:#fff;border:none;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer">送信</button></div>';
   wire(list);
   const box=panel.querySelector("#xdm-msgs");
   const bub=(who,txt)=>{ const d=document.createElement("div");
    d.style.cssText=who==="me"?"align-self:flex-end;background:#1d9bf0;color:#fff;border-radius:18px;padding:9px 13px;font-size:14px;line-height:1.55;max-width:76%":"align-self:flex-start;background:#eff3f4;border-radius:18px;padding:9px 13px;font-size:14px;line-height:1.55;max-width:76%";
-   d.textContent=txt; box.appendChild(d); box.scrollTop=box.scrollHeight; };
+   if(txt.indexOf("IMG:")===0){ const im=document.createElement("img"); im.src=txt.slice(4); im.style.cssText="width:170px;border-radius:12px;display:block"; d.appendChild(im); }
+   else d.textContent=txt; box.appendChild(d); box.scrollTop=box.scrollHeight; };
   t.log.forEach(m=>bub(m[0]==="me"?"me":"f",m[1]));
   const send=()=>{ const inp=panel.querySelector("#xdm-in"); const v=inp.value.trim(); if(!v) return; inp.value="";
-   t.log.push(["me",v]); bub("me",v);
+   t.log.push(["me",v]); bub("me",v); saveDm();
    const pool=state.act2?t.act2:(state.phase==="scandal"?t.scandal:t.calm);
    const r=pool[Math.floor(Math.random()*pool.length)];
-   setTimeout(()=>{ t.log.push(["f",r]); bub("f",r); },1800+Math.random()*2200); };
+   setTimeout(()=>{ t.log.push(["f",r]); bub("f",r); saveDm(); if(panel.style.display==="none"||curKey!==k||!panel.querySelector("#xdm-msgs")){ unread[k]=(unread[k]||0)+1; saveUnread(); syncBtnBadge(); if(panel.style.display!=="none"&&!panel.querySelector("#xdm-msgs")) list(); } },1800+Math.random()*2200); };
+  const pick=panel.querySelector("#xdm-pick");
+  ["assets/cafe.jpg","assets/night.jpg","assets/ig-food.jpg","assets/roses.jpg"].forEach(s=>{ const im=document.createElement("img"); im.src=s; im.style.cssText="width:56px;height:56px;object-fit:cover;border-radius:10px;cursor:pointer"; im.addEventListener("click",()=>{ t.log.push(["me","IMG:"+s]); bub("me","IMG:"+s); saveDm(); pick.style.display="none"; }); pick.appendChild(im); });
+  panel.querySelector("#xdm-photo").addEventListener("click",()=>{ pick.style.display=pick.style.display==="none"?"flex":"none"; });
   panel.querySelector("#xdm-send").addEventListener("click",send);
   panel.querySelector("#xdm-in").addEventListener("keydown",e=>{ if(e.key==="Enter") send(); }); };
  btn.addEventListener("click",()=>{ panel.style.display="flex"; list(); });
@@ -15458,6 +15469,52 @@ window.__copyLink=function(post){ var url="https://www.instagram.com/"; try{ var
   if(e.target && e.target.id==="x-compose-btn"){ setTimeout(function(){ try{ var d=localStorage.getItem("hb_x_draft_v1"); var ta=document.querySelector("#xc-text"); if(d&&ta&&!ta.value){ ta.value=d; ta.dispatchEvent(new Event("input",{bubbles:true})); } }catch(err){} },60); }
  },true);
  document.addEventListener("input",function(e){ if(e.target && e.target.id==="xc-text"){ try{ localStorage.setItem("hb_x_draft_v1", e.target.value); }catch(err){} } });
+}catch(e){} })();
+/* ===== v640: X DM reactions persist (keyed by thread + bubble index) ===== */
+(function(){ try{
+ var KEY="hb_xdm_react_v1";
+ function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||"{}")||{}; }catch(e){ return {}; } }
+ function save(m){ try{ localStorage.setItem(KEY,JSON.stringify(m)); }catch(e){} }
+ function threadKey(){ var b=document.querySelector("#xdm-panel b"); var t=b?b.textContent:""; if(t.indexOf("@193hiroto")>=0) return "hiroto"; if(t.indexOf("@sakura_act")>=0) return "sakura"; return null; }
+ function sync(){ var box=document.querySelector("#xdm-msgs"); if(!box) return; var k=threadKey(); if(!k) return; var m=load(); var mine=m[k]||{};
+  [...box.children].forEach(function(bub,i){ var f=mine[i]; if(f && !bub.querySelector(".v463-chip")){ var c=document.createElement("span"); c.className="v463-chip"; c.textContent=f; bub.appendChild(c); } });
+  var now={}; [...box.children].forEach(function(bub,i){ var c=bub.querySelector(".v463-chip"); if(c) now[i]=c.textContent; });
+  m[k]=now; save(m);
+ }
+ var panel=document.querySelector("#xdm-panel"); if(!panel) return;
+ new MutationObserver(function(){ setTimeout(sync,60); }).observe(panel,{childList:true,subtree:true});
+ setInterval(sync,2500);
+}catch(e){} })();
+/* ===== v641: Instagram DM histories persist (his DM + yui + misaki/rina threads; text bubbles) ===== */
+(function(){ try{
+ var KEY="hb_igdm_v1";
+ function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||"{}")||{}; }catch(e){ return {}; } }
+ function save(m){ try{ localStorage.setItem(KEY,JSON.stringify(m)); }catch(e){} }
+ var seen=new WeakSet();
+ function pushMsg(k,who,text){ var m=load(); if(!m[k]) m[k]=[]; m[k].push([who,text]); if(m[k].length>120) m[k]=m[k].slice(-120); save(m); }
+ function isTextBubble(el){ return el && el.tagName==="DIV" && el.children.length===0 && (el.textContent||"").trim().length>0; }
+ function hisBubble(who,text){ var d=document.createElement("div"); d.style.cssText=who==="me"?"align-self:flex-end;background:#efefef;color:#111":"align-self:flex-start;background:#fff;border:1px solid #e3e3e8"; d.style.maxWidth="75%"; d.style.borderRadius="18px"; d.style.padding="8px 13px"; d.style.fontSize="13.5px"; d.style.lineHeight="1.5"; d.textContent=text; return d; }
+ function friendBubble(who,text){ var d=document.createElement("div"); d.style.cssText=who==="me"?"align-self:flex-end;background:#efefef;color:#111;max-width:75%;border-radius:18px;padding:8px 13px;font-size:13.5px;line-height:1.5":"align-self:flex-start;background:#fff;border:1px solid #e3e3e8;max-width:75%;border-radius:18px;padding:8px 13px;font-size:13.5px;line-height:1.5"; d.textContent=text; return d; }
+ function watch(box, keyOf, whoOf, make, onRestore){
+  if(!box || box.dataset.v641w) return; box.dataset.v641w="1";
+  [...box.children].forEach(function(el){ seen.add(el); });
+  new MutationObserver(function(muts){ muts.forEach(function(mu){ mu.addedNodes.forEach(function(el){ if(seen.has(el)) return; seen.add(el); if(!isTextBubble(el)) return; var k=keyOf(); if(k) pushMsg(k, whoOf(el), el.textContent); }); }); }).observe(box,{childList:true});
+ }
+ function restoreInto(box, k, make){ var m=load(); var arr=m[k]||[]; if(!arr.length) return; arr.forEach(function(pair){ var d=make(pair[0], pair[1]); seen.add(d); box.appendChild(d); }); box.scrollTop=box.scrollHeight; }
+ setInterval(function(){
+  var hb=document.querySelector("#hdm-msgs");
+  if(hb){ watch(hb, function(){ return "his"; }, function(el){ return (el.style.cssText||"").indexOf("flex-end")>=0?"me":"f"; }, hisBubble);
+   var dm=document.querySelector("#his-dm");
+   if(dm && dm.style.display==="flex" && !hb.dataset.v641r){ hb.dataset.v641r="1"; restoreInto(hb,"his",hisBubble); } }
+  var ys=document.querySelector("#dm-scroll");
+  if(ys){ watch(ys, function(){ return "yui"; }, function(el){ return el.classList.contains("me")?"me":"f"; }, function(who,text){ var d=document.createElement("div"); d.className="dm-bub "+(who==="me"?"me":"them"); d.textContent=text; return d; });
+   var th=document.querySelector("#dm-thread");
+   if(th && th.classList.contains("on") && !ys.dataset.v641r){ ys.dataset.v641r="1"; ys.dataset.v583u="1"; restoreInto(ys,"yui",function(who,text){ var d=document.createElement("div"); d.className="dm-bub "+(who==="me"?"me":"them"); d.textContent=text; return d; }); } }
+  var vb=document.querySelector("#v586-msgs");
+  if(vb){ var ov=document.querySelector("#v586-dm");
+   watch(vb, function(){ return ov?ov.dataset.nm:null; }, function(el){ return (el.style.cssText||"").indexOf("flex-end")>=0?"me":"f"; }, friendBubble);
+   if(ov && ov.style.display==="flex" && ov.dataset.nm && vb.dataset.v641r!==ov.dataset.nm){ vb.dataset.v641r=ov.dataset.nm; restoreInto(vb, ov.dataset.nm, friendBubble); } }
+ },1200);
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
