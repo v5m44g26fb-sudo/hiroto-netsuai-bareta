@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v638</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v639</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -8718,7 +8718,7 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
     qc.style.display="flex";
   }
   qc.querySelector("#xq-c").addEventListener("click",()=>{ qc.style.display="none"; });
-  const loadQ=()=>{ try{ return JSON.parse(localStorage.getItem("hb_xquote_v1")||"[]"); }catch(e){ return []; } };
+  const loadQ=()=>{ try{ const a=JSON.parse(localStorage.getItem("hiroto_xmine_v1")||"[]"); return (Array.isArray(a)?a:[]).filter(x=>x&&typeof x==="object"&&x.kind==="quote"&&x.html); }catch(e){ return []; } };
   qc.querySelector("#xq-post").addEventListener("click",()=>{
     const t=qc.querySelector("#xq-tx").value.trim(); if(!qSrc) return;
     const el=postEl({n:"なお",h:"@nao_0324",tm:"今",t:t||" ",m:["💬 0","🔁 0","❤️ 0"]},false);
@@ -8726,22 +8726,21 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
     card.innerHTML='<b></b> <span class="qh"></span><div class="qt" style="margin-top:2px"></div>';
     card.querySelector("b").textContent=qSrc.n; card.querySelector(".qh").textContent=qSrc.h; card.querySelector(".qt").textContent=qSrc.t;
     const txEl=el.querySelector(".tx"); if(txEl) txEl.appendChild(card);
-    el.dataset.quote="1";
+    el.dataset.quote="1"; el.dataset.qid="q"+Date.now().toString(36)+Math.floor(Math.random()*999);
     const tl=document.querySelector("#x-pane-tl"); if(tl) tl.prepend(el.cloneNode(true));
     const me=document.querySelector("#x-me-posts"); if(me) me.prepend(el);
-    try{ const a=loadQ(); a.unshift(el.outerHTML); localStorage.setItem("hb_xquote_v1",JSON.stringify(a.slice(0,8))); }catch(e){}
+    try{ const all=JSON.parse(localStorage.getItem("hiroto_xmine_v1")||"[]"); const arr=Array.isArray(all)?all:[]; arr.unshift({id:el.dataset.qid,kind:"quote",html:el.outerHTML}); let qn=0; const kept=arr.filter(x=>{ if(x&&x.kind==="quote"){ qn++; return qn<=8; } return true; }); localStorage.setItem("hiroto_xmine_v1",JSON.stringify(kept.slice(0,50))); }catch(e){}
     qc.style.display="none";
     if(typeof toast==="function") toast("ポストしたよ");
   });
   /* restore quote posts (their buttons get simple toggling re-bound) */
   const restoreQ=()=>{
     const me=document.querySelector("#x-me-posts"); if(!me) return;
-    loadQ().forEach(html=>{
-      const tmp=document.createElement("div"); tmp.innerHTML=html; const el=tmp.firstElementChild; if(!el) return;
-      const tx=(el.querySelector(".tx")||{}).textContent||"";
-      if([...me.querySelectorAll(".post")].some(p=>((p.querySelector(".tx")||{}).textContent||"")===tx)) return;
+    loadQ().forEach(en=>{
+      const tmp=document.createElement("div"); tmp.innerHTML=en.html; const el=tmp.firstElementChild; if(!el) return;
+      if(en.id && me.querySelector('[data-qid="'+en.id+'"]')) return;
       el.dataset.qrest="1"; me.prepend(el);
-      const tl=document.querySelector("#x-pane-tl"); if(tl && ![...tl.querySelectorAll(".post")].some(p=>((p.querySelector(".tx")||{}).textContent||"")===tx)){ const c=el.cloneNode(true); c.dataset.qrest="1"; tl.prepend(c); }
+      const tl=document.querySelector("#x-pane-tl"); if(tl && !(en.id && tl.querySelector('[data-qid="'+en.id+'"]'))){ const c=el.cloneNode(true); c.dataset.qrest="1"; tl.prepend(c); }
     });
   };
   setTimeout(restoreQ,2500); setTimeout(restoreQ,6000);
@@ -9412,21 +9411,25 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
 /* ===== v1031: persist nao's own X posts (localStorage hiroto_xmine_v1) ===== */
 (function(){
  var KEY="hiroto_xmine_v1", SEED="";
- function load(){ try{ var a=JSON.parse(localStorage.getItem(KEY)||"[]"); return Array.isArray(a)?a.filter(function(x){return typeof x==="string"&&x&&x!==SEED;}):[]; }catch(e){ return []; } }
+ function load(){ try{ var a=JSON.parse(localStorage.getItem(KEY)||"[]"); if(!Array.isArray(a)) return [];
+   var out=a.map(function(x,k){ if(typeof x==="string") return x?{id:"lg"+k,kind:"post",t:x}:null; if(x&&typeof x==="object"&&x.t) return {id:x.id||("lg"+k),kind:x.kind||"post",t:x.t,img:x.img||null,html:x.html||null}; if(x&&typeof x==="object"&&x.html) return {id:x.id||("lq"+k),kind:"quote",html:x.html}; return null; }).filter(Boolean);
+   try{ var old=localStorage.getItem("hb_xquote_v1"); if(old){ var qa=JSON.parse(old||"[]"); if(Array.isArray(qa)) qa.forEach(function(h,k){ if(typeof h==="string") out.push({id:"lq"+k+"_"+h.length,kind:"quote",html:h}); }); localStorage.removeItem("hb_xquote_v1"); save(out); } }catch(e){}
+   return out; }catch(e){ return []; } }
  function save(a){ try{ localStorage.setItem(KEY, JSON.stringify(a.slice(0,50))); }catch(e){} }
  var restoring=false;
  function restore(){
    var me=document.querySelector("#x-me-posts"), tl=document.querySelector("#x-pane-tl");
    if(!me||typeof postEl!=="function") return;
-   var a=load(); if(!a.length) return;
-   var existing={}; me.querySelectorAll(".tx").forEach(function(t){ existing[t.textContent]=1; });
-   var fresh=a.filter(function(t){ return !existing[t]; });
+   var a=load().filter(function(e){ return e.kind==="post"; }); if(!a.length) return;
+   var fresh=a.filter(function(e){ return !me.querySelector('[data-pid="'+e.id+'"]'); });
    if(!fresh.length) return;
    restoring=true;
-   fresh.slice().reverse().forEach(function(t){
-     var p={n:"なお",h:"@nao_0324",t:t,m:["💬 0","🔁 0","❤️ 0"]};
-     me.prepend(postEl(p,false));
-     if(tl) tl.prepend(postEl(p,false));
+   fresh.slice().reverse().forEach(function(e){
+     var p={n:"なお",h:"@nao_0324",t:e.t,m:["💬 0","🔁 0","❤️ 0"]};
+     var el=postEl(p,false); el.dataset.pid=e.id;
+     if(e.img){ var im=document.createElement("img"); im.src=e.img; im.className="v639-pimg"; im.style.cssText="width:100%;border-radius:14px;margin-top:8px;display:block"; var tx=el.querySelector(".tx"); if(tx&&tx.parentNode) tx.parentNode.appendChild(im); }
+     me.prepend(el);
+     if(tl) tl.prepend(el.cloneNode(true));
    });
    restoring=false;
  }
@@ -9434,7 +9437,10 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
  var postBtn=document.querySelector("#xc-post");
  if(postBtn) postBtn.addEventListener("click",function(){
    var ta=document.querySelector("#xc-text"); var t=ta?ta.value.trim():"";
-   if(!t) return; var a=load(); if(a.indexOf(t)<0){ a.unshift(t); save(a); }
+   if(!t&&!window.__xcImg) return; var a=load();
+   var id="p"+Date.now().toString(36)+Math.floor(Math.random()*999);
+   a.unshift({id:id,kind:"post",t:t,img:window.__xcImg||null}); save(a);
+   setTimeout(function(){ ["#x-me-posts","#x-pane-tl"].forEach(function(sel){ var c=document.querySelector(sel); if(!c) return; var cand=[...c.querySelectorAll(".post")].find(function(p){ return !p.dataset.pid && ((p.querySelector(".tx")||{}).textContent||"").indexOf(t)===0; }); if(cand) cand.dataset.pid=id; }); },30);
  },true);
 })();
 /* ===== v444: X 100% match port, Batch C -- his profile suite (v735 pane + v737 lists + v745 viewer/bell/menu + v983 follow sync + v827 media swipe-close); v437 retired ===== */
@@ -15429,6 +15435,29 @@ window.__copyLink=function(post){ var url="https://www.instagram.com/"; try{ var
    sp.textContent=S.isF(m[0])?"フォロー中":"フォローする"; });
  }
  setInterval(sync,2000);
+}catch(e){} })();
+/* ===== v639: X composer gains a photo picker (with preview) and a persistent draft ===== */
+(function(){ try{
+ var ov=document.querySelector("#x-compose"); if(!ov) return;
+ var IMGS=["assets/cafe.jpg","assets/cafe-latte.jpg","assets/night.jpg","assets/ig-food.jpg","assets/ig-sushi.jpg","assets/roses.jpg"];
+ var row=document.createElement("div");
+ row.style.cssText="display:flex;align-items:center;gap:10px;margin-top:6px";
+ row.innerHTML='<button id="v639-imgbtn" type="button" style="border:1px solid #cfd9de;background:#fff;color:#0f1419;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit">📷 写真を追加</button><span id="v639-prev" style="display:none;align-items:center;gap:6px"><img id="v639-pimg" style="width:38px;height:38px;object-fit:cover;border-radius:8px"><button id="v639-rm" type="button" style="border:none;background:none;font-size:14px;cursor:pointer;color:#0f1419">✕</button></span>';
+ ov.appendChild(row);
+ var grid=document.createElement("div"); grid.id="v639-grid";
+ grid.style.cssText="display:none;gap:8px;margin-top:8px;flex-wrap:wrap";
+ grid.innerHTML=IMGS.map(function(s){ return '<img src="'+s+'" data-v639pick="'+s+'" style="width:64px;height:64px;object-fit:cover;border-radius:10px;cursor:pointer">'; }).join("");
+ ov.appendChild(grid);
+ function setImg(s){ window.__xcImg=s||null; var pv=document.querySelector("#v639-prev"); if(pv){ pv.style.display=s?"inline-flex":"none"; if(s) document.querySelector("#v639-pimg").src=s; } }
+ row.querySelector("#v639-imgbtn").addEventListener("click",function(){ grid.style.display=grid.style.display==="none"?"flex":"none"; });
+ row.querySelector("#v639-rm").addEventListener("click",function(){ setImg(null); });
+ grid.addEventListener("click",function(e){ var im=e.target.closest?e.target.closest("[data-v639pick]"):null; if(!im) return; setImg(im.getAttribute("data-v639pick")); grid.style.display="none"; });
+ document.addEventListener("click",function(e){
+  if(e.target && e.target.id==="xc-post"){ var s=window.__xcImg; if(s){ setTimeout(function(){ ["#x-pane-tl","#x-me-posts"].forEach(function(sel){ var c=document.querySelector(sel); if(!c) return; var post=c.querySelector(".post"); if(!post||post.querySelector(".v639-pimg")) return; var tx=post.querySelector(".tx"); if(!tx||!tx.parentNode) return; var im=document.createElement("img"); im.src=s; im.className="v639-pimg"; im.style.cssText="width:100%;border-radius:14px;margin-top:8px;display:block"; tx.parentNode.appendChild(im); }); setImg(null); },40); }
+   try{ localStorage.removeItem("hb_x_draft_v1"); }catch(err){} }
+  if(e.target && e.target.id==="x-compose-btn"){ setTimeout(function(){ try{ var d=localStorage.getItem("hb_x_draft_v1"); var ta=document.querySelector("#xc-text"); if(d&&ta&&!ta.value){ ta.value=d; ta.dispatchEvent(new Event("input",{bubbles:true})); } }catch(err){} },60); }
+ },true);
+ document.addEventListener("input",function(e){ if(e.target && e.target.id==="xc-text"){ try{ localStorage.setItem("hb_x_draft_v1", e.target.value); }catch(err){} } });
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
