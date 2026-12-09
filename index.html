@@ -738,7 +738,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v660</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v661</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -12435,6 +12435,8 @@ var __v479st=document.createElement("style"); __v479st.textContent="#v479-sp{pos
     {id:"rina", name:"りな", img:"assets/fr-rina.jpg", replies:["でしょでしょ","今度一緒に行こ","水風呂の温度ちょうどよかった"]}
   ];
   const ridx={}; let cur=null; let svcNoted={};
+  function smsExtra(id, m){ try{ const all=JSON.parse(localStorage.getItem("hb_sms_extra_v1")||"{}"); (all[id]=all[id]||[]).push(m); localStorage.setItem("hb_sms_extra_v1", JSON.stringify(all)); }catch(e){} }
+  function smsMerge(t){ try{ if(!t || t._extMerged) return; t._extMerged=1; const ex=(JSON.parse(localStorage.getItem("hb_sms_extra_v1")||"{}"))[t.id]||[]; ex.forEach(m=>t.msgs.push(m)); }catch(e){} }
   function $(s,r){ return (r||document).querySelector(s); }
   function build(){
     const phone=$("#phone"); if(!phone || $("#v-sms")) return;
@@ -12482,7 +12484,7 @@ var __v479st=document.createElement("style"); __v479st.textContent="#v479-sp{pos
     return '<div style="display:flex;justify-content:flex-end;margin:4px 0"><span class="sms-bub me">'+text+'</span></div>';
   }
   function openThread(t){
-    cur=t;
+    cur=t; window.__smsCur=t; smsMerge(t);
     const list=$("#sms-list"), th=$("#sms-thread"), pk=$("#sms-pick");
     list.style.display="none"; pk.style.display="none"; th.style.display="flex";
     const chips = t.kind==="person" ? ["うん、電話する","順調やで","ありがとう"] : [];
@@ -12505,10 +12507,10 @@ var __v479st=document.createElement("style"); __v479st.textContent="#v479-sp{pos
     $("#sms-back").addEventListener("click", ()=>{ th.style.display="none"; $("#sms-list").style.display="flex"; renderRows($("#sms-q")? $("#sms-q").value.trim() : ""); });
     const send=(text)=>{
       const box=$("#sms-msgs"); if(!box || !text) return;
-      box.insertAdjacentHTML("beforeend", bub("m", text)); box.scrollTop=box.scrollHeight;
+      box.insertAdjacentHTML("beforeend", bub("m", text)); box.scrollTop=box.scrollHeight; t.msgs.push(["m", text]); smsExtra(t.id, ["m", text]);
       if(t.kind==="person"){
         const pool=t.replies||[]; const i=ridx[t.id]||0; ridx[t.id]=i+1;
-        if(pool.length) setTimeout(()=>{ box.insertAdjacentHTML("beforeend", bub("f", pool[i%pool.length])); box.scrollTop=box.scrollHeight; }, 1000);
+        if(pool.length) setTimeout(()=>{ const rep=pool[i%pool.length]; box.insertAdjacentHTML("beforeend", bub("f", rep)); box.scrollTop=box.scrollHeight; t.msgs.push(["f", rep]); smsExtra(t.id, ["f", rep]); }, 1000);
       } else if(!svcNoted[t.id]){
         svcNoted[t.id]=1;
         setTimeout(()=>{ box.insertAdjacentHTML("beforeend", '<div style="text-align:center;color:#8a8a8e;font-size:11.5px;margin:8px 0">この送信者は送信専用です</div>'); box.scrollTop=box.scrollHeight; }, 700);
@@ -12564,6 +12566,7 @@ var __v479st=document.createElement("style"); __v479st.textContent="#v479-sp{pos
  try{ store=JSON.parse(localStorage.getItem("v765-tapbacks")||"{}")||{}; }catch(e){ store={}; }
  function save(){ try{ localStorage.setItem("v765-tapbacks",JSON.stringify(store)); }catch(e){} }
  function threadName(){
+  if(window.__smsCur && window.__smsCur.id) return window.__smsCur.id;
   var th=document.querySelector("#sms-thread"); if(!th) return "?";
   var head=th.querySelector("div"); if(!head) return "?";
   var spans=[].filter.call(head.querySelectorAll("span"),function(s){ return !s.classList.contains("sms-sil"); });
