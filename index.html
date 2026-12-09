@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v655</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v656</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -2743,7 +2743,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  const g=document.createElement("div"); g.id="nao-grid";
  g.style.cssText="display:none;grid-template-columns:repeat(3,1fr);gap:2px;background:#fff";
  bar.after(g);
- const collect=()=>{ posts=[...vig.querySelectorAll(".ig-post")];
+ const collect=()=>{ posts=[...vig.querySelectorAll(".ig-post")].filter(p=>p.classList.contains("nao-post")||(p.innerHTML||"").slice(0,900).indexOf("nao_0324")>=0);
   const nEl=vig.querySelector(".ig-stats .n"); if(nEl&&posts.length) nEl.textContent=posts.length; };
  const build=()=>{ collect();
   g.innerHTML=posts.map((p,i)=>{ const im=p.querySelector("img.pimg"); return im?'<img loading="lazy" decoding="async" data-pi="'+i+'" src="'+im.getAttribute("src")+'" style="width:100%;aspect-ratio:1;object-fit:cover;cursor:pointer" alt="">':""; }).join("");
@@ -6343,7 +6343,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  const apply=()=>{ const cafes=findCafes(); if(!cafes.length) return;
   cafes.forEach(prepOne);
   const un=state.phase!=="prologue"||(state.chapter||0)>=2;
-  const posts=Array.prototype.slice.call(ig.querySelectorAll(".ig-post"));
+  const posts=Array.prototype.slice.call(ig.querySelectorAll(".ig-post")).filter(p=>p.classList.contains("nao-post")||(p.innerHTML||"").slice(0,900).indexOf("nao_0324")>=0);
   cafes.forEach(cafe=>{ const idx=posts.indexOf(cafe);
    const tile=idx>=0?ig.querySelector('#nao-grid [data-pi="'+idx+'"]'):null;
    if(!un){ cafe.style.display="none"; cafe.dataset.v283h="1"; if(tile) tile.style.display="none"; }
@@ -6356,7 +6356,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
 (function(){
  if(state._v284) return; state._v284=true;
  const ig=document.querySelector("#v-ig"); if(!ig) return;
- const apply=()=>{ const posts=Array.prototype.slice.call(ig.querySelectorAll(".ig-post"));
+ const apply=()=>{ const posts=Array.prototype.slice.call(ig.querySelectorAll(".ig-post")).filter(p=>p.classList.contains("nao-post")||(p.innerHTML||"").slice(0,900).indexOf("nao_0324")>=0);
   const cafes=posts.filter(p=>(p.textContent||"").indexOf("cafe murmur")>=0);
   cafes.forEach((cafe,i)=>{ if(i===0) return;
    cafe.style.display="none"; cafe.dataset.v284x="1";
