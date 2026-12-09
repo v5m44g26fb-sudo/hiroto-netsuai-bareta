@@ -783,9 +783,8 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>𝕏 フォロワー</span><span style="color:#8e8e93;font-size:12.5px" id="set-x">189</span></div>
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
-<button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v656</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v657</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -981,7 +980,7 @@ function openStatement(){ $("#news-list").style.display="none"; const a=$("#news
 <div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#c67a7a">r</span> rot***さん</div><div class="yt">複雑だけど、嘘ついて隠されるよりずっとマシ。堂々としてるのは好感</div><div class="yb"><span class="like-btn">👍 そう思う 3,914</span><span>返信 208件</span></div></div>
 <div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#8a8a8a">y</span> yun***さん</div><div class="yt">ファンミで「彼女いない」って言ってたのにな…説明がほしい</div><div class="yb"><span class="like-btn">👍 そう思う 2,577</span><span>返信 489件</span></div></div>
 <div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#7ac68d">s</span> sak***さん</div><div class="yt">23歳、大人同士の恋愛。叩くのは違うと思う</div><div class="yb"><span class="like-btn">👍 そう思う 5,102</span><span>返信 156件</span></div></div></div>`; $("#news-scroll").scrollTop=0}
-function addNewsRow(img,h,m,cb){const d=document.createElement("div");d.className="newsrow";d.innerHTML=`<img loading="lazy" decoding="async" src="${img}" alt=""><span><span class="h">${h}</span><br><span class="m">${m}</span></span>`; if(cb){d.style.cursor="pointer";d.addEventListener("click",cb)} $("#news-list").prepend(d); bump("news")}
+function addNewsRow(img,h,m,cb){const d=document.createElement("div");d.className="newsrow";d.innerHTML=`<img loading="lazy" decoding="async" src="${img}" alt=""><span><span class="h">${h}</span><br><span class="m">${m}</span></span>`; if(cb){d.style.cursor="pointer"; (window.__newsCb=window.__newsCb||{})[h]=cb; } $("#news-list").prepend(d); bump("news")}
 /* ============ X ============ */
 const X_POSTS=[
 {n:"ニュース速報 @NewsFlash",h:"@news_flash_jp ☑",t:"人気アイドル・井汲大翔に熱愛報道。週刊誌が、一般女性との手つなぎデート写真を配信。事務所は「確認中」",m:["💬 8,412","🔁 32,105","❤️ 41,208"],imp:312},
@@ -8293,7 +8292,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
 })();
 
 /* ===== v417: full reset clears saved likes/saves/follows/calendar/notes (hb_* keys) ===== */
-window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ return k.indexOf("hb_")===0; }).forEach(function(k){ localStorage.removeItem(k); }); }catch(e){} };
+window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ return k.indexOf("hb_")===0; }).forEach(function(k){ localStorage.removeItem(k); }); ["hiroto_xmine_v1","hiroto_bmk_v1","hiroto_xact_v1","hiroto_xfol193","v765-tapbacks"].forEach(function(k){ localStorage.removeItem(k); }); }catch(e){} };
 
 /* ===== v418: a11y/design-guideline pass -- tap targets >=40px, alt text sweep ===== */
 (function(){
@@ -16100,6 +16099,20 @@ window.__copyLink=function(post){ var url="https://www.instagram.com/"; try{ var
    if(av && get(UK)===""+subSegCount()){ if(av.style.borderColor!=="rgb(199, 199, 204)") av.style.borderColor="#c7c7cc"; }
  }
  setInterval(paint,1500); paint();
+}catch(e){} })();
+/* ===== v657: news rows work through one delegated handler, so rows restored from a save stay tappable ===== */
+(function(){ try{
+ window.openFollowupArticle=function(){
+   document.querySelector("#news-list").style.display="none"; const a=document.querySelector("#news-article"); a.style.display="block";
+   a.innerHTML='<div class="article"><button class="btn-main" style="background:#f2f2f7;width:auto;padding:7px 14px;margin:0 0 12px" onclick="newsBack()">‹ 一覧に戻る</button><h2>井汲大翔と一般女性の「普通の毎日」に、静かな応援</h2><div class="m">週刊デジタル ・ 11月4日配信</div><p>熱愛報道から2日が経った。'+(state.ending==="open"?"所属事務所の「プライベートは本人に任せております」というコメントと、本人の短い報告を境に、過熱していた騒ぎは少しずつ落ち着きを見せている。":"所属事務所の「プライベートは本人に任せております」というコメントを境に、過熱していた騒ぎは少しずつ落ち着きを見せている。")+'</p><div class="box">ファン「本人の言葉が聞けて嬉しい。応援の仕方は、変わらないです」</div><p>'+(state.ending==="wait"?"関係者によると、二人は人目を避けるように静かに過ごしているという。目撃情報もぱたりと減り、騒ぎは過去のものになりつつある。":state.ending==="away"?"関係者によると、二人の姿はぱたりと見かけなくなったという。距離を置いた二人の行方を、静かに見守る声が広がっている。":"関係者によると、二人は人目を過剰に避けることも、見せつけることもなく、普段通りの生活を送っているという。昨日も大阪のカフェで、並んで歩く姿が目撃されている。")+'</p><p>SNSでは「#普通の毎日を応援」という穏やかなハッシュタグも広がり始めた。騒ぎのあとに残ったのは、案外、静かな日常だったのかもしれない。</p></div>';
+   document.querySelector("#news-scroll").scrollTop=0; };
+ document.addEventListener("click",function(e){ var row=e.target.closest?e.target.closest("#news-list .newsrow"):null; if(!row) return;
+   var hEl=row.querySelector(".h"); var h=hEl?hEl.textContent:""; if(!h) return;
+   var reg=window.__newsCb||{};
+   if(typeof reg[h]==="function"){ reg[h](); return; }
+   if(h.indexOf("事務所がコメント発表")>=0 && typeof openStatement==="function"){ openStatement(); return; }
+   if(h.indexOf("【その後】")>=0){ window.openFollowupArticle(); return; }
+ },false);
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
