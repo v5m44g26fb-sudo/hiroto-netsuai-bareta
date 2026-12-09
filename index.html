@@ -738,7 +738,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v661</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v662</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -7233,7 +7233,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  const WD=["日","月","火","水","木","金","土"];
  function storyToday(){ if(state._epiDone) return [2025,11,4]; if(state.act2) return [2025,11,3]; if(state.phase==="scandal") return [2025,11,2];
   const c=state.chapter||0; return c>=5?[2025,11,1]:c>=4?[2025,10,18]:c>=3?[2025,10,12]:c>=2?[2025,10,4]:c>=1?[2025,9,28]:[2025,9,27]; }
- const SEV=[[2025,9,27,"出会いの日",()=>state.chapter>=1],[2025,10,4,"初デート",()=>state.chapter>=2],[2025,10,12,"告白",()=>state.chapter>=4],[2025,10,18,"お揃いの日",()=>state.chapter>=5],[2025,11,1,"何気ない日常",()=>state.chapter>=5],[2025,11,2,"バレた日",()=>state.phase==="scandal"],[2025,11,3,"翌朝",()=>!!state.act2],[2025,12,24,"クリスマスの約束",()=>!!state._callDdone]];
+ const SEV=[[2025,9,27,"出会いの日",()=>state.chapter>=1],[2025,10,4,"初デート",()=>state.chapter>=2],[2025,10,12,"告白",()=>state.chapter>=3],[2025,10,18,"お揃いの日",()=>state.chapter>=4],[2025,11,1,"何気ない日常",()=>state.chapter>=5],[2025,11,2,"バレた日",()=>state.phase==="scandal"],[2025,11,3,"翌朝",()=>!!state.act2],[2025,12,24,"クリスマスの約束",()=>!!state._callDdone]];
  const CKEY="hb_cal_v1";
  const loadCal=()=>{ try{ return JSON.parse(localStorage.getItem(CKEY)||"[]"); }catch(e){ return []; } };
  const saveCal=a=>{ try{ localStorage.setItem(CKEY,JSON.stringify(a)); }catch(e){} };
@@ -7347,7 +7347,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   const dt=new Date(n.t), ds=dt.getFullYear()+"年"+(dt.getMonth()+1)+"月"+dt.getDate()+"日 "+String(dt.getHours()).padStart(2,"0")+":"+String(dt.getMinutes()).padStart(2,"0");
   openSheet('<div style="background:#fff;min-height:100%">'+head("メモ",'<button id="v395-ndel" style="border:none;background:none;color:#e03a31;font-size:13.5px;cursor:pointer">削除</button>',"v395-back")
    +'<div style="text-align:center;color:#8e8e93;font-size:12px;padding:8px 0 2px">'+ds+'</div>'
-   +'<textarea id="v395-nta" style="width:100%;box-sizing:border-box;border:none;outline:none;resize:none;padding:10px 20px;font-size:16px;line-height:1.8;min-height:46vh;background:#fff;color:#111" placeholder="メモを入力">'+esc(n.x)+'</textarea></div>');
+   +'<textarea id="v395-nta" data-nid="'+id+'" style="width:100%;box-sizing:border-box;border:none;outline:none;resize:none;padding:10px 20px;font-size:16px;line-height:1.8;min-height:46vh;background:#fff;color:#111" placeholder="メモを入力">'+esc(n.x)+'</textarea></div>');
   $q(".v395-back").addEventListener("click",()=>{ const ta=$q("#v395-nta"); const arr=loadNotes(); const nn=arr.find(x=>x.id===id);
    if(ta&&nn){ if(ta.value.trim()===""&&nn.x===""){ saveNotes(arr.filter(x=>x.id!==id)); } else { nn.x=ta.value; nn.t=Date.now(); saveNotes(arr); } }
    renderNotes(); });
@@ -14907,7 +14907,7 @@ setInterval(tick, 1500); tick();
  function storyDate(){ var s=(typeof state!=="undefined"?state:{});
   if(s._epiDone) return [2025,11,4]; if(s.act2) return [2025,11,3]; if(s.started) return [2025,11,2];
   var c=s.chapter||0; if(c>=5) return [2025,11,1]; if(c>=4) return [2025,10,18];
-  if(c>=3) return [2025,10,12]; if(c>=2) return [2025,10,4]; if(c>=1) return [2025,9,28]; return [2025,9,27]; }
+  if(c>=3) return [2025,10,12]; if(c>=2) return [2025,10,4]; if(s._inter&&s._inter._k) return [2025,10,11]; if(c>=1) return [2025,9,28]; return [2025,9,27]; }
  var WX={"9-27":["\u2600\ufe0f","晴れ",26,19],"9-28":["\u2600\ufe0f","晴れ",25,18],"10-4":["\u26c5","くもりときどき晴れ",24,16],"10-11":["\ud83c\udf27","雨",20,15],"10-12":["\u2600\ufe0f","晴れ",22,14],"10-18":["\u26c5","くもりときどき晴れ",21,13],"11-1":["\u2600\ufe0f","晴れ",19,10],"11-2":["\u26c5","くもり",18,10],"11-3":["\u2600\ufe0f","晴れ。新しい朝",18,9],"11-4":["\u2600\ufe0f","晴れ",17,9]};
  var WD=["日","月","火","水","木","金","土"];
  function key(d){ return d[1]+"-"+d[2]; }
@@ -15710,6 +15710,22 @@ window.__copyLink=function(post){ var url="https://www.instagram.com/"; try{ var
      if(cur!==want) r.style.display=want?"":"none";
    });
  }catch(e){} },1500);
+}catch(e){} })();
+/* ===== v662: memo edits autosave as she types (leaving via the back button is no longer the only save point) ===== */
+(function(){ try{
+ var pending=null;
+ document.addEventListener("input",function(e){ var ta=e.target; if(!ta||ta.id!=="v395-nta") return;
+   var id=ta.getAttribute("data-nid"); if(!id) return;
+   if(pending) clearTimeout(pending);
+   pending=setTimeout(function(){ try{
+     var a=JSON.parse(localStorage.getItem("hb_notes_v1")||"[]");
+     var n=null; for(var i=0;i<a.length;i++) if(a[i].id===id) n=a[i];
+     if(!n) return;
+     if(ta.value===""&&n.x==="") return;
+     n.x=ta.value; n.t=Date.now();
+     localStorage.setItem("hb_notes_v1",JSON.stringify(a));
+   }catch(err){} },450);
+ },true);
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
