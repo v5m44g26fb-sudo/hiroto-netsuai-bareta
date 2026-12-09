@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v652</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v653</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -15993,6 +15993,66 @@ window.__copyLink=function(post){ var url="https://www.instagram.com/"; try{ var
    if(st.started && !grid.dataset.v652a){ grid.dataset.v652a="1"; grid.appendChild(tile("two4-cafe.jpg",1,"5.1万")); grid.appendChild(tile("scene-gokon2.jpg",0,"")); }
    if(st.act2 && !grid.dataset.v652b){ grid.dataset.v652b="1"; grid.appendChild(tile("sub-two-hug.jpg",1,"7.7万")); grid.appendChild(tile("two4-necklace.jpg",0,"")); } }
  setInterval(paintExplore,1600);
+}catch(e){} })();
+/* ===== v653: IG search covers accounts, posts and hashtags, and remembers history ===== */
+(function(){ try{
+ var HK="hb_ig_search_hist_v1";
+ function loadHist(){ try{ return JSON.parse(localStorage.getItem(HK)||"[]")||[]; }catch(e){ return []; } }
+ function pushHist(q){ if(!q) return; var h=loadHist().filter(function(x){ return x!==q; }); h.unshift(q); h=h.slice(0,8); try{ localStorage.setItem(HK,JSON.stringify(h)); }catch(e){} }
+ var ACCOUNTS=[
+  {keys:["ひろと","ヒロト","hiroto","193","大翔","いくみ"], name:"193.hiroto_jixiang", sub:"井汲大翔", ava:"assets/ig-avatar.jpg", act:"his"},
+  {keys:["ゆい","yui"], name:"yui_s", sub:"ゆい", ava:"assets/fr-yui.jpg", act:"yui"},
+  {keys:["みさき","msa"], name:"msa_ki", sub:"みさき", ava:"assets/fr-misaki.jpg", act:"msa_ki"},
+  {keys:["りな","rina"], name:"rina_rin", sub:"りな", ava:"assets/fr-rina.jpg", act:"rina_rin"},
+  {keys:["なお","nao"], name:"nao_0324", sub:"なお（自分）", ava:"assets/nao-avatar4.jpg", act:"me"}];
+ function esc(s){ return (s||"").replace(/</g,"&lt;"); }
+ function renderExtra(res, q){
+   res.querySelectorAll(".v653-sec").forEach(function(x){ x.remove(); });
+   var nf=[...res.children].find(function(c){ return /見つかりませんでした|結果はありません/.test(c.textContent||""); });
+   var made=0;
+   var wrap=document.createElement("div"); wrap.className="v653-sec";
+   if(!q){ var h=loadHist();
+     if(h.length){ wrap.innerHTML='<div style="padding:12px 14px 4px;font-weight:800;font-size:13.5px">最近の検索</div>'+h.map(function(x){ return '<div class="v653-hist" data-q="'+esc(x)+'" style="display:flex;align-items:center;gap:10px;padding:9px 14px;cursor:pointer;font-size:14px"><span style="color:#8e8e93">🕐</span>'+esc(x)+'</div>'; }).join("");
+       wrap.querySelectorAll(".v653-hist").forEach(function(el){ el.addEventListener("click",function(){ var inp=document.querySelector("#v564-igq"); if(inp){ inp.value=el.dataset.q; inp.dispatchEvent(new Event("input",{bubbles:true})); } }); });
+       res.appendChild(wrap); }
+     return; }
+   var ql=q.toLowerCase();
+   var acc=ACCOUNTS.filter(function(a){ return a.keys.some(function(k){ return ql.indexOf(k)>=0 || k.indexOf(ql)>=0; }); });
+   if(acc.length){ var ah=document.createElement("div");
+     ah.innerHTML='<div style="padding:12px 14px 4px;font-weight:800;font-size:13.5px">アカウント</div>'+acc.map(function(a,i){ return '<div class="v653-acc" data-i="'+ACCOUNTS.indexOf(a)+'" style="display:flex;align-items:center;gap:11px;padding:9px 14px;cursor:pointer"><img src="'+a.ava+'" style="width:44px;height:44px;border-radius:50%;object-fit:cover"><span><b style="font-size:14px">'+a.name+'</b><br><span style="font-size:12.5px;color:#8e8e93">'+a.sub+'</span></span></div>'; }).join("");
+     ah.querySelectorAll(".v653-acc").forEach(function(el){ el.addEventListener("click",function(){ var a=ACCOUNTS[+el.dataset.i]; pushHist(q);
+       var ov=document.querySelector("#v564-igs"); if(ov) ov.remove();
+       if(a.act==="his"){ if(typeof show==="function") show("hisig"); }
+       else if(a.act==="me"){ var ex=document.querySelector("#v496-explore"); if(ex) ex.style.display="none"; }
+       else { var dm=document.querySelector("#v258-dmpanel"); if(dm) dm.style.display="flex";
+         setTimeout(function(){ var rows=[...document.querySelectorAll("#v557-threads > *")];
+           var idx={yui:1,msa_ki:2,rina_rin:3}[a.act]; if(rows[idx]) rows[idx].click(); },350); }
+     }); });
+     wrap.appendChild(ah); made++; }
+   var posts=[];
+   document.querySelectorAll("#v-ig .ig-post, #v-hisig .ig-post").forEach(function(p){
+     var cap=p.querySelector(".cap-body,.cap"); var im=p.querySelector("img.pimg"); if(!cap||!im) return;
+     var t=cap.textContent||"";
+     if(t.toLowerCase().indexOf(ql)>=0) posts.push({p:p, src:im.getAttribute("src"), t:t.slice(0,60)});
+   });
+   posts=posts.slice(0,6);
+   if(posts.length){ var ph=document.createElement("div");
+     ph.innerHTML='<div style="padding:12px 14px 4px;font-weight:800;font-size:13.5px">投稿</div>'+posts.map(function(x,i){ return '<div class="v653-post" data-i="'+i+'" style="display:flex;align-items:center;gap:11px;padding:9px 14px;cursor:pointer"><img src="'+x.src+'" style="width:44px;height:44px;border-radius:9px;object-fit:cover"><span style="font-size:13px;line-height:1.45">'+esc(x.t)+'</span></div>'; }).join("");
+     ph.querySelectorAll(".v653-post").forEach(function(el){ el.addEventListener("click",function(){ var x=posts[+el.dataset.i]; pushHist(q);
+       var ov=document.querySelector("#v564-igs"); if(ov) ov.remove();
+       var inHis=!!x.p.closest("#v-hisig");
+       var ex=document.querySelector("#v496-explore"); if(ex) ex.style.display="none";
+       if(inHis && typeof show==="function") show("hisig");
+       setTimeout(function(){ x.p.scrollIntoView({block:"center"}); x.p.style.outline="3px solid #ffd94d"; setTimeout(function(){ x.p.style.outline=""; },1300); }, inHis?450:80);
+     }); });
+     wrap.appendChild(ph); made++; }
+   if(made){ if(nf) nf.remove(); res.appendChild(wrap); }
+ }
+ document.addEventListener("input",function(e){ if(!e.target.closest || !e.target.matches("#v564-igq")) return;
+   var res=document.querySelector("#v564-igres"); if(!res) return;
+   renderExtra(res, e.target.value.trim());
+ },false);
+ document.addEventListener("keydown",function(e){ if(e.target.matches && e.target.matches("#v564-igq") && e.key==="Enter") pushHist(e.target.value.trim()); },true);
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
