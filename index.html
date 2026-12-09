@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v635</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v636</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -9218,7 +9218,14 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
  ".v761-row.red{color:#f4212e}"+
  "#v761-cancel{display:block;width:100%;margin:8px 0 10px;background:#fff;border:1px solid #cfd9de;border-radius:999px;padding:12px;font-size:15px;font-weight:700;color:#0f1419;cursor:pointer;font-family:inherit}";
  document.head.appendChild(css);
- var muted={}, blocked={}, followed={};
+ var __xsoc={m:{},b:{},f:{}}; try{ var __xr=JSON.parse(localStorage.getItem("hb_x_social_v1")||"null"); if(__xr){ __xsoc.m=__xr.m||{}; __xsoc.b=__xr.b||{}; __xsoc.f=__xr.f||{}; } }catch(e){}
+ try{ if(localStorage.getItem("hiroto_xfol193")==="1") __xsoc.f["@193hiroto"]=1; }catch(e){}
+ function __xpersist(){ try{ localStorage.setItem("hb_x_social_v1", JSON.stringify(__xsoc)); }catch(e){} }
+ function __xbacked(obj, kind){ return new Proxy(obj,{ set:function(t,k,v){ t[k]=v; if(kind==="f"&&k==="@193hiroto"){ try{ localStorage.setItem("hiroto_xfol193","1"); }catch(e){} } __xpersist(); return true; }, deleteProperty:function(t,k){ delete t[k]; if(kind==="f"&&k==="@193hiroto"){ try{ localStorage.setItem("hiroto_xfol193","0"); }catch(e){} } __xpersist(); return true; } }); }
+ var muted=__xbacked(__xsoc.m,"m"), blocked=__xbacked(__xsoc.b,"b"), followed=__xbacked(__xsoc.f,"f");
+ window.__xSocial={ isM:function(h){ return !!__xsoc.m[h]; }, isB:function(h){ return !!__xsoc.b[h]; }, isF:function(h){ return !!__xsoc.f[h]; }, hasF:function(h){ return h in __xsoc.f; },
+  setM:function(h,on){ if(on) muted[h]=1; else delete muted[h]; }, setB:function(h,on){ if(on) blocked[h]=1; else delete blocked[h]; }, setF:function(h,on){ if(on) followed[h]=1; else delete followed[h]; } };
+ window.__xApplyVis=function(){ applyVisibility(); };
  var IC={
   fol:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M18.5 5v6M15.5 8h6"/></svg>',
   unfol:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M15.5 8h6"/></svg>',
@@ -9710,7 +9717,7 @@ var $=function(s){return document.querySelector(s);};
 var DOTS='<svg width="17" height="17" viewBox="0 0 24 24" fill="#0f1419"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>';
 var BELL='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0f1419" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>';
 var VER='<svg width="15" height="15" viewBox="0 0 24 24" fill="#1d9bf0" style="flex:none;vertical-align:-2px"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91C1.88 9.33 1 10.57 1 12s.88 2.67 2.19 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>';
-var notify=false, muted=false, viewer=null, sheet=null;
+var notify=false, muted=false, viewer=null, sheet=null; try{ notify=localStorage.getItem("hb_x_notify193")==="1"; }catch(e){} try{ if(window.__xSocial) muted=window.__xSocial.isM("@193hiroto"); }catch(e){}
 function toast_(h){ try{ if(typeof toast==="function") toast(h); }catch(e){} }
 function buildViewer(){
  var vx=$("#v-x"); if(!vx || viewer) return;
@@ -9748,8 +9755,8 @@ function buildSheet(){
  sheet.querySelectorAll("[data-v745m]").forEach(function(b){ b.addEventListener("click",function(){
   var k=b.getAttribute("data-v745m");
   if(k==="share") toast_("リンクをコピーしました");
-  else if(k==="mute"){ muted=!muted; b.textContent=muted?"@193hiroto さんのミュートを解除する":"@193hiroto さんをミュートする"; toast_(muted?"@193hiroto さんをミュートしました":"ミュートを解除しました"); }
-  else if(k==="block") toast_("ブロックするとこのアカウントは見られなくなるよ");
+  else if(k==="mute"){ muted=window.__xSocial? !window.__xSocial.isM("@193hiroto") : !muted; if(window.__xSocial){ window.__xSocial.setM("@193hiroto", muted); if(window.__xApplyVis) window.__xApplyVis(); } b.textContent=muted?"@193hiroto さんのミュートを解除する":"@193hiroto さんをミュートする"; toast_(muted?"@193hiroto さんをミュートしました":"ミュートを解除しました"); }
+  else if(k==="block"){ var bon=window.__xSocial? !window.__xSocial.isB("@193hiroto") : true; if(window.__xSocial){ window.__xSocial.setB("@193hiroto", bon); if(window.__xApplyVis) window.__xApplyVis(); } b.textContent=bon?"@193hiroto さんのブロックを解除する":"@193hiroto さんをブロックする"; toast_(bon?"@193hiroto さんをブロックしました":"ブロックを解除しました"); }
   sheet.style.display="none";
  });});
 }
@@ -9779,7 +9786,7 @@ function inject(){
   var bell=document.createElement("button"); bell.id="v745-bell";
   bell.style.cssText="width:34px;height:34px;border-radius:50%;border:1px solid #cfd9de;background:#fff;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;flex:none";
   bell.innerHTML=BELL;
-  bell.addEventListener("click",function(){ notify=!notify; bell.style.background=notify?"#e8f5fe":"#fff"; toast_(notify?"@193hiroto のポスト通知をオンにしました":"ポスト通知をオフにしました"); });
+  bell.addEventListener("click",function(){ notify=!notify; bell.style.background=notify?"#e8f5fe":"#fff"; try{ localStorage.setItem("hb_x_notify193",notify?"1":"0"); }catch(e){} toast_(notify?"@193hiroto のポスト通知をオンにしました":"ポスト通知をオフにしました"); });
   var more=document.createElement("button"); more.id="v745-more";
   more.style.cssText="width:34px;height:34px;border-radius:50%;border:1px solid #cfd9de;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex:none";
   more.innerHTML=DOTS;
@@ -15386,6 +15393,30 @@ window.__copyLink=function(post){ var url="https://www.instagram.com/"; try{ var
  function done(){ if(typeof toast==="function") toast("🔗 <b>リンクをコピーしました</b>"); }
  function fallback(){ try{ var ta=document.createElement("textarea"); ta.value=url; ta.style.cssText="position:fixed;opacity:0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }catch(e){} done(); }
  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done).catch(fallback); } else fallback(); };
+/* ===== v636: one X social store - follow-list buttons, his profile mute/block/bell read and write the same state as the post menu ===== */
+(function(){ try{
+ function handleOfRow(row){ var m=(row.textContent||"").match(/@[A-Za-z0-9_.]+/); return m?m[0]:""; }
+ function kindOf(fb){ if(fb.dataset.v737fb) return "737"; return fb.dataset.v739fb==="back"?"back":"fol"; }
+ function paintBtn(fb, on){ var kind=kindOf(fb);
+  if(kind==="back"){ fb.textContent=on?"フォロー中":"フォローバック"; }
+  else { fb.textContent=on?"フォロー中":"フォローする"; }
+  fb.style.background=on?"#fff":"#0f1419"; fb.style.color=on?"#0f1419":"#fff"; fb.style.border=on?"1px solid #cfd9de":"none";
+  fb.dataset.on=on?"1":""; }
+ document.addEventListener("click",function(e){ var fb=e.target.closest?e.target.closest("[data-v737fb],[data-v739fb]"):null; if(!fb||!window.__xSocial) return;
+  var row=fb.closest("div"); if(!row) return; var h=handleOfRow(row); if(!h) return;
+  var nowOn=fb.textContent.indexOf("フォロー中")>=0;
+  window.__xSocial.setF(h, !nowOn);
+ },true);
+ function sync(){ if(!window.__xSocial) return; var S=window.__xSocial;
+  document.querySelectorAll("[data-v737fb],[data-v739fb]").forEach(function(fb){ var row=fb.closest("div"); if(!row) return; var h=handleOfRow(row); if(!h) return;
+   if(!S.hasF(h)){ S.setF(h, fb.textContent.indexOf("フォロー中")>=0); return; }
+   paintBtn(fb, S.isF(h)); });
+  var mb=document.querySelector('[data-v745m="mute"]'); if(mb) mb.textContent=S.isM("@193hiroto")?"@193hiroto さんのミュートを解除する":"@193hiroto さんをミュートする";
+  var bb=document.querySelector('[data-v745m="block"]'); if(bb) bb.textContent=S.isB("@193hiroto")?"@193hiroto さんのブロックを解除する":"@193hiroto さんをブロックする";
+  var bell=document.querySelector("#v745-bell"); if(bell){ var on=false; try{ on=localStorage.getItem("hb_x_notify193")==="1"; }catch(e){} bell.style.background=on?"#e8f5fe":"#fff"; }
+ }
+ setInterval(sync,1500);
+}catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
  yui:{name:"ゆい",ini:"ゆ",color:"#e879a0",sub:"幹事担当🍻",log:[["f","次の飲み会の店、候補3つに絞ったよ！"],["f","なおの分も一緒に予約しとく？"]],calm:["店はまかせて。私が押さえる！","それ、採用〜","今度サウナも行こ"],scandalLog:["なお、ニュース見た。……あれ、なおのことやんな？","私ら、味方やからね"],scandal:["味方は、ここにおるよ","夜中でも電話していいからね"]},
