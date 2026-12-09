@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v627</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v628</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -1361,7 +1361,7 @@ $("#call-decline").addEventListener("click",async()=>{ logCall("📵 "+(state.ca
    else { await himMsg("内容は俺から聞いて"); }
    return; } show("line"); openChat(); await himMsg("出れんかった？",300); await himMsg("大丈夫、気にせんといて"); await himMsg("文字でも、なおと話せたらええねん"); lineSequence2(); });
 /* ===== v2: act2 next morning ===== */
-async function startAct2(kind){ if(state._act2) return; state._act2=true; state.act2=true; state._mgrDone=true; $("#lock-date").textContent="11月3日 月曜日";
+async function startAct2(kind){ if(state._act2) return; kind=kind||state.ending||"wait"; state._act2=true; state.act2=true; state._mgrDone=true; $("#lock-date").textContent="11月3日 月曜日";
   const ec=$("#endcard"); if(ec) ec.remove();
   $("#w-title").textContent="🌅 翌朝｜少しずつ、日常が戻る";
   $("#w-main").textContent="ひろとが、自分の言葉でコメントを出した朝。";
@@ -1375,7 +1375,7 @@ async function startAct2(kind){ if(state._act2) return; state._act2=true; state.
   later(async()=>{ show("line"); openChat(); const done338=()=>{ state._act2MorningDone=true; toast("💬 ここからはLINEで<b>自由に送れる</b>よ。下の入力欄からどうぞ"); };
    await himMsg("おはよ。……寝れたか？",600); await himMsg("コメント欄、朝から一人で開く勇気がなくて"); await himMsg(kind==="open"?"なおと一緒なら、読める":kind==="wait"?"応援の言葉、なおと読みたい":"落ち着いた分も、確認したいねん");
    askChoices("なおの返信を選んで",[
-    {label:"会いたい",fn:async()=>{ await himMsg("俺も。今すぐ、顔見たい"); await himMsg(kind==="open"?"もう隠さんでええ。……今日、会いに行く":kind==="wait"?"表向きは静かに、やけど。……今日、会いに行っていいか":"……距離って、もう十分置いた気がする。今日、会いたい"); await himVoice("assets/vm-nextmorning.mp3","0:04"); await himMsg("会えたら、今日は帰したくないな。……なんて、な"); done338(); }},
+    {label:"会いたい",fn:async()=>{ await himMsg("俺も。今すぐ、顔見たい"); await himMsg(kind==="open"?"もう隠さんでええ。……今日、会いに行く":kind==="wait"?"表向きは静かに、やけど。……今日、会いに行っていいか":"……正直、もう限界近い。でも、昨日決めたこと、無しにはしたくない"); if(kind==="wait"){ await himMsg("……合図の件、決めたで"); await himMsg("投稿に☕入れる。『元気やで』の意味。……なおだけ、分かればええ"); } await himVoice("assets/vm-nextmorning.mp3","0:04"); await himMsg(kind==="away"?"もうちょっとだけ、この形で大事にさせてな":"会えたら、今日は帰したくないな。……なんて、な"); done338(); }},
     {label:"電話して",fn:async()=>{ await himVoice("assets/vm-morning2.mp3","0:03"); await himMsg("電話やと、隣におるみたいや。……このまま、朝ごはんまで付き合って"); done338(); }},
     {label:"コメント、一緒に読も",fn:async()=>{ await himMsg("うん。なおの声が横にあると、落ち着く"); await himMsg("応援の言葉、思ったよりずっと多かった"); await himVoice("assets/vm-nextmorning.mp3","0:04"); await himMsg("守るって決めたん、間違ってへんかった"); done338(); }}]); },5000);
   later(()=>{ const d=document.createElement("div"); d.className="endcard"; d.id="endcard2"; d.innerHTML=`<h3>🌅 翌朝 —— fin</h3><p>騒ぎは、少しずつ日常に変わっていく。トレンドから名前が消えても、LINEの一番上はそのまま。続きは、なおの言葉で綴っていく。</p><button class="btn-main" style="background:#111;color:#fff" onclick="hbReset();location.reload()">🔁 最初からもう一度</button>`; $("#news-scroll").prepend(d); push("ニュース速報","#e60012","N","続報：応援の声が広がる","「本人の言葉」にファンの反応は——タップで結末へ",()=>show("news")); },14000);
@@ -8385,7 +8385,7 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
   }
   if (typeof chapter === "function") { const o = chapter; chapter = function(n){ snapshot({ kind: "ch", n }); return o(n); }; }
   if (typeof toScandal === "function") { const o = toScandal; toScandal = function(){ snapshot({ kind: "scandal" }); return o(); }; }
-  if (typeof startAct2 === "function") { const o = startAct2; startAct2 = function(){ snapshot({ kind: "act2" }); return o(); }; }
+  if (typeof startAct2 === "function") { const o = startAct2; startAct2 = function(){ snapshot({ kind: "act2" }); return o(arguments[0]); }; }
   if (typeof ending === "function") { const o = ending; ending = function(kind){ snapshot({ kind: "ended", end: kind }); return o(kind); }; }
   const loadSave = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
   const label = t => !t ? "" : t.kind === "ch" ? ({ 1: "第1話『出会い』", 2: "第2話『初デート』", 3: "第3話『告白』", 4: "第4話『付き合い始め』", 5: "第5話『何気ない日常』" })[t.n] || ("第" + t.n + "話")
