@@ -785,7 +785,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="hbReset();location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v646</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v649</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -1894,7 +1894,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  const pv=document.querySelector("#line-preview"), tm=document.querySelector("#talk-hiroto .tm"), box=document.querySelector("#chat");
  if(pv&&box){ new MutationObserver(()=>{ const bs=box.querySelectorAll(".bub"); if(!bs.length) return;
    const last=bs[bs.length-1]; let t=(last.textContent||"").trim().replace(/\s+/g," ");
-   if(last.querySelector("audio")||last.classList.contains("voice")) t="🎙 ボイスメッセージ";
+   if(last.querySelector("audio")||last.classList.contains("voice")||last.classList.contains("vbub")||last.querySelector(".vbub")) t="🎤 ボイスメッセージ";
    if(last.querySelector("img")) t="📷 写真";
    if(t){ pv.textContent=t.slice(0,26); if(tm){ const d=new Date(); tm.textContent=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); } }
   }).observe(box,{childList:true,subtree:true}); }
@@ -3446,7 +3446,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   ["隠さないって、決めた。これからもよろしく",()=>state.ending==="open"&&!!state.act2],
   ["表向きは静かに。でも、二人のことは変わらん",()=>state.ending==="wait"&&!!state.act2],
   ["少し離れても、気持ちは変わらん",()=>state.ending==="away"&&!!state.act2]];
- const mine=[];
+ const mine=(()=>{ try{ return JSON.parse(localStorage.getItem("hb_futari_mine_v1")||"[]"); }catch(e){ return []; } })();
  row.querySelector("#note-btn").addEventListener("click",()=>{
   if(document.querySelector("#note-panel")) return;
   const vline=prof; /* v310: the panel must live inside the profile (z 206) - appended to #v-line at z 66 it opened invisibly underneath */
@@ -3459,7 +3459,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    '</div>'+
    '<div style="display:flex;gap:8px;padding:11px 12px;background:#fffdf4;border-top:1px solid #eee3bd"><input id="note-in" placeholder="ノートに書く…" maxlength="80" style="flex:1;border:1px solid #ddd;border-radius:999px;padding:9px 14px;font-size:13.5px;outline:none"><button id="note-add" style="background:#111;color:#fff;border:none;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer">書く</button></div>';
    p.querySelector("#note-x").addEventListener("click",()=>p.remove());
-   p.querySelector("#note-add").addEventListener("click",()=>{ const v=p.querySelector("#note-in").value.trim(); if(!v) return; mine.push(v); render(); });
+   p.querySelector("#note-add").addEventListener("click",()=>{ const v=p.querySelector("#note-in").value.trim(); if(!v) return; mine.push(v); try{ localStorage.setItem("hb_futari_mine_v1",JSON.stringify(mine)); }catch(e){} render(); });
   };
   render(); vline.appendChild(p);
  });
@@ -7275,8 +7275,8 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    row.parentNode.insertBefore(act,row); row._v391act=act;
    function layout(){ act.style.top=row.offsetTop+"px"; act.style.height=row.offsetHeight+"px"; }
    layout(); row._v391layout=layout;
-   [[".v391-pin","ピン留め"],[".v391-mute","通知オフ"],[".v391-del","削除"]].forEach(function(pr){
-    act.querySelector(pr[0]).addEventListener("click",function(){ closeRow(row); if(typeof toast==="function") toast(pr[1]+"は物語では使わないよ"); }); });
+   [[".v391-pin","ピン留め","pin"],[".v391-mute","通知オフ","mute"],[".v391-del","削除","del"]].forEach(function(pr){
+    act.querySelector(pr[0]).addEventListener("click",function(){ closeRow(row); if(window.__lineSwipeAct) window.__lineSwipeAct(row, pr[2]); else if(typeof toast==="function") toast(pr[1]+"は物語では使わないよ"); }); });
    var sx=0, sy=0, base=0, mode=null, pid=null;
    row.addEventListener("pointerdown",function(e){ sx=e.clientX; sy=e.clientY; pid=e.pointerId; mode=null; base=row.dataset.v391open? -W:0; });
    row.addEventListener("pointermove",function(e){
@@ -7798,6 +7798,9 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  sheet.innerHTML='<div class="us-box"><div style="text-align:center;font-size:12.5px;color:#8e8e93;padding:2px 0 2px">メッセージ</div>'
   +'<button class="us-reply">返信する</button><button class="us-copy">コピーする</button><button class="us-unsend danger">送信を取り消す</button><button class="us-cancel">キャンセル</button></div>';
  phone.appendChild(sheet);
+ const rrow=document.createElement("div"); rrow.style.cssText="display:flex;justify-content:space-around;padding:2px 10px 8px";
+ ["❤️","😂","😮","😢","👍","😎"].forEach(em=>{ const fb=document.createElement("button"); fb.textContent=em; fb.style.cssText="background:none;border:none;font-size:24px;cursor:pointer;padding:2px"; fb.addEventListener("click",()=>{ if(target&&window.__lineReact) window.__lineReact(target,em); closeSheet(); }); rrow.appendChild(fb); });
+ const usbox=sheet.querySelector(".us-box"); if(usbox&&usbox.children[1]) usbox.insertBefore(rrow, usbox.children[1]);
  let target=null, timer=null, quote=null;
  const qbar=document.createElement("div"); qbar.id="quote-bar";
  qbar.style.cssText="display:none;background:#f6f6f8;border-top:1px solid #e5e5ea;padding:7px 12px;font-size:12px;color:#555;align-items:center;gap:8px";
@@ -7812,15 +7815,16 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  sheet.querySelector(".us-reply").addEventListener("click",()=>{ if(!target) return closeSheet();
    const b=target.querySelector(".bub"); if(!b) return closeSheet();
    const who=target.classList.contains("me")?"なお":"ひろと";
-   quote={who, text:b.textContent.trim().slice(0,80)};
-   qbar.querySelector(".q-txt").textContent=who+"："+quote.text;
-   qbar.style.display="flex"; closeSheet();
+   const qtext=b.textContent.trim().slice(0,80);
+   if(window.__armQuote){ window.__armQuote(who==="なお"?"自分":who, qtext, target.closest(".chat-scroll")); }
+   else { quote={who, text:qtext}; qbar.querySelector(".q-txt").textContent=who+"："+quote.text; qbar.style.display="flex"; }
+   closeSheet();
    const inp=document.querySelector("#line-text"); if(inp) inp.focus(); });
  sheet.querySelector(".us-copy").addEventListener("click",()=>{ const b=target&&target.querySelector(".bub");
    if(b){ try{ navigator.clipboard.writeText(b.textContent.trim()); }catch(e){} if(typeof toast==="function") toast("コピーしたよ"); } closeSheet(); });
  sheet.querySelector(".us-unsend").addEventListener("click",()=>{ if(!target) return closeSheet();
    const b=target.querySelector(".bub"); if(b){ b.textContent="メッセージの送信を取り消しました";
-     b.style.background="transparent"; b.style.color="#8e8e93"; b.style.fontSize="12px"; b.style.boxShadow="none"; }
+     b.style.padding="8px 12px"; b.style.background="transparent"; b.style.color="#8e8e93"; b.style.fontSize="12px"; b.style.boxShadow="none"; }
    const k=target.querySelector(".kidoku"); if(k){ const br=k.nextSibling; k.remove(); if(br&&br.tagName==="BR") br.remove(); }
    target.dataset.unsent="1";
    const pv=document.querySelector("#line-preview"); if(pv) pv.textContent="メッセージの送信を取り消しました";
@@ -7829,6 +7833,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    const msg=bub.closest(".msg"); if(!msg||msg.dataset.unsent) return;
    timer=setTimeout(()=>openSheet(msg),550); },{passive:true});
  document.addEventListener("click",e=>{ if(!e.target.closest||!e.target.closest("#line-send")) return;
+   if(window.__armQuote){ quote=null; qbar.style.display="none"; return; }
    if(!quote) return; const q=quote; quote=null; qbar.style.display="none";
    setTimeout(()=>{ const me=[...chat.querySelectorAll(".msg.me:not([data-quoted])")]; const last=me[me.length-1];
      if(!last) return; last.dataset.quoted="1"; const bub=last.querySelector(".bub"); if(!bub) return;
@@ -11721,12 +11726,20 @@ try{
   function load(){ try{ return JSON.parse(localStorage.getItem("hb_line_react_v1")||"{}"); }catch(e){ return {}; } }
   function store(m){ try{ localStorage.setItem("hb_line_react_v1", JSON.stringify(m)); }catch(e){} }
   var MAP=load();
-  function keyOf(msg){
+  var midSeq=parseInt(localStorage.getItem("hb_line_mid_v1")||"0",10)||0;
+  function saveMid(){ try{ localStorage.setItem("hb_line_mid_v1",""+midSeq); }catch(e){} }
+  function legacyKey(msg){
     var talk=msg.closest(".chat-scroll"); if(!talk) return null;
     var sibs=[...talk.querySelectorAll(".msg")];
     var idx=sibs.indexOf(msg);
     var t=(msg.textContent||"").replace(/\s+/g,"").slice(0,24);
     return (talk.id||"chatx")+"|"+idx+"|"+t;
+  }
+  function keyOf(msg){
+    var talk=msg.closest(".chat-scroll"); if(!talk) return null;
+    var mid=msg.getAttribute("data-mid");
+    if(mid) return (talk.id||"chatx")+"|m"+mid;
+    return legacyKey(msg);
   }
   function applyChip(msg, face){
     var old=msg.querySelector(".v462-chip"); if(old) old.remove();
@@ -11736,8 +11749,10 @@ try{
   }
   function restore(){
     document.querySelectorAll(".chat-scroll .msg").forEach(function(m){
+      if(!m.getAttribute("data-mid")){ midSeq++; m.setAttribute("data-mid",""+midSeq); saveMid(); }
       if(m.querySelector(".v462-chip")) return;
-      var k=keyOf(m); if(k && MAP[k]) applyChip(m, MAP[k]);
+      var k=keyOf(m); if(k && MAP[k]){ applyChip(m, MAP[k]); return; }
+      var lk=legacyKey(m); if(lk && MAP[lk]) applyChip(m, MAP[lk]);
     });
   }
   var picker=document.createElement("div"); picker.id="v462-picker";
@@ -11824,7 +11839,7 @@ try{
   var timer=null, sx=0, sy=0;
   document.addEventListener("touchstart",function(e){
     var msg=e.target.closest ? e.target.closest(".chat-scroll .msg") : null;
-    if(!msg) return;
+    if(!msg || msg.closest("#chat")) return;
     sx=e.touches[0].clientX; sy=e.touches[0].clientY;
     timer=setTimeout(function(){ openPicker(msg); }, 480);
   },{passive:true});
@@ -11834,8 +11849,11 @@ try{
   document.addEventListener("touchend",function(){ if(timer){ clearTimeout(timer); timer=null; } },{passive:true});
   document.addEventListener("contextmenu",function(e){
     var msg=e.target.closest ? e.target.closest(".chat-scroll .msg") : null;
-    if(msg){ e.preventDefault(); openPicker(msg); }
+    if(msg && !msg.closest("#chat")){ e.preventDefault(); openPicker(msg); }
   });
+  window.__lineReact=function(msg, face){ if(!msg) return; var k=keyOf(msg); if(!k) return;
+    if(MAP[k]===face){ delete MAP[k]; applyChip(msg,null); } else { MAP[k]=face; applyChip(msg,face); } store(MAP); };
+  window.__armQuote=function(who, text, chatEl){ armedQuote={who:who, text:text, chatEl:chatEl}; showQbar(); };
   setInterval(restore, 2000); restore();
 })();
 
@@ -15685,8 +15703,9 @@ window.__copyLink=function(post){ var url="https://www.instagram.com/"; try{ var
 /* ===== v645: one LINE badge sync (sum of per-talk unreads); group/party chat histories persist (pre-scandal) ===== */
 (function(){ try{
  window.__lineBadgeSync=function(){ try{ if(typeof state==="undefined"||typeof setBadge!=="function") return;
-   var total=(state.lineUnread||0)+(state.gUnread||0)+(state.pUnread||0);
-   if(typeof FCHATS!=="undefined") Object.keys(FCHATS).forEach(function(k){ var fc=FCHATS[k]; if(fc) total+=(fc.unread||0); });
+   var M=window.__lineMuted||{};
+   var total=(M["talk-hiroto"]?0:(state.lineUnread||0))+(M["talk-group"]?0:(state.gUnread||0))+(M["talk-party"]?0:(state.pUnread||0));
+   if(typeof FCHATS!=="undefined") Object.keys(FCHATS).forEach(function(k){ var fc=FCHATS[k]; if(fc && !M["talk-"+k]) total+=(fc.unread||0); });
    setBadge("line", total);
  }catch(e){} };
  window.__lineBadgeSync();
@@ -15694,15 +15713,17 @@ window.__copyLink=function(post){ var url="https://www.instagram.com/"; try{ var
  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||"{}")||{}; }catch(e){ return {}; } }
  function save(m){ try{ localStorage.setItem(KEY,JSON.stringify(m)); }catch(e){} }
  function bubText(el){ var b=el.querySelector?el.querySelector(".bub"):null; return b?(b.textContent||"").trim():""; }
- function isTextMsg(el){ return el && el.classList && el.classList.contains("msg") && bubText(el).length>0 && !el.querySelector("img.pimg") && !el.querySelector(".vbub"); }
+ function stampOf(el){ var s=el.querySelector?el.querySelector('span[style*="38px"]'):null; return s?(s.textContent||"").trim():""; }
+ function isTextMsg(el){ return el && el.classList && el.classList.contains("msg") && (bubText(el).length>0 || stampOf(el).length>0) && !el.querySelector("img.pimg") && !el.querySelector(".vbub"); }
  function record(box, key, el){ var st=(typeof state!=="undefined")?state:{}; if(st.started) return;
    var who=el.classList.contains("me")?"me":((el.querySelector(".gname")||{}).textContent||"f");
-   var m=load(); if(!m[key]) m[key]=[]; m[key].push([who, bubText(el)]); if(m[key].length>120) m[key]=m[key].slice(-120); save(m); }
+   var st=stampOf(el); var m=load(); if(!m[key]) m[key]=[]; m[key].push([who, st?("STAMP:"+st):bubText(el)]); if(m[key].length>120) m[key]=m[key].slice(-120); save(m); }
  function buildBubble(who, text){ var d=document.createElement("div");
    if(who==="me"){ d.className="msg me"; d.innerHTML='<span class="bub"></span><span class="meta">既読<br>'+nowTime()+'</span>'; }
    else { d.className="msg him"; var ava=who==="ひろと"?'<img loading="lazy" decoding="async" class="avatar" src="assets/line-avatar.jpg" width="34" height="34" alt="">':'<span class="ava-txt" style="background:#aab3c5;width:34px;height:34px;font-size:14px">'+(who||"").charAt(0)+'</span>';
      d.innerHTML=ava+'<span><div class="gname"></div><span class="bub"></span></span><span class="meta">'+nowTime()+'</span>';
      d.querySelector(".gname").textContent=who; }
+   if(text.indexOf("STAMP:")===0){ d.innerHTML='<span style="font-size:38px;line-height:1.1">'+text.slice(6)+'</span><span class="meta">既読<br>'+nowTime()+'</span>'; return d; }
    d.querySelector(".bub").textContent=text; return d; }
  function watch(box, key){ if(!box||box.dataset.v645w) return; box.dataset.v645w="1"; base[key]=box.children.length;
    [...box.children].forEach(function(el){ seen.add(el); });
@@ -15731,6 +15752,43 @@ window.__copyLink=function(post){ var url="https://www.instagram.com/"; try{ var
    return run;
  };
  himReply.__v646=true;
+}catch(e){} })();
+/* ===== v649: talk-list swipe actions are real - pin / mute / delete with persistence ===== */
+(function(){ try{
+ var PK="hb_line_pins_v1", MK="hb_line_mute_v1", DK="hb_line_deleted_v1";
+ function load(k){ try{ return JSON.parse(localStorage.getItem(k)||"[]")||[]; }catch(e){ return []; } }
+ function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+ var pins=load(PK), muted=load(MK), deleted=load(DK), lastPv={};
+ function syncMuted(){ var m={}; muted.forEach(function(id){ m[id]=true; }); window.__lineMuted=m; if(window.__lineBadgeSync) window.__lineBadgeSync(); }
+ syncMuted();
+ window.__lineSwipeAct=function(row, kind){ if(!row||!row.id) return; var id=row.id;
+   if(kind==="pin"){ var i=pins.indexOf(id); if(i>=0){ pins.splice(i,1); toast("📌 ピン留めを外したよ"); } else { pins.push(id); toast("📌 ピン留めしたよ"); } save(PK,pins); }
+   if(kind==="mute"){ var j=muted.indexOf(id); if(j>=0){ muted.splice(j,1); toast("🔔 通知をオンにしたよ"); } else { muted.push(id); toast("🔕 通知をオフにしたよ"); } save(MK,muted); syncMuted(); }
+   if(kind==="del"){ if(deleted.indexOf(id)<0) deleted.push(id); save(DK,deleted); toast("🗑 トークを削除したよ（新しいメッセージが来ると戻ります）"); }
+   paint();
+ };
+ var PV={ "talk-hiroto":"#line-preview", "talk-group":"#g-preview", "talk-party":"#p-preview", "talk-yui":"#fv-yui", "talk-misaki":"#fv-misaki", "talk-rina":"#fv-rina", "talk-yuta":"#fv-yuta", "talk-kazu":"#fv-kazu" };
+ function paint(){ var list=document.querySelector("#line-list"); if(!list) return;
+   var rows=[...list.querySelectorAll(":scope > [id^='talk-']")]; if(!rows.length) return;
+   rows.forEach(function(r){ var sel=PV[r.id]; if(!sel) return; var pv=document.querySelector(sel); if(!pv) return;
+     var t=pv.textContent||"";
+     if(lastPv[r.id]===undefined){ lastPv[r.id]=t; return; }
+     if(t!==lastPv[r.id]){ lastPv[r.id]=t; var di=deleted.indexOf(r.id); if(di>=0){ deleted.splice(di,1); save(DK,deleted); } } });
+   rows.forEach(function(r){ var want=deleted.indexOf(r.id)>=0?"none":"";
+     if(r.style.display!==want) r.style.display=want;
+     var nm=r.querySelector(".nm"); if(!nm) return;
+     var pm=nm.querySelector(".v649-pin"), isP=pins.indexOf(r.id)>=0;
+     if(isP&&!pm){ pm=document.createElement("span"); pm.className="v649-pin"; pm.textContent=" 📌"; nm.appendChild(pm); }
+     if(!isP&&pm) pm.remove();
+     var mm=nm.querySelector(".v649-mute"), isM=muted.indexOf(r.id)>=0;
+     if(isM&&!mm){ mm=document.createElement("span"); mm.className="v649-mute"; mm.textContent=" 🔕"; nm.appendChild(mm); }
+     if(!isM&&mm) mm.remove(); });
+   var cur=rows.map(function(r){ return r.id; }).join(",");
+   var ordered=rows.slice().sort(function(a,b){ return (pins.indexOf(b.id)>=0?1:0)-(pins.indexOf(a.id)>=0?1:0); });
+   var wantOrder=ordered.map(function(r){ return r.id; }).join(",");
+   if(cur!==wantOrder){ ordered.forEach(function(r){ list.appendChild(r); if(r._v391layout) r._v391layout(); }); }
+ }
+ setInterval(paint, 1300);
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
@@ -15777,10 +15835,7 @@ $("#f-text").addEventListener("keydown",e=>{ if(e.key==="Enter") fSend(); });
   function openPicker(bub){ rxnTarget=bub; const pr=$("#phone").getBoundingClientRect(), r=bub.getBoundingClientRect();
     picker.style.left=Math.max(6,Math.min(pr.width-190, r.left-pr.left-10))+"px"; picker.style.top=Math.max(52, r.top-pr.top-46)+"px"; picker.classList.add("on"); }
   document.addEventListener("pointerdown",e=>{ if(picker.classList.contains("on") && !picker.contains(e.target) && !e.target.closest(".bub")) picker.classList.remove("on"); });
-  ["#gchat","#pchat"].forEach(sel=>{ const c=$(sel); let t=null;
-    c.addEventListener("pointerdown",e=>{ const b=e.target.closest(".bub"); if(!b) return; clearTimeout(t); t=setTimeout(()=>openPicker(b),550); });
-    ["pointerup","pointerleave","pointercancel"].forEach(ev=>c.addEventListener(ev,()=>clearTimeout(t)));
-    c.addEventListener("dblclick",e=>{ const b=e.target.closest(".bub"); if(b) openPicker(b); }); });
+  /* v648: group long-press reactions are handled by the unified v462 picker; this block's own picker bindings are retired */
   /* --- members panel --- */
   const MEMBERS={
     party:{title:"9/27 飲み会🍻",note:"集合：19:00　新世界のもつ鍋屋🍲<br>幹事はゆい！　二次会はカラオケ🎤",album:"assets/cafe3.jpg",list:[["なお","あなた","def"],["ひろと","","pic"],["ゆい","幹事",""],["みさき","",""],["りな","",""],["ゆうた","",""],["かず","",""]]},
