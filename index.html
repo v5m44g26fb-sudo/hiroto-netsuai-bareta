@@ -738,7 +738,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v659</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v660</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -1606,7 +1606,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
 
  /* --- news: calm articles get comments; every article gets a bookmark button --- */
  const CALM_NC=[["追加公演まじで神…絶対当てる",312],["王子様衣装の破壊力、えぐかった",528],["現地で見たけど、かっこよすぎて脚が震えた",204],["チケット戦争、がんばろ…",96]];
- const saved={};
+ const saved={}; try{ const s0=JSON.parse(localStorage.getItem("hb_news_saved_v1")||"{}"); Object.keys(s0).forEach(k=>{ saved[k]=s0[k]; }); }catch(e){}
  const artBox=document.querySelector("#news-article");
  function decorate(){
   const art=artBox&&artBox.querySelector(".article"); if(!art) return;
@@ -1622,7 +1622,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    const w=document.createElement("div"); w.className="nc-wrap";
    w.innerHTML='<h3 style="margin-top:22px;font-size:15.5px">コメント <span style="color:#8e8e93;font-size:12.5px">1,024件</span></h3>'+CALM_NC.map(c=>'<div style="padding:10px 0;border-bottom:1px solid #f2f2f7"><div style="font-size:14px;line-height:1.75">'+c[0]+'</div><div style="font-size:12.5px;color:#8e8e93;margin-top:3px"><span class="nc-like" style="cursor:pointer">♡ '+c[1]+'</span> ・ 返信</div></div>').join("");
    art.appendChild(w); } }
- function renderSaved(){ const list=document.querySelector("#news-list"); if(!list) return;
+ function renderSaved(){ try{ localStorage.setItem("hb_news_saved_v1", JSON.stringify(saved)); }catch(e){} const list=document.querySelector("#news-list"); if(!list) return;
   let sec=document.querySelector("#news-saved");
   const titles=Object.keys(saved);
   if(!titles.length){ if(sec) sec.remove(); return; }
@@ -1630,7 +1630,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   sec.innerHTML='<div style="font-size:12.5px;font-weight:800;color:#8e8e93;padding:10px 4px 4px">🔖 あとで読む</div>'+titles.map(t=>'<div class="newsrow" data-t="'+t.replace(/"/g,"")+'"><span><span class="h">'+t+'</span></span></div>').join("");
   sec.querySelectorAll(".newsrow").forEach(r=>r.addEventListener("click",()=>{ const t=r.dataset.t; if(!saved[t]) return;
    document.querySelector("#news-list").style.display="none"; artBox.style.display="block"; artBox.innerHTML=saved[t]; window.scrollTo(0,0); const ns=document.querySelector("#news-scroll"); if(ns) ns.scrollTop=0; decorate(); })); }
- if(artBox){ new MutationObserver(()=>decorate()).observe(artBox,{childList:true}); } /* nc-like toggling is handled by the v43 document-level listener - do not double-handle */
+ if(artBox){ new MutationObserver(()=>decorate()).observe(artBox,{childList:true}); } setTimeout(()=>{ try{ renderSaved(); }catch(e){} },1500); /* nc-like toggling is handled by the v43 document-level listener - do not double-handle */
 
 
 
@@ -14556,11 +14556,12 @@ setInterval(tick, 1500); tick();
   list.style.display="none"; art.style.display="block";
   art.innerHTML='<div class="article"><button class="btn-main" style="background:#f2f2f7;width:auto;padding:7px 14px;margin:0 0 12px" onclick="newsBack()">‹ 一覧に戻る</button><button class="btn-main" style="background:#111;color:#fff;width:auto;padding:7px 14px;margin:0 0 12px 6px" onclick="toast(\'🔗 <b>記事のリンクをコピーしました</b>\')">共有</button><h2>'+a.h+'</h2><div class="m">'+a.m+'配信</div><img src="'+a.img+'" alt="" style="width:100%;border-radius:12px;margin:6px 0 12px">'+a.b.map(p=>"<p>"+p+"</p>").join("")+'</div>';
   const sc=document.querySelector("#news-scroll"); if(sc) sc.scrollTop=0; }
+ window.__v591open=function(i){ if(ARTS[i]) openGen(ARTS[i]); };
  function build(){ const list=document.querySelector("#news-list"); if(!list||list.querySelector(".v591-row")) return;
   const note=[...list.children].find(c=>/嵐の前/.test(c.textContent||""));
-  ARTS.forEach(a=>{ const d=document.createElement("div"); d.className="newsrow v591-row"; d.style.cursor="pointer";
+  ARTS.forEach((a,idx)=>{ const d=document.createElement("div"); d.className="newsrow v591-row"; d.style.cursor="pointer"; d.dataset.i=idx;
    d.innerHTML='<img loading="lazy" decoding="async" src="'+a.img+'" alt=""><span><span class="h">'+a.h+'</span><br><span class="m">'+a.m+'</span></span>';
-   d.addEventListener("click",()=>openGen(a));
+   
    if(note) list.insertBefore(d,note); else list.appendChild(d); }); }
  setInterval(build,3000); build();
 }catch(e){} })();
@@ -15683,6 +15684,29 @@ window.__copyLink=function(post){ var url="https://www.instagram.com/"; try{ var
    var on=document.querySelector("#v-call") && document.querySelector("#v-call").classList.contains("on");
    if(!on && typeof state!=="undefined" && state._mgrAud){ try{ state._mgrAud.pause(); }catch(e){} state._mgrAud=null; }
  }catch(e){} },1200);
+}catch(e){} })();
+/* ===== v660: general-news rows open through delegation (save-restored rows work, ranking taps too), and the active news category applies to rows added later ===== */
+(function(){ try{
+ document.addEventListener("click",function(e){ var row=e.target.closest?e.target.closest(".v591-row"):null; if(!row) return;
+   if(typeof window.__v591open!=="function") return;
+   var i=row.dataset?row.dataset.i:null;
+   if(i==null||i===""){ var rows=document.querySelectorAll(".v591-row"); i=Array.prototype.indexOf.call(rows,row); }
+   window.__v591open(+i);
+ },false);
+ var HOTK=["熱愛","大翔","井汲","事務所"];
+ setInterval(function(){ try{
+   var list=document.querySelector("#news-list"); if(!list) return;
+   var btns=document.querySelectorAll("[data-ti]"); if(!btns.length) return;
+   var act=-1;
+   btns.forEach(function(b){ var bg=b.style.background||""; if(bg.indexOf("rgb(17, 17, 17)")>=0||bg==="#111") act=+b.dataset.ti; });
+   if(act<=0) return;
+   list.querySelectorAll(".newsrow").forEach(function(r){ var hEl=r.querySelector(".h"); var h=hEl?hEl.textContent:"";
+     var hot=HOTK.some(function(k){ return h.indexOf(k)>=0; });
+     var want=(act===1)?hot:!hot;
+     var cur=r.style.display!=="none";
+     if(cur!==want) r.style.display=want?"":"none";
+   });
+ }catch(e){} },1500);
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
