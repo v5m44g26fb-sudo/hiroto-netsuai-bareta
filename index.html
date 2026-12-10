@@ -738,7 +738,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v676</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v677</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -7086,7 +7086,15 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   r.addEventListener("click",function(e){ e.stopPropagation(); });
   var inp=r.querySelector("input");
   r.querySelector(".sr-heart").addEventListener("click",function(){ var b=this; var on=b.dataset.on==="1"; b.dataset.on=on?"":"1"; b.innerHTML=on?HEART:HEART_ON; });
-  r.querySelector(".sr-share").addEventListener("click",function(){ if(typeof toast==="function") toast("シェアはこの世界ではできないよ"); });
+  r.querySelector(".sr-share").addEventListener("click",function(){
+    var imgs=[...view.querySelectorAll("img")].filter(function(i){ return !i.closest(".story-chrome") && !i.closest(".story-reply"); });
+    var cur=imgs[imgs.length-1]; var src=cur?cur.getAttribute("src"):null;
+    if(!src){ if(typeof toast==="function") toast("シェアできる画像がないよ"); return; }
+    window.__igShareSrc=src;
+    view.classList.remove("on"); view.style.display="none";
+    if(typeof show==="function") show("ig");
+    var dm=document.querySelector("#v258-dmpanel"); if(dm) dm.style.display="flex";
+    if(typeof toast==="function") toast("送る相手を選んでね"); });
   inp.addEventListener("keydown",function(e){ if(e.key==="Enter"&&inp.value.trim()){ if(typeof toast==="function") toast("メッセージを送ったよ"); inp.value=""; inp.blur(); } });
   view.appendChild(r); }
  chrome(document.querySelector("#story-view"),"assets/line-avatar.jpg","193.hiroto_jixiang","2時間前");
@@ -16132,6 +16140,43 @@ window.__newsShare=function(btn){ try{
    scan(document.querySelector("#v586-msgs"), meStyle);
    scan(document.querySelector("#hdm-msgs"), meStyle);
  }catch(e){} },1200);
+}catch(e){} })();
+/* ===== v677: the IG repost icon is a real toggle now - state persists, and the story share button sends the story photo into a DM ===== */
+(function(){ try{
+ var KEY="hb_ig_repost_v1";
+ function load(){ try{ return new Set(JSON.parse(localStorage.getItem(KEY)||"[]")); }catch(e){ return new Set(); } }
+ function save(s){ try{ localStorage.setItem(KEY,JSON.stringify([...s])); }catch(e){} }
+ function keyOf(post){ var img=post?post.querySelector("img.pimg"):null; return img?img.getAttribute("src"):null; }
+ function paint(){ var s=load(); if(!s.size) return;
+   document.querySelectorAll("#v-ig .ig-post, #v-hisig .ig-post").forEach(function(post){ var k=keyOf(post); if(!k||!s.has(k)) return;
+     var rp=post.querySelector('[data-icon="repost"]'); if(rp && rp.dataset.v677!=="1"){ rp.dataset.v677="1"; rp.style.color="#00ba7c"; } }); }
+ document.addEventListener("click",function(e){
+   var sp=e.target.closest?e.target.closest('#v-ig .acts [data-icon="repost"], #v-hisig .acts [data-icon="repost"]'):null; if(!sp) return;
+   var post=sp.closest(".ig-post"); var k=keyOf(post); if(!k) return;
+   e.stopPropagation();
+   var s=load(); var on=!s.has(k);
+   if(on){ s.add(k); sp.dataset.v677="1"; sp.style.color="#00ba7c"; } else { s.delete(k); sp.dataset.v677=""; sp.style.color=""; }
+   save(s);
+   if(typeof toast==="function") toast(on?"🔁 <b>リポストしました</b>":"リポストを取り消しました");
+ },true);
+ setInterval(paint,1800);
+ /* his story viewer: add a share button to the base reply bar (the chrome overlay bar is swept away) */
+ setInterval(function(){ try{
+   var bar=document.querySelector("#story-view .story-replybar");
+   if(!bar || bar.querySelector(".v677-share")) return;
+   var b=document.createElement("button"); b.type="button"; b.className="v677-share"; b.setAttribute("aria-label","シェア");
+   b.style.cssText="background:none;border:none;cursor:pointer;padding:4px 2px;flex:none";
+   b.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>';
+   b.addEventListener("click",function(ev){ ev.stopPropagation();
+     var img=document.querySelector("#story-img"); var s=img?img.getAttribute("src"):null;
+     if(!s){ if(typeof toast==="function") toast("シェアできる画像がないよ"); return; }
+     window.__igShareSrc=s;
+     var c=document.querySelector("#story-close"); if(c) c.click();
+     if(typeof show==="function") show("ig");
+     var dm=document.querySelector("#v258-dmpanel"); if(dm) dm.style.display="flex";
+     if(typeof toast==="function") toast("送る相手を選んでね"); });
+   bar.appendChild(b);
+ }catch(e){} },1500);
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
