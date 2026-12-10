@@ -738,7 +738,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v672</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v673</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -8317,6 +8317,12 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
   }
   qc.querySelector("#xq-c").addEventListener("click",()=>{ qc.style.display="none"; });
   const loadQ=()=>{ try{ const a=JSON.parse(localStorage.getItem("hiroto_xmine_v1")||"[]"); return (Array.isArray(a)?a:[]).filter(x=>x&&typeof x==="object"&&x.kind==="quote"&&x.html); }catch(e){ return []; } };
+  const loadQA=()=>{ try{ return JSON.parse(localStorage.getItem("hb_xquote_act_v1")||"{}")||{}; }catch(e){ return {}; } };
+  const saveQA=m=>{ try{ localStorage.setItem("hb_xquote_act_v1",JSON.stringify(m)); }catch(e){} };
+  const applyQ=el=>{ if(!el||!el.dataset.qid) return; const st=loadQA()[el.dataset.qid]; if(!st) return;
+    el.querySelectorAll(".like-btn,.rp-btn").forEach(b=>{ const isL=b.classList.contains("like-btn"); const on=isL?st.l:st.r; const nn=isL?st.ln:st.rn; if(on==null) return;
+      b.dataset.on=on?"1":""; b.dataset.n=nn||0; const xc=b.querySelector(".xc"); if(xc) xc.textContent=F(nn||0);
+      const col=isL?"#f91880":"#00ba7c"; b.style.color=on?col:"#536471"; const sv=b.querySelector("svg"); if(sv&&isL) sv.style.fill=on?col:"none"; }); };
   qc.querySelector("#xq-post").addEventListener("click",()=>{
     const t=qc.querySelector("#xq-tx").value.trim(); if(!qSrc) return;
     const el=postEl({n:"なお",h:"@nao_0324",tm:"今",t:t||" ",m:["💬 0","🔁 0","❤️ 0"]},false);
@@ -8337,8 +8343,8 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
     loadQ().forEach(en=>{
       const tmp=document.createElement("div"); tmp.innerHTML=en.html; const el=tmp.firstElementChild; if(!el) return;
       if(en.id && me.querySelector('[data-qid="'+en.id+'"]')) return;
-      el.dataset.qrest="1"; me.prepend(el);
-      const tl=document.querySelector("#x-pane-tl"); if(tl && !(en.id && tl.querySelector('[data-qid="'+en.id+'"]'))){ const c=el.cloneNode(true); c.dataset.qrest="1"; tl.prepend(c); }
+      el.dataset.qrest="1"; me.prepend(el); applyQ(el);
+      const tl=document.querySelector("#x-pane-tl"); if(tl && !(en.id && tl.querySelector('[data-qid="'+en.id+'"]'))){ const c=el.cloneNode(true); c.dataset.qrest="1"; tl.prepend(c); applyQ(c); }
     });
   };
   setTimeout(restoreQ,2500); setTimeout(restoreQ,6000);
@@ -8350,6 +8356,9 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
     const xc=b.querySelector(".xc"); if(xc) xc.textContent=F(n);
     const col=b.classList.contains("like-btn")?"#f91880":"#00ba7c";
     b.style.color=on?"#536471":col; const sv=b.querySelector("svg"); if(sv&&b.classList.contains("like-btn")) sv.style.fill=on?"none":col;
+    const qid=post.dataset.qid;
+    if(qid){ const m=loadQA(); const cur=m[qid]||{}; if(b.classList.contains("like-btn")){ cur.l=b.dataset.on==="1"?1:0; cur.ln=n; } else { cur.r=b.dataset.on==="1"?1:0; cur.rn=n; } m[qid]=cur; saveQA(m);
+      document.querySelectorAll('.post[data-qid="'+qid+'"]').forEach(o=>{ if(o!==post) applyQ(o); }); }
   });
 })();
 
