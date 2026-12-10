@@ -1,6 +1,6 @@
 # 仕様書 — 『熱愛バレた件』（scandal ver）
 
-現行 **v678**（2026-12-09）時点の仕様。チャッピー（ChatGPT）が本体を読む時の前提資料。
+現行 **v679**（2026-12-09）時点の仕様。チャッピー（ChatGPT）が本体を読む時の前提資料。
 本体: https://raw.githubusercontent.com/v5m44g26fb-sudo/hiroto-netsuai-bareta/main/index.html
 案内: 同リポジトリ `FOR_CHATGPT.md`
 
