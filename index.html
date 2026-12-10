@@ -738,7 +738,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v679</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v680</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -2013,13 +2013,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
 })();
 /* ===== v81: memory counter in settings + news freshness stamp ===== */
 (function(){
- setInterval(()=>{ const el=document.querySelector("#set-memcount"); if(!el) return;
-  let n=0;
-  if(state.chapter>=1) n++; if(state.chapter>=3) n++; if(state.chapter>=4) n++;
-  if(state.chapter>=5) n++; if(state.phase==="scandal"||state.act2) n++;
-  if(state.phase==="scandal") n++;
-  if(state.chapter>=3) n++; if((state.started||state.ended||state.act2)&&(state._callN||0)>=1) n++; if(state.act2) n++; if(state.act2&&state._callDdone) n++;
-  el.textContent=n+" / 10";
+ setInterval(()=>{ /* v680: the memory counter half retired - v663 owns #set-memcount now; this interval keeps only the news stamp */
   const list=document.querySelector("#news-list"); if(!list) return;
   let st=document.querySelector("#news-stamp");
   if(!st){ st=document.createElement("div"); st.id="news-stamp";
@@ -15808,6 +15802,18 @@ window.__copyLink=function(post){ var url="https://www.instagram.com/"; try{ var
  var primed=false;
  setInterval(function(){
    var el=document.querySelector("#set-memcount"); if(!el) return;
+   /* v680: prime BEFORE counting - the voice batches pre-append stale locked cards at load,
+      so "cards exist" must not skip the real render, or the counter reads 0 / 25 forever */
+   if(!primed){
+     var st=document.querySelector("#v-settings");
+     var btn=document.querySelector("#set-memories");
+     if(st&&st.classList.contains("on")&&btn){
+       primed=true;
+       btn.click();
+       setTimeout(function(){ var mp=document.querySelector("#mem-list"); var par=mp?mp.parentElement:null; if(par) par.style.display="none"; },700);
+       return;
+     }
+   }
    var list=document.querySelector("#mem-list");
    if(list){
      var cards=list.querySelectorAll(".mem-card");
@@ -15816,17 +15822,6 @@ window.__copyLink=function(post){ var url="https://www.instagram.com/"; try{ var
        var want=un+" / "+cards.length;
        if(el.textContent!==want) el.textContent=want;
        return;
-     }
-   }
-   if(!primed){
-     var st=document.querySelector("#v-settings");
-     var btn=document.querySelector("#set-memories");
-     if(st&&st.classList.contains("on")&&btn){
-       primed=true;
-       btn.click();
-       var mp=document.querySelector("#mem-list");
-       var par=mp?mp.parentElement:null;
-       if(par) par.style.display="none";
      }
    }
  },1500);
