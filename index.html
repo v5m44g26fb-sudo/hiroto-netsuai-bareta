@@ -738,7 +738,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v664</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v665</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -982,7 +982,7 @@ function floodMentions(){const list=$("#x-men-list"); MENTIONS.forEach((m,i)=>la
 const IG_CMTS=[
 ["yun_o0","あんたなの？ 大翔の相手って"],["rottdan_a","複雑やけど…大翔をよろしくお願いします"],["tokutei_jp","このカフェ、昨日の彼の投稿と同じ店じゃない？"],["m_support","炎上してるけど、応援してます！"],["pass_fan","フォロワー爆増、おめでとう（すごい）"],["hiro_wife（自称）","返して…とは言わない。幸せにしてあげて"],["yui_s","なお！？ これ、なおのアカウントだよね！？"],["geino_otaku","匂わせじゃなく、偶然だと思いたい"],["sakura_act","コメント欄荒れてるけど、あなたの日常はあなたのものだよ"],["anti_01","説明がほしい。ファンは泣いてる"],["canvas_mama","娘がファンで…複雑だけど、嘘のない二人でいてね"],["neutral_jp","騒ぎすぎ。そっとしておこう"],["hiro_gachi","大翔の笑顔が本物なら、それが答えやと思う"],["watcher_x","通知の止まらないアカウント、初めて見た"]
 ];
-function floodComments(){IG_CMTS.forEach((c,i)=>later(()=>{const d=document.createElement("div");d.className="cmt";d.innerHTML=`<b>${c[0]}</b>${c[1]}<span class="tm">今</span>`;$("#ig-cmts").appendChild(d);state.igCmt++;$("#ig-cmt-n").textContent=state.igCmt;$("#ig-bell").textContent="•";bump("ig");const h=document.createElement("div");h.className="cmt";if(i%3===0){const SUB=["例の投稿、掘り返されてるよ…","この写真、またバズってる","コメント欄すごいことになってる","過去の投稿まで見られてるね","通知、止まらなそう"];h.innerHTML=`<b>${c[0]}</b>`+SUB[(i/3)|0];$("#his-cmts").appendChild(h)}},4000+i*6500))}
+function floodComments(){IG_CMTS.forEach((c,i)=>later(()=>{const d=document.createElement("div");d.className="cmt";d.innerHTML=`<b>${c[0]}</b>${c[1]}<span class="tm">今</span>`;var _ic=$("#ig-cmts"); if(_ic) _ic.appendChild(d); state.igCmt++;$("#ig-cmt-n").textContent=state.igCmt;$("#ig-bell").textContent="•";bump("ig");const h=document.createElement("div");h.className="cmt";if(i%3===0){const SUB=["例の投稿、掘り返されてるよ…","この写真、またバズってる","コメント欄すごいことになってる","過去の投稿まで見られてるね","通知、止まらなそう"];h.innerHTML=`<b>${c[0]}</b>`+SUB[(i/3)|0];$("#his-cmts").appendChild(h)}},4000+i*6500))}
 const DMS=[
 ["yun_o0","話聞かせて？ 本当なの？"],["geino_scoop","週刊デジタルです。コメントをいただけませんか"],["m_support","味方も、いるからね"],["tokutei_jp","ネックレスのブランド、教えて"],["yui_s","なお、電話出て！！"],["hiro_fan_88","大翔の好きなところ、教えてください"]
 ];
@@ -1228,7 +1228,7 @@ const GEN_MEN_OK_A2=["@nao_0324 応援してるよ、負けないで","@nao_0324
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function genContent(){ if(state._genN>=16) return; state._genN=(state._genN||0)+1;
   const ok=Math.random()<(state.act2?0.85:0.45); const nm=pick(GEN_NAMES);
-  if(state._genN%2===0){ const d=document.createElement("div"); d.className="cmt"; d.innerHTML=`<b>${nm}</b>${ok?pick(state.act2?GEN_IG_OK.concat(GEN_IG_OK_A2):GEN_IG_OK):pick(GEN_IG_HOT)}<span class="tm">今</span>`; $("#ig-cmts").appendChild(d); state.igCmt++; $("#ig-cmt-n").textContent=state.igCmt; bump("ig");
+  if(state._genN%2===0){ const d=document.createElement("div"); d.className="cmt"; d.innerHTML=`<b>${nm}</b>${ok?pick(state.act2?GEN_IG_OK.concat(GEN_IG_OK_A2):GEN_IG_OK):pick(GEN_IG_HOT)}<span class="tm">今</span>`; var _ic2=$("#ig-cmts"); if(_ic2) _ic2.appendChild(d); state.igCmt++; $("#ig-cmt-n").textContent=state.igCmt; bump("ig");
   } else { const list=$("#x-men-list"); const d=document.createElement("div"); d.className="post"; d.innerHTML=`${avaTxt(nm)}<span style="min-width:0"><span class="nm">${nm}</span> <span class="hd">@${nm} ・ 今</span><div class="tx">${ok?pick(state.act2?GEN_MEN_OK_A2:GEN_MEN_OK):pick(GEN_MEN_HOT)}</div><div class="mt"><span>💬</span><span>🔁</span><span class="like-btn">❤️ ${Math.floor(Math.random()*900+3)}</span></div></span>`; list.prepend(d); bump("x"); }
 }
 /* ===== v2: LINE free send + his auto replies ===== */
@@ -15839,6 +15839,74 @@ window.__copyLink=function(post){ var url="https://www.instagram.com/"; try{ var
    });
  }
  setInterval(paint,1500);
+}catch(e){} })();
+/* ===== v665: IG activity grows from real events (scandal comments), follow-backs persist, and rows carry their own read state ===== */
+(function(){ try{
+ function socLoad(){ try{ return JSON.parse(localStorage.getItem("hb_ig_social_v1")||"{}")||{}; }catch(e){ return {}; } }
+ function socSave(s){ try{ localStorage.setItem("hb_ig_social_v1",JSON.stringify(s)); }catch(e){} }
+ function seenLoad(){ try{ return JSON.parse(localStorage.getItem("hb_ig_act_seen_v1")||"[]")||[]; }catch(e){ return []; } }
+ function seenSave(a){ try{ localStorage.setItem("hb_ig_act_seen_v1",JSON.stringify(a.slice(-60))); }catch(e){} }
+ function rowKey(row){ var b=row.querySelector("b"); var nm=b?b.textContent:""; return nm+"|"+(row.textContent||"").replace(/\s+/g,"").slice(0,42); }
+ function rowName(row){ var b=row.querySelector("b"); return b?b.textContent:""; }
+ var css=document.createElement("style");
+ css.textContent=".v665-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#0095f6;margin-right:2px}";
+ document.head.appendChild(css);
+ /* scandal comments on her post also land in the activity feed */
+ var actObs=null, observed={};
+ function attachObs(){
+   ["#ig-cmts","#his-cmts"].forEach(function(sel){
+     var el=document.querySelector(sel); if(!el||observed[sel]===el) return;
+     observed[sel]=el;
+     if(!actObs){ actObs=new MutationObserver(function(muts){
+       muts.forEach(function(m){ m.addedNodes.forEach(function(n){
+         if(!n.querySelector) return;
+         var b=n.querySelector("b"); if(!b) return;
+         var list=document.querySelector("#act-list"); if(!list) return;
+         var d=document.createElement("div"); d.className="act-row"; d.dataset.t0=Date.now();
+         d.innerHTML='<span class="ava" style="background:#d9b8e6"></span><span><b>'+b.textContent+'</b>さんが投稿にコメントしました <span class="tm">今</span></span><img class="thumb" src="assets/cafe.jpg" alt="">';
+         list.insertBefore(d,list.children[2]||null);
+       }); });
+     }); }
+     actObs.observe(el,{childList:true});
+   });
+ }
+ attachObs(); setInterval(attachObs,2000);
+ /* follow-back state, shared across both button generations */
+ document.addEventListener("click",function(e){
+   var b=e.target&&e.target.closest?e.target.closest("#act-list .fb, #act-list .act-fb"):null; if(!b) return;
+   var row=b.closest(".act-row"); if(!row) return;
+   var nm=rowName(row); if(!nm) return;
+   setTimeout(function(){ var on=(b.textContent||"").indexOf("フォロー中")>=0;
+     var s=socLoad(); s.fbMap=s.fbMap||{}; s.fbMap[nm]=on; socSave(s); },80);
+ },true);
+ var markTimer=null;
+ setInterval(function(){
+   var list=document.querySelector("#act-list"); if(!list) return;
+   var s=socLoad(); var fb=s.fbMap||{};
+   list.querySelectorAll(".act-row").forEach(function(row){
+     var b=row.querySelector(".fb,.act-fb");
+     if(b){ var nm=rowName(row);
+       if(nm&&Object.prototype.hasOwnProperty.call(fb,nm)){
+         var want=fb[nm]?"フォロー中":"フォローバック";
+         if(b.textContent!==want){ b.textContent=want;
+           if(b.classList.contains("act-fb")){ b.dataset.on=fb[nm]?"1":""; b.style.background=fb[nm]?"#efefef":"#0095f6"; b.style.color=fb[nm]?"#111":"#fff"; }
+           b.classList.toggle("fb-on",!!fb[nm]);
+         } } }
+     var seen=seenLoad();
+     var isSeen=seen.indexOf(rowKey(row))>=0;
+     var dot=row.querySelector(".v665-dot");
+     if(!isSeen&&!dot){ dot=document.createElement("span"); dot.className="v665-dot"; row.insertBefore(dot,row.firstChild); }
+     if(isSeen&&dot) dot.remove();
+   });
+   var panel=document.querySelector("#ig-activity");
+   if(panel&&panel.classList.contains("on")){
+     if(!markTimer){ markTimer=setTimeout(function(){ markTimer=null;
+       var seen=seenLoad();
+       list.querySelectorAll(".act-row").forEach(function(row){ var k=rowKey(row); if(seen.indexOf(k)<0) seen.push(k); });
+       seenSave(seen);
+     },1200); }
+   }
+ },1500);
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
