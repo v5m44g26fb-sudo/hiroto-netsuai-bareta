@@ -738,7 +738,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v666</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v667</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -14509,7 +14509,7 @@ setInterval(tick, 1500); tick();
   const box=ov.querySelector("#v586-msgs");
   if(!state_of[nm]){ const st=(typeof state!=="undefined")?state:{};
    const seed=st.started?f.hot:f.casual;
-   box.innerHTML=seed.map(t=>'<div class="dm-bub them" style="align-self:flex-start;background:#fff;border:1px solid #e3e3e8;max-width:75%;border-radius:18px;padding:8px 13px;font-size:13.5px;line-height:1.5">'+t+'</div>').join(""); }
+   box.innerHTML=seed.map(t=>'<div class="dm-bub them" data-v586seed="1" style="align-self:flex-start;background:#fff;border:1px solid #e3e3e8;max-width:75%;border-radius:18px;padding:8px 13px;font-size:13.5px;line-height:1.5">'+t+'</div>').join(""); }
   ov.style.display="flex"; box.scrollTop=box.scrollHeight;
  }
  function add(nm,me,text){ const ov=document.querySelector("#v586-dm"); if(!ov) return; const box=ov.querySelector("#v586-msgs");
@@ -15141,14 +15141,16 @@ window.__copyLink=function(post){ var url="https://www.instagram.com/"; try{ var
  function watch(box, keyOf, whoOf, make, onRestore){
   if(!box || box.dataset.v641w) return; box.dataset.v641w="1";
   [...box.children].forEach(function(el){ seen.add(el); });
-  new MutationObserver(function(muts){ muts.forEach(function(mu){ mu.addedNodes.forEach(function(el){ if(seen.has(el)) return; seen.add(el); var c=classify(el, whoOf); if(!c) return; var k=keyOf(); if(!k) return; pushMsg(k, c[0], c[1]); if(c[0]==="f") bumpUnread(k); }); }); }).observe(box,{childList:true});
+  new MutationObserver(function(muts){ muts.forEach(function(mu){ mu.addedNodes.forEach(function(el){ if(seen.has(el)) return; seen.add(el); if(el.hasAttribute && el.hasAttribute("data-v586seed")) return; var c=classify(el, whoOf); if(!c) return; var k=keyOf(); if(!k) return; pushMsg(k, c[0], c[1]); if(c[0]==="f") bumpUnread(k); }); }); }).observe(box,{childList:true});
  }
  function restoreInto(box, k, make){ var m=load(); var arr=m[k]||[]; if(!arr.length) return;
    var present={}; box.querySelectorAll("img").forEach(function(im){ present[im.getAttribute("src")]=1; });
    box.querySelectorAll("[data-vsrc]").forEach(function(el){ present[el.getAttribute("data-vsrc")]=1; });
+   var presentTxt={}; [...box.children].forEach(function(el){ var c=classify(el,function(e){ return (e.style.cssText||"").indexOf("flex-end")>=0||e.classList.contains("me")?"me":"f"; }); if(c && c[1].indexOf("IMG:")!==0 && c[1].indexOf("VOICE:")!==0){ var kk=c[0]+"|"+c[1]; presentTxt[kk]=(presentTxt[kk]||0)+1; } });
    arr.forEach(function(pair){ var p=pair[1];
      if(p.indexOf("IMG:")===0 && present[p.slice(4)]) return;
      if(p.indexOf("VOICE:")===0 && present[p.slice(6)]) return;
+     var kk2=pair[0]+"|"+p; if(presentTxt[kk2]){ presentTxt[kk2]--; return; }
      var d=make(pair[0], pair[1]); seen.add(d); box.appendChild(d); });
    box.scrollTop=box.scrollHeight; }
  setInterval(function(){
@@ -15979,6 +15981,29 @@ window.__copyLink=function(post){ var url="https://www.instagram.com/"; try{ var
      ncObsT=setTimeout(markVisible,750);
    }
  },1200);
+}catch(e){} })();
+/* ===== v667: yui DM send button follows the text (the stylesheet expects a has-text class nobody toggled), and doubled seed recordings in saved DM histories collapse back ===== */
+(function(){ try{
+ var inp=document.querySelector("#dm-text");
+ if(inp && !inp.dataset.v667){ inp.dataset.v667="1";
+   var wrap=inp.closest(".cmt-input");
+   var sync=function(){ if(wrap) wrap.classList.toggle("has-text", !!inp.value.trim()); };
+   inp.addEventListener("input",sync); sync();
+   inp.addEventListener("keydown",function(e){ if(e.key==="Enter"){ var b=document.querySelector("#dm-send"); if(b && inp.value.trim()) b.click(); } });
+ }
+ try{ var KEY="hb_igdm_v1"; var m=JSON.parse(localStorage.getItem(KEY)||"{}")||{}; var changed=false;
+   Object.keys(m).forEach(function(k){ if(k==="__u") return; var arr=m[k]; if(!Array.isArray(arr)) return;
+     var guard=0;
+     while(arr.length>=4 && arr.length%2===0 && guard++<5){
+       var half=arr.length/2; var same=true;
+       for(var i=0;i<half;i++){ if(JSON.stringify(arr[i])!==JSON.stringify(arr[i+half])){ same=false; break; } }
+       if(!same) break;
+       arr=arr.slice(0,half); changed=true;
+     }
+     m[k]=arr;
+   });
+   if(changed) localStorage.setItem(KEY,JSON.stringify(m));
+ }catch(e){}
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
