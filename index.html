@@ -738,7 +738,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v669</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v670</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -15350,22 +15350,32 @@ window.__copyLink=function(post){ var url="https://www.instagram.com/"; try{ var
  function save(m){ try{ localStorage.setItem(KEY,JSON.stringify(m)); }catch(e){} }
  function bubText(el){ var b=el.querySelector?el.querySelector(".bub"):null; return b?(b.textContent||"").trim():""; }
  function stampOf(el){ var s=el.querySelector?el.querySelector('span[style*="38px"]'):null; return s?(s.textContent||"").trim():""; }
- function isTextMsg(el){ return el && el.classList && el.classList.contains("msg") && (bubText(el).length>0 || stampOf(el).length>0) && !el.querySelector("img.pimg") && !el.querySelector(".vbub"); }
+ function mediaOf(el){ if(!el||!el.querySelector) return null;
+   if(el.querySelector(".vbub")){ var dur=(el.querySelector(".vdur")||{}).textContent||"0:03"; return "VOICE:assets/vm-party.mp3|"+dur; }
+   var im=el.querySelector(".bub img"); if(im && im.getAttribute("src")) return "IMG:"+im.getAttribute("src");
+   return null; }
+ function isTextMsg(el){ return el && el.classList && el.classList.contains("msg") && (bubText(el).length>0 || stampOf(el).length>0 || mediaOf(el)!==null) && !el.querySelector("img.pimg"); }
  function record(box, key, el){ var st=(typeof state!=="undefined")?state:{}; if(st.started) return;
    var who=el.classList.contains("me")?"me":((el.querySelector(".gname")||{}).textContent||"f");
-   var st=stampOf(el); var m=load(); if(!m[key]) m[key]=[]; m[key].push([who, st?("STAMP:"+st):bubText(el)]); if(m[key].length>120) m[key]=m[key].slice(-120); save(m); }
+   var st=stampOf(el); var md=mediaOf(el); var m=load(); if(!m[key]) m[key]=[]; m[key].push([who, md||(st?("STAMP:"+st):bubText(el))]); if(m[key].length>120) m[key]=m[key].slice(-120); save(m); }
  function buildBubble(who, text){ var d=document.createElement("div");
    if(who==="me"){ d.className="msg me"; d.innerHTML='<span class="bub"></span><span class="meta">既読<br>'+nowTime()+'</span>'; }
    else { d.className="msg him"; var ava=who==="ひろと"?'<img loading="lazy" decoding="async" class="avatar" src="assets/line-avatar.jpg" width="34" height="34" alt="">':'<span class="ava-txt" style="background:#aab3c5;width:34px;height:34px;font-size:14px">'+(who||"").charAt(0)+'</span>';
      d.innerHTML=ava+'<span><div class="gname"></div><span class="bub"></span></span><span class="meta">'+nowTime()+'</span>';
      d.querySelector(".gname").textContent=who; }
    if(text.indexOf("STAMP:")===0){ d.innerHTML='<span style="font-size:38px;line-height:1.1">'+text.slice(6)+'</span><span class="meta">既読<br>'+nowTime()+'</span>'; return d; }
+   if(text.indexOf("IMG:")===0){ var bub=d.querySelector(".bub"); if(bub){ bub.style.padding="3px"; bub.innerHTML='<img class="ph-img" src="'+text.slice(4)+'" style="width:180px;border-radius:10px;display:block" alt="">'; } return d; }
+   if(text.indexOf("VOICE:")===0){ var vb=d.querySelector(".bub"); if(vb){ var pr=text.slice(6).split("|"); vb.className="bub vbub"; vb.innerHTML='<button class="vbtn">▶</button><span class="vwave">'+Array.from({length:16},function(){ return '<i style="height:'+(5+Math.floor(Math.random()*15))+'px"></i>'; }).join("")+'</span><span class="vdur">'+(pr[1]||"0:03")+'</span>';
+     var au=new Audio(pr[0]); var btn=vb.querySelector(".vbtn");
+     btn.addEventListener("click",function(){ if(window._va&&window._va!==au) window._va.pause(); if(au.paused){ au.play(); window._va=au; vb.classList.add("playing"); btn.textContent="⏸"; } else { au.pause(); vb.classList.remove("playing"); btn.textContent="▶"; } });
+     au.addEventListener("ended",function(){ vb.classList.remove("playing"); btn.textContent="▶"; }); } return d; }
    d.querySelector(".bub").textContent=text; return d; }
  function watch(box, key){ if(!box||box.dataset.v645w) return; box.dataset.v645w="1"; base[key]=box.children.length;
    [...box.children].forEach(function(el){ seen.add(el); });
    new MutationObserver(function(muts){ muts.forEach(function(mu){ mu.addedNodes.forEach(function(el){ if(seen.has(el)) return; seen.add(el); if(isTextMsg(el)) record(box,key,el); }); }); }).observe(box,{childList:true}); }
  function restore(box, key){ var m=load(); var arr=m[key]||[]; if(!arr.length) return;
-   arr.forEach(function(pair){ var d=buildBubble(pair[0], pair[1]); seen.add(d); box.appendChild(d); }); }
+   arr.forEach(function(pair){ if(pair[1].indexOf("VOICE:")===0 && key==="party" && typeof window.pVoice==="function"){ var pr=pair[1].slice(6).split("|"); window.pVoice(pr[0], pr[1]||"0:03"); var nb=box.lastElementChild; if(nb) seen.add(nb); return; }
+     var d=buildBubble(pair[0], pair[1]); seen.add(d); box.appendChild(d); }); }
  setInterval(function(){ try{
    [["#gchat","group"],["#pchat","party"]].forEach(function(pair){ var box=document.querySelector(pair[0]); if(!box) return;
      watch(box, pair[1]);
