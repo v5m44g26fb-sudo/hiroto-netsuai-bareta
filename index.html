@@ -738,7 +738,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v677</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v678</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -10699,6 +10699,19 @@ var LISTS=[
  ]}
 ];
 var pinned={}, view="index", cur=0, prevPane=null; try{ pinned=JSON.parse(localStorage.getItem("hb_x_lists_pin_v1")||"{}")||{}; }catch(e){ pinned={}; }
+var memOv={}; try{ memOv=JSON.parse(localStorage.getItem("hb_x_lists_members_v1")||"{}")||{}; }catch(e){ memOv={}; }
+function saveMemOv(){ try{ localStorage.setItem("hb_x_lists_members_v1", JSON.stringify(memOv)); }catch(e){} }
+function effMembers(L,i){ var ov=memOv[i]||{}; var rem=ov.rem||[]; return L.members.filter(function(m){ return rem.indexOf(m.h)<0; }).concat(ov.add||[]); }
+var CANDS=[
+ {name:"さくら", h:"@sakura_act", img:"assets/default-avatar.svg", ver:false},
+ {name:"ゆい", h:"@yui_days", emoji:"\uD83C\uDF53", col:"#e879a0", ver:false},
+ {name:"みさき", h:"@misaki_m", emoji:"\uD83C\uDF0A", col:"#7a9cc6", ver:false},
+ {name:"りな", h:"@rina_room", emoji:"\uD83C\uDF80", col:"#b48ec9", ver:false},
+ {name:"井汲大翔", h:"@193hiroto", img:"assets/ig-avatar.jpg", ver:true, his:true},
+ {name:"井汲大翔スタッフ", h:"@193hiroto_staff", img:"assets/default-avatar.svg", ver:true},
+ {name:"ファンミーティング公式", h:"@193_fanmi_info", img:"assets/default-avatar.svg", ver:false}
+];
+var editMode=false;
 var pane=document.createElement("div"); pane.id="x-pane-lists"; pane.style.display="none";
 var scroll=$("#x-scroll"); if(!scroll) return; scroll.appendChild(pane);
 var PANES=["tl","trend","mention","me","search","subprof","hisprof","mefol","hisfollist","subfol","fol","bmk","grok","msg"];
@@ -10715,7 +10728,7 @@ function listRow(L,i){
   ? '<img loading="lazy" decoding="async" src="'+L.sq+'" width="48" height="48" alt="" style="border-radius:12px;object-fit:cover;flex:none">'
   : '<span style="width:48px;height:48px;border-radius:12px;flex:none;background:linear-gradient(135deg,#e879a0,#b48ec9);display:inline-flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><circle cx="9" cy="8.5" r="3.4"/><circle cx="17" cy="9.5" r="2.7"/><path d="M3.5 19.5c1-3.2 3-4.5 5.5-4.5s4.5 1.3 5.5 4.5M14.8 15.3c2.3.2 3.9 1.4 4.7 4"/></svg></span>';
  d.innerHTML=sq+'<span style="flex:1;min-width:0"><span style="display:flex;align-items:center;gap:5px"><b style="font-size:15px">'+L.name+'</b>'+LOCK+'</span>'
-  +'<span style="display:block;color:#536471;font-size:12.5px;margin-top:2px">'+L.members.length+'人のメンバー ・ 非公開</span>'
+  +'<span style="display:block;color:#536471;font-size:12.5px;margin-top:2px">'+effMembers(L,i).length+'人のメンバー ・ 非公開</span>'
   +'<span style="display:block;font-size:13px;margin-top:2px;line-height:1.5;color:#0f1419">'+L.desc+'</span></span>'
   +(pinned[i]?'<span style="flex:none;color:#1d9bf0">'+PIN+'</span>':"");
  d.addEventListener("click",function(){ cur=i; view="detail"; render(); var sc=$("#x-scroll"); if(sc) sc.scrollTop=0; });
@@ -10775,13 +10788,27 @@ function renderDetail(){
     +';border-radius:999px;padding:7px 16px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer">'+(pinned[cur]?"固定を外す":"固定する")+'</button></div>'
   +'<div style="display:flex;align-items:center;gap:5px;margin-top:4px"><span style="font-size:18px;font-weight:900">'+L.name+'</span>'+LOCK+'</div>'
   +'<div style="font-size:13.5px;margin-top:5px;line-height:1.6">'+L.desc+'</div>'
-  +'<div style="color:#536471;font-size:12.5px;margin-top:5px">'+L.members.length+'人のメンバー ・ 非公開リスト</div></div>'
+  +'<div style="color:#536471;font-size:12.5px;margin-top:5px">'+effMembers(L,cur).length+'人のメンバー ・ 非公開リスト</div></div>'
   +'<div style="padding:16px 14px 4px;font-size:15px;font-weight:900;border-top:1px solid #eff3f4;margin-top:14px">メンバー</div>'
-  +'<div id="v752-members"></div>';
- var bk=$("#v752-dback"); if(bk) bk.addEventListener("click",function(){ view="index"; render(); var sc=$("#x-scroll"); if(sc) sc.scrollTop=0; });
+  +'<div style="padding:2px 14px 8px"><button id="v752-editbtn" style="background:#fff;color:#0f1419;border:1.5px solid #cfd9de;border-radius:999px;padding:6px 14px;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer">'+(editMode?"編集を終わる":"メンバーを編集")+'</button></div>'
+  +'<div id="v752-members"></div><div id="v752-addbox"></div>';
+ var bk=$("#v752-dback"); if(bk) bk.addEventListener("click",function(){ view="index"; editMode=false; render(); var sc=$("#x-scroll"); if(sc) sc.scrollTop=0; });
  var pb=$("#v752-pinbtn"); if(pb) pb.addEventListener("click",function(){ pinned[cur]=!pinned[cur]; try{ localStorage.setItem("hb_x_lists_pin_v1", JSON.stringify(pinned)); }catch(e){} renderDetail(); });
  var mb=$("#v752-members");
- L.members.forEach(function(it){ mb.appendChild(memberRow(it)); });
+ var eb=$("#v752-editbtn"); if(eb) eb.addEventListener("click",function(){ editMode=!editMode; renderDetail(); });
+ effMembers(L,cur).forEach(function(it){ var row=memberRow(it);
+   if(editMode){ var rb=document.createElement("button"); rb.type="button"; rb.textContent="外す";
+     rb.style.cssText="flex:none;background:#fff;color:#f4212e;border:1.5px solid #f4212e;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:2px";
+     rb.addEventListener("click",function(ev){ ev.stopPropagation(); var ov=memOv[cur]||(memOv[cur]={}); ov.add=(ov.add||[]).filter(function(m){ return m.h!==it.h; }); if(L.members.some(function(m){ return m.h===it.h; })){ ov.rem=ov.rem||[]; if(ov.rem.indexOf(it.h)<0) ov.rem.push(it.h); } saveMemOv(); renderDetail(); });
+     row.appendChild(rb); }
+   mb.appendChild(row); });
+ if(editMode){ var ab=$("#v752-addbox"); if(ab){ var curHs=effMembers(L,cur).map(function(m){ return m.h; });
+   var rest=CANDS.filter(function(c){ return curHs.indexOf(c.h)<0; });
+   if(rest.length){ var hd=document.createElement("div"); hd.style.cssText="padding:14px 14px 4px;font-size:14px;font-weight:900"; hd.textContent="追加できるアカウント"; ab.appendChild(hd);
+     rest.forEach(function(c){ var row=memberRow(c); var adb=document.createElement("button"); adb.type="button"; adb.textContent="追加";
+       adb.style.cssText="flex:none;background:#0f1419;color:#fff;border:1.5px solid #0f1419;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:2px";
+       adb.addEventListener("click",function(ev){ ev.stopPropagation(); var ov=memOv[cur]||(memOv[cur]={}); ov.rem=(ov.rem||[]).filter(function(h){ return h!==c.h; }); if(!L.members.some(function(m){ return m.h===c.h; })){ ov.add=ov.add||[]; if(!ov.add.some(function(m){ return m.h===c.h; })) ov.add.push(c); } saveMemOv(); renderDetail(); });
+       row.appendChild(adb); ab.appendChild(row); }); } } }
 }
 function openLists(){
  prevPane=null;
