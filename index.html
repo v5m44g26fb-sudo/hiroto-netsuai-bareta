@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v690</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v691</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -11159,7 +11159,7 @@ try{
 /* ===== v459: IG serious collation (1) -- IG send buttons learn the real app's empty state (her comment bar, his DM, her DM, story reply; the v254/v272 sheets already had it), story players get the real app's rounded frame, her profile scroll gains pull-to-refresh (rebuilds the feed), activity rows navigate to what they refer to, and while the scandal burns, comments keep arriving on their IG posts (Tinder v808/v812/v652/v828/v970/v653 equivalents) ===== */
 (function(){
   var st=document.createElement("style");
-  st.textContent="#story-view,#nao-story-view{border-radius:16px;overflow:hidden}"
+  st.textContent="#story-view,#nao-story-view,#hl-view,#v502-fstory,#v564-story{border-radius:0;overflow:hidden}"
    +".v459-ptr{height:0;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#8e8e93;font-size:12px;transition:height .25s}"
    +".v459-ptr .sp{width:20px;height:20px;border:2.5px solid #d9d9de;border-top-color:#8e8e93;border-radius:50%}"
    +".v459-ptr.go .sp{animation:v459spin .7s linear infinite}"
@@ -11806,7 +11806,7 @@ try{
   {lb:"X", app:"x", bg:"#000", html:'<span style="color:#fff;font-weight:900;font-size:22px">X</span>'},
   {lb:"ニュース", page:"news", bg:"#e03131", html:'<span style="color:#fff">'+I.news+'</span>'},
   {lb:"YouTube", page:"youtube", bg:"#ff0033", html:I.play},
-  {lb:"ファンクラブ", page:"official", html:'<img loading="lazy" decoding="async" src="assets/crown.jpg" alt="">'},
+  {lb:"ファンクラブ", page:"fanclub", html:'<img loading="lazy" decoding="async" src="assets/crown.jpg" alt="">'},
   {lb:"マップ", page:"maps", bg:"#e8f3e8", html:'<span style="color:#34a853">'+svg('<path d="M12 21.5S5 15.8 5 10a7 7 0 0 1 14 0c0 5.8-7 11.5-7 11.5Z"/><circle cx="12" cy="10" r="2.6"/>',27)+'</span>'}
  ];
  ov.innerHTML=
@@ -11828,14 +11828,27 @@ try{
  + '<div style="font-size:18px;font-weight:800;margin:20px 0 4px">プロフィール</div>'
  + '<div style="font-size:14.5px;line-height:1.9;color:#333">井汲 大翔（いくみ ひろと）<br>歌手。大阪府出身。<br>歌とダンスを武器に、ファンミーティングや小規模ライブ、SNSでの発信を中心に活動中。</div>'
  +'</div>'
- +'<div class="sf-page" data-sf="news">'
+ +'<div class="sf-page" data-sf="fanclub" style="padding-top:0">'
+ + '<div style="margin:0 -18px;position:relative"><img loading="lazy" decoding="async" src="assets/fanmeet-2.jpg" alt="" style="width:100%;height:300px;object-fit:cover;display:block"><div style="position:absolute;left:18px;bottom:14px;color:#fff"><div style="font-size:12px;letter-spacing:.18em;opacity:.92">HIROTO IKUMI OFFICIAL FANCLUB</div><div style="font-size:25px;font-weight:800">ロットダン</div></div></div>'
+ + '<div style="font-size:14.5px;line-height:1.9;color:#333;margin-top:18px">会員限定の先行受付や、ここでしか見られない写真・動画をお届けするファンクラブサイトです。</div>'
+ + '<div style="background:#fff;border:1px solid #eee;border-radius:14px;padding:14px 16px;margin-top:16px"><div style="font-size:12px;color:#d92b2b;font-weight:800;letter-spacing:.08em">FC先行受付中</div><div style="font-size:15.5px;font-weight:700;margin-top:4px">ファンミーティング追加公演 ― 大阪・東京</div><div style="font-size:13px;color:#666;margin-top:3px">受付は来週から。会員番号の入力が必要です</div></div>'
+ + '<div style="font-size:18px;font-weight:800;margin:20px 0 4px">会員メニュー</div>'
+ + '<div class="sf-sched"><span>チケット先行受付</span></div>'
+ + '<div class="sf-sched"><span>会員限定フォト</span></div>'
+ + '<div class="sf-sched"><span>ムービー</span></div>'
+ + '<div class="sf-sched"><span>スケジュール</span></div>'
+ + '<div class="sf-sched"><span>よくある質問</span></div>'
+ + '<div style="font-size:18px;font-weight:800;margin:20px 0 8px">会員限定フォト</div>'
+ + '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px"><img loading="lazy" decoding="async" src="assets/fanmeet-2.jpg" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><img loading="lazy" decoding="async" src="assets/ig-memories.jpg" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><img loading="lazy" decoding="async" src="assets/selfie.jpg" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"></div>'
+ +'</div>'
++'<div class="sf-page" data-sf="news">'
  + '<div style="font-size:23px;font-weight:800;margin-bottom:6px">エンタメニュース</div>'
  + '<div id="v452-newslist"></div>'
  +'</div>'
  +'</div>'
  +'<div id="v452-bar"><button type="button" class="sf-navbtn" id="v452-back">'+I.back+'</button><button type="button" class="sf-navbtn dis" id="v452-fwd">'+I.fwd+'</button><div id="v452-url">'+I.lock+'<span id="v452-url-t">お気に入り</span></div><button type="button" class="sf-navbtn" id="v452-tabs" style="color:#555">'+I.tabs+'</button></div>';
  phone.appendChild(ov);
- var URLS={start:"お気に入り", official:"hiroto-ikumi.official", news:"entame-news.jp"};
+ var URLS={start:"お気に入り", official:"hiroto-ikumi.official", news:"entame-news.jp", fanclub:"hiroto-fanclub.jp"};
  var hist=["start"], hi=0;
  function scandal(){ try{ return typeof state!=="undefined" && state && (state.phase==="scandal"||state.phase==="act2"||state.phase==="ended"); }catch(e){ return false; } }
  function drawNews(){
@@ -25079,7 +25092,7 @@ input, textarea, [contenteditable="true"] { user-select: text; }
 
 
 
-#story-view, #nao-story-view { border-radius: 16px; overflow: hidden; }
+#story-view, #nao-story-view { border-radius: 0; overflow: hidden; }
 
 
 
