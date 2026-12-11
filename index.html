@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v694</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v695</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -17255,6 +17255,70 @@ window.__newsShare=function(btn){ try{
   });
  });
  setInterval(paintFol, 1600); paintFol();
+}catch(e){} })();
+/* ===== v695: DM list like the real app -- the floating tab bar stays on top of the message list (tabs are the way back), username header with compose icon, working search, notes row, Messages/Requests row ===== */
+(function(){ try{
+ var panel=document.querySelector("#v258-dmpanel"); if(!panel) return;
+ var body=panel.querySelector("#v258-dmbody");
+ function toast(m){ if(window.toast) window.toast(m); }
+ /* ---- header ---- */
+ var head=panel.firstElementChild;
+ var back=panel.querySelector("#v258-dmback");
+ if(head){
+  head.style.justifyContent="space-between";
+  head.innerHTML='<span style="width:34px"></span>'
+   +'<div style="flex:1;text-align:center"><b style="font-size:16.5px">nao_0324</b> <span style="font-size:10px;color:#262626">⌄</span></div>'
+   +'<button type="button" id="v695-compose" style="background:none;border:none;cursor:pointer;padding:2px;color:#262626"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>';
+  if(back){ back.style.display="none"; head.appendChild(back); }
+  head.querySelector("#v695-compose").addEventListener("click", function(){ toast("この世界では開けないよ"); });
+ }
+ if(body){
+  /* ---- working search ---- */
+  var sdiv=body.querySelector(".v496-dmsearch");
+  if(sdiv){
+   sdiv.innerHTML='<span style="display:inline-block;vertical-align:-3px;margin-right:5px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><input id="v695-dmq" type="text" placeholder="検索する、または Meta AI に聞く" style="border:none;background:none;outline:none;font-size:13.5px;font-family:inherit;width:82%;color:#262626">';
+   var inp=sdiv.querySelector("#v695-dmq");
+   inp.addEventListener("input", function(){
+    var q=inp.value.trim();
+    body.querySelectorAll("#v557-threads > *").forEach(function(row){
+     if(row.id==="v632-reqrow") return;
+     row.style.display=(!q || row.textContent.indexOf(q)>=0) ? "" : "none";
+    });
+   });
+  }
+  /* ---- notes row + section row ---- */
+  var threads=body.querySelector("#v557-threads");
+  var notes=document.createElement("div");
+  notes.innerHTML='<div style="display:flex;gap:22px;padding:14px 16px 4px">'
+   +'<div id="v695-note" style="display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;position:relative;width:64px"><span style="position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.16);border-radius:11px;padding:3px 7px;font-size:9.5px;color:#555;white-space:nowrap">友達に聞いてみよう…</span><img src="assets/nao-avatar4.jpg" style="width:58px;height:58px;border-radius:50%;object-fit:cover;margin-top:8px"><span style="font-size:11.5px;color:#555">自分のノート</span></div>'
+   +'<div id="v695-map" style="display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;width:64px"><span style="width:58px;height:58px;border-radius:50%;margin-top:8px;background:radial-gradient(circle at 32% 30%,#a8d8ff 0 22%,#7ec850 23% 40%,#4db2ff 41% 62%,#7ec850 63% 78%,#3d9be9 79%);display:block"></span><span style="font-size:11.5px;color:#555">地図</span></div>'
+   +'</div>';
+  var sec=document.createElement("div");
+  sec.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px 6px"><b style="font-size:15.5px">メッセージ</b><span id="v695-req" style="color:#8e8e93;font-size:14.5px;cursor:pointer">リクエスト</span></div>';
+  if(threads){ body.insertBefore(notes, threads); body.insertBefore(sec, threads); }
+  notes.querySelector("#v695-note").addEventListener("click", function(){ toast("この世界では開けないよ"); });
+  notes.querySelector("#v695-map").addEventListener("click", function(){ toast("この世界では開けないよ"); });
+  sec.querySelector("#v695-req").addEventListener("click", function(){
+   var rq=body.querySelector("#v632-reqrow"); if(rq) rq.click(); else toast("リクエストはないよ");
+  });
+ }
+ /* ---- tab bar above the list, back under threads ---- */
+ var nav=document.querySelector("#ig-bnav");
+ function zpaint(){
+  if(!nav) return;
+  var dmOpen=!!(panel.offsetParent) && getComputedStyle(panel).display!=="none";
+  var th1=document.querySelector("#dm-thread"), th2=document.querySelector("#v586-dm"), th3=document.querySelector("#his-dm");
+  var threadOpen=(th1 && th1.classList.contains("on")) || (th2 && th2.style.display==="flex") || (th3 && th3.offsetParent && getComputedStyle(th3).display!=="none" && th3.classList.contains("on"));
+  var want=(dmOpen && !threadOpen) ? "400" : "";
+  var cur=nav.style.getPropertyValue("z-index");
+  if(cur!==want){ if(want) nav.style.setProperty("z-index", want, "important"); else nav.style.removeProperty("z-index"); }
+  if(dmOpen && head){ var b=head.querySelector("b"); if(b && b.textContent!=="nao_0324") b.textContent="nao_0324"; }
+ }
+ setInterval(zpaint, 900); zpaint();
+ if(nav) nav.addEventListener("click", function(e){
+  var b=e.target.closest("[data-bn]"); if(!b || b.dataset.bn==="dm") return;
+  if(panel.offsetParent && back) back.click();
+ }, true);
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
