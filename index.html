@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v693</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v694</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -17163,6 +17163,98 @@ window.__newsShare=function(btn){ try{
   else if(!act && isFilled) homeBtn.innerHTML=origSvg;
  }
  setInterval(paint, 1000); paint();
+}catch(e){} })();
+/* ===== v694: reels like the real app -- working Reels/Friends tabs in the header, tap sides to move between reels, playback progress bar, follow button in the meta, audio thumbnail on the rail ===== */
+(function(){ try{
+ var pane=document.querySelector("#v496-reels"); if(!pane) return;
+ var css=document.createElement("style");
+ css.textContent=
+ ".v694-tab{cursor:pointer;padding:2px 1px}"+
+ ".v694-prog{position:absolute;left:0;right:0;bottom:80px;height:2.5px;background:rgba(255,255,255,.28);z-index:4}"+
+ ".v694-prog i{display:block;height:100%;background:#fff;width:0}"+
+ ".v694-fbadge{display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:6px;color:#fff}"+
+ ".v694-fbadge img{width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85)}"+
+ ".v694-folbtn{border:1.5px solid rgba(255,255,255,.9);background:rgba(0,0,0,.18);color:#fff;border-radius:9px;padding:4px 13px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;margin-left:4px}"+
+ ".v694-athumb{width:27px;height:27px;border-radius:7px;border:1.5px solid rgba(255,255,255,.85);object-fit:cover;cursor:pointer}";
+ document.head.appendChild(css);
+ function toast(m){ if(window.toast) window.toast(m); }
+ /* ---- header: plus + Reels/Friends tabs ---- */
+ var head=pane.querySelector(".v496-reels-head");
+ var mode="reels";
+ if(head){
+  head.innerHTML='<button type="button" id="v694-plus" style="border:none;background:none;color:#fff;font-size:26px;line-height:1;cursor:pointer;padding:0 2px">＋</button>'
+   +'<div style="flex:1;display:flex;align-items:center;justify-content:center;gap:16px;font-size:16.5px">'
+   +'<span class="v694-tab" data-tab="reels" style="font-weight:800;color:#fff">リール</span>'
+   +'<span class="v694-tab" data-tab="friends" style="font-weight:700;color:rgba(255,255,255,.55);display:flex;align-items:center;gap:7px">友達'
+   +'<span style="display:inline-flex"><img src="assets/fr-yui.jpg" style="width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(0,0,0,.35)"><img src="assets/fr-misaki.jpg" style="width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(0,0,0,.35);margin-left:-7px"><img src="assets/fr-rina.jpg" style="width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(0,0,0,.35);margin-left:-7px"></span></span>'
+   +'</div><span style="width:30px"></span>';
+  head.querySelector("#v694-plus").addEventListener("click", function(){ toast("この世界では開けないよ"); });
+  head.querySelectorAll(".v694-tab").forEach(function(t){ t.addEventListener("click", function(){ setMode(t.dataset.tab); }); });
+ }
+ var FRIENDS=[["yui_s","assets/fr-yui.jpg"],["msa_ki","assets/fr-misaki.jpg"],["rina_rin","assets/fr-rina.jpg"],["yui_s","assets/fr-yui.jpg"]];
+ var reels=[].slice.call(pane.querySelectorAll(".v496-reel"));
+ reels.forEach(function(reel, i){
+  var meta=reel.querySelector(".v496-reel-meta");
+  if(meta){
+   var f=FRIENDS[i%FRIENDS.length];
+   var badge=document.createElement("div"); badge.className="v694-fbadge"; badge.style.display="none";
+   badge.innerHTML='<img src="'+f[1]+'"><span><b>'+f[0]+'</b> さんがいいねしました</span>';
+   meta.insertBefore(badge, meta.firstChild);
+   /* follow button, mirroring his profile's follow state */
+   var who=meta.querySelector(".who");
+   if(who){
+    var fb=document.createElement("button"); fb.type="button"; fb.className="v694-folbtn"; fb.textContent="フォロー";
+    fb.addEventListener("click", function(){
+     try{ if(window.__igSoc){ var s=window.__igSoc.load(); s.fol=true; window.__igSoc.save(s); } }catch(e){}
+     fb.style.display="none"; toast("フォローしたよ");
+    });
+    who.appendChild(fb);
+    fb.dataset.v694fol="1";
+   }
+  }
+  /* progress bar */
+  var bar=document.createElement("div"); bar.className="v694-prog"; bar.innerHTML="<i></i>";
+  reel.appendChild(bar);
+  var vid=reel.querySelector("video");
+  if(vid) vid.addEventListener("timeupdate", function(){ if(vid.duration) bar.firstChild.style.width=(vid.currentTime/vid.duration*100)+"%"; });
+  /* rail audio thumbnail */
+  var rail=reel.querySelector(".v496-rail");
+  if(rail && vid){
+   var base=(vid.getAttribute("src")||"").replace("assets/","").replace(".mp4","");
+   var th=document.createElement("img"); th.className="v694-athumb"; th.src="assets/tt-poster-"+base.replace("tt-","")+".jpg"; th.alt="";
+   th.addEventListener("click", function(e){ e.stopPropagation(); toast("この世界では開けないよ"); });
+   rail.appendChild(th);
+  }
+ });
+ function paintFol(){
+  var fol=false;
+  try{ if(window.__igSoc) fol=!!window.__igSoc.load().fol; }catch(e){}
+  pane.querySelectorAll(".v694-folbtn").forEach(function(b){ b.style.display=fol?"none":""; });
+ }
+ function setMode(m){
+  mode=m;
+  head.querySelectorAll(".v694-tab").forEach(function(t){
+   var on=t.dataset.tab===m;
+   t.style.fontWeight=on?"800":"700";
+   t.style.color=on?"#fff":"rgba(255,255,255,.55)";
+  });
+  pane.querySelectorAll(".v694-fbadge").forEach(function(b){ b.style.display=(m==="friends")?"flex":"none"; });
+ }
+ /* ---- tap sides to move ---- */
+ var scroller=pane.querySelector(".v496-reels-scroll");
+ function curIdx(){ if(!scroller || !reels.length) return 0; return Math.round(scroller.scrollTop/Math.max(1,scroller.clientHeight)); }
+ reels.forEach(function(reel){
+  reel.addEventListener("click", function(e){
+   if(e.target.closest(".v496-rail") || e.target.closest(".v496-reel-meta") || e.target.closest("button")) return;
+   if(document.querySelector("#v652-csheet.on")) return;
+   var r=reel.getBoundingClientRect();
+   var x=(e.clientX-r.left)/Math.max(1,r.width);
+   var i=curIdx(), n=i+(x>0.38?1:-1);
+   if(n<0 || n>=reels.length || n===i) return;
+   scroller.scrollTo({top:n*scroller.clientHeight, behavior:"smooth"});
+  });
+ });
+ setInterval(paintFol, 1600); paintFol();
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
