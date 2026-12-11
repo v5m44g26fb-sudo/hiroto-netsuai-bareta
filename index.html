@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v686</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v687</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -16458,6 +16458,208 @@ window.__newsShare=function(btn){ try{
  sweep(); setInterval(sweep,1800);
  var disp=document.querySelector("#v683-disp");
  if(disp) disp.addEventListener("click", function(){ var s=document.querySelector("#v683-sheet"); if(s) s.classList.add("on"); });
+}catch(e){} })();
+/* ===== v687: LINE talk list + home tab rebuilt like the real app (segmented pill header, search bar, photo rows, floating tab bar, home pane) ===== */
+(function(){ try{
+ var view=document.querySelector("#v-line"); if(!view) return;
+ var list=document.querySelector("#line-list"); if(!list) return;
+ var css=document.createElement("style");
+ css.textContent=
+ "#line-head-list{display:none!important}"+
+ "#line-list{padding-bottom:96px!important}"+
+ ".talkrow{position:relative!important;padding:11px 16px!important;gap:13px!important}"+
+ ".talkrow .avatar,.talkrow .ava-txt{width:54px!important;height:54px!important;flex:none}"+
+ ".talkrow .nm{font-size:16px!important;font-weight:700!important;color:#111}"+
+ ".talkrow .pv{display:block;font-size:13.5px!important;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}"+
+ ".talkrow .tm{margin-left:auto;align-self:flex-start;font-size:11px!important;color:#b2b2b8;padding-top:3px}"+
+ ".talkrow .ubadge{position:absolute!important;right:16px;top:41px;background:#ff3b30!important;color:#fff!important;min-width:19px;height:19px;line-height:19px;border-radius:999px;font-size:11.5px!important;font-weight:700;text-align:center;padding:0 5px}"+
+ ".v687-collage{display:grid!important;grid-template-columns:1fr 1fr;gap:1.5px;border-radius:50%;overflow:hidden;padding:0!important}"+
+ ".v687-collage img{width:100%;height:100%;object-fit:cover}"+
+ "#v687-top{flex:none;padding:54px 14px 8px;background:#fff}"+
+ "#v687-top .v687-row1{display:flex;align-items:center;gap:8px}"+
+ "#v687-seg{display:flex;background:#f2f2f5;border-radius:999px;padding:3px}"+
+ "#v687-seg button{border:none;cursor:pointer;font-family:inherit;font-size:14.5px;font-weight:700;padding:7px 16px;border-radius:999px;background:transparent;color:#111}"+
+ "#v687-seg button.on{background:#111;color:#fff}"+
+ "#v687-topicons{margin-left:auto;display:flex;gap:4px;background:#f2f2f5;border-radius:999px;padding:6px 10px}"+
+ "#v687-topicons button{background:none;border:none;cursor:pointer;padding:2px;display:flex}"+
+ "#v687-search{margin-top:10px;display:flex;align-items:center;gap:8px;background:#f2f2f5;border-radius:12px;padding:9px 12px}"+
+ "#v687-search input{flex:1;border:none;background:none;outline:none;font-size:14.5px;font-family:inherit;color:#111}"+
+ "#v687-home{flex:1;overflow-y:auto;display:none;background:#fff;padding:54px 14px 96px}"+
+ "#v687-home.on{display:block}"+
+ "#v687-tabs{position:absolute;left:12px;right:12px;bottom:12px;height:64px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.16);display:flex;align-items:center;padding:5px;z-index:60}"+
+ "#v687-tabs button{flex:1;border:none;background:transparent;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;color:#111;border-radius:999px;padding:7px 0 5px;position:relative}"+
+ "#v687-tabs button.on{background:#eef1f3}"+
+ "#v687-tabs .v687-tbadge{position:absolute;top:2px;right:calc(50% - 19px);background:#ff3b30;color:#fff;min-width:18px;height:18px;line-height:18px;border-radius:999px;font-size:11px;font-weight:700;padding:0 5px;display:none}"+
+ ".v687-hrow{display:flex;align-items:center;gap:8px}"+
+ ".v687-ppill{display:flex;align-items:center;gap:9px;background:#f7f7f9;border:1px solid #eee;border-radius:999px;padding:5px 14px 5px 5px;font-size:15px;font-weight:700;color:#111;cursor:pointer;font-family:inherit}"+
+ ".v687-ppill img{width:34px;height:34px;border-radius:50%;object-fit:cover}"+
+ ".v687-ipill{margin-left:auto;display:flex;gap:13px;background:#f7f7f9;border:1px solid #eee;border-radius:999px;padding:9px 14px}"+
+ ".v687-ipill button{background:none;border:none;cursor:pointer;padding:0;display:flex}"+
+ ".v687-cards{display:flex;gap:10px;margin-top:16px}"+
+ ".v687-card{flex:1;border:1px solid #eee;border-radius:16px;padding:13px 14px;background:#fff}"+
+ ".v687-card .v687-ct{font-size:13.5px;font-weight:800;color:#111;margin-bottom:10px}"+
+ ".v687-recents{display:flex;gap:12px}"+
+ ".v687-recents figure{margin:0;text-align:center;width:52px}"+
+ ".v687-recents figure img,.v687-recents figure .v687-rc{width:48px;height:48px;border-radius:50%;object-fit:cover;display:block;margin:0 auto}"+
+ ".v687-recents figcaption{font-size:11px;color:#333;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"+
+ ".v687-flist{margin-top:14px;border:1px solid #eee;border-radius:16px;padding:6px 14px;background:#fff}"+
+ ".v687-flist .v687-fh{font-size:14.5px;font-weight:800;color:#111;padding:9px 0 3px}"+
+ ".v687-frow{display:flex;align-items:center;gap:12px;width:100%;background:none;border:none;border-bottom:1px solid #f4f4f6;padding:10px 0;cursor:pointer;font-family:inherit;text-align:left}"+
+ ".v687-frow:last-child{border-bottom:none}"+
+ ".v687-frow img,.v687-frow .v687-collage{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none}"+
+ ".v687-frow .v687-fn{font-size:15px;font-weight:600;color:#111}"+
+ ".v687-frow .v687-fs{font-size:12px;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}"+
+ ".v687-frow .v687-fc{margin-left:auto;color:#8e8e93;font-size:13.5px;flex:none}"+
+ "#v687-flash{margin-top:14px;border:1px solid #eee;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;cursor:pointer;background:#fff;width:100%;font-family:inherit;text-align:left}"+
+ "#v687-flash .v687-fb{background:#fa3e3e;color:#fff;font-size:11px;font-weight:800;border-radius:6px;padding:3px 8px;flex:none}"+
+ "#v687-flash .v687-fh2{font-size:13.5px;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
+ document.head.appendChild(css);
+ function toast(m){ if(window.toast) window.toast(m); }
+ function svg(p, fill){ return '<svg viewBox="0 0 24 24" width="21" height="21" '+(fill?'fill="#111"':'fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"')+'>'+p+'</svg>'; }
+ var IC={
+  cal: svg('<rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><text x="12" y="17.6" font-size="7.5" text-anchor="middle" fill="#111" stroke="none" font-weight="800">31</text>'),
+  plus: svg('<path d="M12 5v14M5 12h14"/>'),
+  mag: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#8e8e93" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
+  home: svg('<path d="M4 11.5L12 4l8 7.5"/><path d="M6 10v9.5h12V10"/>'),
+  talk: svg('<path d="M12 4c-4.7 0-8.5 3.2-8.5 7.1 0 2.4 1.5 4.6 3.7 5.8-.2 1.2-.7 2.5-1.4 3.6 1.9-.2 3.7-1 5-1.9.4.1.8.1 1.2.1 4.7 0 8.5-3.2 8.5-7.1S16.7 4 12 4z"/>'),
+  bag: svg('<path d="M5.5 8h13l-1 12h-11z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>'),
+  news: svg('<path d="M4 10v4h3l6 5V5l-6 5z"/><path d="M16.5 9.5a4 4 0 0 1 0 5"/>'),
+  apps: svg('<rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/>'),
+  bell: svg('<path d="M6 16v-5.5a6 6 0 0 1 12 0V16l1.3 3H4.7z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/>'),
+  gear: svg('<circle cx="12" cy="12" r="3.1"/><path d="M12 3.2l1.1 2.5 2.7-.6.9 2.6 2.7.6-.4 2.8 2.1 1.8-1.7 2.2.9 2.6-2.7.6-.9 2.6-2.7-.6L12 20.8l-1.1-2.5-2.7.6-.9-2.6-2.7-.6.4-2.8L2.9 11l1.7-2.2-.9-2.6 2.7-.6.9-2.6 2.7.6z"/>')
+ };
+ /* ---- talk tab top chrome ---- */
+ var top=document.createElement("div"); top.id="v687-top";
+ top.innerHTML='<div class="v687-row1"><div id="v687-seg"><button type="button" class="on" data-seg="talk">トーク</button><button type="button" data-seg="friends">友だち</button></div>'
+  +'<div id="v687-topicons"><button type="button" id="v687-cal" aria-label="カレンダー">'+IC.cal+'</button><button type="button" id="v687-plus" aria-label="追加">'+IC.plus+'</button></div></div>'
+  +'<div id="v687-search">'+IC.mag+'<input id="v687-q" type="text" placeholder="検索"></div>';
+ list.parentNode.insertBefore(top, list);
+ /* ---- home pane ---- */
+ var home=document.createElement("div"); home.id="v687-home";
+ home.innerHTML='<div class="v687-hrow"><button type="button" class="v687-ppill" id="v687-self"><img loading="lazy" decoding="async" src="assets/nao-avatar4.jpg" alt="">なお</button>'
+  +'<div class="v687-ipill"><button type="button" id="v687-grid" aria-label="サービス">'+IC.apps+'</button><button type="button" id="v687-bell" aria-label="通知">'+IC.bell+'</button><button type="button" id="v687-gear" aria-label="設定">'+IC.gear+'</button></div></div>'
+  +'<div class="v687-cards"><div class="v687-card"><div class="v687-ct">最近の履歴</div><div class="v687-recents">'
+  +'<figure data-r="stamp"><span class="v687-rc" style="background:#06c755;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="26" height="26" fill="#fff"><circle cx="9" cy="10" r="1.6"/><circle cx="15" cy="10" r="1.6"/><path d="M7.5 14.5c1.2 1.7 2.8 2.5 4.5 2.5s3.3-.8 4.5-2.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></span><figcaption>スタンプ</figcaption></figure>'
+  +'<figure data-r="hiroto"><img loading="lazy" decoding="async" src="assets/line-avatar.jpg" alt=""><figcaption>ひろと</figcaption></figure>'
+  +'<figure data-r="yui"><img loading="lazy" decoding="async" src="assets/fr-yui.jpg" alt=""><figcaption>ゆい</figcaption></figure>'
+  +'</div></div>'
+  +'<div class="v687-card" style="flex:.72"><div class="v687-ct" id="v687-dow">―</div><div id="v687-dnum" style="font-size:34px;font-weight:800;color:#111;line-height:1">―</div><div id="v687-dlab" style="font-size:12px;color:#536471;margin-top:6px">―</div></div></div>'
+  +'<div class="v687-flist"><div class="v687-fh">友だちリスト</div>'
+  +'<button type="button" class="v687-frow" data-f="hiroto"><img loading="lazy" decoding="async" src="assets/line-avatar.jpg" alt=""><span><span class="v687-fn">ひろと</span><br><span class="v687-fs" id="v687-hstatus">…今日もありがとう</span></span></button>'
+  +'<button type="button" class="v687-frow" data-f="friends"><span class="v687-collage" style="width:46px;height:46px"><img loading="lazy" decoding="async" src="assets/nao-avatar4.jpg" alt=""><img loading="lazy" decoding="async" src="assets/fr-yui.jpg" alt=""><img loading="lazy" decoding="async" src="assets/fr-misaki.jpg" alt=""><img loading="lazy" decoding="async" src="assets/fr-rina.jpg" alt=""></span><span><span class="v687-fn">友だち</span><br><span class="v687-fs">ゆい、みさき、りな、ゆうた、かず</span></span><span class="v687-fc">5 ›</span></button>'
+  +'<button type="button" class="v687-frow" data-f="groups"><span class="v687-collage" style="width:46px;height:46px"><img loading="lazy" decoding="async" src="assets/line-avatar.jpg" alt=""><img loading="lazy" decoding="async" src="assets/fr-yui.jpg" alt=""><img loading="lazy" decoding="async" src="assets/fr-yuta.jpg" alt=""><img loading="lazy" decoding="async" src="assets/fr-kazu2.jpg" alt=""></span><span><span class="v687-fn">グループ</span><br><span class="v687-fs">いつメン、9/27 飲み会</span></span><span class="v687-fc">2 ›</span></button>'
+  +'</div>'
+  +'<button type="button" id="v687-flash"><span class="v687-fb">速報</span><span class="v687-fh2" id="v687-fh2">ニュースを見てみて</span></button>';
+ list.parentNode.insertBefore(home, list);
+ /* ---- floating tab bar ---- */
+ var tabs=document.createElement("div"); tabs.id="v687-tabs";
+ tabs.innerHTML='<button type="button" data-tab="home">'+IC.home+'<span>ホーム</span></button>'
+  +'<button type="button" data-tab="talk" class="on">'+IC.talk+'<span>トーク</span><span class="v687-tbadge" id="v687-tbadge"></span></button>'
+  +'<button type="button" data-tab="shop">'+IC.bag+'<span>ショッピング</span></button>'
+  +'<button type="button" data-tab="news">'+IC.news+'<span>ニュース</span></button>'
+  +'<button type="button" data-tab="apps">'+IC.apps+'<span>アプリ</span></button>';
+ view.appendChild(tabs);
+ /* ---- avatars: photos for friends, collages for groups ---- */
+ function swapAva(rowSel, html){
+  var row=document.querySelector(rowSel); if(!row) return;
+  var a=row.querySelector(".ava-txt"); if(!a || a.dataset.v687) return;
+  var d=document.createElement("span"); d.className="ava-txt v687-collage"; d.dataset.v687="1";
+  d.style.cssText="width:54px;height:54px;flex:none"; d.innerHTML=html;
+  a.replaceWith(d);
+ }
+ function photoAva(rowSel, src){
+  var row=document.querySelector(rowSel); if(!row) return;
+  var a=row.querySelector(".ava-txt"); if(!a || a.dataset.v687) return;
+  var im=document.createElement("img"); im.className="avatar"; im.src=src; im.width=54; im.height=54; im.dataset.v687="1";
+  a.replaceWith(im);
+ }
+ photoAva("#talk-yui","assets/fr-yui.jpg"); photoAva("#talk-misaki","assets/fr-misaki.jpg"); photoAva("#talk-rina","assets/fr-rina.jpg");
+ photoAva("#talk-yuta","assets/fr-yuta.jpg"); photoAva("#talk-kazu","assets/fr-kazu2.jpg");
+ swapAva("#talk-group",'<img loading="lazy" decoding="async" src="assets/nao-avatar4.jpg" alt=""><img loading="lazy" decoding="async" src="assets/fr-yui.jpg" alt=""><img loading="lazy" decoding="async" src="assets/fr-misaki.jpg" alt=""><img loading="lazy" decoding="async" src="assets/fr-rina.jpg" alt="">');
+ swapAva("#talk-party",'<img loading="lazy" decoding="async" src="assets/line-avatar.jpg" alt=""><img loading="lazy" decoding="async" src="assets/fr-yui.jpg" alt=""><img loading="lazy" decoding="async" src="assets/fr-yuta.jpg" alt=""><img loading="lazy" decoding="async" src="assets/fr-kazu2.jpg" alt="">');
+ /* ---- tab switching ---- */
+ var segTalk=top.querySelector('[data-seg="talk"]'), segFr=top.querySelector('[data-seg="friends"]');
+ function showPane(which){
+  var isHome = which==="home";
+  home.classList.toggle("on", isHome);
+  list.style.display = isHome ? "none" : "";
+  top.style.display = isHome ? "none" : "";
+  segTalk.classList.toggle("on", !isHome); segFr.classList.toggle("on", isHome);
+  tabs.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b.dataset.tab===(isHome?"home":"talk")); });
+  if(isHome) refreshHome();
+ }
+ segTalk.addEventListener("click", function(){ showPane("talk"); });
+ segFr.addEventListener("click", function(){ showPane("home"); });
+ tabs.querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){
+  var k=b.dataset.tab;
+  if(k==="home") showPane("home");
+  else if(k==="talk") showPane("talk");
+  else if(k==="news"){ show("news"); }
+  else toast("この世界では開けないよ");
+ }); });
+ function storyDay(){
+  var s=(typeof state!=="undefined"?state:{});
+  if(s._epiDone) return ["火曜日","4","エピローグの日"];
+  if(s.act2) return ["月曜日","3","翌朝"];
+  if(s.started) return ["日曜日","2","バレた日"];
+  var c=s.chapter||0;
+  if(c>=5) return ["土曜日","1","何気ない日常"];
+  if(c>=4) return ["土曜日","18","お揃いの日"];
+  if(c>=3) return ["日曜日","12","告白の日"];
+  if(c>=2) return ["土曜日","4","初デートの日"];
+  if(c>=1) return ["日曜日","28","合コンの翌朝"];
+  return ["土曜日","27","合コンの日"];
+ }
+ function refreshHome(){
+  var d=storyDay();
+  home.querySelector("#v687-dow").textContent=d[0];
+  home.querySelector("#v687-dnum").textContent=d[1];
+  home.querySelector("#v687-dlab").textContent=d[2];
+  var st=document.querySelector("#hp-status"); var hs=home.querySelector("#v687-hstatus");
+  if(st && hs) hs.textContent=st.textContent;
+  var h=document.querySelector("#news-list .newsrow .h"); var f=home.querySelector("#v687-fh2");
+  if(h && f) f.textContent=h.textContent;
+ }
+ home.querySelectorAll(".v687-frow").forEach(function(r){ r.addEventListener("click", function(){
+  var k=r.dataset.f;
+  if(k==="hiroto"){ var t=document.querySelector("#talk-hiroto"); if(t) t.click(); }
+  else showPane("talk");
+ }); });
+ home.querySelectorAll(".v687-recents figure").forEach(function(f){ f.addEventListener("click", function(){
+  var k=f.dataset.r;
+  if(k==="hiroto"){ var t=document.querySelector("#talk-hiroto"); if(t) t.click(); }
+  if(k==="yui"){ var t2=document.querySelector("#talk-yui"); if(t2) t2.click(); }
+  if(k==="stamp"){ var t3=document.querySelector("#talk-hiroto"); if(t3) t3.click();
+   setTimeout(function(){ var sp=document.querySelector(".line-input > span"); if(sp) sp.click(); },700); }
+ }); });
+ home.querySelector("#v687-flash").addEventListener("click", function(){ show("news"); });
+ home.querySelector("#v687-self").addEventListener("click", function(){ toast("この世界では開けないよ"); });
+ home.querySelector("#v687-grid").addEventListener("click", function(){ toast("この世界では開けないよ"); });
+ home.querySelector("#v687-bell").addEventListener("click", function(){ var c=document.querySelector("#clock"); if(c) c.click(); });
+ home.querySelector("#v687-gear").addEventListener("click", function(){ show("settings"); });
+ top.querySelector("#v687-cal").addEventListener("click", function(){ show("home"); setTimeout(function(){ var b=document.querySelector('[data-hp="cal"]'); if(b) b.click(); },350); });
+ top.querySelector("#v687-plus").addEventListener("click", function(){ toast("この世界では開けないよ"); });
+ /* ---- list search filter ---- */
+ var q=top.querySelector("#v687-q");
+ q.addEventListener("input", function(){
+  var v=q.value.trim();
+  list.querySelectorAll(".talkrow").forEach(function(r){
+   var nm=r.querySelector(".nm");
+   r.style.display = (!v || (nm && nm.textContent.indexOf(v)>=0)) ? "" : "none";
+  });
+ });
+ /* ---- tab badge mirrors the list unread total; tab bar hides while a chat is open ---- */
+ function paint(){
+  var total=0;
+  list.querySelectorAll(".ubadge").forEach(function(b){ if(b.style.display!=="none"){ var n=parseInt(b.textContent,10); if(!isNaN(n)) total+=n; } });
+  var tb=document.querySelector("#v687-tbadge");
+  if(tb){ tb.style.display = total>0 ? "block" : "none"; tb.textContent = total>99 ? "99+" : String(total); }
+  var chatOpen=["#line-chat","#group-chat","#party-chat","#friend-chat"].some(function(s){ var e=document.querySelector(s); return e && e.getClientRects().length>0 && getComputedStyle(e).display!=="none"; });
+  tabs.style.display = chatOpen ? "none" : "";
+  var ls=document.querySelector("#line-search");
+  if(ls && !chatOpen && ls.style.display!=="none") ls.style.display="none";
+ }
+ setInterval(paint,1500); paint();
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
