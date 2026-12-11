@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v691</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v692</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -2818,7 +2818,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  const live=document.createElement("div"); live.id="ig-live";
  live.style.cssText="position:absolute;inset:0;z-index:95;background:#000;display:none;flex-direction:column;color:#fff";
  live.innerHTML='<video id="live-vid" src="assets/tt-shinee.mp4" playsinline loop muted style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>'+
-  '<div style="position:relative;padding:54px 12px 0;display:flex;align-items:center;gap:8px"><span style="background:#e60012;font-weight:800;font-size:12px;padding:3px 8px;border-radius:5px">LIVE</span><img loading="lazy" decoding="async" src="assets/line-avatar.jpg" style="width:32px;height:32px;border-radius:50%" alt=""><b style="font-size:13.5px;text-shadow:0 1px 6px rgba(0,0,0,.8)">193.hiroto_jixiang</b><span id="live-view" style="margin-left:auto;background:rgba(0,0,0,.45);border-radius:999px;padding:4px 10px;font-size:12px">👁 12,483</span><button id="live-x" style="background:none;border:none;color:#fff;font-size:21px;cursor:pointer">✕</button></div>'+
+  '<div style="position:relative;padding:54px 12px 0;display:flex;align-items:center;gap:8px"><span style="background:#e60012;font-weight:800;font-size:12px;padding:3px 8px;border-radius:5px">LIVE</span><img loading="lazy" decoding="async" src="assets/line-avatar.jpg" style="width:32px;height:32px;border-radius:50%" alt=""><b style="font-size:13.5px;text-shadow:0 1px 6px rgba(0,0,0,.8)">193.hiroto_jixiang</b><span id="live-view" style="margin-left:auto;background:rgba(0,0,0,.45);border-radius:999px;padding:4px 10px;font-size:12px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" style="vertical-align:-2px"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg> 12,483</span><button id="live-x" style="background:none;border:none;color:#fff;font-size:21px;cursor:pointer">✕</button></div>'+
   '<div id="live-cmts" style="position:relative;margin-top:auto;padding:0 12px;max-height:38%;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:6px"></div>'+
   '<div style="position:relative;display:flex;gap:8px;padding:10px 12px 20px"><input id="live-in" placeholder="コメントを送信…" maxlength="60" style="flex:1;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 14px;color:#fff;font-size:13.5px;outline:none"><button id="live-heart" style="background:none;border:none;font-size:25px;cursor:pointer">❤️</button></div>'+
   '<div id="live-hearts" style="position:absolute;right:14px;bottom:90px;width:50px;height:220px;pointer-events:none;overflow:visible"></div>';
@@ -2834,7 +2834,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  const open=()=>{ live.style.display="flex"; const vid=live.querySelector("#live-vid"); try{ vid.play(); }catch(e){}
   addCmt("wish_0271","はじまった！"); let i=1;
   iv=setInterval(()=>{ const c=POOL[i%POOL.length]; addCmt(c[0],c[1]); i++; },2600);
-  viv=setInterval(()=>{ viewers+=Math.floor(Math.random()*240-70); const el=live.querySelector("#live-view"); if(el) el.textContent="👁 "+viewers.toLocaleString("ja-JP"); },3000); };
+  viv=setInterval(()=>{ viewers+=Math.floor(Math.random()*240-70); const el=live.querySelector("#live-view"); if(el) el.innerHTML="<svg viewBox='0 0 24 24' width='14' height='14' fill='none' stroke='currentColor' stroke-width='1.9' style='vertical-align:-2px'><path d='M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z'/><circle cx='12' cy='12' r='3'/></svg> "+viewers.toLocaleString("ja-JP"); },3000); };
  const close=()=>{ live.style.display="none"; const vid=live.querySelector("#live-vid"); try{ vid.pause(); }catch(e){}
   clearInterval(iv); clearInterval(viv); };
  live.querySelector("#live-x").addEventListener("click",close);
@@ -3701,10 +3701,10 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   const mt=post.querySelector(".mt"); if(!mt) return;
   const s=document.createElement("span"); s.className="vw-n";
   let n=800+Math.floor(Math.random()*4000);
-  s.textContent="👁 "+fmt(n); s.style.cssText="color:#71767b;margin-left:2px";
+  s.innerHTML="<svg viewBox='0 0 24 24' width='14' height='14' fill='currentColor' style='vertical-align:-2px'><path d='M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z'/></svg> "+fmt(n); s.style.cssText="color:#71767b;margin-left:2px";
   mt.appendChild(s);
   post._vwIv=setInterval(()=>{ if(!view.classList.contains("on")) return;
-   n+=Math.floor(Math.random()*14); s.textContent="👁 "+fmt(n); },9000); };
+   n+=Math.floor(Math.random()*14); s.innerHTML="<svg viewBox='0 0 24 24' width='14' height='14' fill='currentColor' style='vertical-align:-2px'><path d='M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z'/></svg> "+fmt(n); },9000); };
  new MutationObserver(()=>mine.querySelectorAll(".post").forEach(add)).observe(mine,{childList:true,subtree:true});
  mine.querySelectorAll(".post").forEach(add);
 })();
@@ -17104,6 +17104,40 @@ window.__newsShare=function(btn){ try{
   if(!sec.classList.contains("on")) lastDraftThread=null;
  }, 900);
  paintRows();
+}catch(e){} })();
+/* ===== v692: no emoji as UI icons (story viewer count gets a real eye icon) + IG header matches the current real app (home: heart only; her profile: squiggle + hamburger only) ===== */
+(function(){ try{
+ var EYE='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-2px"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+ function swapEye(){
+  var v=document.querySelector("#nao-story-viewers");
+  if(v && v.textContent.indexOf("👁")>=0) v.innerHTML=v.innerHTML.split("👁").join(EYE);
+ }
+ /* ---- IG header chrome ---- */
+ var head=document.querySelector("#ig-real-head");
+ var squig=null;
+ if(head){
+  squig=document.createElement("button");
+  squig.id="v692-squig"; squig.type="button";
+  squig.style.cssText="border:none;background:none;cursor:pointer;padding:0 2px;line-height:1;display:none";
+  squig.innerHTML='<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="#0095f6" stroke-width="2.3" stroke-linecap="round"><path d="M2.5 15.5c2.2 0 2.2-7 4.4-7s2.2 9.5 4.4 9.5 2.2-11 4.4-11 2.2 8.5 4.4 8.5"/></svg>';
+  squig.addEventListener("click", function(){ if(window.toast) toast("この世界では開けないよ"); });
+  var menu=document.querySelector("#igh-menu");
+  if(menu && menu.parentNode===head) head.insertBefore(squig, menu); else head.appendChild(squig);
+ }
+ function paint(){
+  swapEye();
+  var vig=document.querySelector("#v-ig"); if(!vig || !head) return;
+  var feed=vig.classList.contains("feed-mode");
+  var grid=document.querySelector("#nao-grid"), dms=document.querySelector("#ig-dms");
+  var isMe=!feed && !!(grid && grid.offsetParent) && !(dms && dms.offsetParent);
+  var dm=document.querySelector("#v494-dm"), bell=document.querySelector("#v494-bell");
+  var wantDm=(feed||isMe)?"none":"";
+  if(dm && dm.style.display!==wantDm) dm.style.display=wantDm;
+  var wantBell=isMe?"none":"";
+  if(bell && bell.style.display!==wantBell) bell.style.display=wantBell;
+  if(squig){ var wantSq=isMe?"":"none"; if(squig.style.display!==wantSq) squig.style.display=wantSq; }
+ }
+ setInterval(paint, 1200); paint();
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
