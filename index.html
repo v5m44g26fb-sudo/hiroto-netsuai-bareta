@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v687</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v688</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -16660,6 +16660,23 @@ window.__newsShare=function(btn){ try{
   if(ls && !chatOpen && ls.style.display!=="none") ls.style.display="none";
  }
  setInterval(paint,1500); paint();
+}catch(e){} })();
+/* ===== v688: ch1 interlude double-entry guard (the starter failsafe re-entered the karaoke gate after it was consumed, so chapter 1 ran twice and his first two messages arrived doubled) ===== */
+(function(){ try{
+ function wrap(){
+  var s=(typeof state!=="undefined"?state:null);
+  if(!s || !s._inter || typeof s._inter[1]!=="function" || s._inter[1]._v688) return false;
+  var raw=s._inter[1]; var ranFor=null;
+  var w=async function(t, orig){
+   if(ranFor===t) return;
+   ranFor=t;
+   return raw(t, orig);
+  };
+  w._v688=true;
+  s._inter[1]=w;
+  return true;
+ }
+ if(!wrap()){ var iv=setInterval(function(){ if(wrap()) clearInterval(iv); }, 800); setTimeout(function(){ clearInterval(iv); }, 20000); }
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
