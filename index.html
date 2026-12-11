@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v688</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v689</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -16677,6 +16677,211 @@ window.__newsShare=function(btn){ try{
   return true;
  }
  if(!wrap()){ var iv=setInterval(function(){ if(wrap()) clearInterval(iv); }, 800); setTimeout(function(){ clearInterval(iv); }, 20000); }
+}catch(e){} })();
+/* ===== v689: Notes app rebuilt like the real one (folders first; the Recently Deleted folder holds his unsent honest drafts) + weather app removed ===== */
+(function(){ try{
+ /* ---- weather removal ---- */
+ function killWx(){
+  document.querySelectorAll('[data-hp="wx"], .v618-wx, #wx-box').forEach(function(e){ e.remove(); });
+ }
+ killWx(); setInterval(killWx, 1500);
+ /* ---- data ---- */
+ var NKEY="hb_notes_v1", TKEY="hb_notes_trash_v1";
+ function load(k){ try{ return JSON.parse(localStorage.getItem(k)||"[]"); }catch(e){ return []; } }
+ function save(k,a){ try{ localStorage.setItem(k, JSON.stringify(a)); }catch(e){} }
+ var HIS=[["9/27 飲み会。なおって子、おもろかった","2025/9/27",function(){return state.chapter>=1;}],["カフェオレ、覚えた","2025/10/4",function(){return state.chapter>=2;}],["言えた。……震えたけど","2025/10/12",function(){return state.chapter>=3;}],["お揃い、つけてくれてるかな","2025/10/18",function(){return state.chapter>=4;}],["普通の日が、いちばんええ","2025/11/1",function(){return state.chapter>=5;}],["守る。決めた","2025/11/2",function(){return state.phase==="scandal"||!!state.act2;}],["これからも、普通に","2025/11/3",function(){return !!state.act2;}]];
+ var LETTER="なおへ。\nもう隠さなくてええって、変な感じやな。\nでも、悪くないわ。\n次は堂々と、カフェオレ飲みに行こ。";
+ var DEL=[["2025/9/27",function(){return state.chapter>=1;},"今日の子、笑い方がずっと頭に残ってる。\n……こんなん書いてる時点で、もうあかんやつやな"],
+ ["2025/9/28",function(){return state.chapter>=1;},"既読ついたのに、返信が打てん。\n考えすぎて文が長なる。送られへん"],
+ ["2025/10/4",function(){return state.chapter>=2;},"デートって言っていいんか、これ。\n言ったら重いと思われそうで、今日も言えんかった"],
+ ["2025/10/12",function(){return state.chapter>=3;},"『好き』って打って、消した。\n直接言うって決めたから。\n……手、震えてたけどな"],
+ ["2025/10/18",function(){return state.chapter>=4;},"お揃い、ほんまは俺から言い出したかった。\n先に言われた。悔しいけど、嬉しい方が勝った"],
+ ["2025/11/1",function(){return state.chapter>=5;},"バレんかったら、って考える自分がおる。\n守りたいだけやのに、卑怯みたいで嫌や"],
+ ["2025/11/2",function(){return !!state.started;},"ごめん、じゃ足りん。俺のせいや。\n何回打っても、全部うそっぽく聞こえる"],
+ ["2025/11/3",function(){return !!state.act2;},"堂々とって言うたけど、ほんまは今も怖い。\nでも、もう消すのはやめた"]];
+ function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+ function toast(m){ if(window.toast) window.toast(m); }
+ /* ---- view ---- */
+ var parent=document.querySelector("#v-line") ? document.querySelector("#v-line").parentNode : document.body;
+ var view=document.createElement("section"); view.className="view"; view.id="v-notes";
+ view.style.cssText="background:#f2f2f7;z-index:70";
+ var AMB="#c99300";
+ var folderSvg='<svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="#f0b41d" stroke-width="1.7" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.2h9A1.5 1.5 0 0 1 21 9.7V17a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17z" fill="#ffd94d" fill-opacity=".35"/></svg>';
+ var trashSvg='<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="#f0b41d" stroke-width="1.7" stroke-linecap="round"><path d="M4.5 6.5h15M9.5 6V4.8A.8.8 0 0 1 10.3 4h3.4a.8.8 0 0 1 .8.8V6M6.5 6.5l.8 12A1.5 1.5 0 0 0 8.8 20h6.4a1.5 1.5 0 0 0 1.5-1.5l.8-12M10 10.5v6M14 10.5v6"/></svg>';
+ var penSvg='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.8 3.8a2.3 2.3 0 0 1 3.2 3.2L8.5 18.5 3.6 19.6l1.1-4.9z"/></svg>';
+ var newFolderSvg='<svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.2h9A1.5 1.5 0 0 1 21 9.7V17a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17z"/><path d="M12 10.8v5M9.5 13.3h5" stroke-linecap="round"/></svg>';
+ view.innerHTML=
+ '<div id="v689-folders" style="height:100%;overflow-y:auto;padding:58px 16px 110px;box-sizing:border-box">'
+ +'<div style="display:flex;align-items:flex-start"><button type="button" data-home style="border:1px solid #e6e6ea;background:#fff;width:46px;height:46px;border-radius:50%;font-size:20px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.06);color:#111">‹</button>'
+ +'<span style="margin-left:auto;display:flex;gap:10px"><button type="button" id="v689-newfolder" style="border:1px solid #e6e6ea;background:#fff;width:52px;height:52px;border-radius:50%;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center">'+newFolderSvg+'</button>'
+ +'<button type="button" id="v689-editbtn" style="border:1px solid #e6e6ea;background:#fff;height:52px;padding:0 20px;border-radius:999px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.06);font-size:16px;font-family:inherit;color:#111">編集</button></span></div>'
+ +'<div style="font-size:34px;font-weight:800;color:#111;margin-top:14px">フォルダ</div>'
+ +'<div style="font-size:20px;font-weight:700;color:#111;margin-top:22px">iCloud</div>'
+ +'<div style="background:#fff;border-radius:22px;margin-top:10px;overflow:hidden">'
+ +'<button type="button" class="v689-frow" data-f="all" style="display:flex;align-items:center;gap:13px;width:100%;background:none;border:none;padding:15px 16px;cursor:pointer;font-family:inherit;text-align:left">'+folderSvg+'<span style="font-size:17px;color:#111">すべてのiCloud</span><span class="v689-cnt" id="v689-c-all" style="margin-left:auto;color:#8e8e93;font-size:16px"></span><span style="color:#c7c7cc;font-size:18px">›</span></button>'
+ +'<div style="height:1px;background:#f0f0f3;margin-left:56px"></div>'
+ +'<button type="button" class="v689-frow" data-f="memo" style="display:flex;align-items:center;gap:13px;width:100%;background:none;border:none;padding:15px 16px;cursor:pointer;font-family:inherit;text-align:left">'+folderSvg+'<span style="font-size:17px;color:#111">メモ</span><span class="v689-cnt" id="v689-c-memo" style="margin-left:auto;color:#8e8e93;font-size:16px"></span><span style="color:#c7c7cc;font-size:18px">›</span></button>'
+ +'<div style="height:1px;background:#f0f0f3;margin-left:56px"></div>'
+ +'<button type="button" class="v689-frow" data-f="new" style="display:flex;align-items:center;gap:13px;width:100%;background:none;border:none;padding:15px 16px;cursor:pointer;font-family:inherit;text-align:left">'+folderSvg+'<span style="font-size:17px;color:#111">新規フォルダ</span><span style="margin-left:auto;color:#8e8e93;font-size:16px">0</span><span style="color:#c7c7cc;font-size:18px">›</span></button>'
+ +'<div style="height:1px;background:#f0f0f3;margin-left:56px"></div>'
+ +'<button type="button" class="v689-frow" data-f="trash" style="display:flex;align-items:center;gap:13px;width:100%;background:none;border:none;padding:15px 16px;cursor:pointer;font-family:inherit;text-align:left">'+trashSvg+'<span style="font-size:17px;color:#111">最近削除した項目</span><span class="v689-cnt" id="v689-c-trash" style="margin-left:auto;color:#8e8e93;font-size:16px"></span><span style="color:#c7c7cc;font-size:18px">›</span></button>'
+ +'</div></div>'
+ +'<div id="v689-list" style="height:100%;overflow-y:auto;padding:58px 0 110px;box-sizing:border-box;background:#fff;display:none"></div>'
+ +'<div id="v689-trash" style="height:100%;overflow-y:auto;padding:58px 0 110px;box-sizing:border-box;background:#fff;display:none"></div>'
+ +'<div id="v689-edit" style="height:100%;overflow-y:auto;padding:58px 0 40px;box-sizing:border-box;background:#fff;display:none"></div>'
+ +'<div id="v689-bar" style="position:absolute;left:14px;right:14px;bottom:14px;display:flex;gap:10px;align-items:center;z-index:5">'
+ +'<div id="v689-searchpill" style="flex:1;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.95);border:1px solid #e9e9ee;border-radius:999px;padding:13px 16px;box-shadow:0 6px 20px rgba(0,0,0,.10);cursor:text"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#8e8e93" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span style="color:#8e8e93;font-size:16px">検索</span></div>'
+ +'<button type="button" id="v689-compose" style="border:1px solid #e9e9ee;background:rgba(255,255,255,.95);width:52px;height:52px;border-radius:50%;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.10);display:flex;align-items:center;justify-content:center">'+penSvg+'</button></div>';
+ parent.appendChild(view);
+ var scrF=view.querySelector("#v689-folders"), scrL=view.querySelector("#v689-list"), scrT=view.querySelector("#v689-trash"), scrE=view.querySelector("#v689-edit"), bar=view.querySelector("#v689-bar");
+ function showScr(which){
+  scrF.style.display = which==="folders" ? "block" : "none";
+  scrL.style.display = which==="list" ? "block" : "none";
+  scrT.style.display = which==="trash" ? "block" : "none";
+  scrE.style.display = which==="edit" ? "block" : "none";
+  bar.style.display = (which==="folders" || which==="list") ? "flex" : "none";
+ }
+ function counts(){
+  var mine=load(NKEY).length;
+  var his=HIS.filter(function(h){ return h[2](); }).length;
+  var total=mine+his+(state.act2?1:0);
+  var trash=DEL.filter(function(d){ return d[1](); }).length+load(TKEY).length;
+  return { total: total, trash: trash };
+ }
+ function renderFolders(){
+  var c=counts();
+  view.querySelector("#v689-c-all").textContent=c.total;
+  view.querySelector("#v689-c-memo").textContent=c.total;
+  view.querySelector("#v689-c-trash").textContent=c.trash;
+  showScr("folders");
+ }
+ function headHtml(backLabel){
+  return '<div style="display:flex;align-items:center;padding:0 10px"><button type="button" class="v689-back" style="border:none;background:none;color:'+AMB+';font-size:16.5px;cursor:pointer;font-family:inherit;padding:6px 4px">‹ '+backLabel+'</button></div>';
+ }
+ function rowHtml(kind, key, title, dateStr, preview, bg){
+  return '<div class="v689-nrow" data-kind="'+kind+'" data-key="'+esc(key)+'" style="padding:11px 16px 11px 20px;border-bottom:1px solid #f0f0f3;cursor:pointer;'+(bg?'background:'+bg+';':'')+'"><div style="font-size:15.5px;font-weight:700;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(title)+'</div><div style="font-size:13px;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px">'+esc(dateStr)+'　'+esc(preview)+'</div></div>';
+ }
+ var noteQ="";
+ function renderList(){
+  var mine=load(NKEY).slice().sort(function(a,b){ return b.t-a.t; });
+  var rows=[];
+  mine.forEach(function(n){
+   if(noteQ && n.x.indexOf(noteQ)<0) return;
+   var lines=n.x.split("\n"), first=lines[0]||"新規メモ", rest=lines.slice(1).join(" ").trim()||"追加テキストなし";
+   var dt=new Date(n.t), ds=dt.getFullYear()+"/"+(dt.getMonth()+1)+"/"+dt.getDate();
+   rows.push(rowHtml("mine", n.id, first, ds, rest, ""));
+  });
+  if(state.act2 && (!noteQ || LETTER.indexOf(noteQ)>=0))
+   rows.push(rowHtml("letter", "", "なおへ。", "2025/11/3", "もう隠さなくてええって、変な感じやな", "#fffbe8"));
+  HIS.filter(function(h){ return h[2](); }).forEach(function(h){
+   if(noteQ && h[0].indexOf(noteQ)<0) return;
+   rows.push(rowHtml("his", h[0], h[0], h[1], "", ""));
+  });
+  var total=counts().total;
+  scrL.innerHTML=headHtml("フォルダ")
+   +'<div style="padding:2px 20px 6px"><b style="font-size:29px;color:#111">メモ</b></div>'
+   +'<div style="padding:0 16px 10px"><div style="background:#f2f2f7;border-radius:10px;padding:8px 11px;display:flex;gap:6px;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8e8e93" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="v689-nq" type="text" placeholder="検索" value="'+esc(noteQ)+'" style="border:none;background:none;outline:none;flex:1;font-size:15px;font-family:inherit;color:#111"></div></div>'
+   +(rows.length?rows.join(""):'<div style="padding:26px;text-align:center;color:#aeaeb2;font-size:14px">メモがありません</div>')
+   +'<div style="text-align:center;color:#8e8e93;font-size:12px;padding:12px">'+total+'件のメモ</div>';
+  scrL.querySelector(".v689-back").addEventListener("click", renderFolders);
+  var q=scrL.querySelector("#v689-nq");
+  q.addEventListener("input", function(){ noteQ=q.value; var pos=q.selectionStart; renderList(); var nq=scrL.querySelector("#v689-nq"); nq.focus(); try{ nq.setSelectionRange(pos,pos); }catch(e){} });
+  bindNoteRows(scrL, "list");
+  showScr("list");
+ }
+ function renderTrash(){
+  var rows=[];
+  load(TKEY).slice().sort(function(a,b){ return b.t-a.t; }).forEach(function(n){
+   var lines=n.x.split("\n"), first=lines[0]||"新規メモ", rest=lines.slice(1).join(" ").trim()||"追加テキストなし";
+   var dt=new Date(n.t), ds=dt.getFullYear()+"/"+(dt.getMonth()+1)+"/"+dt.getDate();
+   rows.push(rowHtml("mytrash", n.id, first, ds, rest, ""));
+  });
+  DEL.filter(function(d){ return d[1](); }).forEach(function(d, i){
+   var lines=d[2].split("\n");
+   rows.push(rowHtml("del", String(i), lines[0], d[0], lines.slice(1).join(" ").trim(), ""));
+  });
+  scrT.innerHTML=headHtml("フォルダ")
+   +'<div style="padding:2px 20px 10px"><b style="font-size:29px;color:#111">最近削除した項目</b></div>'
+   +(rows.length?rows.join(""):'<div style="padding:26px;text-align:center;color:#aeaeb2;font-size:14px">削除したメモはありません</div>');
+  scrT.querySelector(".v689-back").addEventListener("click", renderFolders);
+  bindNoteRows(scrT, "trash");
+  showScr("trash");
+ }
+ function openViewer(title, dateStr, body, myTrashId){
+  scrE.innerHTML='<div style="display:flex;align-items:center;padding:0 10px"><button type="button" class="v689-back" style="border:none;background:none;color:'+AMB+';font-size:16.5px;cursor:pointer;font-family:inherit;padding:6px 4px">‹ 戻る</button>'
+   +(myTrashId?'<span style="margin-left:auto;display:flex;gap:14px"><button type="button" id="v689-restore" style="border:none;background:none;color:'+AMB+';font-size:14.5px;cursor:pointer;font-family:inherit">復元</button><button type="button" id="v689-purge" style="border:none;background:none;color:#e03a31;font-size:14.5px;cursor:pointer;font-family:inherit">完全に削除</button></span>':'')
+   +'</div>'
+   +'<div style="text-align:center;color:#8e8e93;font-size:12px;padding:8px 0 2px">'+esc(dateStr)+'</div>'
+   +'<div style="padding:10px 20px;font-size:16px;line-height:1.85;white-space:pre-wrap;color:#111">'+esc(body)+'</div>';
+  scrE.querySelector(".v689-back").addEventListener("click", function(){ if(myTrashId) renderTrash(); else renderList(); });
+  if(myTrashId){
+   scrE.querySelector("#v689-restore").addEventListener("click", function(){
+    var tr=load(TKEY), n=tr.find(function(x){ return x.id===myTrashId; });
+    if(n){ var a=load(NKEY); a.unshift(n); save(NKEY, a); save(TKEY, tr.filter(function(x){ return x.id!==myTrashId; })); }
+    renderTrash(); toast("メモを復元したよ");
+   });
+   scrE.querySelector("#v689-purge").addEventListener("click", function(){
+    save(TKEY, load(TKEY).filter(function(x){ return x.id!==myTrashId; }));
+    renderTrash(); toast("完全に削除したよ");
+   });
+  }
+  showScr("edit");
+ }
+ function openEditor(id){
+  var a=load(NKEY), n=a.find(function(x){ return x.id===id; });
+  if(!n){ renderList(); return; }
+  var dt=new Date(n.t), ds=dt.getFullYear()+"年"+(dt.getMonth()+1)+"月"+dt.getDate()+"日 "+String(dt.getHours()).padStart(2,"0")+":"+String(dt.getMinutes()).padStart(2,"0");
+  scrE.innerHTML='<div style="display:flex;align-items:center;padding:0 10px"><button type="button" class="v689-back" style="border:none;background:none;color:'+AMB+';font-size:16.5px;cursor:pointer;font-family:inherit;padding:6px 4px">‹ メモ</button>'
+   +'<button type="button" id="v689-del" style="margin-left:auto;border:none;background:none;color:#e03a31;font-size:14.5px;cursor:pointer;font-family:inherit">削除</button></div>'
+   +'<div style="text-align:center;color:#8e8e93;font-size:12px;padding:8px 0 2px">'+ds+'</div>'
+   +'<textarea id="v395-nta" data-nid="'+id+'" style="width:100%;box-sizing:border-box;border:none;outline:none;resize:none;padding:10px 20px;font-size:16px;line-height:1.8;min-height:52vh;background:#fff;color:#111;font-family:inherit" placeholder="メモを入力">'+esc(n.x)+'</textarea>';
+  scrE.querySelector(".v689-back").addEventListener("click", function(){
+   var ta=scrE.querySelector("#v395-nta");
+   var arr=load(NKEY), nn=arr.find(function(x){ return x.id===id; });
+   if(ta && nn){
+    if(ta.value.trim()==="" && nn.x==="") save(NKEY, arr.filter(function(x){ return x.id!==id; }));
+    else { nn.x=ta.value; nn.t=Date.now(); save(NKEY, arr); }
+   }
+   renderList();
+  });
+  scrE.querySelector("#v689-del").addEventListener("click", function(){
+   var ta=scrE.querySelector("#v395-nta");
+   var arr=load(NKEY), nn=arr.find(function(x){ return x.id===id; });
+   if(nn){ nn.x=ta?ta.value:nn.x; var tr=load(TKEY); tr.unshift(nn); save(TKEY, tr); save(NKEY, arr.filter(function(x){ return x.id!==id; })); }
+   renderList(); toast("最近削除した項目に移動したよ");
+  });
+  showScr("edit");
+ }
+ function bindNoteRows(root, from){
+  root.querySelectorAll(".v689-nrow").forEach(function(r){ r.addEventListener("click", function(){
+   var kind=r.dataset.kind, key=r.dataset.key;
+   if(kind==="mine") openEditor(key);
+   else if(kind==="letter") openViewer("ひろとからのメモ", "2025年11月3日", LETTER, null);
+   else if(kind==="his"){ var h=HIS.find(function(x){ return x[0]===key; }); if(h){ var p=h[1].split("/"); openViewer(h[0], p[0]+"年"+(+p[1])+"月"+(+p[2])+"日", h[0], null); } }
+   else if(kind==="del"){ var d=DEL.filter(function(x){ return x[1](); })[+key]; if(d){ var p=d[0].split("/"); openViewer(d[2].split("\n")[0], p[0]+"年"+(+p[1])+"月"+(+p[2])+"日", d[2], null); } }
+   else if(kind==="mytrash"){ var n=load(TKEY).find(function(x){ return x.id===key; }); if(n){ var dt=new Date(n.t); openViewer(n.x.split("\n")[0]||"新規メモ", dt.getFullYear()+"年"+(dt.getMonth()+1)+"月"+dt.getDate()+"日", n.x, key); } }
+  }); });
+ }
+ view.querySelectorAll(".v689-frow").forEach(function(r){ r.addEventListener("click", function(){
+  var k=r.dataset.f;
+  if(k==="trash") renderTrash();
+  else if(k==="new") toast("この世界では増やせないよ");
+  else renderList();
+ }); });
+ view.querySelector("#v689-newfolder").addEventListener("click", function(){ toast("この世界では増やせないよ"); });
+ view.querySelector("#v689-editbtn").addEventListener("click", function(){ toast("この世界では開けないよ"); });
+ view.querySelector("#v689-compose").addEventListener("click", function(){
+  var a=load(NKEY); var n={id:"n"+Date.now(), x:"", t:Date.now()}; a.unshift(n); save(NKEY, a); openEditor(n.id);
+ });
+ view.querySelector("#v689-searchpill").addEventListener("click", function(){ renderList(); var q=scrL.querySelector("#v689-nq"); if(q) q.focus(); });
+ /* ---- entry: the memo icon now opens this app ---- */
+ document.addEventListener("click", function(e){
+  var b=e.target.closest ? e.target.closest('[data-hp="memo"]') : null;
+  if(!b) return;
+  e.stopPropagation(); e.preventDefault();
+  renderFolders(); show("notes");
+ }, true);
+ window.__v689openNotes=function(){ renderFolders(); show("notes"); };
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
