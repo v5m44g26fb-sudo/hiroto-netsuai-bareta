@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v695</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v696</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -17319,6 +17319,249 @@ window.__newsShare=function(btn){ try{
   var b=e.target.closest("[data-bn]"); if(!b || b.dataset.bn==="dm") return;
   if(panel.offsetParent && back) back.click();
  }, true);
+}catch(e){} })();
+/* ===== v696: Calendar app rebuilt like the real one (continuous month scroll, sticky weekday header, event bars under dates, story-today red circle, list/search, own events in hb_cal_v1) ===== */
+(function(){ try{
+ var CKEY="hb_cal_v1";
+ function loadCal(){ try{ return JSON.parse(localStorage.getItem(CKEY)||"[]"); }catch(e){ return []; } }
+ function saveCal(a){ try{ localStorage.setItem(CKEY, JSON.stringify(a)); }catch(e){} }
+ function S(){ return (typeof state!=="undefined"&&state)?state:{}; }
+ function storyToday(){ var s=S(); if(s._epiDone) return [2025,11,4]; if(s.act2) return [2025,11,3]; if(s.started) return [2025,11,2];
+  var c=s.chapter||0; return c>=5?[2025,11,1]:c>=4?[2025,10,18]:c>=3?[2025,10,12]:c>=2?[2025,10,4]:c>=1?[2025,9,28]:[2025,9,27]; }
+ var SEV=[[2025,9,27,"出会いの日",function(){ return (S().chapter||0)>=1; }],
+ [2025,10,4,"初デート",function(){ return (S().chapter||0)>=2; }],
+ [2025,10,12,"告白",function(){ return (S().chapter||0)>=3; }],
+ [2025,10,18,"お揃いの日",function(){ return (S().chapter||0)>=4; }],
+ [2025,11,1,"何気ない日常",function(){ return (S().chapter||0)>=5; }],
+ [2025,11,2,"バレた日",function(){ return !!S().started; }],
+ [2025,11,3,"翌朝",function(){ return !!S().act2; }],
+ [2025,12,24,"クリスマスの約束",function(){ return !!S()._callDdone; }]];
+ var MONTHS=[[2025,9],[2025,10],[2025,11],[2025,12],[2026,1]];
+ var WD=["日","月","火","水","木","金","土"];
+ function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+ function pad(n){ return String(n).padStart(2,"0"); }
+ function dstr(y,m,d){ return y+"-"+pad(m)+"-"+pad(d); }
+ function toast(m){ if(window.toast) window.toast(m); }
+ function evList(y,m,d){ var out=[];
+  SEV.forEach(function(e){ if(e[0]===y&&e[1]===m&&e[2]===d&&e[4]()) out.push({t:e[3],mine:false}); });
+  loadCal().forEach(function(e){ var p=String(e.d||"").split("-").map(Number); if(p[0]===y&&p[1]===m&&p[2]===d) out.push({t:e.t,mine:true,d:e.d}); });
+  return out; }
+ var IC={
+  chev:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>',
+  list:'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8.5 6h11M8.5 12h11M8.5 18h11"/><circle cx="4.3" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.3" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.3" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg>',
+  search:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.6"/><path d="M15.8 15.8 20.5 20.5"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  plusSm:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="vertical-align:-2px"><path d="M12 5v14M5 12h14"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  tray:'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 13.5 5.6 6.8A1.6 1.6 0 0 1 7.1 5.7h9.8a1.6 1.6 0 0 1 1.5 1.1l2.1 6.7v4.2a1.8 1.8 0 0 1-1.8 1.8H5.3a1.8 1.8 0 0 1-1.8-1.8z"/><path d="M3.5 13.5H9a3 3 0 0 0 6 0h5.5"/></svg>',
+  x:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>' };
+ var css=document.createElement("style");
+ css.textContent=
+ "#v696-scroll{flex:1;overflow-y:auto;position:relative;padding:100px 0 120px;-webkit-overflow-scrolling:touch}"+
+ "#v696-wdbar{position:sticky;top:100px;z-index:3;display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11.5px;color:#3a3a3c;background:rgba(255,255,255,.94);padding:3px 6px 5px}"+
+ "#v696-wdbar .v696-wd-we{color:#b3b3ba}"+
+ ".v696-mtitle{font-size:32px;font-weight:800;color:#111;padding:18px 16px 2px}"+
+ ".v696-mtitle .v696-yr{display:block;font-size:13px;font-weight:700;color:#e03a31;margin-bottom:1px}"+
+ ".v696-weeks{padding:0 6px 6px}"+
+ ".v696-week{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid #eeeef2}"+
+ ".v696-day{min-height:56px;text-align:center;padding-top:4px;cursor:pointer}"+
+ ".v696-num{display:inline-flex;width:29px;height:29px;align-items:center;justify-content:center;border-radius:50%;font-size:16.5px;color:#111}"+
+ ".v696-day.oth .v696-num{color:#c7c7cc}"+
+ ".v696-day.today .v696-num{background:#ff3b30;color:#fff;font-weight:700}"+
+ ".v696-day.sel .v696-num{background:#e9e9ee}"+
+ ".v696-day.today.sel .v696-num{background:#ff3b30;color:#fff}"+
+ ".v696-bars{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:2px}"+
+ ".v696-bar{display:block;width:66%;height:4.5px;border-radius:3px}"+
+ ".v696-bar.story{background:#6cb6f5}"+
+ ".v696-bar.mine{background:#34c759}"+
+ ".v696-topbar{position:absolute;top:52px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;z-index:6;pointer-events:none}"+
+ ".v696-topbar>*{pointer-events:auto}"+
+ ".v696-pill{display:flex;align-items:center;gap:2px;background:#fff;border:1px solid #eeeef2;border-radius:999px;box-shadow:0 3px 14px rgba(0,0,0,.10);color:#111;font-family:inherit;cursor:pointer}"+
+ ".v696-close{padding:8px 14px 8px 9px;font-size:15px;font-weight:600}"+
+ ".v696-tools{padding:4px 6px;gap:2px}"+
+ ".v696-tools button{border:none;background:none;width:38px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#111;border-radius:999px;padding:0}"+
+ ".v696-tools button.on{background:#f2f2f7}"+
+ "#v696-today{position:absolute;left:14px;bottom:16px;z-index:6;padding:10px 18px;font-size:15px;font-weight:600}"+
+ ".v696-corner{position:absolute;right:14px;bottom:16px;z-index:6;padding:9px 14px;gap:12px}"+
+ ".v696-badge{position:absolute;top:-5px;right:-3px;background:#ff3b30;color:#fff;font-size:10.5px;font-weight:700;min-width:17px;height:17px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px;box-sizing:border-box}"+
+ "#v696-listview{position:absolute;inset:0;background:#fff;z-index:4;padding:104px 0 110px;overflow-y:auto;box-sizing:border-box}"+
+ ".v696-lv-head{padding:2px 16px 8px}"+
+ "#v696-q{width:100%;box-sizing:border-box;border:none;background:#f2f2f7;border-radius:10px;padding:10px 12px;font-size:15.5px;font-family:inherit;outline:none;color:#111}"+
+ ".v696-row{display:flex;align-items:center;gap:11px;padding:10px 16px;border-top:1px solid #f2f2f7;cursor:pointer}"+
+ ".v696-row .v696-rd{min-width:54px;color:#8e8e93;font-size:13px}"+
+ ".v696-row .v696-rb{width:4.5px;align-self:stretch;border-radius:3px;flex:none}"+
+ "#v696-sheetwrap{position:absolute;inset:0;background:rgba(0,0,0,.32);z-index:8;align-items:flex-end}"+
+ "#v696-sheet{background:#fff;width:100%;border-radius:18px 18px 0 0;padding:16px 18px 30px;max-height:74%;overflow-y:auto;box-sizing:border-box}"+
+ ".v696-x{border:none;background:#f2f2f7;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#8e8e93;flex:none}";
+ document.head.appendChild(css);
+ var parent=document.querySelector("#v-line") ? document.querySelector("#v-line").parentNode : document.body;
+ var view=document.createElement("section"); view.className="view"; view.id="v-calapp";
+ view.style.cssText="background:#fff;z-index:70";
+ view.innerHTML=
+ '<div id="v696-scroll">'
+ +'<div id="v696-wdbar">'+WD.map(function(w,i){ return '<span class="'+((i===0||i===6)?'v696-wd-we':'')+'">'+w+'</span>'; }).join("")+'</div>'
+ +'<div id="v696-months"></div>'
+ +'</div>'
+ +'<div class="v696-topbar">'
+ +'<button type="button" id="v696-close" class="v696-pill v696-close">'+IC.chev+'<span id="v696-year">2025年</span></button>'
+ +'<div class="v696-pill v696-tools">'
+ +'<button type="button" id="v696-listbtn" aria-label="リスト">'+IC.list+'</button>'
+ +'<button type="button" id="v696-searchbtn" aria-label="検索">'+IC.search+'</button>'
+ +'<button type="button" id="v696-addbtn" aria-label="追加">'+IC.plus+'</button>'
+ +'</div></div>'
+ +'<button type="button" id="v696-today" class="v696-pill">今日</button>'
+ +'<div class="v696-pill v696-corner" id="v696-corner">'+IC.cal+IC.tray+'<span class="v696-badge">1</span></div>'
+ +'<div id="v696-listview" style="display:none">'
+ +'<div class="v696-lv-head"><input id="v696-q" type="text" placeholder="検索"></div>'
+ +'<div id="v696-rows"></div>'
+ +'</div>'
+ +'<div id="v696-sheetwrap" style="display:none"><div id="v696-sheet"></div></div>';
+ parent.appendChild(view);
+ var scrollEl=view.querySelector("#v696-scroll"), monthsEl=view.querySelector("#v696-months");
+ var sheetWrap=view.querySelector("#v696-sheetwrap"), sheet=view.querySelector("#v696-sheet");
+ var listView=view.querySelector("#v696-listview"), rowsEl=view.querySelector("#v696-rows"), qInput=view.querySelector("#v696-q");
+ var yearEl=view.querySelector("#v696-year");
+ var sel=null, listOn=false;
+ function renderMonths(){
+  var keep=scrollEl.scrollTop;
+  var st=storyToday(), html="";
+  MONTHS.forEach(function(ym){
+   var y=ym[0], m=ym[1];
+   var first=new Date(y,m-1,1), startDay=first.getDay();
+   var dim=new Date(y,m,0).getDate(), dpm=new Date(y,m-1,0).getDate();
+   var weeks=Math.ceil((startDay+dim)/7);
+   html+='<div class="v696-month" id="v696-m-'+y+'-'+m+'"><div class="v696-mtitle">'+(m===1?'<span class="v696-yr">'+y+'年</span>':'')+m+'月</div><div class="v696-weeks">';
+   for(var w=0;w<weeks;w++){ html+='<div class="v696-week">';
+    for(var i=0;i<7;i++){ var dn=w*7+i-startDay+1, cy=y, cm=m, cd=dn, oth=false;
+     if(dn<1){ cd=dpm+dn; cm=m-1; if(cm<1){ cm=12; cy--; } oth=true; }
+     else if(dn>dim){ cd=dn-dim; cm=m+1; if(cm>12){ cm=1; cy++; } oth=true; }
+     var evs=evList(cy,cm,cd);
+     var isT=(cy===st[0]&&cm===st[1]&&cd===st[2]);
+     var isS=sel&&sel[0]===cy&&sel[1]===cm&&sel[2]===cd;
+     html+='<div class="v696-day'+(oth?' oth':'')+(isT?' today':'')+(isS?' sel':'')+'" data-y="'+cy+'" data-m="'+cm+'" data-d="'+cd+'"><span class="v696-num">'+cd+'</span>';
+     if(evs.length){ html+='<span class="v696-bars">'; evs.slice(0,3).forEach(function(e){ html+='<span class="v696-bar '+(e.mine?'mine':'story')+'"></span>'; }); html+='</span>'; }
+     html+='</div>';
+    }
+    html+='</div>'; }
+   html+='</div></div>';
+  });
+  monthsEl.innerHTML=html;
+  scrollEl.scrollTop=keep;
+ }
+ function scrollToMonth(y,m,instant){
+  var el=view.querySelector("#v696-m-"+y+"-"+m); if(!el) return;
+  var cr=scrollEl.getBoundingClientRect(), er=el.getBoundingClientRect();
+  var top=scrollEl.scrollTop+(er.top-cr.top)-128;
+  scrollEl.scrollTo({ top: Math.max(0,top), behavior: instant ? "auto" : "smooth" });
+  var yl=yearEl; if(yl && yl.textContent!==y+"年") yl.textContent=y+"年";
+ }
+ function openSheet(html){ sheet.innerHTML=html; sheetWrap.style.display="flex"; }
+ function closeSheet(){ sheetWrap.style.display="none"; }
+ sheetWrap.addEventListener("click", function(e){ if(e.target===sheetWrap) closeSheet(); });
+ function wireX(){ var x=sheet.querySelector(".v696-x"); if(x) x.addEventListener("click", closeSheet); }
+ function openDaySheet(y,m,d){
+  var evs=evList(y,m,d);
+  var wd=WD[new Date(y,m-1,d).getDay()];
+  var html='<div style="display:flex;align-items:flex-start"><div><div style="font-size:12.5px;color:#8e8e93">カレンダー</div><div style="font-size:19px;font-weight:800;margin-top:1px">'+m+'月'+d+'日（'+wd+'）</div></div><button type="button" class="v696-x" style="margin-left:auto">'+IC.x+'</button></div>';
+  if(!evs.length) html+='<div style="color:#aeaeb2;font-size:14px;padding:14px 0 4px">予定なし</div>';
+  evs.forEach(function(e){
+   html+='<div style="display:flex;gap:10px;align-items:center;padding:11px 0;border-top:1px solid #f2f2f7"><span style="width:4.5px;align-self:stretch;border-radius:3px;background:'+(e.mine?'#34c759':'#6cb6f5')+'"></span><span style="font-size:15px">'+esc(e.t)+'<span style="display:block;font-size:11.5px;color:#8e8e93">終日</span></span>'
+   +(e.mine?'<button type="button" class="v696-del" style="margin-left:auto;border:none;background:none;color:#ff3b30;font-size:13px;cursor:pointer;font-family:inherit">削除</button>':'')+'</div>';
+  });
+  html+='<button type="button" class="v696-addrow" style="margin-top:12px;width:100%;background:#f2f2f7;border:none;border-radius:11px;padding:12px;font-size:15px;cursor:pointer;font-family:inherit;color:#111">'+IC.plusSm+' この日に予定を追加</button>';
+  openSheet(html); wireX();
+  var mineEvs=evs.filter(function(e){ return e.mine; });
+  sheet.querySelectorAll(".v696-del").forEach(function(b,idx){
+   b.addEventListener("click", function(){
+    var target=mineEvs[idx]; if(!target) return;
+    var removed=false;
+    var a=loadCal().filter(function(e){ if(!removed && e.d===target.d && e.t===target.t){ removed=true; return false; } return true; });
+    saveCal(a); renderMonths(); openDaySheet(y,m,d);
+   });
+  });
+  var add=sheet.querySelector(".v696-addrow");
+  if(add) add.addEventListener("click", function(){ openAddSheet(y,m,d); });
+ }
+ function openAddSheet(y,m,d){
+  var def;
+  if(y){ def=dstr(y,m,d); } else { var s=storyToday(); def=dstr(s[0],s[1],s[2]); }
+  var html='<div style="display:flex;align-items:flex-start"><div style="font-size:19px;font-weight:800">新規イベント</div><button type="button" class="v696-x" style="margin-left:auto">'+IC.x+'</button></div>'
+  +'<div style="font-size:13px;color:#8e8e93;margin:16px 0 5px">タイトル</div>'
+  +'<input id="v696-at" type="text" placeholder="イベント名" style="width:100%;box-sizing:border-box;border:1px solid #e3e3e8;border-radius:10px;padding:11px;font-size:16px;font-family:inherit;color:#111">'
+  +'<div style="font-size:13px;color:#8e8e93;margin:14px 0 5px">日付</div>'
+  +'<input id="v696-ad" type="date" value="'+def+'" min="2025-09-01" max="2026-01-31" style="width:100%;box-sizing:border-box;border:1px solid #e3e3e8;border-radius:10px;padding:11px;font-size:16px;font-family:inherit;color:#111">'
+  +'<button type="button" id="v696-asave" style="margin-top:20px;width:100%;background:#e03a31;color:#fff;border:none;border-radius:11px;padding:12px;font-size:15.5px;cursor:pointer;font-family:inherit">追加する</button>';
+  openSheet(html); wireX();
+  var ti=sheet.querySelector("#v696-at"); if(ti) ti.focus();
+  sheet.querySelector("#v696-asave").addEventListener("click", function(){
+   var v=ti.value.trim(); if(!v) return;
+   var dv=sheet.querySelector("#v696-ad").value; var p=String(dv||"").split("-").map(Number);
+   if(p.length!==3 || !p[0]) return;
+   var a=loadCal(); a.push({ d: dstr(p[0],p[1],p[2]), t: v }); saveCal(a);
+   sel=[p[0],p[1],p[2]]; renderMonths(); closeSheet();
+  });
+ }
+ function allEvents(){
+  var out=[];
+  SEV.forEach(function(e){ if(e[4]()) out.push({ y:e[0], m:e[1], d:e[2], t:e[3], mine:false }); });
+  loadCal().forEach(function(e){ var p=String(e.d||"").split("-").map(Number); if(p.length===3 && p[0]) out.push({ y:p[0], m:p[1], d:p[2], t:e.t, mine:true }); });
+  out.sort(function(a,b){ return (a.y-b.y)||(a.m-b.m)||(a.d-b.d); });
+  return out;
+ }
+ function renderRows(){
+  var q=qInput.value.trim();
+  var evs=allEvents().filter(function(e){ return !q || e.t.indexOf(q)>=0; });
+  if(!evs.length){ rowsEl.innerHTML='<div style="color:#aeaeb2;font-size:14px;padding:16px">予定がないよ</div>'; return; }
+  rowsEl.innerHTML=evs.map(function(e){
+   var wd=WD[new Date(e.y,e.m-1,e.d).getDay()];
+   return '<div class="v696-row" data-y="'+e.y+'" data-m="'+e.m+'" data-d="'+e.d+'"><span class="v696-rd">'+e.m+'/'+e.d+'（'+wd+'）</span><span class="v696-rb" style="background:'+(e.mine?'#34c759':'#6cb6f5')+'"></span><span style="font-size:15px">'+esc(e.t)+'</span></div>';
+  }).join("");
+ }
+ function setList(on){
+  listOn=on;
+  listView.style.display=on?"block":"none";
+  view.querySelector("#v696-listbtn").classList.toggle("on", on);
+  if(on) renderRows();
+ }
+ monthsEl.addEventListener("click", function(e){
+  var cell=e.target.closest ? e.target.closest(".v696-day") : null; if(!cell) return;
+  sel=[+cell.dataset.y, +cell.dataset.m, +cell.dataset.d];
+  renderMonths(); openDaySheet(sel[0], sel[1], sel[2]);
+ });
+ rowsEl.addEventListener("click", function(e){
+  var row=e.target.closest ? e.target.closest(".v696-row") : null; if(!row) return;
+  var y=+row.dataset.y, m=+row.dataset.m, d=+row.dataset.d;
+  setList(false); sel=[y,m,d]; renderMonths(); scrollToMonth(y,m,true); openDaySheet(y,m,d);
+ });
+ qInput.addEventListener("input", renderRows);
+ view.querySelector("#v696-listbtn").addEventListener("click", function(){ setList(!listOn); });
+ view.querySelector("#v696-searchbtn").addEventListener("click", function(){ setList(true); qInput.focus(); });
+ view.querySelector("#v696-addbtn").addEventListener("click", function(){ if(sel) openAddSheet(sel[0],sel[1],sel[2]); else openAddSheet(); });
+ view.querySelector("#v696-today").addEventListener("click", function(){ var s=storyToday(); sel=s.slice(); renderMonths(); scrollToMonth(s[0], s[1], false); });
+ view.querySelector("#v696-corner").addEventListener("click", function(){ toast("この世界では開けないよ"); });
+ view.querySelector("#v696-close").addEventListener("click", function(){ setList(false); closeSheet(); show("home"); });
+ scrollEl.addEventListener("scroll", function(){
+  var cr=scrollEl.getBoundingClientRect(), best=null;
+  MONTHS.forEach(function(ym){
+   var el=view.querySelector("#v696-m-"+ym[0]+"-"+ym[1]); if(!el) return;
+   var r=el.getBoundingClientRect();
+   if(r.bottom>cr.top+170 && !best) best=ym;
+  });
+  if(best && yearEl.textContent!==best[0]+"年") yearEl.textContent=best[0]+"年";
+ });
+ function openCal(){
+  renderMonths();
+  show("calapp");
+  var s=storyToday();
+  requestAnimationFrame(function(){ scrollToMonth(s[0], s[1], true); });
+ }
+ document.addEventListener("click", function(e){
+  var b=e.target.closest ? e.target.closest('[data-hp="cal"]') : null;
+  if(!b) return;
+  e.stopPropagation(); e.preventDefault();
+  openCal();
+ }, true);
+ window.__v696openCal=openCal;
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
