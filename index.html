@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v700</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v701</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -1296,24 +1296,24 @@ $("#story-close").addEventListener("click",()=>$("#story-view").classList.remove
 /* ===== v6: real voice call (AnyVoice clone) ===== */
 const VOICE_SCHED=[
  [0,"「…なお？ 声、聞きたかってん」"],
- [2500,"「大丈夫、俺は逃げへんから」"],
- [4600,"「ファンのことも大事やけど」"],
- [6400,"「なおのことも、同じくらい大事やねん」"],
- [9640,"「今日はもう、寝られへんかもな」"],
- [12400,"「…なぁ、明日も電話していい？」"],
- [14900,"「ありがとう、なお。おやすみ」"],
- [17600,"（…なおの返事を、待ってる）"],
+ [4638,"「大丈夫、俺は逃げへんから」"],
+ [8152,"「ファンのみんなのことも大事にしたい」"],
+ [11144,"「でも、なおのこともちゃんと大事にしたいねん」"],
+ [16044,"「今日はもう、寝られへんかもな」"],
+ [18804,"「…なぁ、明日も電話していい？」"],
+ [21304,"「ありがとう、なお。おやすみ」"],
+ [24004,"（…なおの返事を、待ってる）"],
 ];
 let _cv1=null,_cv2=null;
 function startCallVoice(){
   stopCallVoice();
-  state._callN=(state._callN||0)+1; const useD=!!state.act2&&state._callN>=4; const useB=!useD&&!!state.act2&&state._callN<=2; const useA=!useD&&!useB&&!!state.started&&!state.act2&&state._callN===1; const useC=!useD&&!useB&&!useA; const sched=useD?VOICE_SCHED_D:(useC?VOICE_SCHED_C:(useB?VOICE_SCHED_B:VOICE_SCHED)); if(useD) state._callDdone=true;
-  _cv1=new Audio(useD?"assets/call-d1.mp3":(useC?"assets/vm-callc1.mp3":(useB?"assets/voice-b1.mp3":"assets/voice-1.mp3"))); _cv2=new Audio(useD?"assets/call-d2.mp3":(useC?"assets/vm-callc2.mp3":(useB?"assets/voice-b2.mp3":"assets/voice-2.mp3")));
+  state._callN=(state._callN||0)+1; const useD=!!state.act2&&state._callN>=4; const useB=!useD&&!!state.act2&&state._callN<=2; const useA=!useD&&!useB&&!!state.started&&!state.act2&&state._callN===1; const useC=!useD&&!useB&&!useA; const sched=useD?VOICE_SCHED_D:(useC?VOICE_SCHED_C:(useB?(state.ending==="away"?VOICE_SCHED_BA:VOICE_SCHED_BN):VOICE_SCHED)); if(useD) state._callDdone=true;
+  _cv1=new Audio(useD?"assets/call-d1.mp3":(useC?"assets/vm-callc1.mp3":(useB?"assets/voice-b12.mp3":"assets/voice-12.mp3"))); _cv2=new Audio(useD?"assets/call-d2.mp3":(useC?"assets/vm-callc2.mp3":(useB?(state.ending==="away"?"assets/voice-b2a2.mp3":"assets/voice-b22.mp3"):"assets/voice-2.mp3")));
   _cv1.volume=1; _cv2.volume=1;
   sched.forEach(([ms,txt])=>{ timers.push(setTimeout(()=>{ const el=$("#call-sub"); if(el&&$("#v-call").classList.contains("on")) el.textContent=txt; },ms)); });
   $("#call-sub").textContent=sched[0][1];
   const p1=_cv1.play(); if(p1&&p1.catch) p1.catch(()=>{ $("#call-sub").textContent=sched[0][1]; });
-  timers.push(setTimeout(()=>{ if(_cv2){ const p2=_cv2.play(); if(p2&&p2.catch) p2.catch(()=>{}); } },useD?5700:(useC?9200:(useB?8000:9640))));
+  timers.push(setTimeout(()=>{ if(_cv2){ const p2=_cv2.play(); if(p2&&p2.catch) p2.catch(()=>{}); } },useD?5700:(useC?9200:(useB?9718:16044))));
 }
 function stopCallVoice(){ [_cv1,_cv2].forEach(a=>{ if(a){ try{a.pause()}catch(e){} } }); _cv1=null; _cv2=null; }
 /* ===== v2: incoming call ===== */
@@ -1435,6 +1435,22 @@ const VOICE_SCHED_B=[
  [8000,"「今日からまた、普通にLINEしていい？」"],
  [10600,"「…ありがとう。俺、頑張るわ」"],
  [13300,"（…なおの返事を、待ってる）"],
+];
+const VOICE_SCHED_BN=[
+ [0,"「…おはよ、なお」"],
+ [2679,"「昨日はほんまにごめんな」"],
+ [5305,"「……でも、なおと付き合ったことは後悔してへん」"],
+ [9718,"「また普通にLINEしてもええ？」"],
+ [12579,"「…ありがとう。俺、頑張るわ」"],
+ [16696,"（…なおの返事を、待ってる）"],
+];
+const VOICE_SCHED_BA=[
+ [0,"「…おはよ、なお」"],
+ [2679,"「昨日はほんまにごめんな」"],
+ [5305,"「……でも、なおと付き合ったことは後悔してへん」"],
+ [9718,"「……会えへん間も、たまに電話くらいは、してもええか」"],
+ [15557,"「…ありがとう。俺、頑張るわ」"],
+ [19674,"（…なおの返事を、待ってる）"],
 ];
 const VOICE_SCHED_D=[
  [0,"「おはよ。……昨日はほんまにごめん」"],
