@@ -508,7 +508,7 @@ input,textarea{font-size:16px!important}
 </section>
 
 <div id="dm-thread"><div class="line-head" style="padding-top:56px;background:#fff"><button class="back" id="dm-back" style="border:none;background:none;font-size:19px;cursor:pointer">‹</button><img loading="lazy" decoding="async" class="avatar" src="assets/default-avatar.svg" width="30" height="30" alt=""><span class="t" style="font-size:15px;font-weight:800">yui_s</span></div><div class="dm-scroll" id="dm-scroll"><div class="dm-bub them">なお！？　ニュース見たんだけど…</div><div class="dm-bub them">あれ、なおだよね？　心配でDMした</div></div><div class="cmt-input"><input id="dm-text" placeholder="メッセージを送信…" autocomplete="off"><button id="dm-send">送信</button></div></div>
-    <div id="nao-story-view"><div class="sbar"><i></i></div><button id="nao-story-close" style="position:absolute;top:66px;right:14px;background:rgba(0,0,0,.4);color:#fff;border:none;width:32px;height:32px;border-radius:50%;font-size:15px;cursor:pointer;z-index:2">✕</button><img loading="lazy" decoding="async" src="assets/cafe.jpg" alt="" style="flex:1;width:100%;object-fit:cover;min-height:0"><div style="position:absolute;left:0;right:0;bottom:110px;text-align:center;color:#fff;font-size:19px;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.8)">お昼の麺🍜</div><div id="nao-story-viewers" style="padding:14px 16px 30px;color:#fff;font-size:12.5px">👁 12人 ・ yui_s、sauna_m 他</div></div>
+    <div id="nao-story-view"><div class="sbar"><i></i></div><button id="nao-story-close" style="position:absolute;top:66px;right:14px;background:rgba(0,0,0,.4);color:#fff;border:none;width:32px;height:32px;border-radius:50%;font-size:15px;cursor:pointer;z-index:2">✕</button><img id="nsv-img" loading="lazy" decoding="async" src="assets/cafe.jpg" alt="" style="flex:1;width:100%;object-fit:cover;min-height:0"><div id="nsv-cap" style="position:absolute;left:0;right:0;bottom:110px;text-align:center;color:#fff;font-size:19px;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.8)">お昼の麺🍜</div><div id="nao-story-viewers" style="padding:14px 16px 30px;color:#fff;font-size:12.5px">👁 12人 ・ yui_s、sauna_m 他</div></div>
 <div id="hl-view"><div class="sbar" id="hl-bars"></div><button id="hl-close">✕</button><img loading="lazy" decoding="async" id="hl-img" src="" alt=""><div id="hl-txt"></div><div style="padding:14px 16px 30px;color:#fff;font-size:13px;display:flex;gap:9px;align-items:center"><img loading="lazy" decoding="async" class="avatar" id="hl-fimg" src="assets/default-avatar.svg" width="30" height="30" alt=""> <span id="hl-fname">nao_0324 ・ ハイライト</span></div></div>
     <!-- ===== Instagram (hiroto) ===== -->
 <section class="view" id="v-hisig">
@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v707</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v708</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -5948,8 +5948,8 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
 (function(){
  if(state._v281) return; state._v281=true;
  const view=document.querySelector("#nao-story-view"); if(!view) return;
- const img=view.querySelector("img");
- const cap=Array.prototype.slice.call(view.querySelectorAll("div")).filter(d=>d.id!=="nao-story-viewers"&&!d.classList.contains("sbar"))[0];
+ const img=view.querySelector("#nsv-img");
+ const cap=view.querySelector("#nsv-cap");
  const vw=document.querySelector("#nao-story-viewers");
  if(!img||!cap) return;
  const SEGS={
@@ -17578,6 +17578,56 @@ window.__newsShare=function(btn){ try{
  }, true);
  window.__v696openCal=openCal;
 }catch(e){} })();
+/* ===== v708: her own story viewer in the real IG layout (light backdrop, inset card, caption bubble, activity bar) ===== */
+(function(){ try{
+ if(state._v708) return; state._v708=true;
+ var view=document.querySelector('#nao-story-view'); if(!view) return;
+ var img=document.querySelector('#nsv-img'), cap=document.querySelector('#nsv-cap'), vw=document.querySelector('#nao-story-viewers'), closeB=document.querySelector('#nao-story-close'), sbar=view.querySelector('.sbar');
+ if(!img||!cap) return;
+ var st=document.createElement('style');
+ st.textContent='#nao-story-view{background:linear-gradient(180deg,#fbfbfc,#e8e8ed)!important;padding:54px 10px 0;box-sizing:border-box}'
+ +'#nsv-card{position:relative;flex:1;border-radius:14px;overflow:hidden;background:#d9d9e0;min-height:0;box-shadow:0 2px 14px rgba(0,0,0,.12)}'
+ +'#nsv-card .sbar{position:absolute;top:8px;left:10px;right:10px;z-index:6;margin:0!important}'
+ +'#nao-story-view .story-chrome{display:none!important}'
+ +'#nsv-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}'
+ +'#nsv-cap{position:absolute;left:52px!important;bottom:14px!important;right:auto!important;top:auto!important;background:#fff!important;color:#111!important;font-size:14.5px!important;font-weight:600!important;padding:9px 15px!important;border-radius:19px!important;text-shadow:none!important;text-align:left!important;max-width:72%;z-index:5}'
+ +'#nao-story-close{top:12px!important;right:12px!important;background:none!important;color:#fff!important;width:auto!important;height:auto!important;border-radius:0!important;font-size:23px!important;z-index:7;text-shadow:0 1px 6px rgba(0,0,0,.5)}';
+ document.head.appendChild(st);
+ var card=document.createElement('div'); card.id='nsv-card';
+ view.insertBefore(card, view.firstChild);
+ if(sbar) card.appendChild(sbar);
+ card.appendChild(img);
+ var head=document.createElement('div');
+ head.style.cssText='position:absolute;top:18px;left:12px;right:50px;z-index:6;display:flex;align-items:center;gap:9px;color:#fff';
+ head.innerHTML='<span style="position:relative;width:34px;height:34px;flex:none"><span style="display:block;width:34px;height:34px;border-radius:50%;background:url(assets/nao-avatar4.jpg) center/cover;border:1.5px solid rgba(255,255,255,.85)"></span><span style="position:absolute;right:-4px;bottom:-4px;width:15px;height:15px;border-radius:50%;background:#111;color:#fff;font-size:11px;line-height:12px;text-align:center;border:1.5px solid #fff">+</span></span><span style="text-shadow:0 1px 5px rgba(0,0,0,.55)"><span style="display:block;font-weight:800;font-size:14.5px;line-height:1.25">\u30b9\u30c8\u30fc\u30ea\u30fc\u30ba</span><span style="display:block;font-size:12px;opacity:.94">\u4f5c\u6210\u30e2\u30fc\u30c9\u304b\u3089 \u203a</span></span>';
+ card.appendChild(head);
+ if(closeB) card.appendChild(closeB);
+ var cav=document.createElement('div');
+ cav.style.cssText='position:absolute;left:12px;bottom:14px;width:32px;height:32px;border-radius:50%;background:url(assets/nao-avatar4.jpg) center/cover;z-index:5;border:1.5px solid rgba(255,255,255,.9)';
+ card.appendChild(cav);
+ card.appendChild(cap);
+ if(vw) vw.style.display='none';
+ var oldBar=document.querySelector('#nsv-viewers'); if(oldBar) oldBar.style.display='none';
+ var toast=document.createElement('div');
+ toast.style.cssText='position:absolute;left:50%;bottom:120px;transform:translateX(-50%);background:rgba(17,17,17,.88);color:#fff;font-size:12.5px;padding:8px 14px;border-radius:999px;z-index:50;display:none;white-space:nowrap';
+ view.appendChild(toast);
+ var toastT=null; function showToast(m){ toast.textContent=m; toast.style.display='block'; clearTimeout(toastT); toastT=setTimeout(function(){ toast.style.display='none'; },1600); }
+ var bar=document.createElement('div'); bar.id='nsv-actions';
+ bar.style.cssText='background:#000;color:#fff;display:flex;justify-content:space-around;align-items:flex-start;padding:11px 2px 14px;margin:10px -10px 0';
+ function item(iconHTML,label,fn){ var d=document.createElement('div'); d.style.cssText='display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;min-width:56px'; d.innerHTML='<span style="height:27px;display:flex;align-items:center;justify-content:center">'+iconHTML+'</span><span style="font-size:10.5px">'+label+'</span>'; d.addEventListener('click',function(e){ e.stopPropagation(); fn&&fn(d); }); d.addEventListener('pointerdown',function(e){ e.stopPropagation(); }); return d; }
+ var avs=document.createElement('span'); avs.id='nsv-act-avs'; avs.style.display='flex';
+ function renderAvs(){ var L=['assets/fr-yui.jpg','assets/fr-misaki.jpg','assets/default-avatar.svg']; if((state.chapter||0)>=2) L.unshift('assets/line-avatar.jpg'); avs.innerHTML=L.slice(0,3).map(function(s,i){ return '<img src="'+s+'" style="width:25px;height:25px;border-radius:50%;object-fit:cover;border:1.5px solid #000;'+(i>0?'margin-left:-8px;':'')+'" alt="">'; }).join(''); }
+ renderAvs(); setInterval(renderAvs,4000);
+ bar.appendChild(item('<span id="nsv-act-slot"></span>','\u30a2\u30af\u30c6\u30a3\u30d3\u30c6\u30a3',function(){ var ob=document.querySelector('#nsv-viewers'); if(ob) ob.click(); }));
+ bar.querySelector('#nsv-act-slot').appendChild(avs);
+ var heart='<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><circle cx="12" cy="12" r="10.2"/><path class="nsv-heart-p" d="M12 16.6s-4.3-2.7-4.3-5.6c0-1.4 1-2.4 2.3-2.4c.8 0 1.6.4 2 1.1c.4-.7 1.2-1.1 2-1.1c1.3 0 2.3 1 2.3 2.4c0 2.9-4.3 5.6-4.3 5.6z" fill="none"/></svg>';
+ bar.appendChild(item(heart,'\u30cf\u30a4\u30e9\u30a4\u30c8',function(d){ var p=d.querySelector('.nsv-heart-p'); var on=p.getAttribute('fill')!=='none'; p.setAttribute('fill',on?'none':'#ff3040'); p.setAttribute('stroke',on?'#fff':'#ff3040'); showToast(on?'\u30cf\u30a4\u30e9\u30a4\u30c8\u304b\u3089\u5916\u3057\u305f\u3088':'\u30cf\u30a4\u30e9\u30a4\u30c8\u306b\u8ffd\u52a0\u3057\u305f\u3088'); }));
+ bar.appendChild(item('<span style="font-size:25px;line-height:1;font-weight:600">@</span>','\u30e1\u30f3\u30b7\u30e7\u30f3',function(){ showToast('\u30e1\u30f3\u30b7\u30e7\u30f3\u306f\u306a\u3044\u3088'); }));
+ bar.appendChild(item('<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><path d="M21 3L10.2 13.8M21 3l-6.8 18-3.4-7.2L3.6 10.4 21 3z" stroke-linejoin="round"/></svg>','\u9001\u4fe1',function(){ showToast('\u9001\u4fe1\u5148\u306f\u306a\u3044\u3088'); }));
+ bar.appendChild(item('<span style="font-size:22px;line-height:1;letter-spacing:1px">\u2026</span>','\u305d\u306e\u4ed6',function(){ showToast('\u305d\u306e\u4ed6\u306e\u8a2d\u5b9a\u306f\u306a\u3044\u3088'); }));
+ view.appendChild(bar);
+} catch(e){} })();
+
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
  yui:{name:"ゆい",ini:"ゆ",color:"#e879a0",sub:"幹事担当🍻",log:[["f","次の飲み会の店、候補3つに絞ったよ！"],["f","なおの分も一緒に予約しとく？"]],calm:["店はまかせて。私が押さえる！","それ、採用〜","今度サウナも行こ"],scandalLog:["なお、ニュース見た。……あれ、なおのことやんな？","私ら、味方やからね"],scandal:["味方は、ここにおるよ","夜中でも電話していいからね"]},
