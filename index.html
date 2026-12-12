@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v708</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v709</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -17626,6 +17626,65 @@ window.__newsShare=function(btn){ try{
  bar.appendChild(item('<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><path d="M21 3L10.2 13.8M21 3l-6.8 18-3.4-7.2L3.6 10.4 21 3z" stroke-linejoin="round"/></svg>','\u9001\u4fe1',function(){ showToast('\u9001\u4fe1\u5148\u306f\u306a\u3044\u3088'); }));
  bar.appendChild(item('<span style="font-size:22px;line-height:1;letter-spacing:1px">\u2026</span>','\u305d\u306e\u4ed6',function(){ showToast('\u305d\u306e\u4ed6\u306e\u8a2d\u5b9a\u306f\u306a\u3044\u3088'); }));
  view.appendChild(bar);
+} catch(e){} })();
+
+/* ===== v709: X sub-account DMs -- different people from the main account ===== */
+(function(){ try{
+ if(state._v709) return; state._v709=true;
+ var xp=document.querySelector('#v506-xsub'); if(!xp) return;
+ var headEl=xp.querySelector('.v506-head'); if(!headEl) return;
+ var THREADS={
+  maro:{name:"\u30de\u30ed\u30f3",h:"@rotto_maro",ava:"assets/default-avatar.svg",log:[["f","\u4eca\u65e5\u306e\u30d5\u30a1\u30f3\u30df\u3001\u5199\u771f\u3042\u3052\u3066\u304f\u308c\u3066\u3042\u308a\u304c\u3068\u3046\u301c"]],
+   calm:["\u308f\u304b\u308b\u3001\u4eca\u65e5\u3082\u304b\u3063\u3053\u3088\u304b\u3063\u305f","\u6b21\u306e\u73fe\u5834\u3044\u3064\u3060\u308d","\u30b0\u30c3\u30ba\u4ea4\u63db\u3057\u3088","\u305d\u306e\u5199\u771f\u3001\u4fdd\u5b58\u3057\u305f"],
+   scandal:["\u306d\u3048\u3001\u4f8b\u306e\u30cb\u30e5\u30fc\u30b9\u898b\u305f\u2026\uff1f","\u76f8\u624b\u306e\u5b50\u3001\u53e9\u304b\u308c\u3066\u3066\u53ef\u54c0\u60f3","\u672c\u4eba\u306e\u8a00\u8449\u3092\u5f85\u3068\u3046"],
+   act2:["\u516c\u8868\u3073\u3063\u304f\u308a\u3057\u305f","\u3067\u3082\u5fdc\u63f4\u3059\u308b\u6c17\u6301\u3061\u306f\u5909\u308f\u3089\u3093","\u4e8c\u4eba\u304c\u5e78\u305b\u306a\u3089\u305d\u308c\u3067\u3044\u3044"]},
+  saku:{name:"\u3055\u304f\u3084\u63a8\u3057",h:"@wish39_saku",ava:"assets/default-avatar.svg",log:[["f","WISH\u306e\u5175\u5eab\u516c\u6f14\u3001\u5f53\u305f\u3063\u305f\uff1f"]],
+   calm:["\u30b5\u30af\u30e4\u4eca\u65e5\u3082\u5929\u624d\u3060\u3063\u305f","\u30b0\u30c3\u30ba\u3001\u307e\u305f\u4ea4\u63db\u3057\u3088","\u6b21\u306e\u73fe\u5834\u3067\u4f1a\u304a\u3046\u306d"],
+   scandal:["\u71b1\u611b\u306e\u3084\u3064\u898b\u305f\uff1f \u3072\u308d\u3068\u304f\u3093\u306e","\u30d5\u30a1\u30f3\u306f\u9759\u304b\u306b\u898b\u5b88\u308b\u3057\u304b\u306a\u3044\u3088\u306d"],
+   act2:["\u516c\u8868\u3057\u305f\u306d\u3001\u5fdc\u63f4\u3059\u308b","WISH\u306e\u73fe\u5834\u3067\u307e\u305f\u4f1a\u304a\u3046"]}};
+ try{ var sv=JSON.parse(localStorage.getItem("hb_xdm_sub_v1")||"null"); if(sv){ Object.keys(THREADS).forEach(function(k){ if(Array.isArray(sv[k])&&sv[k].length) THREADS[k].log=sv[k]; }); } }catch(e){}
+ var saveDm=function(){ try{ var o={}; Object.keys(THREADS).forEach(function(k){ o[k]=THREADS[k].log.slice(-120); }); localStorage.setItem("hb_xdm_sub_v1",JSON.stringify(o)); }catch(e){} };
+ var unread={}; try{ unread=JSON.parse(localStorage.getItem("hb_xdm_sub_unread_v1")||"{}")||{}; }catch(e){ unread={}; }
+ var saveUnread=function(){ try{ localStorage.setItem("hb_xdm_sub_unread_v1",JSON.stringify(unread)); }catch(e){} };
+ var btn=document.createElement("button"); btn.type="button"; btn.textContent="\u2709\ufe0f";
+ btn.style.cssText="margin-left:auto;position:relative;width:38px;height:38px;border-radius:50%;background:#fff;border:none;box-shadow:0 1px 5px rgba(0,0,0,.16);font-size:16px;cursor:pointer;color:#111";
+ var badge=document.createElement("span"); badge.style.cssText="position:absolute;top:-4px;right:-4px;background:#1d9bf0;color:#fff;border-radius:999px;font-size:10.5px;font-weight:800;padding:1px 6px;display:none"; btn.appendChild(badge);
+ var syncBadge=function(){ var tot=Object.values(unread).reduce(function(a,b){ return a+(b||0); },0); badge.textContent=tot; badge.style.display=tot?"block":"none"; };
+ syncBadge();
+ headEl.appendChild(btn);
+ var panel=document.createElement("div"); panel.id="xdm-sub-panel";
+ panel.style.cssText="position:absolute;inset:0;z-index:30;background:#fff;display:none;flex-direction:column;color:#111";
+ xp.appendChild(panel);
+ var esc=function(s){ return s.replace(/</g,"&lt;"); };
+ var head=function(t){ return '<div style="padding:56px 14px 10px;display:flex;align-items:center;border-bottom:1px solid #eee"><button class="xdms-back" style="border:none;background:none;font-size:19px;cursor:pointer;color:#111">\u2039</button><b style="font-size:16px;margin-left:4px">'+t+'</b><button class="xdms-x" style="margin-left:auto;border:none;background:none;font-size:18px;cursor:pointer;color:#111">\u2715</button></div>'; };
+ var curKey=null;
+ function wire(backFn){ panel.querySelector(".xdms-x").addEventListener("click",function(){ panel.style.display="none"; }); panel.querySelector(".xdms-back").addEventListener("click",backFn); }
+ function list(){ panel.innerHTML=head("\u2709\ufe0f \u30c0\u30a4\u30ec\u30af\u30c8\u30e1\u30c3\u30bb\u30fc\u30b8")+
+  '<div style="overflow-y:auto;padding:6px 0">'+Object.entries(THREADS).map(function(e){ var k=e[0],t=e[1]; return '<div class="xdms-row" data-k="'+k+'" style="display:flex;gap:11px;align-items:center;padding:12px 16px;cursor:pointer;border-bottom:1px solid #f4f4f6"><img loading="lazy" decoding="async" src="'+t.ava+'" style="width:46px;height:46px;border-radius:50%;object-fit:cover" alt=""><div style="min-width:0"><div style="font-weight:800;font-size:14.5px">'+t.name+' <span style="color:#71767b;font-weight:400;font-size:12.5px">'+t.h+'</span></div><div style="font-size:13px;color:#536471;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(t.log[t.log.length-1][1].indexOf("IMG:")===0?"\ud83d\udcf7 \u5199\u771f":esc(t.log[t.log.length-1][1]))+'</div></div>'+(unread[k]?'<span style="flex:none;background:#1d9bf0;color:#fff;border-radius:999px;font-size:11px;font-weight:800;padding:2px 7px">'+unread[k]+'</span>':"")+'</div>'; }).join("")+'</div>';
+  wire(function(){ panel.style.display="none"; });
+  panel.querySelectorAll(".xdms-row").forEach(function(r){ r.addEventListener("click",function(){ open(r.dataset.k); }); }); }
+ function open(k){ curKey=k; if(unread[k]){ unread[k]=0; saveUnread(); syncBadge(); } var t=THREADS[k];
+  panel.innerHTML=head(t.name+" "+t.h)+
+  '<div class="xdms-msgs" style="flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:8px;background:#fff"></div>'+
+  '<div class="xdms-pick" style="display:none;gap:8px;padding:8px 12px;border-top:1px solid #eee"></div><div style="display:flex;gap:8px;padding:10px 12px 20px;border-top:1px solid #eee;align-items:center"><button class="xdms-photo" style="border:none;background:none;font-size:19px;cursor:pointer;padding:2px;color:#111">\ud83d\udcf7</button><input class="xdms-in" placeholder="\u30e1\u30c3\u30bb\u30fc\u30b8\u3092\u5165\u529b" maxlength="120" style="flex:1;border:1px solid #cfd9de;border-radius:999px;padding:9px 14px;font-size:14px;outline:none"><button class="xdms-send" style="background:#1d9bf0;color:#fff;border:none;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer">\u9001\u4fe1</button></div>';
+  wire(list);
+  var box=panel.querySelector(".xdms-msgs");
+  function bub(who,txt){ var d=document.createElement("div");
+   d.style.cssText=who==="me"?"align-self:flex-end;background:#1d9bf0;color:#fff;border-radius:18px;padding:9px 13px;font-size:14px;line-height:1.55;max-width:76%":"align-self:flex-start;background:#eff3f4;border-radius:18px;padding:9px 13px;font-size:14px;line-height:1.55;max-width:76%";
+   if(txt.indexOf("IMG:")===0){ var im=document.createElement("img"); im.src=txt.slice(4); im.style.cssText="width:170px;border-radius:12px;display:block"; d.appendChild(im); }
+   else d.textContent=txt; box.appendChild(d); box.scrollTop=box.scrollHeight; }
+  t.log.forEach(function(m){ bub(m[0]==="me"?"me":"f",m[1]); });
+  function send(){ var inp=panel.querySelector(".xdms-in"); var v=inp.value.trim(); if(!v) return; inp.value="";
+   t.log.push(["me",v]); bub("me",v); saveDm();
+   var pool=state.act2?t.act2:(state.phase==="scandal"?t.scandal:t.calm);
+   var r=pool[Math.floor(Math.random()*pool.length)];
+   setTimeout(function(){ t.log.push(["f",r]); bub("f",r); saveDm(); if(panel.style.display==="none"||curKey!==k||!panel.querySelector(".xdms-msgs")){ unread[k]=(unread[k]||0)+1; saveUnread(); syncBadge(); if(panel.style.display!=="none"&&!panel.querySelector(".xdms-msgs")) list(); } },1800+Math.random()*2200); }
+  var pick=panel.querySelector(".xdms-pick");
+  ["assets/cafe.jpg","assets/night.jpg","assets/ig-food.jpg","assets/roses.jpg"].forEach(function(s){ var im=document.createElement("img"); im.src=s; im.style.cssText="width:56px;height:56px;object-fit:cover;border-radius:10px;cursor:pointer"; im.addEventListener("click",function(){ t.log.push(["me","IMG:"+s]); bub("me","IMG:"+s); saveDm(); pick.style.display="none"; }); pick.appendChild(im); });
+  panel.querySelector(".xdms-photo").addEventListener("click",function(){ pick.style.display=pick.style.display==="none"?"flex":"none"; });
+  panel.querySelector(".xdms-send").addEventListener("click",send);
+  panel.querySelector(".xdms-in").addEventListener("keydown",function(e){ if(e.key==="Enter") send(); }); }
+ btn.addEventListener("click",function(){ panel.style.display="flex"; list(); });
 } catch(e){} })();
 
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
