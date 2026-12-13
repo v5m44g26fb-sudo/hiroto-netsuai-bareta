@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v711</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v712</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -2309,7 +2309,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  if(typeof fSend==="function"){ const _fs=fSend;
   const EXTRA={"ゆい":["あとさ、候補もう1つ見つけた！","ねえねえ、また集まろ？"],"みさき":["無理だけはしないでね","あ、カフェの写真あとで送るね"],"りな":["ねえ聞いて聞いて！","今度うちで宅飲みしよ〜"]};
   fSend=function(){ const key=fCur; _fs();
-   if(key&&Math.random()<0.25){ const pool=EXTRA[key]||[];
+   if(key&&Math.random()<0.10){ const pool=EXTRA[key]||[];
     if(pool.length) setTimeout(()=>{ if(FCHATS[key]) fPush(key,pool[Math.floor(Math.random()*pool.length)]); },5400); } }; }
 })();
 /* ===== v91: icon sweep for pre-rendered history + the two guys join LINE ===== */
@@ -4277,8 +4277,8 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  const prev=show;
  show=function(v){ prev(v); if(v!=="line") return;
   if(state.phase==="scandal"||state.ended) return;
-  const now=Date.now(); if(state._sol3At&&now-state._sol3At<25*60000) return;
-  if(Math.random()>0.5) return; state._sol3At=now;
+  const now=Date.now(); if(state._sol3At&&now-state._sol3At<45*60000) return;
+  if(Math.random()>0.25) return; state._sol3At=now;
   const p=POOL[Math.floor(Math.random()*POOL.length)];
   setTimeout(()=>{ try{ fPush(p[0],p[1]); }catch(e){} },2600); };
 })();
@@ -14205,7 +14205,7 @@ setInterval(tick, 1500); tick();
  function tick(force){ setup(); if(!ready) return; try{
   if(state.phase!=="prologue"||state.started||state.act2||(state.chapter||0)<1) return;
   if(document.querySelector("#gokon-scene,#karaoke-scene,#kk-gate")) return;
-  const now=Date.now(); if(!force&&now-lastPush<45000) return; if(total>=6) return;
+  const now=Date.now(); if(!force&&now-lastPush<150000) return; if(total>=3) return;
   const keys=Object.keys(AMB).filter(k=>FCHATS[k]&&(used[k]||0)<2&&!(typeof fCur!=="undefined"&&fCur===k&&document.querySelector("#friend-chat")&&document.querySelector("#friend-chat").style.display!=="none"));
   if(!keys.length) return; if(!force&&Math.random()>0.4) return;
   const k=keys[Math.floor(Math.random()*keys.length)]; used[k]=(used[k]||0)+1;
@@ -17698,7 +17698,7 @@ window.__newsShare=function(btn){ try{
  function counts(){ var M=window.__lineMuted||{}; var c={ hiroto: M['talk-hiroto']?0:(state.lineUnread||0), group: M['talk-group']?0:(state.gUnread||0), party: M['talk-party']?0:(state.pUnread||0) };
   if(typeof FCHATS!=='undefined') Object.keys(FCHATS).forEach(function(k){ c[k]=M['talk-'+k]?0:((FCHATS[k]&&FCHATS[k].unread)||0); });
   return c; }
- function setLabel(btn,n){ if(!btn) return; var t='\u2039'+(n>0?' '+n:''); if(btn.textContent!==t) btn.textContent=t; }
+ function setLabel(btn,n){ if(!btn) return; var t='\u2039'+(n>0?' '+n:''); if(btn.textContent!==t) btn.textContent=t; var pr=n>0?'10px':''; if(btn.style.paddingRight!==pr) btn.style.paddingRight=pr; }
  function upd(){ var c=counts(); var tot=Object.keys(c).reduce(function(a,k){ return a+c[k]; },0);
   setLabel(document.querySelector('#line-back'), tot-(c.hiroto||0));
   setLabel(document.querySelector('#group-back'), tot-(c.group||0));
