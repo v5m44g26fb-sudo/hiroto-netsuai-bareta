@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v713</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v714</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -3943,7 +3943,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
 /* ===== v168: everyone's LINE grows again - richer friend histories and second-wave ambience ===== */
 (function(){
  /* (a) more everyday history for all five friends */
- const iv=setInterval(()=>{ let ok=false; try{ ok=(typeof FCHATS!=="undefined"&&!!FCHATS.kazu); }catch(e){}
+ const iv=setInterval(()=>{ clearInterval(iv); return; /* v714: seed pushes removed */ let ok=false; try{ ok=(typeof FCHATS!=="undefined"&&!!FCHATS.kazu); }catch(e){}
   if(!ok) return; clearInterval(iv);
   try{
    FCHATS.yui.log.push(["f","なおも行こ？　釜山！"]);
@@ -4036,7 +4036,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   panel.querySelector("#rec-x").addEventListener("click",()=>panel.style.display="none"); });
 })();
 /* ===== v177: every individual LINE gets a new arc - Busan plans, a family cat, ticket luck, a part-time job, a movie diary ===== */
-(function(){
+(function(){ return; /* v714: filler friend arcs removed */
  const iv=setInterval(()=>{ let ok=false; try{ ok=(typeof FCHATS!=="undefined"&&!!FCHATS.kazu&&!!FCHATS.yuta); }catch(e){}
   if(!ok) return; clearInterval(iv);
   try{
@@ -4181,7 +4181,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  new MutationObserver(inject).observe(vline,{childList:true,subtree:true});
 })();
 /* ===== v188: friends round three - the Busan shortlist, a cat named Mugi, a lightstick secured ===== */
-(function(){
+(function(){ return; /* v714: filler friend arcs removed */
  const iv=setInterval(()=>{ let ok=false; try{ ok=(typeof FCHATS!=="undefined"&&!!FCHATS.kazu); }catch(e){}
   if(!ok) return; clearInterval(iv);
   try{
@@ -5519,7 +5519,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  obs.observe(document.body,{childList:true,subtree:true});
 })();
 /* ===== v257: yuta and kazu get a little more everyday range ===== */
-(function(){
+(function(){ return; /* v714: filler friend arcs removed */
  let tries=0;
  const iv=setInterval(()=>{ tries++;
   try{ if(typeof FCHATS!=="undefined"&&FCHATS.yuta&&FCHATS.kazu){
@@ -6008,9 +6008,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
 (function(){
  if(state._v285) return; state._v285=true;
  // friends: more calm-pool lines (registered once FCHATS is ready)
- const FADD={ yui:["サクヤの新しい写真見た？ 保存した？","次の釜山いつ行くか決めた？ チムジルバンも行こ","この前のアカスリ、まだツルツルなんやけど笑"],
-  misaki:["最近のなお、なんか顔つき変わった気がする","カフェ開拓しよ、今度ついてくわ","推しの供給が多い週って幸せよな"],
-  rina:["紅葉の季節やね、どっか行く？","あの抹茶パフェ、また食べたいって言ってたやつ","ドラマの続き気になりすぎて寝不足…"] };
+ const FADD={};
  const ftry=setInterval(()=>{ let ok=false;
   try{ if(typeof FCHATS!=="undefined"){ ok=true;
    for(const k in FADD){ const f=FCHATS[k]; if(f&&f.calm&&!f._v285){ f._v285=1; FADD[k].forEach(t=>f.calm.push(t)); } } } }catch(e){}
@@ -17714,6 +17712,22 @@ window.__newsShare=function(btn){ try{
  setInterval(paint,600); paint();
 } catch(e){} })();
 
+/* ===== v714: prune the filler friend arcs from logs and reply pools (incl. saved logs) ===== */
+(function(){ try{
+ var LOGP={
+ yui:["なおも行こ？　釜山！","釜山のホテル、候補しぼったよ","どこどこ？","西面のほう！　オリヤンも近いねん","カンジャンセウ、絶対食べよな","釜山のホテル、3つまで絞った！","西面のやつ、朝食のビュッフェが強いらしい","いいね、決めよ","チムジルバンも絶対いくよ。アカスリ予約しよ"],
+ misaki:["実家の猫、また太ったらしい笑","実家の猫、今日は膝の上で寝たらしい","母から写真きた、癒し","見たい！","あとで送るね","実家で子猫、飼い始めたって","「むぎ」だって。可愛くない？","むぎ！いい名前","今度帰ったら写真撮ってくる"],
+ rina:["新しいネイル見て！","ピンクにした〜","ライブの当落、来週やねん","当たりますように…！","祈っとく","当たったら、なおの分もグッズ買う！","グッズ列、2時間並んだ甲斐あった","ペンラ買えた！","おつかれ！","当日は双眼鏡も持ってく"],
+ yuta:["バイト先の店長に、褒められたわ","……なおちゃんに、報告したくて","バイト、来月からシフト増えるかも","稼いだら、なおちゃんに奢りたいねん","いいの？","……いいに決まってるやん","バイト先の先輩、「彼女？」って聞いてきて","……否定、しきれんかったわ","ゆうた！？","にやにやしてただけやで。……たぶん"],
+ kazu:["ゆうた、最近ずっとスマホ見てる","まあ、そういうことやろな笑","昨日、映画2本観た","2本目はゆうたと","ゆうた、上映中ずっとスマホ気にしてた笑","だれの返信待ちやろね笑","昨日見た映画、ラスト20分が凄かった","考察してたら止まらんくなって、気づいたら朝","かずらしい笑","なおも見たら語ろう"]};
+ var CALMP=["釜山の件、また相談しよ","店、もう押さえたよ","釜山のホテル、絞った3つ送るね","チムジルバンでアカスリしよ〜","猫の写真、送ったよ","無理な日は休んでいいんやで","話、聞くからね","むぎの写真、今度送るね","猫吸いたい…","当落、ドキドキする","グッズ、交換しよ","次の現場も一緒やで！","ペンラ、無事に買えたよ","当日の双眼鏡、忘れないようにしなきゃ","なおちゃんの都合、優先やで","いつでも呼んでな","……無理はすんなよ","バイト終わった〜、声聞けて嬉しい","なおちゃんの笑った顔、思い出してた","映画の話なら任せて","ゆうたの様子、また報告するわ","平常心、平常心","映画の考察、また語らせて","この前のおすすめ、もう見た？","この前の店、予約とった。また誘うわ","返信はやいな。……ちょっと嬉しいわ","今日の服、写真で見せてや","ゆうた、また前のめりやったで","俺は見てるだけやけど、なおのこと気にしてるのは本気やと思うわ","無理すんなよ。困ったら言え","サクヤの新しい写真見た？ 保存した？","次の釜山いつ行くか決めた？ チムジルバンも行こ","この前のアカスリ、まだツルツルなんやけど笑","最近のなお、なんか顔つき変わった気がする","カフェ開拓しよ、今度ついてくわ","推しの供給が多い週って幸せよな","紅葉の季節やね、どっか行く？","あの抹茶パフェ、また食べたいって言ってたやつ","ドラマの続き気になりすぎて寝不足…"];
+ function prune(){ if(typeof FCHATS==="undefined") return; var changed=false;
+  for(var k in LOGP){ var f=FCHATS[k]; if(!f) continue; var set={}; LOGP[k].forEach(function(t){ set[t]=1; });
+   var nl=f.log.filter(function(e){ return !set[e[1]]; }); if(nl.length!==f.log.length){ f.log=nl; changed=true; } }
+  for(var k2 in FCHATS){ var f2=FCHATS[k2]; if(!f2||!f2.calm) continue; var nc=f2.calm.filter(function(t){ return CALMP.indexOf(t)<0; }); if(nc.length!==f2.calm.length){ f2.calm=nc; changed=true; } }
+  if(changed&&typeof fCur!=="undefined"&&fCur&&typeof fRender==="function"){ var fc=document.querySelector("#friend-chat"); if(fc&&fc.classList.contains("on")) fRender(); } }
+ setInterval(prune,2000); setTimeout(prune,1200);
+}catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
  yui:{name:"ゆい",ini:"ゆ",color:"#e879a0",sub:"幹事担当🍻",log:[["f","次の飲み会の店、候補3つに絞ったよ！"],["f","なおの分も一緒に予約しとく？"]],calm:["店はまかせて。私が押さえる！"],scandalLog:["なお、ニュース見た。……あれ、なおのことやんな？","私ら、味方やからね"],scandal:["味方は、ここにおるよ","夜中でも電話していいからね"]},
