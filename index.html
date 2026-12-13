@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v719</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v720</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -17735,6 +17735,123 @@ window.__newsShare=function(btn){ try{
 (function(){ try{
  function hide(){ var lt=document.querySelector('.ltab'); if(!lt) return; var bar=lt.parentElement; if(bar&&bar.id!=='v687-tabs'&&bar.style.display!=='none') bar.style.setProperty('display','none','important'); }
  hide(); setTimeout(hide,600); setTimeout(hide,1600); setInterval(hide,2500);
+}catch(e){} })();
+/* ===== v720: LINE rooms feel real - header actions (search / free call / menu), friend-room date chip + read marks ===== */
+(function(){ try{
+ var st=document.createElement('style');
+ st.textContent='.v720-acts{margin-left:auto;display:flex;gap:2px;align-items:center;flex:none}'
+ +'.v720-acts button{background:none;border:none;cursor:pointer;color:#111;padding:6px;display:flex}'
+ +'.v720-acts button svg{width:23px;height:23px;display:block}'
+ +'.v720-sbar{display:flex;gap:8px;align-items:center;background:#fff;padding:8px 12px;border-bottom:1px solid #e5e5ea}'
+ +'.v720-sbar input{flex:1;border:none;background:#f2f2f5;border-radius:999px;padding:8px 14px;font-size:14px;font-family:inherit;outline:none;color:#111}'
+ +'.v720-sbar .cnt{font-size:12px;color:#8e8e93;min-width:34px;text-align:center}'
+ +'.v720-sbar button{background:none;border:none;cursor:pointer;font-size:15px;color:#111;padding:4px}'
+ +'.bub.v720-hit{box-shadow:0 0 0 2px #ffd60a inset!important}'
+ +'.bub.v720-cur{box-shadow:0 0 0 3px #ff9f0a inset!important}'
+ +'#v720-sheet{position:absolute;left:0;right:0;bottom:0;z-index:95;background:rgba(0,0,0,.35);display:none}'
+ +'#v720-sheet.on{display:block}'
+ +'#v720-sheet .box{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;padding:10px 0 26px}'
+ +'#v720-sheet .row{display:flex;width:100%;background:none;border:none;cursor:pointer;font-family:inherit;font-size:15px;color:#111;padding:14px 22px;text-align:left;align-items:center}'
+ +'#v720-sheet .row .st{margin-left:auto;font-size:13px;color:#8e8e93}'
+ +'#v720-call{position:absolute;inset:0;z-index:96;background:linear-gradient(180deg,#3a3f4a,#23252d);display:none;flex-direction:column;align-items:center;color:#fff}'
+ +'#v720-call.on{display:flex}'
+ +'#v720-call .ava{margin-top:120px;width:96px;height:96px;border-radius:50%;object-fit:cover;background:#555}'
+ +'#v720-call .ini{margin-top:120px;width:96px;height:96px;border-radius:50%;background:#5a6272;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700}'
+ +'#v720-call .nm{margin-top:16px;font-size:22px;font-weight:700}'
+ +'#v720-call .stt{margin-top:6px;font-size:13.5px;color:rgba(255,255,255,.75)}'
+ +'#v720-call .end{margin-top:auto;margin-bottom:64px;width:64px;height:64px;border-radius:50%;border:none;background:#ff3b30;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}'
+ +'#v720-call .end svg{width:30px;height:30px;transform:rotate(135deg)}';
+ document.head.appendChild(st);
+ var IC={
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.7 16.7"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>',
+  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'};
+ function roomKey(kind){ if(kind==='his') return 'talk-hiroto'; if(kind==='group') return 'talk-group'; if(kind==='party') return 'talk-party'; return 'talk-'+(typeof fCur!=='undefined'?fCur:''); }
+ function roomName(kind, head){ if(kind==='his') return 'ひろと'; var t=head.querySelector('.t'); return t?t.textContent.trim():''; }
+ function roomAva(head){ var im=head.querySelector('img'); return im?im.src:''; }
+ /* ---------- search ---------- */
+ function openSearch(box, scroll){
+  var old=box.querySelector('.v720-sbar'); if(old){ old.querySelector('input').focus(); return; }
+  var bar=document.createElement('div'); bar.className='v720-sbar';
+  bar.innerHTML='<input type="text" placeholder="トーク内を検索"><span class="cnt"></span><button type="button" data-a="up">↑</button><button type="button" data-a="dn">↓</button><button type="button" data-a="x">✕</button>';
+  var head=box.querySelector('.line-head'); head.parentNode.insertBefore(bar, head.nextSibling);
+  var inp=bar.querySelector('input'), cnt=bar.querySelector('.cnt'); var hits=[], cur=-1;
+  function clear(){ hits.forEach(function(b){ b.classList.remove('v720-hit','v720-cur'); }); hits=[]; cur=-1; cnt.textContent=''; }
+  function go(){ clear(); var q=inp.value.trim(); if(!q) return;
+   scroll.querySelectorAll('.bub').forEach(function(b){ if(b.textContent.indexOf(q)>=0){ b.classList.add('v720-hit'); hits.push(b); } });
+   cnt.textContent=hits.length?hits.length+'件':'0件'; if(hits.length){ cur=0; mark(); } }
+  function mark(){ hits.forEach(function(b,i){ b.classList.toggle('v720-cur', i===cur); }); if(hits[cur]) hits[cur].scrollIntoView({block:'center'}); }
+  inp.addEventListener('input', go);
+  inp.addEventListener('keydown', function(e){ if(e.key==='Enter'&&hits.length){ cur=(cur+1)%hits.length; mark(); } });
+  bar.querySelector('[data-a="up"]').addEventListener('click', function(){ if(hits.length){ cur=(cur-1+hits.length)%hits.length; mark(); } });
+  bar.querySelector('[data-a="dn"]').addEventListener('click', function(){ if(hits.length){ cur=(cur+1)%hits.length; mark(); } });
+  bar.querySelector('[data-a="x"]').addEventListener('click', function(){ clear(); bar.remove(); });
+  inp.focus();
+ }
+ /* ---------- free call overlay ---------- */
+ var callTimer=null;
+ function openCall(name, ava){
+  var lv=document.querySelector('#v-line'); if(!lv) return;
+  var old=document.querySelector('#v720-call'); if(old) old.remove();
+  var d=document.createElement('div'); d.id='v720-call';
+  d.innerHTML=(ava?'<img class="ava" alt="">':'<div class="ini"></div>')+'<div class="nm"></div><div class="stt">LINE無料通話<br>呼び出し中…</div><button type="button" class="end">'+IC.phone+'</button>';
+  if(ava) d.querySelector('.ava').src=ava; else d.querySelector('.ini').textContent=(name||'?').slice(0,1);
+  d.querySelector('.nm').textContent=name||'';
+  lv.appendChild(d); d.classList.add('on');
+  var sec=0, stt=d.querySelector('.stt');
+  setTimeout(function(){ if(!d.isConnected) return; stt.innerHTML='LINE無料通話'; callTimer=setInterval(function(){ sec++; stt.innerHTML='LINE無料通話<br>'+String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0'); },1000); },1800);
+  d.querySelector('.end').addEventListener('click', function(){ if(callTimer) clearInterval(callTimer); callTimer=null; d.remove(); });
+ }
+ /* ---------- menu sheet ---------- */
+ function openSheet(kind, head, box){
+  var lv=document.querySelector('#v-line'); if(!lv) return;
+  var old=document.querySelector('#v720-sheet'); if(old) old.remove();
+  var key=roomKey(kind), M=window.__lineMuted||(window.__lineMuted={});
+  var sh=document.createElement('div'); sh.id='v720-sheet';
+  var rows='<button type="button" class="row" data-a="mute">通知<span class="st">'+(M[key]?'オフ':'オン')+'</span></button>'
+   +'<button type="button" class="row" data-a="search">トーク内を検索</button>';
+  if(kind==='group'||kind==='party') rows+='<button type="button" class="row" data-a="members">メンバー</button>';
+  if(kind==='his') rows+='<button type="button" class="row" data-a="prof">プロフィール</button>';
+  rows+='<button type="button" class="row" data-a="close">閉じる</button>';
+  sh.innerHTML='<div class="box">'+rows+'</div>';
+  lv.appendChild(sh); sh.classList.add('on');
+  sh.addEventListener('click', function(e){ if(e.target===sh) sh.remove(); });
+  sh.querySelector('[data-a="close"]').addEventListener('click', function(){ sh.remove(); });
+  sh.querySelector('[data-a="search"]').addEventListener('click', function(){ sh.remove(); var sc=box.querySelector('#chat,#gchat,#pchat,#fchat'); openSearch(box, sc); });
+  var mb=sh.querySelector('[data-a="mute"]');
+  mb.addEventListener('click', function(){ M[key]=!M[key]; mb.querySelector('.st').textContent=M[key]?'オフ':'オン'; if(window.__lineBadgeSync) window.__lineBadgeSync(); });
+  var mm=sh.querySelector('[data-a="members"]');
+  if(mm) mm.addEventListener('click', function(){ sh.remove(); head.dispatchEvent(new MouseEvent('click',{bubbles:true})); });
+  var pf=sh.querySelector('[data-a="prof"]');
+  if(pf) pf.addEventListener('click', function(){ sh.remove(); var b=document.querySelector('#hiroto-prof-btn'); if(b) b.click(); });
+ }
+ /* ---------- wire headers ---------- */
+ [['his','#line-chat'],['group','#group-chat'],['party','#party-chat'],['friend','#friend-chat']].forEach(function(cfg){
+  var kind=cfg[0], box=document.querySelector(cfg[1]); if(!box) return;
+  var head=box.querySelector('.line-head'); if(!head||head.querySelector('.v720-acts')) return;
+  var acts=document.createElement('span'); acts.className='v720-acts';
+  acts.innerHTML='<button type="button" data-a="search" aria-label="検索">'+IC.search+'</button><button type="button" data-a="call" aria-label="無料通話">'+IC.phone+'</button><button type="button" data-a="menu" aria-label="メニュー">'+IC.menu+'</button>';
+  head.appendChild(acts);
+  acts.querySelector('[data-a="search"]').addEventListener('click', function(ev){ ev.stopPropagation(); var sc=box.querySelector('#chat,#gchat,#pchat,#fchat'); openSearch(box, sc); });
+  acts.querySelector('[data-a="call"]').addEventListener('click', function(ev){ ev.stopPropagation(); openCall(roomName(kind, head), roomAva(head)); });
+  acts.querySelector('[data-a="menu"]').addEventListener('click', function(ev){ ev.stopPropagation(); openSheet(kind, head, box); });
+ });
+ /* ---------- friend room: date chip + read marks ---------- */
+ function fDecorate(){
+  var fc=document.querySelector('#fchat'); if(!fc) return;
+  var chip=fc.querySelector('.daychip');
+  if(chip){ var s=(typeof state!=='undefined'?state:{}); var sd=s._epiDone?[2025,11,4]:s.act2?[2025,11,3]:s.started?[2025,11,2]:(s.chapter||0)>=5?[2025,11,1]:(s.chapter||0)>=4?[2025,10,18]:(s.chapter||0)>=3?[2025,10,12]:(s.chapter||0)>=2?[2025,10,4]:(s.chapter||0)>=1?[2025,9,28]:[2025,9,27]; var wd='日月火水木金土'[new Date(sd[0],sd[1]-1,sd[2]).getDay()]; var label=sd[0]+'年'+sd[1]+'月'+sd[2]+'日('+wd+')'; if(chip.textContent!==label) chip.textContent=label; }
+  var msgs=fc.querySelectorAll('.msg');
+  msgs.forEach(function(m, i){
+   if(!m.classList.contains('me')) return;
+   var meta=m.querySelector('.meta'); if(!meta||meta.dataset.v720r) return;
+   var later=false; for(var j=i+1;j<msgs.length;j++){ if(msgs[j].classList.contains('him')){ later=true; break; } }
+   if(later&&meta.innerHTML.indexOf('既読')<0){ meta.innerHTML='既読<br>'+meta.innerHTML; }
+   meta.dataset.v720r='1';
+  });
+ }
+ var fbox=document.querySelector('#fchat');
+ if(fbox){ new MutationObserver(function(){ fDecorate(); }).observe(fbox,{childList:true}); setTimeout(fDecorate,1500); }
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
