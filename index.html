@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v724</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v725</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -15112,7 +15112,7 @@ setInterval(tick, 1500); tick();
   function sync(){ var n=(typeof state!=="undefined"&&state.igDm)||0; var on=panel.classList.contains("req-mode");
    row.style.display=(n>0||on)?"block":"none";
    row.textContent=on?"← スレッド一覧に戻る":"メッセージリクエスト "+n+"件";
-   if(title) title.textContent=on?"リクエスト":"メッセージ"; }
+   /* v725: header title belongs to the v695 header; the section heading carries the mode instead */ }
   row.addEventListener("click",function(){ panel.classList.toggle("req-mode"); sync(); });
   panel.addEventListener("click",function(e){ if(!panel.classList.contains("req-mode")) return; var bk=panel.querySelector("#v258-dmback"); if(bk&&(e.target===bk||bk.contains(e.target))){ e.stopPropagation(); panel.classList.remove("req-mode"); sync(); } },true);
   setInterval(sync,1500); sync(); }
@@ -17956,6 +17956,39 @@ window.__newsShare=function(btn){ try{
   }
  }
  setInterval(cleanChat, 2500); setTimeout(cleanChat, 1200);
+}catch(e){} })();
+/* ===== v725: IG DM repairs - the back button is visible again, the duplicated notes row is removed, request mode is labelled on the section heading and can always be exited ===== */
+(function(){ try{
+ function paint(){
+  var panel=document.querySelector("#v258-dmpanel"); if(!panel) return;
+  var head=panel.firstElementChild, back=panel.querySelector("#v258-dmback");
+  if(head && back){
+   if(back.parentElement!==head || head.firstElementChild!==back){ head.insertBefore(back, head.firstChild); }
+   if(back.style.display==="none") back.style.display="";
+   back.style.fontSize="24px"; back.style.color="#262626"; back.style.padding="2px 8px 2px 2px"; back.style.flex="none"; back.style.lineHeight="1";
+   var fc=head.firstElementChild;
+   var spacer=head.children[1];
+   if(spacer && spacer.tagName==="SPAN" && !spacer.id && !spacer.className && spacer.style.width==="34px") spacer.style.display="none";
+  }
+  /* notes row: v695 added a second one (own note + map only) - drop it when the full row exists */
+  var mine=document.querySelector("#v695-note");
+  if(mine){
+   var wrap=mine.parentElement && mine.parentElement.parentElement;
+   var body=panel.querySelector("#v258-dmbody");
+   var others=body?[...body.querySelectorAll("div")].filter(function(d){ return d!==wrap && (!wrap || !wrap.contains(d)) && d.textContent && d.textContent.indexOf("自分のノート")>=0 && d.querySelector("img"); }):[];
+   if(wrap && others.length){ wrap.remove(); }
+  }
+  /* request mode label on the section heading */
+  var req=panel.querySelector("#v695-req");
+  if(req && req.parentElement){
+   var b=req.parentElement.querySelector("b");
+   var want=panel.classList.contains("req-mode")?"リクエスト":"メッセージ";
+   if(b && b.textContent!==want) b.textContent=want;
+   var rw=panel.querySelector("#v632-reqrow");
+   if(panel.classList.contains("req-mode") && rw && rw.style.display==="none") rw.style.display="block";
+  }
+ }
+ setInterval(paint,1000); setTimeout(paint,600);
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
