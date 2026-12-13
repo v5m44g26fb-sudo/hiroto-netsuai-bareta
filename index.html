@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v729</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v730</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -4070,12 +4070,14 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   d.innerHTML='<img loading="lazy" decoding="async" class="avatar" src="assets/fr-yuta.jpg" width="34" height="34" alt=""><span><span class="bub"></span></span>';
   d.querySelector(".bub").textContent=t; box.appendChild(d); box.scrollTop=box.scrollHeight; };
  const SEQ=["なおちゃん、起きてる？","俺、今ひとりで飲んでるねん","……なおちゃんに、会いたいわ","今度、二人きりで飲みたいな","ひろとくんには、言わんといてな"];
+ const SEQ_HOT=["なおちゃん、起きてる？","ネットのやつ、見たで","……ひろとくんと、ほんまなん？","俺やったら、隠したりせんかったのに","……ごめん、飲みすぎた。忘れて"];
+ const SEQ_A2=["なあ、なおちゃん","サブ垢ってやつ、俺は見てへんからな","誤解すんなよ","……なんで、あいつなん","ごめん、また飲みすぎた"];
  setInterval(()=>{ const h=new Date().getHours(); if(!(h>=22||h<2)) return;
   const today=new Date().toDateString(); if(state._yutaNight===today) return;
   const fc=document.querySelector("#friend-chat"); if(!fc||fc.style.display==="none") return;
   const nm=(document.querySelector("#f-name")||{}).textContent||""; if(!nm.includes("ゆうた")) return;
   state._yutaNight=today;
-  SEQ.forEach((t,i)=>setTimeout(()=>bub(t),1400+i*2100));
+  const seq=state.act2?SEQ_A2:(state.started?SEQ_HOT:SEQ); seq.forEach((t,i)=>setTimeout(()=>bub(t),1400+i*2100));
  },1500);
 })();
 /* ===== v181: every X post shows a view count, like the real thing ===== */
@@ -13966,10 +13968,12 @@ later(()=>{
    {n:'特定まとめ', h:'@tokutei_memo', t:'鍵垢の中身、フォロワーの誰かがスクショ流出させてる。おそろいネックレスの投稿、本物やった', m:['💬 2,310','🔁 15,600','❤️ 6,240']},
    {n:'芸能ウォッチャー', h:'@geino_watch', t:'サブ垢の過去投稿、次々と掘り返されてる。付き合う前の「気になる人いる」まで出てきた', m:['💬 1,480','🔁 9,870','❤️ 3,150']},
    {n:'様子見', h:'@yousu_mi', t:'出回ってるスクショ、フォロワーにしか見えへん画面やん。これ、身内の誰かやろ', m:['💬 940','🔁 3,860','❤️ 5,120']},
+   {n:'ゆうた', h:'@yuta_77', t:'有名人と付き合うって、周りまで巻き込むんやな', m:['💬 12','🔁 3','❤️ 28']},
    {n:'ロットダン💙', h:'@rottdan_love', t:'鍵垢を掘るのも、中身を流すのも、どっちも最低やと思う。本人たちを、そっとしといて', m:['💬 520','🔁 2,240','❤️ 8,930']}
   ]: sev==='mid'? [
    {n:'特定まとめ', h:'@tokutei_memo', t:'サブ垢の中身って言われてるスクショ、出回り始めた。真偽はまだ不明', m:['💬 640','🔁 2,180','❤️ 1,470']},
    {n:'様子見', h:'@yousu_mi', t:'スクショって言われてるやつ、鍵の中の画面にしか見えへんの、気づいてる？', m:['💬 210','🔁 890','❤️ 1,120']},
+   {n:'ゆうた', h:'@yuta_77', t:'有名人と付き合うって、周りまで巻き込むんやな', m:['💬 4','🔁 1','❤️ 9']},
    {n:'ロットダン💙', h:'@rottdan_love', t:'出どころ不明のスクショで騒ぐの、やめへん？', m:['💬 180','🔁 640','❤️ 2,610']}
   ]: [
    {n:'特定まとめ', h:'@tokutei_memo', t:'例のサブ垢疑惑、また蒸し返されてる。新しい証拠は、なし', m:['💬 88','🔁 240','❤️ 510']}
