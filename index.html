@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v736</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v737</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -3311,7 +3311,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   '<div style="font-weight:800;font-size:14.5px;margin:16px 0 6px">検索履歴</div>'+
   'HISTORY_HTML';
  const results=q=>{ body.innerHTML='<div style="font-size:12.5px;color:#888;margin-bottom:9px">「'+q.replace(/</g,"&lt;")+'」の検索結果 約 128,000 件</div>'+
-  [[q+" - Wikipedia","ja.wikipedia.org","井汲大翔（いくみ ひろと）は、日本の歌手、ダンサー。…"],
+  [[q+" - Wikipedia","ja.wikipedia.org","井汲大翔（いくみ ひろと）は、日本のダンサー、タレント。…"],
    [(state.started?"【速報】":"【まとめ】")+q+"まとめ - 芸能ニュース","news.example.jp",state.started?"関係者の話では…本人コメントが待たれる。":"ファンミやライブのレポが続々と投稿されている。"],
    [q+" | X の話題","x.com","最新のポストが次々と流れている。"]]
   .map((r,i)=>'<div class="sf-res" data-i="'+i+'" style="padding:11px 2px;border-bottom:1px solid #f4f4f6;cursor:pointer"><div style="color:#1a0dab;font-size:15px">'+r[0].replace(/</g,"&lt;")+'</div><div style="color:#006621;font-size:11.5px">'+r[1]+'</div><div style="font-size:12.5px;color:#545454;line-height:1.55;margin-top:2px">'+r[2]+'</div></div>').join("")+
@@ -8207,7 +8207,7 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
       if(!res || res.querySelector(".x-user-row")) return;
       var row=document.createElement("div"); row.className="x-user-row";
       row.style.cssText="display:flex;gap:10px;align-items:center;padding:11px 14px;border-bottom:1px solid #f2f2f4;cursor:pointer;background:#fff";
-      row.innerHTML='<img loading="lazy" decoding="async" src="assets/ig-avatar.jpg" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover"><span style="min-width:0"><b style="font-size:14px">井汲大翔</b> <span style="color:#536471;font-size:12.5px">@193hiroto</span><br><span style="color:#536471;font-size:12.5px">歌手・ダンサー｜公式アカウント</span></span>';
+      row.innerHTML='<img loading="lazy" decoding="async" src="assets/ig-avatar.jpg" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover"><span style="min-width:0"><b style="font-size:14px">井汲大翔</b> <span style="color:#536471;font-size:12.5px">@193hiroto</span><br><span style="color:#536471;font-size:12.5px">ダンサー｜公式アカウント</span></span>';
       row.addEventListener("click",function(){ if(typeof window.__v735openHis==="function") window.__v735openHis(); else if(typeof window.__openHisProf==="function") window.__openHisProf(); else if(typeof openXProfile==="function") openXProfile("井汲大翔","@193hiroto"); });
       res.prepend(row);
     };
@@ -8492,7 +8492,7 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
      +'<div style="height:96px;background:linear-gradient(120deg,#7db8e8,#4a90c4)"></div>'
      +'<div style="padding:0 16px"><div style="display:flex;align-items:flex-end;margin-top:-34px"><img loading="lazy" decoding="async" src="assets/ig-avatar.jpg" alt="" style="width:68px;height:68px;border-radius:50%;border:3.5px solid #fff;object-fit:cover"><span style="margin-left:auto;padding-bottom:4px">'+folBtnHTML(on)+'</span></div>'
      +'<div style="margin-top:6px"><b style="font-size:18px">井汲大翔</b> '+VER+'<br><span style="color:#536471;font-size:13.5px">@193hiroto</span></div>'
-     +'<div style="font-size:14px;line-height:1.55;margin-top:7px">歌手・ダンサー｜Hiroto Ikumi<br>contact📮: 193hiroto23@gmail.com</div>'
+     +'<div style="font-size:14px;line-height:1.55;margin-top:7px">ダンサー｜Hiroto Ikumi<br>contact📮: 193hiroto23@gmail.com</div>'
      +'<div style="color:#536471;font-size:13px;margin-top:7px">📍 大阪府　🎂 2002年8月23日　📅 2019年9月から利用中</div>'
      +'<div style="font-size:13.5px;margin-top:9px"><span class="xhp-list" data-l="ing" style="cursor:pointer"><b>132</b> <span style="color:#536471">フォロー中</span></span>　<span class="xhp-list" data-l="ers" style="cursor:pointer"><b id="xhp-fers">'+fers.toLocaleString("ja-JP")+'</b> <span style="color:#536471">フォロワー</span></span></div></div>'
      +'<div class="xhp-tabs" style="display:flex;border-bottom:1px solid #eff3f4;margin-top:10px">'
@@ -11882,7 +11882,7 @@ try{
  + '<div class="sf-sched"><span class="d">12/06</span><span>トークイベント ― 東京</span></div>'
  + '<div class="sf-sched"><span class="d">01/18</span><span>ライブ ― 名古屋</span></div>'
  + '<div style="font-size:18px;font-weight:800;margin:20px 0 4px">プロフィール</div>'
- + '<div style="font-size:14.5px;line-height:1.9;color:#333">井汲 大翔（いくみ ひろと）<br>歌手。大阪府出身。<br>歌とダンスを武器に、ファンミーティングや小規模ライブ、SNSでの発信を中心に活動中。</div>'
+ + '<div style="font-size:14.5px;line-height:1.9;color:#333">井汲 大翔（いくみ ひろと）<br>ダンサー。大阪府出身。<br>ダンスを武器に、ファンミーティングや小規模ライブ、SNSや配信（トーク中心）での発信を中心に活動中。</div>'
  +'</div>'
  +'<div class="sf-page" data-sf="fanclub" style="padding-top:0">'
  + '<div style="margin:0 -18px;position:relative"><img loading="lazy" decoding="async" src="assets/fanmeet-2.jpg" alt="" style="width:100%;height:300px;object-fit:cover;display:block"><div style="position:absolute;left:18px;bottom:14px;color:#fff"><div style="font-size:12px;letter-spacing:.18em;opacity:.92">HIROTO IKUMI OFFICIAL FANCLUB</div><div style="font-size:25px;font-weight:800">ロットダン</div></div></div>'
@@ -18112,6 +18112,24 @@ window.__newsShare=function(btn){ try{
   if(s.act2 && !s._smsMom2){ s._smsMom2=1; addMom(["f","無理せんのよ。顔見せに帰ってきなさい、ごはん作るから","11月3日（月） 9:15"]); }
  }
  setInterval(tick,2500); setTimeout(tick,1500);
+}catch(e){} })();
+/* ===== v737: the official site posts an office notice while the scandal is live ===== */
+(function(){ try{
+ function tick(){
+  var s=(typeof state!=="undefined"?state:{});
+  var page=document.querySelector('[data-sf="official"]');
+  if(!page) return;
+  var box=page.querySelector("#v737-notice");
+  if(s.started && !box){
+   box=document.createElement("div"); box.id="v737-notice";
+   box.style.cssText="background:#fff7f7;border:1px solid #f3d2d2;border-radius:12px;padding:13px 15px;margin-top:18px";
+   box.innerHTML='<div style="font-size:12px;color:#d92b2b;font-weight:800;letter-spacing:.08em">お知らせ</div><div style="font-size:13.5px;line-height:1.8;color:#333;margin-top:4px">いつも井汲大翔を応援いただき、ありがとうございます。先日の報道に関しまして、本人よりコメントを発表しております。今後とも温かく見守っていただけますと幸いです。</div>';
+   var sched=[...page.querySelectorAll("div")].find(function(d){ return d.textContent==="スケジュール" && d.style.fontSize==="18px"; });
+   if(sched) page.insertBefore(box, sched); else page.appendChild(box);
+  }
+  if(!s.started && box) box.remove();
+ }
+ setInterval(tick,2000); setTimeout(tick,1200);
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
