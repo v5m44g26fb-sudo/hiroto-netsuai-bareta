@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v727</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v728</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -13747,7 +13747,7 @@ b2: { t:'サブ垢に投稿する？（昨日のカフェ）', opts:[
 function prog(){ return state.act2? 99: state.started? 90: (state.chapter||0);}
 function myPosts(plat){ return (state._subPosts||[]).filter(p=>p.plat===plat);}
 function followers(base){ return base; }
-function dugRequests(){ if(!state._subDug) return 0; return state._subDug==='full'? 3912: state._subDug==='mid'? 268: 38; }
+function dugRequests(){ if(!state._subDug) return 0; return state._subDug==='full'? 12408: state._subDug==='mid'? 940: 120; }
 
 function composeHTML(){
 const b = state._subBeat && BEATS[state._subBeat];
@@ -13757,7 +13757,7 @@ b.opts.map((o,i)=>'<button data-v506opt="'+i+'">'+o.label+'</button>').join('') 
 }
 function dugHTML(){
 if(!state._subDug) return '';
-const msg = state._subDug==='full'? '⚠️ このアカウント、特定されて拡散中。フォローリクエストが急増してる。'
+const msg = state._subDug==='full'? '⚠️ このアカウント、特定されて拡散中。中身のスクショが出回ってる。'
 : state._subDug==='mid'? '⚠️ このアカウント、「彼女のサブ垢では」と拡散され始めてる。'
 : '⚠️ 「彼女のサブ垢？」と噂になってるけど、決め手がないらしくて疑惑止まり。';
 return '<div class="v506-dug">'+msg+'</div>';
@@ -13958,6 +13958,25 @@ await himMsg(sev==='low'? '決め手はないらしい。疑惑止まりやっ�
 await himMsg('ほんまのことは、なおにしか分からん。俺は、それでええ');
 await himMsg('しんどかったら、今日はスマホ置いとこ');
 }, 9000);
+later(()=>{
+ try{
+  const tl2 = document.querySelector('#x-pane-tl');
+  const wave = sev==='full'? [
+   {n:'特定まとめ', h:'@tokutei_memo', t:'鍵垢の中身、フォロワーの誰かがスクショ流出させてる。おそろいネックレスの投稿、本物やった', m:['💬 2,310','🔁 15,600','❤️ 6,240']},
+   {n:'芸能ウォッチャー', h:'@geino_watch', t:'サブ垢の過去投稿、次々と掘り返されてる。付き合う前の「気になる人いる」まで出てきた', m:['💬 1,480','🔁 9,870','❤️ 3,150']},
+   {n:'ロットダン💙', h:'@rottdan_love', t:'鍵垢を掘るのも、中身を流すのも、どっちも最低やと思う。本人たちを、そっとしといて', m:['💬 520','🔁 2,240','❤️ 8,930']}
+  ]: sev==='mid'? [
+   {n:'特定まとめ', h:'@tokutei_memo', t:'サブ垢の中身って言われてるスクショ、出回り始めた。真偽はまだ不明', m:['💬 640','🔁 2,180','❤️ 1,470']},
+   {n:'ロットダン💙', h:'@rottdan_love', t:'出どころ不明のスクショで騒ぐの、やめへん？', m:['💬 180','🔁 640','❤️ 2,610']}
+  ]: [
+   {n:'特定まとめ', h:'@tokutei_memo', t:'例のサブ垢疑惑、また蒸し返されてる。新しい証拠は、なし', m:['💬 88','🔁 240','❤️ 510']}
+  ];
+  if(tl2) wave.slice().reverse().forEach(pst=>{ tl2.insertBefore(postEl(pst, true), tl2.children[1] || null); });
+  addNewsRow('assets/cafe.jpg', sev==='full'? '彼女の「サブ垢」投稿が流出か——鍵アカウントの中身が拡散': sev==='mid'? '彼女の「サブ垢」疑惑、スクショとされる画像が出回り再燃': '彼女の「サブ垢」疑惑、再び蒸し返される', 'ネットメディア ・ 11月3日', null);
+  setHeat(Math.min(100, (state.heat||30) + (sev==='full'?10:sev==='mid'?6:2)));
+  push('X','#000','𝕏','サブ垢の話、拡大中','スクショとされる画像が出回ってる——タップで見る', ()=>{ show('x'); });
+ }catch(e){}
+}, 45000);
 renderXSub(); renderIGSub();
 }
 const _sa506 = startAct2;
