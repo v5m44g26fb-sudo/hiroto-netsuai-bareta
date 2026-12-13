@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v734</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v735</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -3969,7 +3969,12 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  const prof=document.querySelector("#hiroto-prof");
  if(prof){ const card=document.createElement("div");
   card.style.cssText="background:#fff;border-radius:14px;padding:13px 15px;margin:10px 14px 0;color:#111;text-align:left";
-  const SCHED=[["9:00","ラジオ収録",9],["11:30","撮影",11],["13:00","ダンスレッスン",13],["16:00","衣装合わせ",16],["19:00","ライブリハーサル",19],["22:00","帰宅",22]];
+  const SCHED=(()=>{ const s=(typeof state!=="undefined"?state:{});
+ if(s._epiDone) return [["10:00","撮影",10],["13:00","ダンスレッスン",13],["17:00","ファンミーティング打ち合わせ",17],["20:00","帰宅",20]];
+ if(s.act2) return [["9:30","事務所と電話",9],["13:00","コメント最終確認",13],["16:00","自宅待機",16],["20:00","レッスン（少人数）",20]];
+ if(s.started) return [["9:00","収録（延期）",9],["11:00","事務所で打ち合わせ",11],["15:00","自宅待機",15],["19:00","マネージャーと電話",19]];
+ if(!s.chapter) return [["9:00","ラジオ収録",9],["13:00","ダンスレッスン",13],["17:00","衣装合わせ",17],["20:00","知人と食事",20]];
+ return [["9:00","ラジオ収録",9],["11:30","撮影",11],["13:00","ダンスレッスン",13],["16:00","衣装合わせ",16],["19:00","ライブリハーサル",19],["22:00","帰宅",22]]; })();
   const draw=()=>{ const h=new Date().getHours();
    let cur=0; SCHED.forEach((s,i)=>{ if(h>=s[2]) cur=i; });
    card.innerHTML='<b style="font-size:13.5px">今日のスケジュール</b>'+SCHED.map((s,i)=>'<div style="display:flex;gap:9px;padding:6.5px 2px;border-bottom:1px solid #f4f4f6;font-size:13px;'+(i===cur?"font-weight:800":"color:#555")+'"><span style="color:#888;width:40px">'+s[0]+'</span><span>'+s[1]+'</span>'+(i===cur?'<span style="margin-left:auto;color:#e1306c;font-size:11px">← 今ここ</span>':'')+'</div>').join(""); };
@@ -12563,7 +12568,11 @@ var __v479st=document.createElement("style"); __v479st.textContent="#v479-sp{pos
     {id:"yamato", name:"ヤマト運輸", kind:"svc", time:"10/3",
      msgs:[["f","【お知らせ】お荷物のお届け予定は本日中です。","10月3日（金） 9:12"],["f","お荷物の配達が完了しました。ご利用ありがとうございました。","10月3日（金） 13:05"]]},
     {id:"rakuten", name:"楽天市場", kind:"svc", time:"9/27",
-     msgs:[["f","【楽天市場】ご注文の商品を発送しました。お届けまで2〜3日ほどお待ちください。","9月27日（土） 18:42"]]}
+     msgs:[["f","【楽天市場】ご注文の商品を発送しました。お届けまで2〜3日ほどお待ちください。","9月27日（土） 18:42"]]},
+    {id:"paypay", name:"PayPayカード", kind:"svc", time:"10/26",
+     msgs:[["f","【ご利用のお知らせ】PayPayカードのご利用がありました。金額：12,400円　利用先：イベント物販","10月26日（日） 14:22"]]},
+    {id:"clinic", name:"美容皮膚科", kind:"svc", time:"10/30",
+     msgs:[["f","【ご予約の確認】三浦様、次回のご予約は11月8日（土）13:30です。前日にもリマインドをお送りします。","10月30日（木） 12:05"]]}
   ];
   const PEOPLE=[
     {id:"yui", name:"ゆい", img:"assets/fr-yui.jpg", replies:["まじで助かる","席は端っこの静かな方にしといたで","決まったらすぐ言うな"]},
@@ -18073,6 +18082,21 @@ window.__newsShare=function(btn){ try{
   });
  }
  setInterval(tick,2000); setTimeout(tick,1200);
+}catch(e){} })();
+/* ===== v735: X trends follow the story phase (no scandal trends before the scandal; the world moves on by the epilogue) ===== */
+(function(){ try{
+ var orig = buildTrends;
+ var SETS = {
+  calm: [["エンターテイメント ・ トレンド","音楽特番 出演者発表","52,310 件のポスト"],["日本のトレンド","ファンミ追加公演","31,204 件のポスト"],["日本のトレンド","釜山旅行","18,940 件のポスト"],["ライフスタイル ・ トレンド","朝サウナ","9,412 件のポスト"],["日本のトレンド","紅葉シーズン","27,655 件のポスト"]],
+  hot: [["エンターテイメント ・ トレンド","#大翔熱愛","128,409 件のポスト"],["日本のトレンド","#手つなぎデート","84,210 件のポスト"],["日本のトレンド","事務所コメント","61,003 件のポスト"],["エンターテイメント ・ トレンド","匂わせ","44,918 件のポスト"],["日本のトレンド","ロットダン","29,377 件のポスト"]],
+  a2: [["エンターテイメント ・ トレンド","大翔 声明文","96,204 件のポスト"],["日本のトレンド","二人の言葉","41,830 件のポスト"],["日本のトレンド","音楽特番 出演者発表","38,412 件のポスト"],["日本のトレンド","ロットダン","22,940 件のポスト"],["日本のトレンド","釜山旅行","15,208 件のポスト"]],
+  epi: [["エンターテイメント ・ トレンド","音楽特番 出演者発表","58,730 件のポスト"],["日本のトレンド","釜山旅行","21,455 件のポスト"],["日本のトレンド","ファンミ追加公演","19,860 件のポスト"],["日本のトレンド","ロットダン","8,314 件のポスト"],["ライフスタイル ・ トレンド","朝サウナ","7,940 件のポスト"]]
+ };
+ function key(){ var s=(typeof state!=="undefined"?state:{}); return s._epiFin? "epi": s.act2? "a2": s.started? "hot": "calm"; }
+ var curKey = "";
+ window.buildTrends = function(){ var k = key(); var set = SETS[k]; TRENDS.length = 0; set.forEach(function(r){ TRENDS.push(r); }); curKey = k; return orig(); };
+ setInterval(function(){ if(key() !== curKey && document.querySelector("#x-pane-trend")) buildTrends(); }, 2500);
+ setTimeout(function(){ buildTrends(); }, 2600);
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
