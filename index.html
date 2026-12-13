@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v710</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v711</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -1669,9 +1669,13 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
     renderSaved(); });
    const back=art.querySelector("button"); if(back) back.after(b); else art.prepend(b); }
   if(!art.querySelector(".nc-wrap") && !Array.from(art.querySelectorAll("h3")).some(h=>h.textContent.includes("コメント"))){
-   const w=document.createElement("div"); w.className="nc-wrap";
-   w.innerHTML='<h3 style="margin-top:22px;font-size:15.5px">コメント <span style="color:#8e8e93;font-size:12.5px">1,024件</span></h3>'+CALM_NC.map(c=>'<div style="padding:10px 0;border-bottom:1px solid #f2f2f7"><div style="font-size:14px;line-height:1.75">'+c[0]+'</div><div style="font-size:12.5px;color:#8e8e93;margin-top:3px"><span class="nc-like" style="cursor:pointer">♡ '+c[1]+'</span> ・ 返信</div></div>').join("");
-   art.appendChild(w); } }
+   const SCANDAL_NC=[["手つなぎは決定的すぎる…","3,204"],["23歳、大人同士の恋愛なら良くない？","5,891"],["ネックレスお揃いは、匂わせだったのか","1,102"],["ファンミで見たあの笑顔、彼女に向けられてたのかな","2,468"],["活動は続けてほしい。事務所の対応待ち","4,317"]];
+   const isCalm=title.indexOf("追加公演")>=0||title.indexOf("王子様衣装")>=0;
+   const isScandal=/熱愛|交際|手つなぎ|事務所|認める|本人|大事な人|お揃い|彼女|デート/.test(title);
+   const pool=isCalm?CALM_NC:(isScandal?SCANDAL_NC:null);
+   if(pool){ const w=document.createElement("div"); w.className="nc-wrap";
+   w.innerHTML='<h3 style="margin-top:22px;font-size:15.5px">コメント <span style="color:#8e8e93;font-size:12.5px">'+(isCalm?"1,024件":"8,412件")+'</span></h3>'+pool.map(c=>'<div style="padding:10px 0;border-bottom:1px solid #f2f2f7"><div style="font-size:14px;line-height:1.75">'+c[0]+'</div><div style="font-size:12.5px;color:#8e8e93;margin-top:3px"><span class="nc-like" style="cursor:pointer">♡ '+c[1]+'</span> ・ 返信</div></div>').join("");
+   art.appendChild(w); } } }
  function renderSaved(){ try{ localStorage.setItem("hb_news_saved_v1", JSON.stringify(saved)); }catch(e){} const list=document.querySelector("#news-list"); if(!list) return;
   let sec=document.querySelector("#news-saved");
   const titles=Object.keys(saved);
@@ -3966,7 +3970,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  const prof=document.querySelector("#hiroto-prof");
  if(prof){ const card=document.createElement("div");
   card.style.cssText="background:#fff;border-radius:14px;padding:13px 15px;margin:10px 14px 0;color:#111;text-align:left";
-  const SCHED=[["9:00","ラジオ収録",9],["11:30","ボイトレ",11],["13:00","ダンスレッスン",13],["16:00","衣装合わせ",16],["19:00","ライブリハーサル",19],["22:00","帰宅",22]];
+  const SCHED=[["9:00","ラジオ収録",9],["11:30","撮影",11],["13:00","ダンスレッスン",13],["16:00","衣装合わせ",16],["19:00","ライブリハーサル",19],["22:00","帰宅",22]];
   const draw=()=>{ const h=new Date().getHours();
    let cur=0; SCHED.forEach((s,i)=>{ if(h>=s[2]) cur=i; });
    card.innerHTML='<b style="font-size:13.5px">今日のスケジュール</b>'+SCHED.map((s,i)=>'<div style="display:flex;gap:9px;padding:6.5px 2px;border-bottom:1px solid #f4f4f6;font-size:13px;'+(i===cur?"font-weight:800":"color:#555")+'"><span style="color:#888;width:40px">'+s[0]+'</span><span>'+s[1]+'</span>'+(i===cur?'<span style="margin-left:auto;color:#e1306c;font-size:11px">← 今ここ</span>':'')+'</div>').join(""); };
@@ -6562,6 +6566,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   for(const ch of t){ const n=EMAP[ch]; if(n){ el.dataset.icon=n; return; } }
  }
  function processEl(el){
+  if(el.classList&&el.classList.contains("line-head")&&el.closest&&el.closest("#friend-chat")) return;
   tagIcon(el);
   const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>(n.parentElement&&n.parentElement.closest("svg"))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
   const nodes=[]; while(tw.nextNode()) nodes.push(tw.currentNode);
@@ -16835,13 +16840,13 @@ window.__newsShare=function(btn){ try{
   bindNoteRows(scrT, "trash");
   showScr("trash");
  }
- function openViewer(title, dateStr, body, myTrashId){
+ function openViewer(title, dateStr, body, myTrashId, fromTrash){
   scrE.innerHTML='<div style="display:flex;align-items:center;padding:0 10px"><button type="button" class="v689-back" style="border:none;background:none;color:'+AMB+';font-size:16.5px;cursor:pointer;font-family:inherit;padding:6px 4px">‹ 戻る</button>'
    +(myTrashId?'<span style="margin-left:auto;display:flex;gap:14px"><button type="button" id="v689-restore" style="border:none;background:none;color:'+AMB+';font-size:14.5px;cursor:pointer;font-family:inherit">復元</button><button type="button" id="v689-purge" style="border:none;background:none;color:#e03a31;font-size:14.5px;cursor:pointer;font-family:inherit">完全に削除</button></span>':'')
    +'</div>'
    +'<div style="text-align:center;color:#8e8e93;font-size:12px;padding:8px 0 2px">'+esc(dateStr)+'</div>'
    +'<div style="padding:10px 20px;font-size:16px;line-height:1.85;white-space:pre-wrap;color:#111">'+esc(body)+'</div>';
-  scrE.querySelector(".v689-back").addEventListener("click", function(){ if(myTrashId) renderTrash(); else renderList(); });
+  scrE.querySelector(".v689-back").addEventListener("click", function(){ if(myTrashId||fromTrash) renderTrash(); else renderList(); });
   if(myTrashId){
    scrE.querySelector("#v689-restore").addEventListener("click", function(){
     var tr=load(TKEY), n=tr.find(function(x){ return x.id===myTrashId; });
@@ -16886,7 +16891,7 @@ window.__newsShare=function(btn){ try{
    if(kind==="mine") openEditor(key);
    else if(kind==="letter") openViewer("ひろとからのメモ", "2025年11月3日", LETTER, null);
    else if(kind==="his"){ var h=HIS.find(function(x){ return x[0]===key; }); if(h){ var p=h[1].split("/"); openViewer(h[0], p[0]+"年"+(+p[1])+"月"+(+p[2])+"日", h[0], null); } }
-   else if(kind==="del"){ var d=DEL.filter(function(x){ return x[1](); })[+key]; if(d){ var p=d[0].split("/"); openViewer(d[2].split("\n")[0], p[0]+"年"+(+p[1])+"月"+(+p[2])+"日", d[2], null); } }
+   else if(kind==="del"){ var d=DEL.filter(function(x){ return x[1](); })[+key]; if(d){ var p=d[0].split("/"); openViewer(d[2].split("\n")[0], p[0]+"年"+(+p[1])+"月"+(+p[2])+"日", d[2], null, true); } }
    else if(kind==="mytrash"){ var n=load(TKEY).find(function(x){ return x.id===key; }); if(n){ var dt=new Date(n.t); openViewer(n.x.split("\n")[0]||"新規メモ", dt.getFullYear()+"年"+(dt.getMonth()+1)+"月"+dt.getDate()+"日", n.x, key); } }
   }); });
  }
@@ -17703,6 +17708,14 @@ window.__newsShare=function(btn){ try{
  setInterval(upd,1000); upd();
 } catch(e){} })();
 
+/* ===== v711: LINE list chrome hides while a chat room is open ===== */
+(function(){ try{
+ function paint(){ var top=document.querySelector('#v687-top'); if(!top) return;
+  var open=['#line-chat','#group-chat','#party-chat','#friend-chat','#hiroto-prof'].some(function(s){ var el=document.querySelector(s); return el&&getComputedStyle(el).display!=='none'; });
+  var want=open?'none':''; if(top.style.display!==want) top.style.display=want; }
+ setInterval(paint,600); paint();
+} catch(e){} })();
+
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
  yui:{name:"ゆい",ini:"ゆ",color:"#e879a0",sub:"幹事担当🍻",log:[["f","次の飲み会の店、候補3つに絞ったよ！"],["f","なおの分も一緒に予約しとく？"]],calm:["店はまかせて。私が押さえる！","それ、採用〜","今度サウナも行こ"],scandalLog:["なお、ニュース見た。……あれ、なおのことやんな？","私ら、味方やからね"],scandal:["味方は、ここにおるよ","夜中でも電話していいからね"]},
@@ -17711,12 +17724,12 @@ const FCHATS={
 };
 let fCur=null;
 function fRender(){ const box=$("#fchat"); box.innerHTML='<div class="daychip">トーク</div>'; const fc=FCHATS[fCur]; if(!fc) return;
-  fc.log.forEach(([who,text])=>{ const d=document.createElement("div");
-    if(who==="f"){ d.className="msg him"; d.innerHTML=(typeof GPHOTO!=="undefined"&&GPHOTO[fc.name]?'<img loading="lazy" decoding="async" class="avatar" src="'+GPHOTO[fc.name]+'" width="34" height="34" alt="">':`<span class="ava-txt" style="background:${fc.color};width:34px;height:34px;font-size:14px">${fc.ini}</span>`)+`<span class="bub"></span><span class="meta">${nowTime()}</span>`; }
-    else { d.className="msg me"; d.innerHTML=`<span class="bub"></span><span class="meta">既読<br>${nowTime()}</span>`; }
+  fc.log.forEach((e,idx)=>{ const who=e[0],text=e[1]; const _base={ゆい:1212,みさき:1265,りな:1188}[fc.name]||1200; const _m=_base+idx*2; const tm=e[2]||(String(Math.floor(_m/60)%24).padStart(2,"0")+":"+String(_m%60).padStart(2,"0")); const d=document.createElement("div");
+    if(who==="f"){ d.className="msg him"; d.innerHTML=(typeof GPHOTO!=="undefined"&&GPHOTO[fc.name]?'<img loading="lazy" decoding="async" class="avatar" src="'+GPHOTO[fc.name]+'" width="34" height="34" alt="">':`<span class="ava-txt" style="background:${fc.color};width:34px;height:34px;font-size:14px">${fc.ini}</span>`)+`<span class="bub"></span><span class="meta">${tm}</span>`; }
+    else { d.className="msg me"; d.innerHTML=`<span class="bub"></span><span class="meta">既読<br>${tm}</span>`; }
     d.querySelector(".bub").textContent=text; box.appendChild(d); });
   box.scrollTop=box.scrollHeight; }
-function fPush(key,text,fromScandal){ const fc=FCHATS[key]; fc.log.push(["f",text]);
+function fPush(key,text,fromScandal){ const fc=FCHATS[key]; fc.log.push(["f",text,nowTime()]);
   $("#fv-"+key).textContent=text; const row=$("#talk-"+key); if(row){ const tm=row.querySelector(".tm"); if(tm) tm.textContent=nowTime(); }
   if(fCur===key&&$("#friend-chat").style.display!=="none"){ fRender(); }
   else { fc.unread=(fc.unread||0)+1; const u=$("#fu-"+key); u.style.display="inline-flex"; u.textContent=fc.unread; bump("line"); } }
@@ -17730,7 +17743,7 @@ function closeFChat(){ $("#friend-chat").style.display="none"; fCur=null; show("
 ["yui","misaki","rina"].forEach(k=>{ const r=$("#talk-"+k); if(r) r.addEventListener("click",()=>openFChat(k)); });
 $("#f-back").addEventListener("click",closeFChat);
 function fSend(){ const inp=$("#f-text"); const v=inp.value.trim(); if(!v||!fCur) return; inp.value=""; const fc=FCHATS[fCur]; const key=fCur;
-  fc.log.push(["me",v]); $("#fv-"+key).textContent="あなた："+v; fRender();
+  fc.log.push(["me",v,nowTime()]); $("#fv-"+key).textContent="あなた："+v; fRender();
   if(!fc._repPending){ fc._repPending=true;
   later(()=>{ $("#f-typing").style.display="flex"; $("#fchat").scrollTop=$("#fchat").scrollHeight; },700);
   later(()=>{ fc._repPending=false; $("#f-typing").style.display="none"; const pool=state.started?fc.scandal:((state.chapter||0)<2&&fc.calmEarly?fc.calmEarly:fc.calm); fPush(key,pool[Math.floor(Math.random()*pool.length)]); },2100); } }
