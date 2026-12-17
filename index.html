@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v737</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v738</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -18130,6 +18130,34 @@ window.__newsShare=function(btn){ try{
   if(!s.started && box) box.remove();
  }
  setInterval(tick,2000); setTimeout(tick,1200);
+}catch(e){} })();
+/* ===== v738: realism pass 1 - app open animation, detail slide-in, pressed states, no visible scrollbars, no tap highlight ===== */
+(function(){ try{
+ var st=document.createElement("style");
+ st.textContent=
+ ".phone *::-webkit-scrollbar{display:none!important}"+
+ ".phone *{scrollbar-width:none!important;-webkit-tap-highlight-color:transparent}"+
+ ".view{overscroll-behavior:contain}"+
+ ".appicon .ic{transition:transform .18s ease}"+
+ ".appicon:active .ic{transform:scale(.85)}"+
+ ".appicon:active .lb{opacity:.55}"+
+ "#v-x .post:active{background:#f7f7f8}"+
+ ".newsrow:active,.trend:active,.rk:active,.tel-row:active,.sf-sched:active,.sf-art:active{background:#f0f0f4!important}"+
+ "#ig-feed .feed-card:active{opacity:.88}"+
+ "#line-list [data-room]:active{background:#e9e9ee}"+
+ ".m-trow:active,.m-menurow:active{background:#f5f5f7}"+
+ "@keyframes v738in{from{opacity:.3;transform:scale(.988)}to{opacity:1;transform:scale(1)}}"+
+ ".view.v738-in{animation:v738in .26s ease-out}"+
+ "@keyframes v738slide{from{opacity:.4;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}"+
+ "#x-detail.v738-slide{animation:v738slide .28s cubic-bezier(.32,.72,.3,1)}";
+ document.head.appendChild(st);
+ var _show = show;
+ window.show = function(id){ var r = _show.apply(this, arguments); try{ var v=document.querySelector("#v-"+id); if(v && v.classList && v.classList.contains("view")){ v.classList.remove("v738-in"); void v.offsetWidth; v.classList.add("v738-in"); } }catch(e){} return r; };
+ var wrapped=false;
+ var iv=setInterval(function(){ if(wrapped || !window.__openXDetail) return; wrapped=true; clearInterval(iv);
+  var _oxd = window.__openXDetail;
+  window.__openXDetail = function(p){ var r = _oxd.apply(this, arguments); try{ var d=document.querySelector("#x-detail"); if(d){ d.classList.remove("v738-slide"); void d.offsetWidth; d.classList.add("v738-slide"); } }catch(e){} return r; };
+ }, 600);
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
