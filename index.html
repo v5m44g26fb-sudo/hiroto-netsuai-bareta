@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v754</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v755</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -18683,6 +18683,85 @@ window.__newsShare=function(btn){ try{
  setInterval(function(){
   document.querySelectorAll(".view").forEach(function(v){ if(!v.classList.contains("on")) lastOn[v.id]=false; });
  }, 800);
+}catch(e){} })();
+/* ===== v755: Spotlight search - the home search pill (and a pull-down on Home) really searches talks, posts, memos and news ===== */
+(function(){ try{
+ var st=document.createElement("style");
+ st.textContent=
+ "#v755-search{position:absolute;inset:0;z-index:280;display:none;flex-direction:column;background:rgba(22,22,28,.5);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:64px 16px 20px;box-sizing:border-box}"+
+ "#v755-search.on{display:flex}"+
+ "#v755-search .fld{display:flex;gap:9px;align-items:center}"+
+ "#v755-search .inp{flex:1;display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.22);border-radius:12px;padding:9px 12px}"+
+ "#v755-search input{flex:1;background:none;border:none;outline:none;color:#fff;font-size:16px;font-family:inherit;min-width:0}"+
+ "#v755-search input::placeholder{color:rgba(255,255,255,.55)}"+
+ "#v755-search .cancel{background:none;border:none;color:#fff;font-size:15px;cursor:pointer;font-family:inherit;padding:4px 2px}"+
+ "#v755-results{margin-top:16px;overflow-y:auto;display:flex;flex-direction:column;gap:2px}"+
+ "#v755-results .gh{font-size:11.5px;color:rgba(255,255,255,.55);font-weight:700;margin:12px 4px 4px}"+
+ ".v755-row{display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.13);border:none;border-radius:14px;padding:10px 12px;color:#fff;text-align:left;cursor:pointer;font-family:inherit;width:100%;box-sizing:border-box}"+
+ ".v755-row .ic{width:32px;height:32px;border-radius:9px;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff}"+
+ ".v755-row .tx{min-width:0}"+
+ ".v755-row .t1{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"+
+ ".v755-row .t2{font-size:11.5px;color:rgba(255,255,255,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"+
+ "#v755-results .none{color:rgba(255,255,255,.55);font-size:13px;text-align:center;margin-top:26px}";
+ document.head.appendChild(st);
+ var panel=document.createElement("div"); panel.id="v755-search";
+ panel.innerHTML='<div class="fld"><span class="inp"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.4"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="v755-inp" type="text" placeholder="検索"></span><button class="cancel" type="button">キャンセル</button></div><div id="v755-results"></div>';
+ document.querySelector(".phone").appendChild(panel);
+ var inp=panel.querySelector("#v755-inp"), res=panel.querySelector("#v755-results");
+ function flash(el){ if(!el) return; el.scrollIntoView({block:"center"}); var old=el.style.outline; el.style.outline="2px solid #0a84ff"; el.style.outlineOffset="2px"; setTimeout(function(){ el.style.outline=old; el.style.outlineOffset=""; }, 1500); }
+ function collect(){
+  var out=[];
+  document.querySelectorAll("#v-line .talkrow").forEach(function(r){ var nm=r.querySelector(".nm"); if(nm) out.push({g:"トーク", c:"#06c755", ic:"L", t1:nm.textContent.trim(), t2:"LINE", act:function(){ show("line"); setTimeout(function(){ r.click(); }, 380); }}); });
+  [["#v-hisig","hisig","彼のInstagram"],["#v-ig","ig","Instagram"]].forEach(function(cfg){
+   document.querySelectorAll(cfg[0]+" .ig-post").forEach(function(p){ var cap=p.querySelector(".cap"); if(!cap) return; var tx=cap.textContent.replace(/\s+/g," ").trim(); if(!tx) return;
+    out.push({g:"投稿", c:"#e1306c", ic:"IG", t1:tx.slice(0,42), t2:cfg[2], act:function(){ show(cfg[1]); setTimeout(function(){ flash(p); }, 380); }}); });
+  });
+  document.querySelectorAll("#v-x .post").forEach(function(p){ var t=p.querySelector(".tx"); if(!t) return; var tx=t.textContent.replace(/\s+/g," ").trim(); if(!tx) return;
+   out.push({g:"投稿", c:"#000", ic:"X", t1:tx.slice(0,42), t2:"X", act:function(){ show("x"); setTimeout(function(){ flash(p); }, 380); }}); });
+  try{ var notes=JSON.parse(localStorage.getItem("hb_notes_v1")||"[]"); (Array.isArray(notes)?notes:[]).forEach(function(n){ var title=(n&&(n.title||n.t))||((n&&n.body)||"").split("\n")[0]; if(!title) return;
+   out.push({g:"メモ", c:"#f5c518", ic:"メ", t1:String(title).slice(0,42), t2:"メモ", act:function(){ if(typeof window.__v689openNotes==="function") window.__v689openNotes(); else show("notes"); }}); }); }catch(e){}
+  document.querySelectorAll("#v-news .newsrow").forEach(function(r){ var t=r.textContent.replace(/\s+/g," ").trim(); if(!t) return;
+   out.push({g:"ニュース", c:"#ff3b30", ic:"N", t1:t.slice(0,42), t2:"ニュース", act:function(){ show("news"); setTimeout(function(){ flash(r); }, 380); }}); });
+  return out;
+ }
+ var ALL=[];
+ function render(q){
+  res.innerHTML="";
+  var list = q ? ALL.filter(function(x){ return (x.t1+" "+x.t2).toLowerCase().indexOf(q.toLowerCase())>=0; }) : ALL.slice(0,6);
+  var caps={"トーク":3,"投稿":5,"メモ":3,"ニュース":2}, seen={};
+  list=list.filter(function(x){ seen[x.g]=(seen[x.g]||0)+1; return seen[x.g]<=(caps[x.g]||3); });
+  if(!list.length){ res.innerHTML='<div class="none">見つからなかった</div>'; return; }
+  var lastG="";
+  list.forEach(function(x){
+   if(x.g!==lastG){ lastG=x.g; var h=document.createElement("div"); h.className="gh"; h.textContent=x.g; res.appendChild(h); }
+   var b=document.createElement("button"); b.className="v755-row"; b.type="button";
+   b.innerHTML='<span class="ic" style="background:'+x.c+'">'+x.ic+'</span><span class="tx"><div class="t1"></div><div class="t2"></div></span>';
+   b.querySelector(".t1").textContent=x.t1; b.querySelector(".t2").textContent=x.t2;
+   b.addEventListener("click", function(){ close(); x.act(); });
+   res.appendChild(b);
+  });
+ }
+ function open(){ ALL=collect(); panel.classList.add("on"); inp.value=""; render(""); setTimeout(function(){ inp.focus(); }, 60); }
+ function close(){ panel.classList.remove("on"); }
+ panel.querySelector(".cancel").addEventListener("click", close);
+ panel.addEventListener("click", function(e){ if(e.target===panel) close(); });
+ inp.addEventListener("input", function(){ render(inp.value.trim()); });
+ document.addEventListener("click", function(e){
+  if(e.target && e.target.closest && e.target.closest(".hp-search")){ e.stopPropagation(); open(); }
+ }, true);
+ var home=document.querySelector("#v-home"), dy=null, suppress=false;
+ document.addEventListener("pointerdown", function(e){
+  if(!home || !home.classList.contains("on") || panel.classList.contains("on")) return;
+  if(e.target.closest && (e.target.closest(".appicon") || e.target.closest(".dock") || e.target.closest(".hp-search"))) return;
+  dy=e.clientY;
+ }, true);
+ document.addEventListener("pointermove", function(e){
+  if(dy===null) return;
+  if(e.clientY-dy>52){ dy=null; suppress=true; open(); setTimeout(function(){ suppress=false; }, 400); }
+ }, true);
+ document.addEventListener("pointerup", function(){ dy=null; }, true);
+ document.addEventListener("click", function(e){ if(suppress){ e.stopPropagation(); e.preventDefault(); } }, true);
+ window.__v755open=open;
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
