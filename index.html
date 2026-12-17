@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v744</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v745</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -18256,6 +18256,32 @@ window.__newsShare=function(btn){ try{
   if(e.target && e.target.closest && e.target.closest("#v-x .xtabs button")) fadePane("#v-x", "[id^='x-pane-']");
   if(e.target && e.target.closest && e.target.closest("#ig-bnav button")) fadePane("#v-ig", "#ig-scroll");
  }, false);
+}catch(e){} })();
+/* ===== v745: realism pass 5 - pull-to-refresh on the X timeline and the IG feed (gesture only, like the real apps), lock-screen notifications drop in ===== */
+(function(){ try{
+ var st=document.createElement("style");
+ st.textContent=
+ ".v745-spin{position:absolute;left:50%;margin-left:-13px;width:26px;height:26px;border-radius:50%;border:3px solid rgba(0,0,0,.14);border-top-color:#555;opacity:0;pointer-events:none;z-index:60}"+
+ ".v745-spin.on{animation:v745rot .7s linear infinite}"+
+ "@keyframes v745rot{to{transform:rotate(360deg)}}"+
+ "@keyframes v745nin{from{opacity:0;transform:translateY(-14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}"+
+ ".lock-notif.v745-nin{animation:v745nin .38s cubic-bezier(.32,.72,.3,1)}";
+ document.head.appendChild(st);
+ function makeSpin(view, top){ var v=document.querySelector(view); if(!v) return null; var s=document.createElement("div"); s.className="v745-spin"; s.style.top=top+"px"; v.appendChild(s); return s; }
+ function attachPTR(scrollerSel, viewSel, top, paneCheck){
+  var sc=document.querySelector(scrollerSel); if(!sc) return;
+  var spin=makeSpin(viewSel, top); if(!spin) return;
+  var startY=0, pull=0, active=false, busy=false;
+  sc.addEventListener("touchstart", function(e){ if(busy) return; if(paneCheck && !paneCheck()) return; if(sc.scrollTop>0) return; if(e.touches.length!==1) return; startY=e.touches[0].clientY; pull=0; active=true; }, {passive:true});
+  sc.addEventListener("touchmove", function(e){ if(!active || busy) return; var dy=e.touches[0].clientY-startY; if(dy<=4){ pull=0; return; } pull=Math.min(dy*0.45, 58); e.preventDefault(); sc.style.transition="none"; sc.style.transform="translateY("+pull+"px)"; spin.style.opacity=String(Math.min(1, pull/52)); spin.style.transform="rotate("+(pull*2.4)+"deg)"; }, {passive:false});
+  function end(){ if(!active) return; active=false; if(busy) return; var go=pull>=46; busy=true; sc.style.transition="transform .32s cubic-bezier(.32,.72,.3,1)"; if(go){ sc.style.transform="translateY(46px)"; spin.classList.add("on"); spin.style.opacity="1"; setTimeout(finish, 780); } else finish(); }
+  function finish(){ sc.style.transform="translateY(0px)"; spin.classList.remove("on"); spin.style.opacity="0"; setTimeout(function(){ sc.style.transform=""; sc.style.transition=""; busy=false; pull=0; }, 330); }
+  sc.addEventListener("touchend", end); sc.addEventListener("touchcancel", end);
+ }
+ attachPTR("#x-scroll", "#v-x", 104, function(){ var p=document.querySelector("#x-pane-tl"); return p && getComputedStyle(p).display!=="none"; });
+ attachPTR("#ig-scroll", "#v-ig", 100, null);
+ var ln=document.querySelector(".lock-notifs");
+ if(ln){ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(n){ if(n.nodeType===1 && n.classList && n.classList.contains("lock-notif")) n.classList.add("v745-nin"); }); }); }).observe(ln, {childList:true}); }
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
