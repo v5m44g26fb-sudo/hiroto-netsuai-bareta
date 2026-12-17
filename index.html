@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v743</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v744</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -18226,6 +18226,36 @@ window.__newsShare=function(btn){ try{
   w.__v743 = true; window.__openXDetail = w;
  }, 600);
  function detCancel(){ if(closeTimer){ clearTimeout(closeTimer); closeTimer=0; } var det=document.querySelector("#x-detail"); if(det) det.classList.remove("v743-out"); closing=false; }
+}catch(e){} })();
+/* ===== v744: realism pass 4 - LINE rooms slide back out, X panes and IG views cross-fade on tab switches ===== */
+(function(){ try{
+ var st=document.createElement("style");
+ st.textContent=
+ "@keyframes v744out{from{opacity:1;transform:translateX(0)}to{opacity:.35;transform:translateX(30px)}}"+
+ ".v744-out{animation:v744out .21s cubic-bezier(.32,.72,.3,1) forwards}"+
+ "@keyframes v744fade{from{opacity:.25}to{opacity:1}}"+
+ ".v744-fade{animation:v744fade .18s ease-out}"+
+ "#line-list .talkrow:active{background:#e9e9ee}";
+ document.head.appendChild(st);
+ var ROOMS={"line-back":"#line-chat","group-back":"#group-chat","party-back":"#party-chat","f-back":"#friend-chat"};
+ document.addEventListener("click", function(e){
+  var bk = e.target && e.target.closest ? e.target.closest("#line-back,#group-back,#party-back,#f-back") : null;
+  if(!bk || bk.dataset.v744pass) return;
+  var room=document.querySelector(ROOMS[bk.id]);
+  if(!room || getComputedStyle(room).display==="none" || room.classList.contains("v744-out")) return;
+  e.stopPropagation(); e.preventDefault();
+  room.classList.add("v744-out");
+  setTimeout(function(){ room.classList.remove("v744-out"); bk.dataset.v744pass="1"; bk.click(); delete bk.dataset.v744pass; }, 205);
+ }, true);
+ function fadePane(root, sel){
+  setTimeout(function(){ var box=document.querySelector(root); if(!box) return;
+   var p=[...box.querySelectorAll(sel)].find(function(x){ return getComputedStyle(x).display!=="none"; });
+   if(p){ p.classList.remove("v744-fade"); void p.offsetWidth; p.classList.add("v744-fade"); } }, 30);
+ }
+ document.addEventListener("click", function(e){
+  if(e.target && e.target.closest && e.target.closest("#v-x .xtabs button")) fadePane("#v-x", "[id^='x-pane-']");
+  if(e.target && e.target.closest && e.target.closest("#ig-bnav button")) fadePane("#v-ig", "#ig-scroll");
+ }, false);
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
