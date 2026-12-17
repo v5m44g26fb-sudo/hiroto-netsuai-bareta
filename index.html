@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v753</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v754</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -18651,6 +18651,38 @@ window.__newsShare=function(btn){ try{
    isl.className=""; dot.style.display="none"; phI.style.display="none"; tm.style.display="none"; eq.style.display="none"; mus.style.display="none";
   }
  }, 500);
+}catch(e){} })();
+/* ===== v754: apps zoom open from the icon you tapped, like iOS ===== */
+(function(){ try{
+ var st=document.createElement("style");
+ st.textContent="@keyframes v754zoom{from{transform:scale(.32);opacity:.4}to{transform:scale(1);opacity:1}}"+
+ ".v754-zoom{animation:v754zoom .38s cubic-bezier(.32,.72,.3,1)}";
+ document.head.appendChild(st);
+ var pending=null;
+ document.addEventListener("click", function(e){
+  var t=e.target && e.target.closest ? e.target.closest("[data-open]") : null;
+  if(!t) return;
+  var ph=document.querySelector(".phone"); if(!ph) return;
+  var r=t.getBoundingClientRect(), pr=ph.getBoundingClientRect();
+  pending={ x:r.left-pr.left+r.width/2, y:r.top-pr.top+r.height/2, at:Date.now() };
+ }, true);
+ var lastOn={};
+ setInterval(function(){
+  if(!pending) return;
+  if(Date.now()-pending.at>450){ pending=null; return; }
+  document.querySelectorAll(".view.on").forEach(function(v){
+   if(v.id==="v-home" || v.id==="v-lock") return;
+   if(lastOn[v.id]) return;
+   lastOn[v.id]=true;
+   v.style.transformOrigin=pending.x+"px "+pending.y+"px";
+   v.classList.remove("v754-zoom"); void v.offsetWidth; v.classList.add("v754-zoom");
+   setTimeout(function(){ v.classList.remove("v754-zoom"); }, 420);
+   pending=null;
+  });
+ }, 60);
+ setInterval(function(){
+  document.querySelectorAll(".view").forEach(function(v){ if(!v.classList.contains("on")) lastOn[v.id]=false; });
+ }, 800);
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
