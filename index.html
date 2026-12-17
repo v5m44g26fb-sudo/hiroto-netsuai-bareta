@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v756</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v757</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -18762,6 +18762,95 @@ window.__newsShare=function(btn){ try{
  document.addEventListener("pointerup", function(){ dy=null; }, true);
  document.addEventListener("click", function(e){ if(suppress){ e.stopPropagation(); e.preventDefault(); } }, true);
  window.__v755open=open;
+}catch(e){} })();
+/* ===== v757: his IG LIVE - when the story has reached the live-show days, his avatar goes LIVE and you can watch the talk stream ===== */
+(function(){ try{
+ var st=document.createElement("style");
+ st.textContent=
+ "#story-btn.v757-live .ava{box-shadow:0 0 0 2px #fff,0 0 0 4.5px #ff2d55!important}"+
+ ".v757-pill{position:absolute;left:50%;transform:translateX(-50%);bottom:-7px;background:#ff2d55;color:#fff;font-size:8.5px;font-weight:800;padding:1.5px 6px;border-radius:5px;letter-spacing:.06em;z-index:3}"+
+ "#v757-live{position:absolute;inset:0;z-index:150;display:none;background:#000;overflow:hidden}"+
+ "#v757-live.on{display:block}"+
+ "#v757-live .bg{position:absolute;inset:0}"+
+ "#v757-live .bg img{width:100%;height:100%;object-fit:cover;animation:v757kb 26s ease-in-out infinite alternate}"+
+ "@keyframes v757kb{from{transform:scale(1)}to{transform:scale(1.14) translateY(-2%)}}"+
+ "#v757-live .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42),transparent 26%,transparent 62%,rgba(0,0,0,.55))}"+
+ "#v757-live .top{position:absolute;top:52px;left:0;right:0;display:flex;align-items:center;gap:8px;padding:0 14px;color:#fff}"+
+ "#v757-live .top img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #ff2d55}"+
+ "#v757-live .top .nm{font-size:13.5px;font-weight:700}"+
+ "#v757-live .lv-badge{background:#ff2d55;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:6px;letter-spacing:.05em}"+
+ "#v757-live .vw{font-size:12px;background:rgba(0,0,0,.35);padding:3px 8px;border-radius:6px}"+
+ "#v757-live .x{margin-left:auto;background:rgba(0,0,0,.35);border:none;color:#fff;width:32px;height:32px;border-radius:50%;font-size:15px;cursor:pointer}"+
+ "#v757-live .say{position:absolute;left:14px;right:70px;bottom:158px;background:rgba(20,20,24,.72);backdrop-filter:blur(8px);border-radius:14px;padding:10px 12px;color:#fff;font-size:13.5px;line-height:1.55;display:none}"+
+ "#v757-live .say.on{display:block}"+
+ "#v757-live .say b{color:#ffb3c1;font-size:11.5px;display:block;margin-bottom:2px}"+
+ "#v757-live .cmts{position:absolute;left:12px;bottom:56px;width:70%;display:flex;flex-direction:column;gap:6px}"+
+ "#v757-live .cmt{background:rgba(0,0,0,.38);border-radius:13px;padding:5px 10px;color:#fff;font-size:12px;line-height:1.45;animation:v757in .3s ease}"+
+ "#v757-live .cmt b{color:#ffd9e2;margin-right:5px}"+
+ "@keyframes v757in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}"+
+ "#v757-live .hearts{position:absolute;right:10px;bottom:56px;width:44px;height:300px;pointer-events:none}"+
+ "#v757-live .heart{position:absolute;bottom:0;font-size:19px;animation:v757fl 2.8s ease-out forwards}"+
+ "@keyframes v757fl{to{transform:translateY(-270px) translateX(-14px) rotate(14deg);opacity:0}}"+
+ "#v757-live .endcard{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:700;background:rgba(0,0,0,.55)}"+
+ "#v757-live .endcard.on{display:flex}"+
+ "#v757-live .fakebar{position:absolute;left:14px;right:14px;bottom:16px;background:rgba(255,255,255,.18);border-radius:16px;color:rgba(255,255,255,.75);font-size:12.5px;padding:9px 14px}";
+ document.head.appendChild(st);
+ var lv=document.createElement("div"); lv.id="v757-live";
+ lv.innerHTML='<div class="bg"><img src="assets/ig-gen-rehearsal.jpg" alt=""></div><div class="shade"></div>'
+ +'<div class="top"><img src="assets/ig-avatar.jpg" alt=""><span class="nm">193.hiroto_jixiang</span><span class="lv-badge">LIVE</span><span class="vw">👁 <span class="n">0</span></span><button class="x" type="button">✕</button></div>'
+ +'<div class="say"><b>井汲大翔</b><span class="tx"></span></div>'
+ +'<div class="cmts"></div><div class="hearts"></div>'
+ +'<div class="fakebar">コメントを追加…</div>'
+ +'<div class="endcard">ライブ配信は終了しました</div>';
+ document.querySelector(".phone").appendChild(lv);
+ var CMT_CALM=[["wish_maron","マロン元気？"],["hiro_p_","来たー！"],["dance_ro","振り楽しみにしてる"],["osaka_girl3","関西弁すき"],["lot_88","おつかれさま！"],["mi_ka_n","今日もかっこいい"],["saku_fan","レッスン着かわいい"],["h_0823","無理せんといてな"],["rotdan_jp","応援してるよー"],["kira_kira","コメント読んでくれるの嬉しい"],["nana_77","大阪公演行く！"],["fumi_f","声聞けるの嬉しい"],["yuu_ka","おかえりー"],["p_q_3","今日も平和や"]];
+ var CMT_HOT=[["lot_88","大丈夫そうでよかった"],["hiro_p_","無理せんといて"],["osaka_girl3","応援してるからな"],["mi_ka_n","ダンス楽しみにしてる"],["rotdan_jp","ゆっくり休んで"],["dance_ro","ステージ待ってる"],["h_0823","コメント荒らすな"],["wish_maron","元気な顔見れてよかった"],["kira_kira","信じてるよ"],["nana_77","大阪で待ってる"],["fumi_f","待ってた"],["yuu_ka","出てきてくれてありがとう"]];
+ var SAY_CALM=[[4,"来てくれてありがとう。今日はレッスンの合間の、ゆるい配信です"],[19,"新しい振り、だいぶ形になってきた。……本番で見せれるの、楽しみにしててな"],[35,"コメント、ちゃんと読んでるで。全部は拾えへんけど"],[51,"マロン？　今日は実家で寝てるわ。……俺も眠いねんけどな"],[67,"そろそろ終わるわ。来てくれて、ほんまにありがとう。またやるから"]];
+ var SAY_HOT=[[4,"……今日は、短めにするわ。来てくれてありがとう"],[19,"心配かけて、ごめんな。俺は大丈夫です"],[35,"ダンスの話しよ。……次のステージ、ちゃんと準備してる"],[51,"コメント、読んでる。ありがとうな"],[67,"ほな、今日はここまで。またな"]];
+ var timers=[], running=false, pushed=false;
+ function gate(){ var s=(typeof state!=="undefined"?state:{}); return (s.chapter|0)>=5 || !!s.started || !!s.act2; }
+ function hot(){ var s=(typeof state!=="undefined"?state:{}); return !!s.started; }
+ function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+ function stop(){ timers.forEach(clearTimeout); timers=[]; running=false; }
+ function openLive(){
+  if(running) return; running=true;
+  lv.classList.add("on");
+  var isHot=hot(), pool=isHot?CMT_HOT:CMT_CALM, says=isHot?SAY_HOT:SAY_CALM;
+  var vw=lv.querySelector(".vw .n"), base=isHot?6400:1180, count=base;
+  vw.textContent=count.toLocaleString();
+  var cmts=lv.querySelector(".cmts"); cmts.innerHTML="";
+  var hearts=lv.querySelector(".hearts"); hearts.innerHTML="";
+  var say=lv.querySelector(".say"), sayTx=lv.querySelector(".say .tx");
+  var ci=0;
+  function addCmt(){ var c=pool[ci++ % pool.length]; var d=document.createElement("div"); d.className="cmt"; d.innerHTML="<b></b><span></span>"; d.querySelector("b").textContent=c[0]; d.querySelector("span").textContent=c[1]; cmts.appendChild(d); while(cmts.children.length>5) cmts.removeChild(cmts.firstChild); later(addCmt, 2100+Math.random()*1400); }
+  later(addCmt, 900);
+  function drift(){ count=Math.max(200, count+Math.round((Math.random()-0.42)*(isHot?260:46))); vw.textContent=count.toLocaleString(); later(drift, 2600); }
+  later(drift, 2600);
+  function heart(){ var h=document.createElement("span"); h.className="heart"; h.textContent="❤️"; h.style.right=(Math.random()*22)+"px"; hearts.appendChild(h); setTimeout(function(){ h.remove(); }, 2900); later(heart, 1600+Math.random()*2200); }
+  later(heart, 1400);
+  says.forEach(function(s){ later(function(){ sayTx.textContent=s[1]; say.classList.add("on"); later(function(){ say.classList.remove("on"); }, 8000); }, s[0]*1000); });
+  later(function(){ var ec=lv.querySelector(".endcard"); ec.classList.add("on"); later(function(){ ec.classList.remove("on"); closeLive(); try{ localStorage.setItem("hb_iglive_done_v1","1"); }catch(e){} }, 1900); }, 80000);
+ }
+ function closeLive(){ stop(); lv.classList.remove("on"); }
+ lv.querySelector(".x").addEventListener("click", closeLive);
+ window.__v757openLive=openLive;
+ /* entry: his story button turns into the LIVE entry while the gate is open */
+ setInterval(function(){
+  var btn=document.querySelector("#story-btn"); if(!btn) return;
+  var on=gate();
+  btn.classList.toggle("v757-live", on);
+  var pill=btn.querySelector(".v757-pill");
+  if(on && !pill){ pill=document.createElement("span"); pill.className="v757-pill"; pill.textContent="LIVE"; btn.style.position="relative"; btn.appendChild(pill); }
+  if(!on && pill) pill.remove();
+  if(on && !pushed && document.querySelector("#v-hisig.on")){
+   pushed=true;
+   try{ push("Instagram","#e1306c","","ライブ配信中","193.hiroto_jixiang がライブ配信を開始しました", function(){ openLive(); }); }catch(e){}
+  }
+ }, 1500);
+ document.addEventListener("click", function(e){
+  var btn=document.querySelector("#story-btn");
+  if(btn && gate() && e.target && e.target.closest && e.target.closest("#story-btn")){ e.stopPropagation(); e.preventDefault(); openLive(); }
+ }, true);
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
