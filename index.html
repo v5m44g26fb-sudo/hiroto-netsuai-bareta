@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v746</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v747</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -18345,6 +18345,34 @@ window.__newsShare=function(btn){ try{
   btn.classList.remove("v746r-heart"); void btn.offsetWidth; btn.classList.add("v746r-heart");
   setTimeout(function(){ btn.classList.remove("v746r-heart"); },460);
  }, true);
+}catch(e){} })();
+/* ===== v747: double-tapping an IG photo likes it, with the big heart over the photo ===== */
+(function(){ try{
+ var st=document.createElement("style");
+ st.textContent=".v747-bigheart{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:40}"+
+ ".v747-bigheart svg{width:96px;height:96px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}";
+ document.head.appendChild(st);
+ var lastTap={};
+ document.addEventListener("click", function(e){
+  var img = e.target && e.target.closest ? e.target.closest(".ig-post img.pimg") : null;
+  if(!img) return;
+  var post=img.closest(".ig-post"); if(!post) return;
+  var vig=document.querySelector("#v-ig");
+  if(vig && vig.contains(post) && vig.classList.contains("feed-mode")) return;
+  var key=post.dataset.v747k || (post.dataset.v747k = "k"+Math.random().toString(36).slice(2,8));
+  var now=Date.now();
+  if(lastTap[key] && now-lastTap[key]<340){
+   lastTap[key]=0;
+   var wrap=img.parentElement;
+   if(wrap && getComputedStyle(wrap).position==="static") wrap.style.position="relative";
+   var h=document.createElement("div"); h.className="v747-bigheart";
+   h.innerHTML='<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+   (wrap||post).appendChild(h);
+   h.animate([{transform:"scale(.4)",opacity:0},{transform:"scale(1.08)",opacity:1,offset:.35},{transform:"scale(1)",opacity:1,offset:.55},{transform:"scale(1.02)",opacity:0}],{duration:780,easing:"ease-out"}).onfinish=function(){ h.remove(); };
+   var lb=post.querySelector(".like-btn");
+   if(lb && !lb.classList.contains("liked")) lb.click();
+  } else lastTap[key]=now;
+ }, false);
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
