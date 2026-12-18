@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v772</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v773</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -10765,6 +10765,38 @@ var LISTS=[
 var pinned={}, view="index", cur=0, prevPane=null; try{ pinned=JSON.parse(localStorage.getItem("hb_x_lists_pin_v1")||"{}")||{}; }catch(e){ pinned={}; }
 var memOv={}; try{ memOv=JSON.parse(localStorage.getItem("hb_x_lists_members_v1")||"{}")||{}; }catch(e){ memOv={}; }
 function saveMemOv(){ try{ localStorage.setItem("hb_x_lists_members_v1", JSON.stringify(memOv)); }catch(e){} }
+/* v773: custom lists + list timeline feeds */
+try{ (JSON.parse(localStorage.getItem("hb_x_lists_custom_v1")||"[]")||[]).forEach(function(c){ if(c && c.name){ c.custom=true; if(!c.members) c.members=[]; LISTS.push(c); } }); }catch(e){}
+function saveCustom(){ try{ localStorage.setItem("hb_x_lists_custom_v1", JSON.stringify(LISTS.filter(function(l){ return l.custom; }))); }catch(e){} }
+function hisPhase(){ try{ if(state.act2) return "a2"; if(state.started) return "hot"; }catch(e){} return "calm"; }
+var FEEDS={
+ "@193hiroto": function(){ var p=hisPhase();
+   if(p==="a2") return [
+     {n:"\u4e95\u6c72\u5927\u7fd4", h:"@193hiroto", tm:"2\u6642\u9593", t:"\u3044\u3064\u3082\u3042\u308a\u304c\u3068\u3046\u3002\u3053\u308c\u304b\u3089\u3082\u3001\u3088\u308d\u3057\u304f\u304a\u9858\u3044\u3057\u307e\u3059", m:["\uD83D\uDCAC 1,204","\uD83D\uDD01 312","\u2764\uFE0F 9,412"]},
+     {n:"\u4e95\u6c72\u5927\u7fd4", h:"@193hiroto", tm:"5\u6642\u9593", t:"\u30de\u30ed\u30f3\u3068\u6563\u6b69\u3002\u4eca\u65e5\u306f\u3088\u3046\u6b69\u3044\u305f", m:["\uD83D\uDCAC 486","\uD83D\uDD01 96","\u2764\uFE0F 4,208"]}];
+   if(p==="hot") return [
+     {n:"\u4e95\u6c72\u5927\u7fd4", h:"@193hiroto", tm:"3\u6642\u9593", t:"\u5fc3\u914d\u304b\u3051\u3066\u3054\u3081\u3093\u306a\u3002\u4ffa\u306f\u5927\u4e08\u592b\u3084\u3067", m:["\uD83D\uDCAC 2,314","\uD83D\uDD01 428","\u2764\uFE0F 11,204"]}];
+   return [
+     {n:"\u4e95\u6c72\u5927\u7fd4", h:"@193hiroto", tm:"3\u6642\u9593", t:"\u30ec\u30c3\u30b9\u30f3\u7d42\u308f\u308a\u3002\u4eca\u65e5\u306f\u632f\u308a\u5165\u308c\u4e2d\u5fc3\u3084\u3063\u305f", m:["\uD83D\uDCAC 96","\uD83D\uDD01 21","\u2764\uFE0F 1,842"]},
+     {n:"\u4e95\u6c72\u5927\u7fd4", h:"@193hiroto", tm:"\u6628\u65e5", t:"\u30de\u30ed\u30f3\u3001\u4eca\u65e5\u3082\u5143\u6c17", m:["\uD83D\uDCAC 158","\uD83D\uDD01 34","\u2764\uFE0F 2,914"]}]; },
+ "@193hiroto_staff": function(){ return [
+   {n:"\u4e95\u6c72\u5927\u7fd4\u30b9\u30bf\u30c3\u30d5", h:"@193hiroto_staff", tm:"\u6628\u65e5", t:"\u3010\u304a\u77e5\u3089\u305b\u301111/15 \u30d5\u30a1\u30f3\u30df\u30fc\u30c6\u30a3\u30f3\u30b0\uff08\u5927\u962a\uff09\u306e\u30b0\u30c3\u30ba\u8ca9\u58f2\u306b\u3064\u3044\u3066\u3001\u8a73\u7d30\u3092\u516c\u958b\u3057\u307e\u3057\u305f", m:["\uD83D\uDCAC 64","\uD83D\uDD01 402","\u2764\uFE0F 1,208"]}]; },
+ "@193_fanmi_info": function(){ return [
+   {n:"\u30d5\u30a1\u30f3\u30df\u30fc\u30c6\u30a3\u30f3\u30b0\u516c\u5f0f", h:"@193_fanmi_info", tm:"2\u65e5", t:"\u30c1\u30b1\u30c3\u30c8\u306e\u4e00\u822c\u8ca9\u58f2\u306f\u571f\u66dc\u65e510\u6642\u304b\u3089\u3067\u3059\u3002\u304a\u7533\u3057\u8fbc\u307f\u306f\u304a\u65e9\u3081\u306b", m:["\uD83D\uDCAC 41","\uD83D\uDD01 287","\u2764\uFE0F 864"]}]; },
+ "@yui_days": function(){ return [
+   {n:"\u3086\u3044", h:"@yui_days", tm:"4\u6642\u9593", t:"\u4eca\u65e5\u306e\u30ab\u30d5\u30a7\u3001\u5f53\u305f\u308a\u3084\u3063\u305f\u301c", m:["\uD83D\uDCAC 3","\uD83D\uDD01 0","\u2764\uFE0F 28"]}]; },
+ "@misaki_m": function(){ return [
+   {n:"\u307f\u3055\u304d", h:"@misaki_m", tm:"6\u6642\u9593", t:"\u30b5\u30a6\u30ca\u3067\u3068\u3068\u306e\u3063\u305f\u3002\u660e\u65e5\u3082\u9811\u5f35\u308b", m:["\uD83D\uDCAC 2","\uD83D\uDD01 0","\u2764\uFE0F 19"]}]; },
+ "@rina_room": function(){ return [
+   {n:"\u308a\u306a", h:"@rina_room", tm:"\u6628\u65e5", t:"\u65b0\u3057\u3044\u30cd\u30a4\u30eb\u53ef\u611b\u304f\u3067\u304d\u305f", m:["\uD83D\uDCAC 5","\uD83D\uDD01 1","\u2764\uFE0F 34"]}]; }
+};
+function feedPosts(L,i){
+ var byH={};
+ effMembers(L,i).forEach(function(m){ var f=FEEDS[m.h]; if(f){ try{ byH[m.h]=f(); }catch(e){ byH[m.h]=[]; } } });
+ var out=[], k=0, more=true;
+ while(more){ more=false; Object.keys(byH).forEach(function(h){ if(byH[h][k]){ out.push(byH[h][k]); more=true; } }); k++; }
+ return out;
+}
 function effMembers(L,i){ var ov=memOv[i]||{}; var rem=ov.rem||[]; return L.members.filter(function(m){ return rem.indexOf(m.h)<0; }).concat(ov.add||[]); }
 var CANDS=[
  {name:"さくら", h:"@sakura_act", img:"assets/default-avatar.svg", ver:false},
@@ -10818,11 +10850,14 @@ function openHis(){
 }
 function render(){
  if(view==="detail"){ renderDetail(); return; }
+ if(view==="create"){ renderCreate(); return; }
  pane.innerHTML=headHTML("リスト","@nao_0324","v752-back")
   +'<div style="padding:14px 14px 4px;font-size:15px;font-weight:900">固定したリスト</div>'
   +'<div id="v752-pinned"></div>'
   +'<div style="padding:16px 14px 4px;font-size:15px;font-weight:900">あなたのリスト</div>'
-  +'<div id="v752-mine"></div>';
+  +'<div id="v752-mine"></div>'
+  +'<button id="v773-newlist" style="display:flex;align-items:center;gap:9px;margin:14px;width:calc(100% - 28px);background:#fff;border:1.5px solid #cfd9de;border-radius:999px;padding:11px 16px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;color:#0f1419">\uFF0B \u30ea\u30b9\u30c8\u3092\u4f5c\u6210</button>';
+ var nb=$("#v773-newlist"); if(nb) nb.addEventListener("click",function(){ view="create"; render(); var sc=$("#x-scroll"); if(sc) sc.scrollTop=0; });
  var bk=$("#v752-back"); if(bk) bk.addEventListener("click", closeLists);
  var pinBox=$("#v752-pinned");
  var any=false;
@@ -10855,7 +10890,18 @@ function renderDetail(){
   +'<div style="color:#536471;font-size:12.5px;margin-top:5px">'+effMembers(L,cur).length+'人のメンバー ・ 非公開リスト</div></div>'
   +'<div style="padding:16px 14px 4px;font-size:15px;font-weight:900;border-top:1px solid #eff3f4;margin-top:14px">メンバー</div>'
   +'<div style="padding:2px 14px 8px"><button id="v752-editbtn" style="background:#fff;color:#0f1419;border:1.5px solid #cfd9de;border-radius:999px;padding:6px 14px;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer">'+(editMode?"編集を終わる":"メンバーを編集")+'</button></div>'
-  +'<div id="v752-members"></div><div id="v752-addbox"></div>';
+  +'<div id="v752-members"></div><div id="v752-addbox"></div>'
+  +'<div style="padding:16px 14px 4px;font-size:15px;font-weight:900;border-top:1px solid #eff3f4;margin-top:14px">\u30dd\u30b9\u30c8</div><div id="v773-feed"></div>'
+  +(L.custom?'<button id="v773-dellist" style="display:block;margin:18px auto 26px;background:none;border:none;color:#f4212e;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer">\u3053\u306e\u30ea\u30b9\u30c8\u3092\u524a\u9664</button>':'');
+ var fd=$("#v773-feed");
+ if(fd){ var ps=feedPosts(L,cur); if(!ps.length){ fd.innerHTML='<div style="padding:10px 14px 18px;color:#536471;font-size:13px">\u307e\u3060\u30dd\u30b9\u30c8\u304c\u3042\u308a\u307e\u305b\u3093\u3002\u30e1\u30f3\u30d0\u30fc\u3092\u8ffd\u52a0\u3059\u308b\u3068\u3001\u3053\u3053\u306b\u4e26\u3073\u307e\u3059</div>'; } else ps.forEach(function(p){ try{ fd.appendChild(postEl(p)); }catch(e){} }); }
+ var dl=$("#v773-dellist");
+ if(dl) dl.addEventListener("click",function(){
+   var at=cur; LISTS.splice(at,1); saveCustom();
+   [pinned,memOv].forEach(function(store){ var nk={}; Object.keys(store).forEach(function(k2){ var n2=parseInt(k2,10); if(n2<at) nk[n2]=store[k2]; else if(n2>at) nk[n2-1]=store[k2]; }); Object.keys(store).forEach(function(k2){ delete store[k2]; }); Object.keys(nk).forEach(function(k2){ store[k2]=nk[k2]; }); });
+   try{ localStorage.setItem("hb_x_lists_pin_v1", JSON.stringify(pinned)); saveMemOv(); }catch(e){}
+   view="index"; render(); var sc=$("#x-scroll"); if(sc) sc.scrollTop=0;
+ });
  var bk=$("#v752-dback"); if(bk) bk.addEventListener("click",function(){ view="index"; editMode=false; render(); var sc=$("#x-scroll"); if(sc) sc.scrollTop=0; });
  var pb=$("#v752-pinbtn"); if(pb) pb.addEventListener("click",function(){ pinned[cur]=!pinned[cur]; try{ localStorage.setItem("hb_x_lists_pin_v1", JSON.stringify(pinned)); }catch(e){} renderDetail(); });
  var mb=$("#v752-members");
@@ -10873,6 +10919,24 @@ function renderDetail(){
        adb.style.cssText="flex:none;background:#0f1419;color:#fff;border:1.5px solid #0f1419;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:2px";
        adb.addEventListener("click",function(ev){ ev.stopPropagation(); var ov=memOv[cur]||(memOv[cur]={}); ov.rem=(ov.rem||[]).filter(function(h){ return h!==c.h; }); if(!L.members.some(function(m){ return m.h===c.h; })){ ov.add=ov.add||[]; if(!ov.add.some(function(m){ return m.h===c.h; })) ov.add.push(c); } saveMemOv(); renderDetail(); });
        row.appendChild(adb); ab.appendChild(row); }); } } }
+}
+function renderCreate(){
+ pane.innerHTML=headHTML("\u30ea\u30b9\u30c8\u3092\u4f5c\u6210","@nao_0324","v773-cback")
+  +'<div style="padding:16px 14px">'
+  +'<div style="font-size:13px;font-weight:800;margin-bottom:6px">\u540d\u524d</div>'
+  +'<input id="v773-cname" type="text" maxlength="25" placeholder="\u4f8b\uff1a\u6c17\u306b\u306a\u308b\u4eba" style="width:100%;box-sizing:border-box;border:1.5px solid #cfd9de;border-radius:10px;padding:11px 12px;font-size:15px;font-family:inherit">'
+  +'<div style="font-size:13px;font-weight:800;margin:16px 0 6px">\u8aac\u660e</div>'
+  +'<input id="v773-cdesc" type="text" maxlength="60" placeholder="\u30ea\u30b9\u30c8\u306e\u8aac\u660e\uff08\u4efb\u610f\uff09" style="width:100%;box-sizing:border-box;border:1.5px solid #cfd9de;border-radius:10px;padding:11px 12px;font-size:15px;font-family:inherit">'
+  +'<div style="color:#536471;font-size:12.5px;margin-top:12px">\u975e\u516c\u958b\u30ea\u30b9\u30c8\u3068\u3057\u3066\u4f5c\u3089\u308c\u307e\u3059\u3002\u30e1\u30f3\u30d0\u30fc\u306f\u4f5c\u3063\u305f\u3042\u3068\u304b\u3089\u8ffd\u52a0\u3067\u304d\u307e\u3059\u3002</div>'
+  +'<button id="v773-cgo" style="margin-top:18px;width:100%;background:#0f1419;color:#fff;border:none;border-radius:999px;padding:12px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer">\u4f5c\u6210\u3059\u308b</button></div>';
+ var bk=$("#v773-cback"); if(bk) bk.addEventListener("click",function(){ view="index"; render(); });
+ var go=$("#v773-cgo"); if(go) go.addEventListener("click",function(){
+   var nm=($("#v773-cname")||{}).value||""; nm=nm.trim();
+   if(!nm){ try{ toast("\u540d\u524d\u3092\u5165\u308c\u3066\u306d"); }catch(e){} return; }
+   var ds=(($("#v773-cdesc")||{}).value||"").trim();
+   LISTS.push({name:nm, desc:ds||"\u8aac\u660e\u306f\u307e\u3060\u3042\u308a\u307e\u305b\u3093", cover:"", sq:"", members:[], custom:true});
+   saveCustom(); cur=LISTS.length-1; view="detail"; render(); var sc=$("#x-scroll"); if(sc) sc.scrollTop=0;
+ });
 }
 function openLists(){
  prevPane=null;
