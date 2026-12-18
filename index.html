@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v773</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v774</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -7562,7 +7562,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
      xsh.style.cssText="position:absolute;inset:0;z-index:285;background:#fff;display:none;flex-direction:column;color:#111";
      phone.appendChild(xsh); }
    if(handle==="@193hiroto"){ const unf=loadF().has("unf:@193hiroto");
-     xsh.innerHTML='<div style="height:86px;background:linear-gradient(120deg,#7db8e8,#4a90c4);position:relative">'
+     xsh.innerHTML='<div style="height:128px;background:url(assets/ig-gen-stage.jpg) center 32%/cover no-repeat;position:relative">'
       +'<button class="xp-back" style="position:absolute;top:52px;left:12px;border:none;background:rgba(0,0,0,.55);color:#fff;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer">‹</button></div>'
       +'<div style="padding:0 16px"><div style="display:flex;align-items:flex-end;margin-top:-26px">'
       +'<img src="assets/ig-avatar.jpg" style="width:56px;height:56px;border-radius:50%;border:3px solid #fff;object-fit:cover" alt="">'
@@ -7570,7 +7570,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
       +'<div style="font-size:19px;font-weight:800;margin-top:7px">井汲大翔 <span style="color:#1d9bf0;font-size:15px">☑</span></div>'
       +'<div style="color:#536471;font-size:13.5px">@193hiroto</div>'
       +'<div style="font-size:14px;margin-top:8px;line-height:1.6">井汲大翔 ／ 大阪<br>contact📮: 193hiroto23@gmail.com</div>'
-      +'<div style="font-size:13px;color:#536471;margin-top:9px"><b style="color:#111">132</b> フォロー中　<b style="color:#111">8.1万</b> フォロワー</div>'
+      +'<div style="font-size:13px;color:#536471;margin-top:9px"><b style="color:#111">132</b> フォロー中　<b style="color:#111">'+((typeof state!=="undefined"&&state.act2)?"8.4万":(typeof state!=="undefined"&&state.started)?"7.6万":"8.1万")+'</b> フォロワー</div>'
       +'<div style="border-top:1px solid #eff3f4;margin-top:14px;padding-top:12px;color:#536471;font-size:13.5px">このユーザーのポストはタイムラインに表示されます</div></div>';
      xsh.style.display="flex";
      xsh.querySelector(".xp-back").addEventListener("click",()=>{ xsh.style.display="none"; });
@@ -8439,104 +8439,6 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
     if(qid){ const m=loadQA(); const cur=m[qid]||{}; if(b.classList.contains("like-btn")){ cur.l=b.dataset.on==="1"?1:0; cur.ln=n; } else { cur.r=b.dataset.on==="1"?1:0; cur.rn=n; } m[qid]=cur; saveQA(m);
       document.querySelectorAll('.post[data-qid="'+qid+'"]').forEach(o=>{ if(o!==post) applyQ(o); }); }
   });
-})();
-
-/* ===== v437: X parity 3 -- his full profile (@193hiroto): tabs (posts/replies/media/highlights), follow state synced with hb_xfollow_v1 + follower count, follow/follower lists, media lightbox. The scoped v397 static sheet is swapped out via observer. ===== */
-(function(){
-  return; /* v444: retired -- replaced by the ported Tinder v735 profile pane */
-  const vx=document.querySelector("#v-x"); if(!vx) return;
-  const FKEY="hb_xfollow_v1";
-  const loadF=()=>{ try{ return new Set(JSON.parse(localStorage.getItem(FKEY)||"[]")); }catch(e){ return new Set(); } };
-  const saveF=s=>{ try{ localStorage.setItem(FKEY,JSON.stringify([...s])); }catch(e){} };
-  const following=()=>!loadF().has("unf:@193hiroto");
-  const VER='<svg viewBox="0 0 24 24" style="width:15px;height:15px;vertical-align:-2px"><path fill="#1d9bf0" d="M12 1.7l2.5 2 3.2-.3 1.1 3 3 1.1-.3 3.2 2 2.5-2 2.5.3 3.2-3 1.1-1.1 3-3.2-.3-2.5 2-2.5-2-3.2.3-1.1-3-3-1.1.3-3.2-2-2.5 2-2.5-.3-3.2 3-1.1 1.1-3 3.2.3z"/><path fill="#fff" d="M10.9 15.7l-3-3 1.3-1.3 1.7 1.7 4-4 1.3 1.3z"/></svg>';
-  const POSTS_BASE=[
-    {pin:1,tm:"9月20日",t:"【お知らせ】ファンミーティング追加公演が決まりました！ みんなに会えるの、楽しみにしてます😎",m:["💬 842","🔁 3,204","❤️ 21,403"],imp:"48"},
-    {tm:"2時間",t:"レッスン終わり。今日もありがとう😎",m:["💬 96","🔁 412","❤️ 5,208"]},
-    {tm:"1日",t:"新曲のレコーディング、いい感じに進んでます。待っててな",m:["💬 154","🔁 689","❤️ 8,930"]},
-    {tm:"3日",t:"大阪帰ってきた。やっぱ落ち着くわ",m:["💬 88","🔁 301","❤️ 4,472"]},
-    {tm:"5日",t:"昨日のライブ、来てくれたみんなありがとう！ 最高の夜やった",m:["💬 203","🔁 1,024","❤️ 12,655"]}];
-  const POST_STATEMENT={tm:"11月2日",t:"この度は、私のプライベートな報道で、応援してくださる皆さまにご心配をおかけし、申し訳ありませんでした。温かく見守っていただけると幸いです。——井汲大翔",m:["💬 4,208","🔁 18,540","❤️ 42,318"],imp:"612"};
-  const POST_ACT2={tm:"11月3日",t:"今日からまた、普通に。ステージで返します",m:["💬 512","🔁 2,208","❤️ 15,904"]};
-  const REPLIES=[
-    {to:"@rottdan_love",t:"ありがとう。いつも力もらってます",m:["💬 12","🔁 48","❤️ 1,204"]},
-    {to:"@yun_o0",t:"また現場で会おな😎",m:["💬 4","🔁 21","❤️ 862"]}];
-  const MEDIA=[["assets/story-his-live.jpg","昨日のライブ😎","12,655"],["assets/selfie.jpg","レッスン終わり","5,208"],["assets/ig-sushi.jpg","🍣 また行こ","3,940"],["assets/story-his-drink.jpg","今日もありがとう😎","4,102"],["assets/story-his-night.jpg","帰り道","6,377"],["assets/stage.jpg","ステージ","9,845"]];
-  const HLS=[["assets/story-his-live.jpg","ライブ"],["assets/ig-food.jpg","ごはん"],["assets/story-maron.jpg","マロン"],["assets/story-his-selfie.jpg","レッスン"]];
-  const FANS=[["ロットダン💙","@rottdan_love"],["ゆん","@yun_o0"],["応援垢","@m_support"],["古参ファン","@old_fan"],["特定班","@tokutei_work"],["まとめ垢","@matome_jp"],["カフェ好き","@cafe_walk"],["推し活仲間","@oshi_fr"]];
-  const FOLG=[["所属事務所 公式","@office_official"],["ひろとスタッフ","@hiroto_staff"],["レーベル公式","@label_official"],["ダンスチーム","@dance_crew_x"],["先輩アーティスト","@senpai_music"]];
-  const sheet=document.createElement("div"); sheet.id="x-hisprof";
-  sheet.style.cssText="position:absolute;inset:0;background:#fff;z-index:292;display:none;flex-direction:column;color:#0f1419";
-  vx.appendChild(sheet);
-  const lb=document.createElement("div"); lb.id="x-media-lb";
-  lb.style.cssText="position:absolute;inset:0;background:#000;z-index:299;display:none;flex-direction:column;color:#fff";
-  lb.innerHTML='<button id="xmlb-x" style="align-self:flex-end;margin:52px 10px 0;border:none;background:rgba(255,255,255,.16);color:#fff;width:32px;height:32px;border-radius:50%;font-size:15px;cursor:pointer">✕</button><img id="xmlb-img" alt="" style="flex:1;width:100%;object-fit:contain;min-height:0"><div id="xmlb-cap" style="padding:12px 16px 30px;font-size:13.5px"></div>';
-  vx.appendChild(lb);
-  lb.querySelector("#xmlb-x").addEventListener("click",()=>{ lb.style.display="none"; });
-  const openLB=(src,cap,lk)=>{ lb.querySelector("#xmlb-img").src=src; lb.querySelector("#xmlb-cap").innerHTML=cap+'<br><span style="color:#f91880">❤️</span> <span style="color:#cfd9de">'+lk+'</span>'; lb.style.display="flex"; };
-  function folBtnHTML(on){ return on? '<button class="xhp-fol" style="border:1px solid #cfd9de;background:#fff;color:#0f1419;font-weight:700;border-radius:999px;padding:8px 18px;font-size:13.5px;cursor:pointer;font-family:inherit">フォロー中</button>' : '<button class="xhp-fol" style="border:none;background:#0f1419;color:#fff;font-weight:700;border-radius:999px;padding:8px 18px;font-size:13.5px;cursor:pointer;font-family:inherit">フォロー</button>'; }
-  function render(main){
-    const on=following();
-    const fers=81243+(on?0:-1);
-    sheet.innerHTML='<div style="display:flex;align-items:center;gap:12px;padding:54px 14px 6px"><button class="xhp-back" style="border:none;background:none;font-size:19px;cursor:pointer;color:#0f1419">‹</button><span style="min-width:0"><b style="font-size:15.5px">井汲大翔</b> '+VER+'<br><span style="color:#536471;font-size:12px">'+(state.started?"1,248":"986")+' ポスト</span></span><span style="margin-left:auto;display:flex;gap:6px"><button class="xhp-bell" style="border:none;background:none;font-size:17px;cursor:pointer">🔔</button><button class="xhp-menu" style="border:none;background:none;font-size:17px;cursor:pointer">⋯</button></span></div>'
-     +'<div style="height:96px;background:linear-gradient(120deg,#7db8e8,#4a90c4)"></div>'
-     +'<div style="padding:0 16px"><div style="display:flex;align-items:flex-end;margin-top:-34px"><img loading="lazy" decoding="async" src="assets/ig-avatar.jpg" alt="" style="width:68px;height:68px;border-radius:50%;border:3.5px solid #fff;object-fit:cover"><span style="margin-left:auto;padding-bottom:4px">'+folBtnHTML(on)+'</span></div>'
-     +'<div style="margin-top:6px"><b style="font-size:18px">井汲大翔</b> '+VER+'<br><span style="color:#536471;font-size:13.5px">@193hiroto</span></div>'
-     +'<div style="font-size:14px;line-height:1.55;margin-top:7px">ダンサー｜Hiroto Ikumi<br>contact📮: 193hiroto23@gmail.com</div>'
-     +'<div style="color:#536471;font-size:13px;margin-top:7px">📍 大阪府　🎂 2002年8月23日　📅 2019年9月から利用中</div>'
-     +'<div style="font-size:13.5px;margin-top:9px"><span class="xhp-list" data-l="ing" style="cursor:pointer"><b>132</b> <span style="color:#536471">フォロー中</span></span>　<span class="xhp-list" data-l="ers" style="cursor:pointer"><b id="xhp-fers">'+fers.toLocaleString("ja-JP")+'</b> <span style="color:#536471">フォロワー</span></span></div></div>'
-     +'<div class="xhp-tabs" style="display:flex;border-bottom:1px solid #eff3f4;margin-top:10px">'
-     +[["posts","ポスト"],["reps","返信"],["media","メディア"],["hls","ハイライト"]].map(t=>'<button data-t="'+t[0]+'" style="flex:1;border:none;background:none;padding:11px 0;font-size:13.5px;font-family:inherit;cursor:pointer;color:'+(main===t[0]?"#0f1419":"#536471")+';font-weight:'+(main===t[0]?"800":"400")+';border-bottom:'+(main===t[0]?"3px solid #1d9bf0":"3px solid transparent")+'">'+t[1]+'</button>').join("")
-     +'</div><div class="xhp-body" style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch"></div>';
-    sheet.querySelector(".xhp-back").addEventListener("click",()=>{ sheet.style.display="none"; });
-    sheet.querySelector(".xhp-bell").addEventListener("click",function(){ const k="hb_xbell193"; const on2=localStorage.getItem(k)==="1"; try{ localStorage.setItem(k,on2?"":"1"); }catch(e){} if(typeof toast==="function") toast(on2?"通知をオフにしたよ":"@193hiroto のポスト通知をオンにしたよ"); });
-    sheet.querySelector(".xhp-menu").addEventListener("click",()=>{ if(typeof toast==="function") toast("いまは開けないよ"); });
-    const fol=sheet.querySelector(".xhp-fol");
-    fol.addEventListener("click",()=>{
-      const s=loadF(); if(s.has("unf:@193hiroto")) s.delete("unf:@193hiroto"); else s.add("unf:@193hiroto"); saveF(s);
-      render(main);
-      if(typeof toast==="function") toast(following()?"@193hiroto をフォローしたよ":"フォローを外したよ");
-    });
-    sheet.querySelectorAll(".xhp-list").forEach(el=>el.addEventListener("click",()=>renderList(el.dataset.l)));
-    sheet.querySelectorAll(".xhp-tabs button").forEach(b=>b.addEventListener("click",()=>render(b.dataset.t)));
-    const body=sheet.querySelector(".xhp-body");
-    if(main==="posts"){
-      const arr=[...POSTS_BASE];
-      if(state.act2) arr.splice(1,0,POST_ACT2);
-      if(state.started) arr.splice(1,0,POST_STATEMENT);
-      arr.forEach(p=>{ const el=postEl({n:"井汲大翔",h:"@193hiroto",tm:p.tm,t:p.t,m:p.m,imp:p.imp},false); if(p.pin){ const tag=document.createElement("div"); tag.style.cssText="color:#536471;font-size:12px;padding:2px 0 0 42px"; tag.textContent="📌 固定ポスト"; const w=document.createElement("div"); w.appendChild(tag); w.appendChild(el); body.appendChild(w); } else body.appendChild(el); });
-    } else if(main==="reps"){
-      REPLIES.forEach(r=>{ const el=postEl({n:"井汲大翔",h:"@193hiroto",tm:"1日",t:r.t,m:r.m},false); const tag=document.createElement("div"); tag.style.cssText="color:#536471;font-size:12px;padding:8px 16px 0"; tag.textContent="返信先: "+r.to; body.appendChild(tag); body.appendChild(el); });
-    } else if(main==="media"){
-      const g=document.createElement("div"); g.style.cssText="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px";
-      MEDIA.forEach(m=>{ const im=document.createElement("img"); im.src=m[0]; im.alt=""; im.loading="lazy"; im.style.cssText="width:100%;aspect-ratio:1;object-fit:cover;cursor:pointer"; im.addEventListener("click",()=>openLB(m[0],m[1],m[2])); g.appendChild(im); });
-      body.appendChild(g);
-    } else if(main==="hls"){
-      const row=document.createElement("div"); row.style.cssText="display:flex;gap:16px;padding:16px";
-      HLS.forEach(h=>{ const d=document.createElement("div"); d.style.cssText="text-align:center;cursor:pointer;width:64px"; d.innerHTML='<img loading="lazy" decoding="async" src="'+h[0]+'" alt="" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid #dbdbdb;padding:2px"><div style="font-size:11.5px;margin-top:3px;color:#0f1419">'+h[1]+'</div>'; d.addEventListener("click",()=>openLB(h[0],h[1],"―")); row.appendChild(d); });
-      body.appendChild(row);
-    }
-  }
-  function renderList(kind){
-    const rows = kind==="ers"? FANS : (state.started? [["なお","@nao_0324"],...FOLG] : FOLG);
-    sheet.innerHTML='<div style="display:flex;align-items:center;gap:12px;padding:54px 14px 8px;border-bottom:1px solid #eff3f4"><button class="xhp-back2" style="border:none;background:none;font-size:19px;cursor:pointer;color:#0f1419">‹</button><b style="font-size:15.5px">'+(kind==="ers"?"フォロワー":"フォロー中")+'</b></div><div style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch" class="xhp-lbody"></div>';
-    sheet.querySelector(".xhp-back2").addEventListener("click",()=>render("posts"));
-    const body=sheet.querySelector(".xhp-lbody");
-    rows.forEach(r=>{
-      const d=document.createElement("div"); d.style.cssText="display:flex;gap:10px;align-items:center;padding:11px 16px";
-      const isHim = r[1]==="@nao_0324";
-      d.innerHTML='<span style="width:40px;height:40px;border-radius:50%;background:#e8edf0;display:flex;align-items:center;justify-content:center;font-weight:700;color:#536471;flex:none">'+r[0].slice(0,1)+'</span><span style="min-width:0;flex:1"><b style="font-size:14px">'+r[0]+'</b><br><span style="color:#536471;font-size:12.5px">'+r[1]+'</span></span>';
-      const b=document.createElement("button");
-      const upd=()=>{ const on = isHim? following() : !loadF().has("unf:"+r[1]); b.textContent=on?"フォロー中":"フォロー"; b.style.cssText="border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;flex:none;"+(on?"border:1px solid #cfd9de;background:#fff;color:#0f1419":"border:none;background:#0f1419;color:#fff"); };
-      upd();
-      b.addEventListener("click",()=>{ const s=loadF(); const k=isHim? "unf:@193hiroto" : "unf:"+r[1]; if(s.has(k)) s.delete(k); else s.add(k); saveF(s); upd(); });
-      d.appendChild(b); body.appendChild(d);
-    });
-  }
-  window.__openHisProf=function(){ render("posts"); sheet.style.display="flex"; };
-  /* swap the scoped static sheet for this one */
-  const prof=document.querySelector("#x-prof-sheet");
-  if(prof){ new MutationObserver(()=>{ if(prof.style.display!=="none" && prof.style.display!=="" && prof.innerHTML.indexOf("193hiroto")>=0 && !prof.dataset.swap437){ prof.dataset.swap437="1"; prof.style.display="none"; window.__openHisProf(); setTimeout(()=>{ delete prof.dataset.swap437; },800); } }).observe(prof,{attributes:true,attributeFilter:["style"],childList:true}); }
 })();
 
 /* ===== v442: X 100% match port, Batch A -- groundwork (P1: data-xn on the v183 bottom nav) + independent real-X polish blocks ported from the Tinder edition (v788/v809/v810/v811/v795/v797/v794/v462/v529/v761). v399's X post dots are retired outside her own posts (v761 takes over; own posts keep the v399 menu). ===== */
@@ -22679,38 +22581,6 @@ img { -webkit-user-drag: none; }
 
 
 
-#title-ov { position: absolute; inset: 0px; z-index: 560; display: flex; flex-direction: column; padding: 74px 28px 34px; color: rgb(255, 255, 255); background: linear-gradient(rgba(10, 8, 18, 0.55) 0%, rgba(10, 8, 18, 0.25) 34%, rgba(16, 6, 20, 0.78) 68%, rgba(8, 5, 14, 0.94) 100%), url("assets/scar-street.jpg") center 22% / cover no-repeat; cursor: pointer; transition: opacity 0.45s; }
-
-
-
-#title-ov.bye { opacity: 0; pointer-events: none; }
-
-
-
-#title-ov .t-kick { font-size: 11.5px; font-weight: 800; letter-spacing: 0.34em; color: rgb(255, 215, 230); animation: 0.7s ease 0s 1 normal both running tup; }
-
-
-
-#title-ov .t-l1 { font-size: 27px; font-weight: 900; margin-top: 16px; line-height: 1.25; animation: 0.7s ease 0.12s 1 normal both running tup; }
-
-
-
-#title-ov .t-l2 { font-size: 47px; font-weight: 900; line-height: 1.12; letter-spacing: 0.01em; background: linear-gradient(92deg, rgb(255, 255, 255) 20%, rgb(255, 179, 205) 55%, rgb(255, 120, 84)) text; color: transparent; animation: 0.7s ease 0.24s 1 normal both running tup; }
-
-
-
-#title-ov .t-tag { margin-top: 16px; font-size: 14.5px; line-height: 1.75; color: rgb(238, 240, 246); animation: 0.7s ease 0.36s 1 normal both running tup; }
-
-
-
-#title-ov .t-chips { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 14px; animation: 0.7s ease 0.44s 1 normal both running tup; }
-
-
-
-#title-ov .t-chips span { font-size: 11px; font-weight: 700; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px; padding: 4px 10px; backdrop-filter: blur(6px); }
-
-
-
 #title-notif { margin-top: auto; background: rgba(246, 246, 248, 0.94); color: rgb(17, 17, 17); border-radius: 20px; padding: 12px 14px; display: flex; gap: 11px; align-items: flex-start; box-shadow: rgba(0, 0, 0, 0.4) 0px 14px 34px; opacity: 0; transform: translateY(-14px); transition: opacity 0.5s, transform 0.5s; }
 
 
@@ -22728,18 +22598,6 @@ img { -webkit-user-drag: none; }
 
 
 #title-notif .bd { font-size: 13.5px; line-height: 1.55; margin-top: 1px; }
-
-
-
-#title-ov .t-fic { margin-top: 16px; font-size: 10.5px; line-height: 1.7; color: rgba(255, 255, 255, 0.62); text-align: center; }
-
-
-
-#title-start { margin-top: 12px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; width: 100%; padding: 16px; border-radius: 999px; background: linear-gradient(135deg, rgb(253, 38, 125), rgb(255, 120, 84)); color: rgb(255, 255, 255); font-size: 16.5px; font-weight: 900; font-family: inherit; cursor: pointer; box-shadow: rgba(253, 38, 125, 0.45) 0px 12px 28px; animation: 0.7s ease 0.55s 1 normal both running tup; }
-
-
-
-#title-ov .t-tap { margin-top: 10px; text-align: center; font-size: 11px; color: rgba(255, 255, 255, 0.55); letter-spacing: 0.12em; }
 
 
 
@@ -22908,34 +22766,6 @@ img { -webkit-user-drag: none; }
 
 
 #end-ov .eo-x { background: transparent !important; color: rgb(143, 139, 171) !important; font-weight: 600 !important; font-size: 12.5px !important; padding: 8px !important; }
-
-
-
-#work-head { background: rgb(255, 255, 255); border-radius: 16px; overflow: hidden; margin-bottom: 6px; box-shadow: rgba(20, 16, 40, 0.06) 0px 2px 10px; }
-
-
-
-#work-head .wh-cover { height: 104px; background: linear-gradient(rgba(10, 8, 18, 0.18), rgba(10, 8, 18, 0.66)), url("assets/scar-street.jpg") center 22% / cover no-repeat; display: flex; align-items: flex-end; padding: 10px 14px; }
-
-
-
-#work-head .wh-title { color: rgb(255, 255, 255); font-size: 16.5px; font-weight: 900; line-height: 1.35; text-shadow: rgba(0, 0, 0, 0.45) 0px 2px 8px; }
-
-
-
-#work-head .wh-ver { flex: 0 0 auto; margin-left: auto; background: rgba(255, 255, 255, 0.22); border: 1px solid rgba(255, 255, 255, 0.4); color: rgb(255, 255, 255); font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 2px 8px; }
-
-
-
-#work-head .wh-body { padding: 12px 14px 14px; }
-
-
-
-#work-head .wh-syn { font-size: 12.5px; line-height: 1.85; color: rgb(58, 58, 60); }
-
-
-
-#work-head .wh-fic { font-size: 10.5px; line-height: 1.7; color: rgb(142, 142, 147); margin-top: 8px; }
 
 
 
@@ -23377,37 +23207,10 @@ img { -webkit-user-drag: none; }
 
 
 
-#title-ov { background: none; }
-
-
-
-#title-ov::before { content: ""; position: absolute; inset: 0px; background: url("assets/scar-street.jpg") center 22% / cover no-repeat; animation: 16s ease-in-out 0s infinite alternate none running v204kb; z-index: -2; }
-
-
-
-#title-ov::after { content: ""; position: absolute; inset: 0px; background: linear-gradient(rgba(10, 8, 18, 0.55) 0%, rgba(10, 8, 18, 0.25) 34%, rgba(16, 6, 20, 0.78) 68%, rgba(8, 5, 14, 0.94) 100%); z-index: -1; }
-
-
-
-@keyframes v204kb { 
-  0% { transform: scale(1); }
-  100% { transform: scale(1.09) translateY(-6px); }
-}
-
-
-
-#title-start { animation: 0.7s ease 0.55s 1 normal both running tup, 2.6s ease-in-out 1.5s infinite normal none running v204glow; }
-
-
-
 @keyframes v204glow { 
   0%, 100% { box-shadow: rgba(253, 38, 125, 0.45) 0px 12px 28px; }
   50% { box-shadow: rgba(253, 38, 125, 0.8) 0px 12px 40px; }
 }
-
-
-
-#title-rec { margin-top: 12px; font-size: 11.5px; font-weight: 700; color: rgb(255, 233, 168); background: rgba(20, 20, 30, 0.45); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px; padding: 5px 12px; backdrop-filter: blur(6px); animation: 0.7s ease 0.5s 1 normal both running tup; width: fit-content; }
 
 
 
@@ -23459,14 +23262,6 @@ img { -webkit-user-drag: none; }
   25% { box-shadow: rgba(230, 0, 18, 0.55) 0px 0px 44px 10px inset; }
   100% { box-shadow: rgba(230, 0, 18, 0) 0px 0px 0px inset; }
 }
-
-
-
-#title-ov { overflow-y: auto; scrollbar-width: none; }
-
-
-
-#title-ov::-webkit-scrollbar { display: none; }
 
 
 
@@ -23537,46 +23332,6 @@ img { -webkit-user-drag: none; }
 
 
 #ig-share-sheet button { display: block; width: 100%; background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; padding: 14px; font-size: 15px; font-family: inherit; cursor: pointer; }
-
-
-
-#ig-search-panel { position: absolute; inset: 0px; background: rgb(255, 255, 255); z-index: 260; display: none; flex-direction: column; padding: 64px 0px 0px; }
-
-
-
-#ig-search-panel .sp-head { display: flex; align-items: center; gap: 10px; padding: 0px 14px 10px; }
-
-
-
-#ig-search-panel .sp-back { border-width: medium; border-style: none; border-color: currentcolor; border-image: none; background: none; font-size: 20px; cursor: pointer; padding: 2px 4px; }
-
-
-
-#ig-search-panel .sp-box { flex: 1 1 0%; display: flex; align-items: center; gap: 7px; background: rgb(239, 239, 239); border-radius: 10px; padding: 8px 11px; }
-
-
-
-#ig-search-panel .sp-box input { flex: 1 1 0%; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; background: none; outline: none; font-size: 14.5px; font-family: inherit; min-width: 0px; }
-
-
-
-#ig-search-panel .sp-body { flex: 1 1 0%; overflow-y: auto; padding-bottom: 26px; }
-
-
-
-#ig-search-panel .sp-sec { padding: 14px 16px 6px; font-weight: 800; font-size: 14.5px; }
-
-
-
-#ig-search-panel .sp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
-
-
-
-#ig-search-panel .sp-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; cursor: pointer; }
-
-
-
-#ig-search-panel .sp-empty { padding: 34px 16px; text-align: center; color: rgb(142, 142, 147); font-size: 13.5px; line-height: 1.9; }
 
 
 
