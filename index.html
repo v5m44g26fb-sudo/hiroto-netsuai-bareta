@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v762</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v763</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -19057,6 +19057,65 @@ window.__newsShare=function(btn){ try{
   });
  }
  paint(); setInterval(paint, 1500);
+}catch(e){} })();
+/* ===== v763: a small everyday beat from him after the epilogue, the story date on the LINE list, and a discography corner on his official site ===== */
+(function(){ try{
+ var st=document.createElement("style");
+ st.textContent=
+ "#v763-datepill{text-align:center;font-size:11.5px;color:#8e8e93;padding:5px 0 1px;background:#fff}"+
+ "#v763-disco{background:#fff;border-radius:14px;padding:14px 16px;margin:0 14px 14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}"+
+ "#v763-disco h3{font-size:14px;font-weight:800;margin:0 0 10px;color:#111}"+
+ "#v763-disco .row{display:flex;gap:12px;align-items:center}"+
+ "#v763-disco img{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none}"+
+ "#v763-disco .tt{font-size:15px;font-weight:800;color:#111}"+
+ "#v763-disco .mt{font-size:12px;color:#8e8e93;margin-top:2px;line-height:1.55}";
+ document.head.appendChild(st);
+ function storyMD(){
+  var s=(typeof state!=="undefined"?state:{}), ch=s.chapter|0;
+  if(s._epiDone) return [11,4]; if(s.act2) return [11,3]; if(s.started) return [11,2];
+  if(ch>=5) return [11,1]; if(ch>=4) return [10,18]; if(ch>=3) return [10,12];
+  if(ch>=2) return [10,4]; if(ch>=1) return [9,28]; return [9,27];
+ }
+ /* story date pill on the LINE list */
+ function pill(){
+  var sw=document.getElementById("line-search-wrap"); if(!sw) return;
+  var el=document.getElementById("v763-datepill");
+  if(!el){ el=document.createElement("div"); el.id="v763-datepill"; sw.parentNode.insertBefore(el, sw); }
+  var md=storyMD(), wd=["日","月","火","水","木","金","土"][new Date(2025, md[0]-1, md[1]).getDay()];
+  var t="2025年"+md[0]+"月"+md[1]+"日（"+wd+"）";
+  if(el.textContent!==t) el.textContent=t;
+ }
+ /* post-epilogue everyday beat in his room */
+ var beatDone=false;
+ function beat(){
+  if(beatDone) return;
+  var s=(typeof state!=="undefined"?state:{}); if(!s._epiFin) return;
+  var room=document.getElementById("line-chat"); if(!room || room.style.display==="none") return;
+  var chat=document.getElementById("chat"); if(!chat) return;
+  if(chat.textContent.indexOf("実家来る？")>=0){ beatDone=true; return; }
+  beatDone=true;
+  var lines=[
+   [600, function(){ if(typeof himMsg==="function") himMsg("なあ、なお"); }],
+   [2100, function(){ if(typeof himPhoto==="function") himPhoto("assets/ig-gen-maron.jpg"); }],
+   [3600, function(){ if(typeof himMsg==="function") himMsg("マロンが、なおに会いたがってる。……気がする"); }],
+   [5600, function(){ if(typeof himMsg==="function") himMsg("今週末、実家来る？　無理せん範囲でええけど"); }]
+  ];
+  lines.forEach(function(L){ setTimeout(L[1], L[0]); });
+ }
+ /* discography on the official site */
+ function disco(){
+  var pg=document.querySelector('[data-sf="official"]'); if(!pg) return;
+  if(pg.querySelector("#v763-disco")) return;
+  var heads=pg.querySelectorAll("h2,h3,.sf-h,.sf-sec-t");
+  var target=null;
+  for(var i=0;i<heads.length;i++){ if(heads[i].textContent.indexOf("スケジュール")>=0){ target=heads[i]; break; } }
+  var d=document.createElement("div"); d.id="v763-disco";
+  d.innerHTML='<h3>ディスコグラフィ</h3><div class="row"><img src="assets/ig-gen-stage.jpg" alt=""><div><div class="tt">Tasty</div><div class="mt">ソロシングル（2025年）<br>ダンスナンバー。ファンミーティングでも披露。</div></div></div>';
+  if(target && target.parentNode) target.parentNode.insertBefore(d, target);
+  else pg.appendChild(d);
+ }
+ pill(); disco(); beat();
+ setInterval(function(){ pill(); disco(); beat(); }, 2000);
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
