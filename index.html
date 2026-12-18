@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v769</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v770</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -19298,6 +19298,72 @@ window.__newsShare=function(btn){ try{
  }
  hisIG();
  setInterval(hisIG, 2500);
+}catch(e){} })();
+/* ===== v770: overhaul pass 5 - notification center gains per-app filter chips, and the dock Messages icon finally badges unread story SMS ===== */
+(function(){ try{
+ var st=document.createElement("style");
+ st.textContent=
+ "#v770-ncf{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}"+
+ "#v770-ncf::-webkit-scrollbar{display:none}"+
+ "#v770-ncf button{flex:none;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}"+
+ "#v770-ncf button.on{background:#fff;color:#111;border-color:#fff}"+
+ "#v770-ncf button .n{opacity:.65;font-weight:600;margin-left:4px}";
+ document.head.appendChild(st);
+ var filter="すべて";
+ function apps(){
+  var seen=[], cnt={};
+  (window.__notiHist||[]).forEach(function(n){ var a=n.app||"その他"; if(!(a in cnt)){ cnt[a]=0; seen.push(a); } cnt[a]++; });
+  return {order:seen, cnt:cnt};
+ }
+ function applyFilter(){
+  var L=document.querySelector("#nc-list"); if(!L) return;
+  L.querySelectorAll(".nc-item").forEach(function(row){
+   var a=row.querySelector(".a"); var nm=a?a.textContent:"";
+   row.style.display=(filter==="すべて"||nm===filter)?"":"none";
+  });
+ }
+ var lastSig="";
+ function buildChips(){
+  var ov=document.querySelector("#nc-ov"); if(!ov) return;
+  var L=ov.querySelector("#nc-list"); if(!L) return;
+  var bar=document.querySelector("#v770-ncf");
+  if(!bar){ bar=document.createElement("div"); bar.id="v770-ncf"; L.parentElement.insertBefore(bar,L); }
+  var info=apps();
+  var sig=info.order.map(function(a){ return a+":"+info.cnt[a]; }).join("|");
+  if(sig!==lastSig){
+   lastSig=sig;
+   if(filter!=="すべて" && !(filter in info.cnt)) filter="すべて";
+   bar.innerHTML="";
+   ["すべて"].concat(info.order).forEach(function(a){
+    var b=document.createElement("button");
+    var c=(a==="すべて") ? (window.__notiHist||[]).length : info.cnt[a];
+    b.innerHTML=""; b.textContent=a;
+    var s=document.createElement("span"); s.className="n"; s.textContent=c; b.appendChild(s);
+    if(filter===a) b.className="on";
+    b.addEventListener("click",function(){ filter=a; lastSig=""; buildChips(); applyFilter(); });
+    bar.appendChild(b);
+   });
+  }
+  if(ov.classList.contains("on")) applyFilter();
+ }
+ /* SMS badge on the dock Messages tile: story-added messages (hb_sms_extra_v1) count as unread until the SMS app is opened */
+ function smsBadge(){
+  var tile=document.querySelector("#v-home .dock .ic-msg"); if(!tile) return;
+  var bd=document.querySelector("#v770-bdsms");
+  if(!bd){ bd=document.createElement("span"); bd.className="badge"; bd.id="v770-bdsms"; bd.style.display="none"; tile.appendChild(bd); }
+  var total=0;
+  try{ var ex=JSON.parse(localStorage.getItem("hb_sms_extra_v1")||"{}"); Object.keys(ex).forEach(function(k){ if(Array.isArray(ex[k])) total+=ex[k].length; }); }catch(e){}
+  var seen=parseInt(localStorage.getItem("hb_v770_smsseen_v1")||"0",10)||0;
+  var sec=document.querySelector("#v-sms");
+  if(sec && sec.classList.contains("on") && seen!==total){ seen=total; try{ localStorage.setItem("hb_v770_smsseen_v1", String(total)); }catch(e){} }
+  var n=Math.max(0, total-seen);
+  var want=n>0 ? String(n) : "";
+  if(bd.textContent!==want) bd.textContent=want;
+  var disp=n>0 ? "" : "none";
+  if(bd.style.display!==disp) bd.style.display=disp;
+ }
+ setInterval(function(){ buildChips(); smsBadge(); }, 900);
+ buildChips(); smsBadge();
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
