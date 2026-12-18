@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v770</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v771</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -19364,6 +19364,97 @@ window.__newsShare=function(btn){ try{
  }
  setInterval(function(){ buildChips(); smsBadge(); }, 900);
  buildChips(); smsBadge();
+}catch(e){} })();
+/* ===== v771: overhaul pass 6 - music favorites persist and play counts accumulate; notes can be pinned to the top ===== */
+(function(){ try{
+ var st=document.createElement("style");
+ st.textContent=
+ ".v771-pin{flex:none;border:none;background:none;cursor:pointer;padding:6px 4px 6px 8px;color:#c7c7cc}"+
+ ".v771-pin.on{color:#f5a623}"+
+ ".m-trow .aa .v771-pc{color:#8e8e93;font-weight:400}";
+ document.head.appendChild(st);
+ /* --- music: favorites persistence (the app keeps favs in memory only) --- */
+ var FKEY="hb_v771_musfav_v1", PKEY="hb_v771_plays_v1";
+ function loadJ(k,d){ try{ var v=JSON.parse(localStorage.getItem(k)||"null"); return v==null?d:v; }catch(e){ return d; } }
+ function saveJ(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+ var favStore=loadJ(FKEY,{}), playStore=loadJ(PKEY,{});
+ var outlineHTML=null;
+ document.addEventListener("click", function(e){
+  var fv=e.target && e.target.closest ? e.target.closest(".m-fav") : null;
+  if(!fv) return;
+  var idx=fv.getAttribute("data-fav");
+  setTimeout(function(){
+   if(outlineHTML===null) outlineHTML=fv.innerHTML;
+   favStore[idx]=(fv.innerHTML!==outlineHTML);
+   saveJ(FKEY, favStore);
+  }, 60);
+ }, true);
+ function syncFav(){
+  document.querySelectorAll(".m-fav").forEach(function(btn){
+   if(outlineHTML===null) outlineHTML=btn.innerHTML;
+   var idx=btn.getAttribute("data-fav");
+   var want=!!favStore[idx];
+   var cur=(btn.innerHTML!==outlineHTML);
+   if(want && !cur) btn.click();
+  });
+ }
+ /* --- music: play counts --- */
+ var vid=document.querySelector("#v474-vid");
+ if(vid && !vid.dataset.v771){
+  vid.dataset.v771="1";
+  vid.addEventListener("play", function(){
+   var idx=vid.dataset.tidx; if(idx==null||idx==="") return;
+   playStore[idx]=(playStore[idx]||0)+1; saveJ(PKEY, playStore);
+  });
+ }
+ function syncPlays(){
+  document.querySelectorAll(".m-trow").forEach(function(row){
+   var dp=row.getAttribute("data-play"); if(dp===null) return;
+   var n=playStore[dp]||0; if(!n) return;
+   var aa=row.querySelector(".aa"); if(!aa) return;
+   var s=aa.querySelector(".v771-pc");
+   var txt=" ・ "+n+"回再生";
+   if(!s){ s=document.createElement("span"); s.className="v771-pc"; aa.appendChild(s); }
+   if(s.textContent!==txt) s.textContent=txt;
+  });
+ }
+ /* --- notes: pinning --- */
+ var PINKEY="hb_v771_pins_v1";
+ var pins=loadJ(PINKEY,[]);
+ var PIN_ON='<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 0 0-5 5c0 3.6 5 9.4 5 9.4S17 10.6 17 7a5 5 0 0 0-5-5zm0 7.2A2.3 2.3 0 1 1 12 4.6a2.3 2.3 0 0 1 0 4.6z"/></svg>';
+ var PIN_OFF='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-5-5.8-5-9.4A5 5 0 0 1 17 7c0 3.6-5 9.4-5 9.4z"/><circle cx="12" cy="7" r="2.3"/></svg>';
+ function syncPins(){
+  var list=document.querySelector("#v689-list"); if(!list) return;
+  var rows=[].slice.call(list.querySelectorAll(".v689-nrow"));
+  if(!rows.length) return;
+  rows.forEach(function(row){
+   var key=row.getAttribute("data-key"); if(key===null) return;
+   var btn=row.querySelector(".v771-pin");
+   if(!btn){
+    btn=document.createElement("button"); btn.type="button"; btn.className="v771-pin";
+    btn.addEventListener("click", function(e){
+     e.stopPropagation(); e.preventDefault();
+     var i=pins.indexOf(key);
+     if(i>=0) pins.splice(i,1); else pins.push(key);
+     saveJ(PINKEY, pins); syncPins();
+    });
+    row.style.display="flex"; row.style.alignItems="flex-start";
+    var inner=row.firstElementChild; if(inner) inner.style.flex="1";
+    row.appendChild(btn);
+   }
+   var on=pins.indexOf(key)>=0;
+   var wantCls="v771-pin"+(on?" on":"");
+   if(btn.className!==wantCls) btn.className=wantCls;
+   var wantSvg=on?PIN_ON:PIN_OFF;
+   if(btn.innerHTML!==wantSvg) btn.innerHTML=wantSvg;
+   row.dataset.v771pin=on?"1":"0";
+  });
+  var sorted=rows.slice().sort(function(a,b){ return (b.dataset.v771pin==="1")-(a.dataset.v771pin==="1"); });
+  var changed=false;
+  for(var i=0;i<sorted.length;i++){ if(list.children[i]!==sorted[i] && list.contains(sorted[i])){ changed=true; break; } }
+  if(changed){ sorted.forEach(function(r){ list.appendChild(r); }); }
+ }
+ setInterval(function(){ syncFav(); syncPlays(); syncPins(); }, 1300);
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
