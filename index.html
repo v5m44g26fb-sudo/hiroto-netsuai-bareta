@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v757</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v758</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -18851,6 +18851,44 @@ window.__newsShare=function(btn){ try{
   var btn=document.querySelector("#story-btn");
   if(btn && gate() && e.target && e.target.closest && e.target.closest("#story-btn")){ e.stopPropagation(); e.preventDefault(); openLive(); }
  }, true);
+}catch(e){} })();
+/* ===== v758: Live Photos - some of his photos carry the LIVE pill and move while you hold them ===== */
+(function(){ try{
+ var st=document.createElement("style");
+ st.textContent=
+ ".v758-pill{position:absolute;top:10px;left:10px;z-index:5;display:flex;align-items:center;gap:5px;background:rgba(0,0,0,.45);color:#fff;font-size:10px;font-weight:800;letter-spacing:.08em;padding:3.5px 8px;border-radius:7px;pointer-events:none}"+
+ ".v758-pill i{width:7px;height:7px;border-radius:50%;border:1.6px solid #fff;display:block}"+
+ "img.v758-live{transition:transform 3.6s ease}"+
+ "img.v758-live.v758-playing{transform:scale(1.13) translate(-1.6%,-1%)}";
+ document.head.appendChild(st);
+ var LIVESET={"ig-gen-stage.jpg":1,"ig-gen-rehearsal.jpg":1,"ig-gen-maron.jpg":1,"story-his-live.jpg":1,"ig-gen-backstage.jpg":1,"fanmeet-2.jpg":1,"ig-gen-studio.jpg":1};
+ function mark(scope){
+  scope.querySelectorAll("img.pimg").forEach(function(img){
+   if(img.dataset.v758) return;
+   var f=(img.getAttribute("src")||"").split("/").pop();
+   if(!LIVESET[f]) return;
+   img.dataset.v758="1"; img.classList.add("v758-live");
+   var par=img.parentElement;
+   if(par && !par.querySelector(".v758-pill")){
+    if(getComputedStyle(par).position==="static") par.style.position="relative";
+    var pill=document.createElement("span"); pill.className="v758-pill"; pill.innerHTML="<i></i>LIVE"; par.appendChild(pill);
+   }
+  });
+ }
+ function paint(){ ["#v-hisig","#v-ig"].forEach(function(s){ var v=document.querySelector(s); if(v) mark(v); }); }
+ paint(); setInterval(paint, 1600);
+ var holdT=null, heldImg=null;
+ function cancel(){ if(holdT){ clearTimeout(holdT); holdT=null; } if(heldImg){ heldImg.classList.remove("v758-playing"); heldImg=null; } }
+ document.addEventListener("pointerdown", function(e){
+  var img=e.target && e.target.closest ? e.target.closest("img.v758-live") : null;
+  if(!img) return;
+  var sx=e.clientX, sy=e.clientY;
+  var move=function(ev){ if(Math.abs(ev.clientX-sx)>10 || Math.abs(ev.clientY-sy)>10) cancel(); };
+  document.addEventListener("pointermove", move, {once:false});
+  setTimeout(function(){ document.removeEventListener("pointermove", move); }, 3000);
+  holdT=setTimeout(function(){ heldImg=img; img.classList.add("v758-playing"); }, 380);
+ }, true);
+ ["pointerup","pointercancel"].forEach(function(t){ document.addEventListener(t, cancel, true); });
 }catch(e){} })();
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
