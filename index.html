@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v760</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v762</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -18926,6 +18926,135 @@ window.__newsShare=function(btn){ try{
   });
   var sb=document.getElementById("story-btn");
   if(sb && sb.parentNode===row) row.insertBefore(b, sb.nextSibling); else row.appendChild(b);
+ }
+ paint(); setInterval(paint, 1500);
+}catch(e){} })();
+/* ===== v761: home page 2 gets a real iOS Photos widget - a big memory photo that crossfades through the days you have actually lived so far (tap to flip) ===== */
+(function(){ try{
+ var st=document.createElement("style");
+ st.textContent=
+ "#v761ph{position:relative;height:172px;border-radius:24px;overflow:hidden;margin-bottom:20px;box-shadow:0 12px 30px rgba(0,0,0,.32);cursor:pointer;background:#222}"+
+ "#v761ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}"+
+ "#v761ph img.on{opacity:1;animation:v761phkb 6s ease-out forwards}"+
+ "@keyframes v761phkb{from{transform:scale(1.02)}to{transform:scale(1.1) translateY(-1.5%)}}"+
+ "#v761ph .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 34%,transparent 58%,rgba(0,0,0,.58))}"+
+ "#v761ph .cap{position:absolute;left:14px;right:14px;bottom:12px;color:#fff}"+
+ "#v761ph .cap .d{font-size:11px;font-weight:700;letter-spacing:.06em;opacity:.85}"+
+ "#v761ph .cap .t{font-size:17px;font-weight:800;margin-top:1px;text-shadow:0 1px 8px rgba(0,0,0,.45)}"+
+ "#v761ph .dots{position:absolute;right:14px;top:12px;display:flex;gap:5px}"+
+ "#v761ph .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45);display:block}"+
+ "#v761ph .dots i.on{background:#fff}";
+ document.head.appendChild(st);
+ var p2=document.querySelector("#home-page2"); if(!p2) return;
+ var w=document.createElement("div"); w.id="v761ph";
+ w.innerHTML='<div class="shade"></div><div class="dots"></div><div class="cap"><div class="d"></div><div class="t"></div></div>';
+ var grid=p2.querySelector(".grid"); p2.insertBefore(w, grid);
+ function setFor(){
+  var s=(typeof state!=="undefined"?state:{}), ch=s.chapter|0;
+  if(s.act2||s._epiDone) return [["assets/two-maron.jpg","11月3日","マロンと、朝の光"],["assets/scene-necklace2.jpg","10月18日","お揃いの日"],["assets/two-cafe.jpg","10月4日","初デートのカフェ"]];
+  if(ch>=5) return [["assets/two-maron.jpg","11月1日","何気ない日常"],["assets/scene-necklace2.jpg","10月18日","お揃いの日"],["assets/two-cafe.jpg","10月4日","初デートのカフェ"]];
+  if(ch>=4) return [["assets/scene-necklace2.jpg","10月18日","お揃いの日"],["assets/two-cafe.jpg","10月4日","初デートのカフェ"],["assets/ig-gen-stage.jpg","10月","ステージの彼"]];
+  if(ch>=2) return [["assets/two-cafe.jpg","10月4日","初デートのカフェ"],["assets/fanmeet-2.jpg","ファンミーティング","あの日の現場"],["assets/ig-gen-stage.jpg","ステージ","踊ってる彼"]];
+  return [["assets/fanmeet-2.jpg","ファンミーティング","あの日の現場"],["assets/ig-gen-stage.jpg","ステージ","踊ってる彼"],["assets/ig-gen-maron.jpg","マロン","実家のマロン"]];
+ }
+ var curKey="", idx=0, items=[];
+ function render(){
+  items=setFor(); var key=items.map(function(x){return x[0];}).join("|");
+  if(key===curKey) return; curKey=key; idx=0;
+  w.querySelectorAll("img").forEach(function(im){ im.remove(); });
+  var shade=w.querySelector(".shade");
+  items.forEach(function(it,i){ var im=document.createElement("img"); im.src=it[0]; im.alt=""; if(i===0) im.className="on"; w.insertBefore(im, shade); });
+  w.querySelector(".dots").innerHTML=items.map(function(_,i){ return '<i'+(i===0?' class="on"':'')+'></i>'; }).join("");
+  cap();
+ }
+ function cap(){ var it=items[idx]; if(!it) return; w.querySelector(".cap .d").textContent="思い出 ・ "+it[1]; w.querySelector(".cap .t").textContent=it[2]; }
+ function flip(){
+  if(items.length<2) return;
+  var imgs=w.querySelectorAll("img"), dots=w.querySelectorAll(".dots i");
+  imgs[idx].classList.remove("on"); if(dots[idx]) dots[idx].classList.remove("on");
+  idx=(idx+1)%items.length;
+  imgs[idx].classList.add("on"); if(dots[idx]) dots[idx].classList.add("on");
+  cap();
+ }
+ w.addEventListener("click", flip);
+ render(); setInterval(render, 1500);
+ setInterval(function(){ if(p2.style.display==="flex" && document.querySelector("#v-home.on")) flip(); }, 4500);
+ window.__v761phFlip=flip;
+}catch(e){} })();
+/* ===== v762: in-chat message search for every LINE room, and highlights on his IG profile ===== */
+(function(){ try{
+ var st=document.createElement("style");
+ st.textContent=
+ ".v762-sbtn{flex:none;background:none;border:0;cursor:pointer;padding:6px;color:#111;display:flex;align-items:center}"+
+ ".v762-sbar{display:none;align-items:center;gap:6px;padding:7px 10px;background:#fff;border-bottom:1px solid #e6e6ea}"+
+ ".v762-sbar.on{display:flex}"+
+ ".v762-sbar input{flex:1;border:0;background:#f2f2f7;border-radius:9px;padding:7px 11px;font-size:13.5px;font-family:inherit;outline:none}"+
+ ".v762-sbar .cnt{font-size:12px;color:#8e8e93;min-width:38px;text-align:center}"+
+ ".v762-sbar button{background:none;border:0;font-size:15px;cursor:pointer;color:#111;padding:4px 6px;font-family:inherit}"+
+ ".v762-hit{box-shadow:0 0 0 2.5px #ffd60a!important}"+
+ "#v-hisig .stories .v762-hl{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;font:inherit;cursor:pointer;padding:0;color:inherit}"+
+ "#v-hisig .stories .v762-hl .ring{width:62px;height:62px;border-radius:50%;padding:2.5px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);display:block}"+
+ "#v-hisig .stories .v762-hl.seen .ring{background:#d9d9de}"+
+ "#v-hisig .stories .v762-hl .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:2px solid #fff}"+
+ "#v-hisig .stories .v762-hl .lb{font-size:11px;color:#262626}";
+ document.head.appendChild(st);
+ var ROOMS=[["#line-chat","#chat"],["#group-chat","#gchat"],["#party-chat","#pchat"],["#friend-chat","#fchat"]];
+ var MAG='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>';
+ ROOMS.forEach(function(cfg){
+  var room=document.querySelector(cfg[0]); if(!room) return;
+  var head=room.querySelector(".line-head"); if(!head) return;
+  if(head.querySelector(".v762-sbtn")) return;
+  var box=document.querySelector(cfg[1]); if(!box) return;
+  var btn=document.createElement("button"); btn.type="button"; btn.className="v762-sbtn"; btn.innerHTML=MAG;
+  head.appendChild(btn);
+  var bar=document.createElement("div"); bar.className="v762-sbar";
+  bar.innerHTML='<input type="text" placeholder="トーク内を検索"><span class="cnt"></span><button class="up" type="button">↑</button><button class="dn" type="button">↓</button><button class="cl" type="button">✕</button>';
+  head.parentNode.insertBefore(bar, head.nextSibling);
+  var inp=bar.querySelector("input"), cnt=bar.querySelector(".cnt");
+  var hits=[], cur=-1;
+  function clear(){ hits.forEach(function(b){ b.classList.remove("v762-hit"); }); hits=[]; cur=-1; cnt.textContent=""; }
+  function run(){
+   clear();
+   var q=inp.value.trim(); if(!q) return;
+   box.querySelectorAll(".msg .bub").forEach(function(b){ if(b.textContent.indexOf(q)>=0) hits.push(b); });
+   hits.forEach(function(b){ b.classList.add("v762-hit"); });
+   cnt.textContent=hits.length? hits.length+"件" : "0件";
+   if(hits.length){ cur=0; hits[0].scrollIntoView({block:"center"}); }
+  }
+  function jump(d){ if(!hits.length) return; cur=(cur+d+hits.length)%hits.length; hits[cur].scrollIntoView({block:"center"}); }
+  inp.addEventListener("input", run);
+  inp.addEventListener("keydown", function(e){ if(e.key==="Enter") jump(1); });
+  bar.querySelector(".up").addEventListener("click", function(){ jump(-1); });
+  bar.querySelector(".dn").addEventListener("click", function(){ jump(1); });
+  bar.querySelector(".cl").addEventListener("click", function(){ bar.classList.remove("on"); inp.value=""; clear(); });
+  btn.addEventListener("click", function(){ var on=bar.classList.toggle("on"); if(on){ inp.focus(); } else { inp.value=""; clear(); } });
+ });
+ var HSETS={
+  lesson:{lb:"レッスン", cov:"assets/ig-gen-rehearsal.jpg", segs:[["assets/ig-gen-rehearsal.jpg","振り入れ中"],["assets/ig-gen-studio.jpg","スタジオ"],["assets/ig-gen-backstage.jpg","本番前"]]},
+  osaka:{lb:"大阪", cov:"assets/ig-gen-stage.jpg", segs:[["assets/ig-gen-stage.jpg","大阪、ありがとうございました"],["assets/fanmeet-2.jpg","ファンミーティング"]]}
+ };
+ function seenSet(){ try{ return JSON.parse(localStorage.getItem("hb_hishl_seen_v1")||"[]"); }catch(e){ return []; } }
+ function paint(){
+  var row=document.querySelector("#v-hisig .stories"); if(!row) return;
+  var seen=seenSet();
+  Object.keys(HSETS).forEach(function(k){
+   if(row.querySelector('[data-v762hl="'+k+'"]')) return;
+   var H=HSETS[k];
+   var b=document.createElement("button"); b.type="button"; b.className="v762-hl"+(seen.indexOf(k)>=0?" seen":""); b.dataset.v762hl=k;
+   b.innerHTML='<span class="ring"><img src="'+H.cov+'" alt=""></span><span class="lb">'+H.lb+'</span>';
+   b.addEventListener("click", function(){
+    try{
+     hlSegs=H.segs;
+     var fi=document.getElementById("hl-fimg"); if(fi) fi.src="assets/ig-avatar.jpg";
+     var fn=document.getElementById("hl-fname"); if(fn) fn.textContent="193.hiroto_jixiang ・ ハイライト";
+     var hv=document.getElementById("hl-view"); if(hv) hv.classList.add("on");
+     if(typeof hlShow==="function") hlShow(0);
+     var s=seenSet(); if(s.indexOf(k)<0){ s.push(k); try{ localStorage.setItem("hb_hishl_seen_v1", JSON.stringify(s)); }catch(e){} }
+     b.classList.add("seen");
+    }catch(e){}
+   });
+   row.appendChild(b);
+  });
  }
  paint(); setInterval(paint, 1500);
 }catch(e){} })();
