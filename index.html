@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v780</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v781</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -18727,6 +18727,7 @@ window.__newsShare=function(btn){ try{
  "#v757-live.on{display:block}"+
  "#v757-live .bg{position:absolute;inset:0}"+
  "#v757-live .bg img{width:100%;height:100%;object-fit:cover;animation:v757kb 26s ease-in-out infinite alternate}"+
+ "#v757-live .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}"+
  "@keyframes v757kb{from{transform:scale(1)}to{transform:scale(1.14) translateY(-2%)}}"+
  "#v757-live .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42),transparent 26%,transparent 62%,rgba(0,0,0,.55))}"+
  "#v757-live .top{position:absolute;top:52px;left:0;right:0;display:flex;align-items:center;gap:8px;padding:0 14px;color:#fff}"+
@@ -18750,7 +18751,7 @@ window.__newsShare=function(btn){ try{
  "#v757-live .fakebar{position:absolute;left:14px;right:14px;bottom:16px;background:rgba(255,255,255,.18);border-radius:16px;color:rgba(255,255,255,.75);font-size:12.5px;padding:9px 14px}";
  document.head.appendChild(st);
  var lv=document.createElement("div"); lv.id="v757-live";
- lv.innerHTML='<div class="bg"><img src="assets/ig-gen-rehearsal.jpg" alt=""></div><div class="shade"></div>'
+ lv.innerHTML='<div class="bg"><img src="assets/ig-gen-rehearsal.jpg" alt=""><video src="assets/live-bg-rehearsal.mp4" poster="assets/ig-gen-rehearsal.jpg" muted loop playsinline preload="auto" onerror="this.style.display=\'none\'"></video></div><div class="shade"></div>'
  +'<div class="top"><img src="assets/ig-avatar.jpg" alt=""><span class="nm">193.hiroto_jixiang</span><span class="lv-badge">LIVE</span><span class="vw">👁 <span class="n">0</span></span><button class="x" type="button">✕</button></div>'
  +'<div class="say"><b>井汲大翔</b><span class="tx"></span></div>'
  +'<div class="cmts"></div><div class="hearts"></div>'
@@ -18769,6 +18770,8 @@ window.__newsShare=function(btn){ try{
  function openLive(){
   if(running) return; running=true;
   lv.classList.add("on");
+  /* v781: animated LIVE background (boomerang loop of the rehearsal still); the still stays as poster/fallback */
+  var bgv=lv.querySelector(".bg video"); if(bgv){ try{ bgv.currentTime=0; }catch(e){} var pr=bgv.play(); if(pr&&pr.catch) pr.catch(function(){}); }
   var isHot=hot(), pool=isHot?CMT_HOT:CMT_CALM, says=isHot?SAY_HOT:SAY_CALM;
   var vw=lv.querySelector(".vw .n"), base=isHot?6400:1180, count=base;
   vw.textContent=count.toLocaleString();
@@ -18785,7 +18788,7 @@ window.__newsShare=function(btn){ try{
   says.forEach(function(s){ later(function(){ sayTx.textContent=s[1]; say.classList.add("on"); later(function(){ say.classList.remove("on"); }, 8000); }, s[0]*1000); });
   later(function(){ var ec=lv.querySelector(".endcard"); ec.classList.add("on"); later(function(){ ec.classList.remove("on"); closeLive(); try{ localStorage.setItem("hb_iglive_done_v1","1"); }catch(e){} }, 1900); }, 80000);
  }
- function closeLive(){ stop(); lv.classList.remove("on"); }
+ function closeLive(){ stop(); lv.classList.remove("on"); var bgv=lv.querySelector(".bg video"); if(bgv){ try{ bgv.pause(); }catch(e){} } }
  lv.querySelector(".x").addEventListener("click", closeLive);
  window.__v757openLive=openLive;
  /* entry: his story button turns into the LIVE entry while the gate is open */
