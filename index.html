@@ -662,8 +662,8 @@ input,textarea{font-size:16px!important}
           <div class="msg him"><img loading="lazy" decoding="async" class="avatar" src="assets/fr-rina.jpg" width="34" height="34" alt=""><span><div class="gname">りな</div><span class="bub" style="font-size:30px;background:none;box-shadow:none;padding:0">🍻</span></span></div>
           <div class="daychip">月曜日</div>
           <div class="msg him"><img loading="lazy" decoding="async" class="avatar" src="assets/fr-misaki.jpg" width="34" height="34" alt=""><span><div class="gname">みさき</div><span class="bub">そういえば、なお</span></span></div>
-          <div class="msg him"><img loading="lazy" decoding="async" class="avatar" src="assets/fr-misaki.jpg" width="34" height="34" alt=""><span><div class="gname">みさき</div><span class="bub">例の彼とは、どうなってるの？</span></span></div>
-          <div class="msg him"><img loading="lazy" decoding="async" class="avatar" src="assets/fr-rina.jpg" width="34" height="34" alt=""><span><div class="gname">りな</div><span class="bub">気になる！！　詳しく！！</span></span></div>
+          <div class="msg him"><img loading="lazy" decoding="async" class="avatar" src="assets/fr-misaki.jpg" width="34" height="34" alt=""><span><div class="gname">みさき</div><span class="bub">最近、なんかいいことあった？</span></span></div>
+          <div class="msg him"><img loading="lazy" decoding="async" class="avatar" src="assets/fr-rina.jpg" width="34" height="34" alt=""><span><div class="gname">りな</div><span class="bub">顔に出てる！！　詳しく！！</span></span></div>
           <div class="msg me"><span class="bub">また今度話す！笑</span><span class="meta">既読 3<br>21:12</span></div>
           <div class="msg him"><img loading="lazy" decoding="async" class="avatar" src="assets/fr-yui.jpg" width="34" height="34" alt=""><span><div class="gname">ゆい</div><span class="bub">金曜に聞くからね、覚悟してて笑</span></span></div>
         </div>
@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v775</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v776</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -4748,7 +4748,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    setChapterWidget("9月28日（日） 翌朝","LINEの『飲み会グループ』を開いてね");
    later(()=>{ try{ push("LINE","#06c755","💬","飲み会グループ","かず：昨日はありがとう、みんな",()=>{ show("line"); const tp=document.querySelector("#talk-party"); if(tp) tp.click(); }); const pv=document.querySelector("#p-preview"); if(pv) pv.textContent="かず：昨日はありがとう、みんな"; }catch(e){} },1200);
    let vis=false; for(let i=0;i<64&&al();i++){ const p=document.querySelector("#party-chat"); if(p&&p.style.display!=="none"&&p.offsetParent!==null){ vis=true; break; } await new Promise(r=>setTimeout(r,700)); }
-   if(vis&&al()){ const lines=[["かず","昨日はありがとう、みんな"],["ゆい","楽しかった〜！ また集まろ"],["ゆうた","ひろとが歌うとこ、初めて見たわ"],["ひろと","……ありがとう。楽しかった"]];
+   if(vis&&al()){ const lines=[["かず","昨日はありがとう、みんな"],["ゆい","楽しかった〜！ また集まろ"],["ゆうた","ひろと、あんな楽しそうなん初めて見たわ"],["ひろと","……ありがとう。楽しかった"]];
     for(const [nm,m] of lines){ await new Promise(r=>setTimeout(r,1500)); if(!al()) break; try{ pMsg(nm,m,nowTime()); }catch(e){} }
     await new Promise(r=>setTimeout(r,1400));
     if(al()){ setChapterWidget("9月28日（日） 翌朝","このトークを閉じると、第2話へ進むよ");
@@ -5932,7 +5932,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  const IG_POST='<span class="p-ic" '+PIC+'>📷</span><span><b>Instagram</b> ・ 今日<br>193.hiroto_jixiang が投稿しました「このまま時間が止まればいいのに🙃」</span>';
  const G0=ns[0].innerHTML;
  const G1='<span class="p-ic" style="background:#f59e0b">🍻</span><span><b>いつメン</b> ・ 今日<br>ゆい：じゃあ土曜19時、梅田のあの店とっとくね🍻</span>';
- const G3='<span class="p-ic" style="background:#f59e0b">🍻</span><span><b>いつメン</b> ・ 今日<br>みさき：例の彼とは、どうなってるの？</span>';
+ const G3='<span class="p-ic" style="background:#f59e0b">🍻</span><span><b>いつメン</b> ・ 今日<br>ゆい：金曜に聞くからね、覚悟してて笑</span>';
  ns[1].innerHTML=IG_SAFE;
  const upd=()=>{ if(state.phase!=="prologue") return;
   const ch=state.chapter||0;
@@ -19563,6 +19563,41 @@ try{
 }catch(e){}
 })();
 /* ===== /v775 ===== */
+/* ===== v776: group LINE audit - prune removed lines from saved logs + three missing beats ===== */
+(function(){
+"use strict";
+try{
+ var BAD=["\u3072\u308d\u3068\u304f\u3093\u3001\u30ab\u30e9\u30aa\u30b1\u3046\u307e\u3059\u304e\u3066\u3073\u3063\u304f\u308a\u3057\u305f\u2026","\u672c\u696d\u306e\u672c\u6c17\u3001\u898b\u305b\u3064\u3051\u3089\u308c\u305f\u308f\u7b11","\u5199\u771f\u9001\u308b\u306d\uFF01 \u3053\u308c\u3001\u3072\u308d\u3068\u304f\u3093\u76d7\u64ae\u3057\u305f\u3084\u3064\u7b11","\u4f8b\u306e\u5f7c\u3068\u306f\u3001\u3069\u3046\u306a\u3063\u3066\u308b\u306e\uFF1F","\u30ab\u30e9\u30aa\u30b1\u3001\u3072\u308d\u3068\u304f\u3093\u51c4\u304b\u3063\u305f\u306d","\u3053\u306e\u524d\u306e\u30ab\u30e9\u30aa\u30b1\u52d5\u753b\u3001\u898b\u8fd4\u3057\u3066\u7b11\u3063\u3066\u308b","\u3072\u308d\u3068\u304c\u6b4c\u3046\u3068\u3053\u3001\u521d\u3081\u3066\u898b\u305f\u308f"];
+ function prune(){
+  ["#gchat","#pchat"].forEach(function(sel){
+   var c=document.querySelector(sel); if(!c) return;
+   c.querySelectorAll(".msg").forEach(function(m){
+    var b=m.querySelector(".bub"); if(!b) return;
+    if(BAD.indexOf((b.textContent||"").trim())>=0){ m.remove(); return; }
+    if(sel==="#pchat"){ var im=b.querySelector("img.ph-img"); if(im&&/cafe3\.jpg$/.test(im.getAttribute("src")||"")) m.remove(); }
+   });
+  });
+ }
+ setInterval(prune,2000); setTimeout(prune,1200);
+ function vis(sel){ var el=document.querySelector(sel); return el&&el.style.display!=="none"&&!!el.offsetParent; }
+ setInterval(function(){
+  var st=(typeof state!=="undefined"?state:null); if(!st) return;
+  if(!st._gT0&&st.phase==="prologue"&&!st.started&&(st.chapter||0)>=4&&vis("#group-chat")&&typeof gMsg==="function"){
+   st._gT0=true;
+   [["\u308a\u306a","\u306a\u304a\u3001\u6700\u8fd1\u306a\u3093\u304b\u96f0\u56f2\u6c17\u5909\u308f\u3063\u305f\uFF1F"],["\u307f\u3055\u304d","\u2026\u2026\u604b\u3057\u3066\u308b\u9854"],["\u3086\u3044","\u307b\u3089\u307b\u3089\u3001\u8a73\u3057\u304f\uFF01\uFF01"]].forEach(function(m,i){ setTimeout(function(){ try{ gMsg(m[0],m[1]); }catch(e){} },700+i*1700); });
+  }
+  if(!st._pMid&&st.phase==="prologue"&&!st.started&&(st.chapter||0)>=4&&vis("#party-chat")&&typeof pMsg==="function"){
+   st._pMid=true;
+   [["\u3086\u3046\u305f","\u6b21\u306e\u98f2\u307f\u4f1a\u3001\u3044\u3064\u306b\u3059\u308b\u3093"],["\u304b\u305a","\u3072\u308d\u3068\u3001\u6765\u308c\u308b\u65e5\u3042\u308b\uFF1F"],["\u3072\u308d\u3068","\u5408\u308f\u305b\u308b\u308f"]].forEach(function(m,i){ setTimeout(function(){ try{ pMsg(m[0],m[1],nowTime()); }catch(e){} },700+i*1700); });
+  }
+  if(!st._gEpi&&st.act2&&st._epiFin&&vis("#group-chat")&&typeof gMsg==="function"){
+   st._gEpi=true;
+   [["\u308a\u306a","\u934b\u30d1\u306e\u65e5\u3001\u6c7a\u3081\u3088\uFF01"],["\u3086\u3044","\u65e5\u66dc\u3067\u3069\u3046\uFF1F\u3000\u306a\u304a\u3001\u3072\u308d\u3068\u304f\u3093\u3082\u8a98\u3063\u3066\u3044\u3044\uFF1F"]].forEach(function(m,i){ setTimeout(function(){ try{ gMsg(m[0],m[1]); }catch(e){} },700+i*1700); });
+  }
+ },1500);
+}catch(e){}
+})();
+/* ===== /v776 ===== */
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
  yui:{name:"ゆい",ini:"ゆ",color:"#e879a0",sub:"幹事担当🍻",log:[["f","次の飲み会の店、候補3つに絞ったよ！"],["f","なおの分も一緒に予約しとく？"]],calm:["店はまかせて。私が押さえる！"],scandalLog:["なお、ニュース見た。……あれ、なおのことやんな？","私ら、味方やからね"],scandal:["味方は、ここにおるよ","夜中でも電話していいからね"]},
@@ -19642,15 +19677,15 @@ $("#f-text").addEventListener("keydown",e=>{ if(e.key==="Enter") fSend(); });
   let partyExtraDone=false;
   function pPhoto(name,src){ pMsg(name," ",nowTime()); const ms=$$("#pchat .msg.him"); const last=ms[ms.length-1]; if(!last) return; const bub=last.querySelector(".bub"); if(bub) bub.innerHTML=`<img loading="lazy" decoding="async" class="ph-img" src="${src}" alt="ゆいが送った写真">`; $("#pchat").scrollTop=$("#pchat").scrollHeight; }
   function partyExtras(){ if(partyExtraDone) return; if(state.phase==="prologue"&&(state.chapter||0)<2) return; partyExtraDone=true;
-    later(()=>{ if($("#party-chat").style.display==="none") return; pMsg("ゆい","写真送るね！ これ、ひろとくん盗撮したやつ笑",nowTime());
-      later(()=>{ pPhoto("ゆい","assets/cafe3.jpg");
+    later(()=>{ if($("#party-chat").style.display==="none") return; pMsg("ゆい","写真送るね！ 集合写真、いい感じに撮れてた",nowTime());
+      later(()=>{ pPhoto("ゆい","assets/story-party.jpg");
         later(()=>pMsg("かず","いい写真〜！ めっちゃ楽しそう",nowTime()),1500);
       },1200);
     },5200); }
   $("#talk-party").addEventListener("click",()=>later(partyExtras,400));
   /* --- phase-aware friend reply pool for itsumen --- */
   const WORRIED=["え、落ち着いて聞くよ","大丈夫なの！？","電話する？","とりあえず深呼吸！","なおは悪くないからね"];
-  const CASUAL=["まじで〜？","わかる笑","今度の飲み、いつにする？","それ、あとで詳しく聞かせて！","👍","いいね〜"];
+  const CASUAL=["まじで〜？","わかる笑","今度の飲み、いつにする？","それ、あとで詳しく聞かせて！","ほんまに〜？","いいね〜"];
   setInterval(()=>{ const want=state.phase==="scandal"?WORRIED:CASUAL; if(FRIEND_REPLIES[0]!==want[0]){ FRIEND_REPLIES.length=0; FRIEND_REPLIES.push(...want); } },1000);
 })();
 function attachRxn(bub,emoji){ if(!bub) return; let r=bub.querySelector(".rxn"); if(!r){ r=document.createElement("span"); r.className="rxn"; bub.appendChild(r); } r.textContent=emoji; const m=bub.closest(".msg"); if(m) m.classList.add("rxn-on"); }
@@ -19771,7 +19806,7 @@ function pMsg(name,text,time){ const d=document.createElement("div"); d.classNam
 function pChip(t){ const d=document.createElement("div"); d.className="daychip"; d.textContent=t; $("#pchat").appendChild(d); }
 (function(){ const pc=$("#pchat"); if(!pc) return;
   pChip("9月27日（土）");
-  [["ゆい","グループ作ったよ〜！今日の飲み会メンバー🍻 よろしくね","17:36"],["かず","よろしく〜！今日は飲むぞ🍺","17:38"],["りな","ねえ、なおとひろとくん、さっきからめっちゃ話してなかった？👀","22:38"],["ゆい","それな！席も隣同士だったし〜","22:39"],["ひろと","…悪い？","22:41"],["かず","おっ、これは…笑","22:41"],["みさき","二人とも楽しそうだったね〜","22:43"],["みさき","ひろとくん、カラオケうますぎてびっくりした…","23:41"],["ゆうた","本業の本気、見せつけられたわ笑","23:42"],["ひろと","…ありがとう。楽しかったわ","23:44"]].forEach(m=>pMsg(m[0],m[1],m[2]));
+  [["ゆい","グループ作ったよ〜！今日の飲み会メンバー🍻 よろしくね","17:36"],["かず","よろしく〜！今日は飲むぞ🍺","17:38"],["りな","ねえ、なおとひろとくん、さっきからめっちゃ話してなかった？👀","22:38"],["ゆい","それな！席も隣同士だったし〜","22:39"],["ひろと","…悪い？","22:41"],["かず","おっ、これは…笑","22:41"],["みさき","二人とも楽しそうだったね〜","22:43"],["みさき","ひろとくんが歌い出した時、びっくりした…","23:41"],["ゆうた","ひろと、だいぶ楽しそうやったな笑","23:42"],["ひろと","…ありがとう。楽しかったわ","23:44"]].forEach(m=>pMsg(m[0],m[1],m[2]));
   pChip("9月28日（日）");
   [["ゆい","昨日はおつかれさま！写真あとで送るね📸","10:12"],["ひろと","また誘って","10:26"],["ゆうた","次はひろとの奢りで笑","10:27"]].forEach(m=>pMsg(m[0],m[1],m[2]));
 })();
@@ -19781,7 +19816,7 @@ $("#party-back").addEventListener("click",()=>{ $("#party-chat").style.display="
 function pMe(text){ const d=document.createElement("div"); d.className="msg me"; d.innerHTML=`<span class="bub"></span><span class="meta">既読<br>${nowTime()}</span>`; d.querySelector(".bub").textContent=text; $("#pchat").appendChild(d); $("#p-preview").textContent="あなた："+text; $("#pchat").scrollTop=$("#pchat").scrollHeight; }
 function sendParty(){ const inp=$("#p-text"); const v=inp.value.trim(); if(!v) return; inp.value=""; pMe(v);
   state._pRep=(state._pRep||0)+1; if(state._pRep>3) return;
-  const pool=state.phase==="scandal"?["なお、大丈夫…？無理しないでね","私たちはいつでも味方だよ","また落ち着いたら集まろ"]:(state.chapter||0)<2?["今日はありがとう！ 楽しかった〜","カラオケ、ひろとくん凄かったね","ひろとくんとは、どうなん？👀","また集まろ〜！次はサウナも行こ🧖"]:["この前のカラオケ動画、見返して笑ってる","ひろとくんとは、どうなん？👀","また集まろ〜！次はサウナも行こ🧖","次の飲み会、日程きめよ〜"];
+  const pool=state.phase==="scandal"?["なお、大丈夫…？無理しないでね","私たちはいつでも味方だよ","また落ち着いたら集まろ"]:(state.chapter||0)<2?["今日はありがとう！ 楽しかった〜","ひろとくん、なおのこと気になってそうやったね👀","ひろとくんとは、どうなん？👀","また集まろ〜！次はサウナも行こ🧖"]:["この前の集合写真、見返して笑ってる","ひろとくんとは、どうなん？👀","また集まろ〜！次はサウナも行こ🧖","次の飲み会、日程きめよ〜"];
   const t=pool[Math.min(state._pRep-1,pool.length-1)];
   clearTimeout(state._pRepT); state._pRepT=setTimeout(()=>{ pMsg("ゆい",t,nowTime()); $("#p-preview").textContent="ゆい："+t; $("#pchat").scrollTop=$("#pchat").scrollHeight; },1900); }
 $("#p-send").addEventListener("click",sendParty);
