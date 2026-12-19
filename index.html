@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v777</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v778</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -12570,7 +12570,7 @@ var __v479st=document.createElement("style"); __v479st.textContent="#v479-sp{pos
   function preview(t){ const last=t.msgs[t.msgs.length-1]; return last? last[1] : ""; }
   function renderRows(q){
     const box=$("#sms-rows"); if(!box) return; box.innerHTML="";
-    THREADS.filter(t=>{ const TD={mom:[11,2],dental:[10,30],shein:[10,21],yamato:[10,3],rakuten:[9,27]}[t.id]; if(TD){ const SD=(typeof state!=="undefined"&&state.act2)?[11,3]:(typeof state!=="undefined"&&state.phase==="scandal")?[11,2]:({0:[9,27],1:[9,27],2:[10,4],3:[10,12],4:[10,18],5:[11,1]}[(typeof state!=="undefined"?state.chapter:0)||0]||[9,27]); if(SD[0]*100+SD[1]<TD[0]*100+TD[1]) return false; } return !q || t.name.includes(q) || preview(t).includes(q); }).forEach(t=>{
+    THREADS.filter(t=>{ const TD={mom:[11,2],dental:[10,30],clinic:[10,30],paypay:[10,26],shein:[10,21],yamato:[10,3],rakuten:[9,27]}[t.id]; if(TD){ const SD=(typeof state!=="undefined"&&state.act2)?[11,3]:(typeof state!=="undefined"&&state.phase==="scandal")?[11,2]:({0:[9,27],1:[9,27],2:[10,4],3:[10,12],4:[10,18],5:[11,1]}[(typeof state!=="undefined"?state.chapter:0)||0]||[9,27]); if(SD[0]*100+SD[1]<TD[0]*100+TD[1]) return false; } return !q || t.name.includes(q) || preview(t).includes(q); }).sort((a,b)=>{ const D={mom:[11,2],dental:[10,30],clinic:[10,30],paypay:[10,26],shein:[10,21],yamato:[10,3],rakuten:[9,27]}; const da=D[a.id]||[0,0],db=D[b.id]||[0,0]; return (db[0]*100+db[1])-(da[0]*100+da[1]); }).forEach(t=>{
       const b=document.createElement("button"); b.className="sms-row";
       b.innerHTML='<span class="sms-sil">'+(t.kind==="person"?INI(t):SIL)+'</span>'+
         '<span style="flex:1;min-width:0"><span style="display:flex;align-items:baseline"><b style="font-size:16px;flex:1">'+t.name+'</b>'+
@@ -16968,7 +16968,7 @@ window.__newsShare=function(btn){ try{
  function loadO(k){ try{ return JSON.parse(localStorage.getItem(k)||"{}"); }catch(e){ return {}; } }
  function saveO(k,o){ try{ localStorage.setItem(k, JSON.stringify(o)); }catch(e){} }
  var SIL='<svg viewBox="0 0 24 24" width="30" height="30"><circle cx="12" cy="8.2" r="4.1"/><path d="M12 13.4c-4.4 0-7.4 2.3-7.4 5.1 0 .9.3 1.5.8 1.5h13.2c.5 0 .8-.6.8-1.5 0-2.8-3-5.1-7.4-5.1z"/></svg>';
- var NAMES={mom:"母", dental:"かかりつけ歯科", shein:"SHEIN", yamato:"ヤマト運輸", rakuten:"楽天市場"};
+ var NAMES={mom:"母", dental:"かかりつけ歯科", shein:"SHEIN", yamato:"ヤマト運輸", rakuten:"楽天市場", paypay:"PayPayカード", clinic:"美容皮膚科"};
  var SPAM=[
   {name:"+81 90 4839 2217", time:"10/15", gate:function(){ return state.chapter>=3; },
    msgs:[["f","【重要】お客様のお荷物をお届けできませんでした。下記URLより再配達の手続きをお願いいたします。https://example.jp/redelivery","10月15日（水） 19:42"]]},
@@ -19639,6 +19639,67 @@ try{
 }catch(e){}
 })();
 /* ===== /v777 ===== */
+/* ===== v778: overhaul pass 8 - settings opens with her Apple-Account-style
+   profile card and an iPhone storage bar like the real app; the notes app
+   is no longer empty before the story starts (her own life memos, seeded
+   once into the same store her notes use, shopping list pinned) ===== */
+(function(){ try{
+ /* pin button floats at the row corner instead of squeezing the two
+    text lines side by side (title collapsed to zero width) */
+ var st=document.createElement("style");
+ st.textContent="#v689-list .v689-nrow{display:block!important;position:relative;padding-right:38px!important}"
+  +"#v689-list .v771-pin{position:absolute;right:6px;top:9px}";
+ document.head.appendChild(st);
+ /* --- settings profile + storage --- */
+ var scr=document.querySelector("#v-settings .scroll");
+ if(scr && !document.querySelector("#v778-setcard")){
+  var card=document.createElement("div"); card.id="v778-setcard";
+  card.style.cssText="margin-bottom:14px";
+  card.innerHTML=
+   '<button type="button" class="v778-setrow" style="display:flex;align-items:center;gap:13px;width:100%;background:#fff;border:none;border-radius:16px;padding:14px 16px;cursor:pointer;font-family:inherit;text-align:left;box-sizing:border-box">'
+  +'<img src="assets/nao-avatar4.jpg" alt="" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none">'
+  +'<span style="flex:1;min-width:0"><span style="display:block;font-size:19px;font-weight:700;color:#111">\u306a\u304a</span>'
+  +'<span style="display:block;font-size:12.5px;color:#8e8e93;margin-top:2px">Apple Account\u3001iCloud\u3001\u30e1\u30c7\u30a3\u30a2\u3068\u8cfc\u5165</span></span>'
+  +'<span style="color:#c7c7cc;font-size:19px">\u203a</span></button>'
+  +'<button type="button" class="v778-setrow" style="display:block;width:100%;background:#fff;border:none;border-radius:16px;padding:13px 16px;cursor:pointer;font-family:inherit;text-align:left;box-sizing:border-box;margin-top:10px">'
+  +'<span style="display:flex;align-items:baseline"><span style="font-size:15px;color:#111">iPhone\u30b9\u30c8\u30ec\u30fc\u30b8</span>'
+  +'<span style="margin-left:auto;font-size:12px;color:#8e8e93">128 GB\u4e2d 84.6 GB\u4f7f\u7528\u6e08\u307f</span></span>'
+  +'<span style="display:flex;height:9px;border-radius:5px;overflow:hidden;background:#e9e9ee;margin-top:9px">'
+  +'<span style="width:34%;background:#f5c518"></span><span style="width:21%;background:#34c759"></span>'
+  +'<span style="width:9%;background:#0a84ff"></span><span style="width:2%;background:#ff6482"></span></span>'
+  +'<span style="display:flex;gap:13px;margin-top:8px;font-size:11px;color:#8e8e93">'
+  +'<span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#f5c518;margin-right:4px"></i>\u5199\u771f</span>'
+  +'<span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#34c759;margin-right:4px"></i>App</span>'
+  +'<span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#0a84ff;margin-right:4px"></i>\u30e1\u30c7\u30a3\u30a2</span>'
+  +'<span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#ff6482;margin-right:4px"></i>\u30e1\u30c3\u30bb\u30fc\u30b8</span></span></button>';
+  scr.insertBefore(card, scr.firstChild);
+  card.querySelectorAll(".v778-setrow").forEach(function(b){
+   b.addEventListener("click", function(){ if(typeof toast==="function") toast("\u3053\u306e\u4e16\u754c\u3067\u306f\u958b\u3051\u306a\u3044\u3088"); });
+  });
+ }
+ /* --- her life memos, seeded once --- */
+ if(!localStorage.getItem("hb_v778_notes_seeded")){
+  var seed=[
+   {id:"v778-n1", title:"\u8cb7\u3044\u7269\u30ea\u30b9\u30c8", t:new Date(2025,8,25,21,14).getTime(),
+    x:"\u8cb7\u3044\u7269\u30ea\u30b9\u30c8\n\u30b3\u30fc\u30e9\n\u30ab\u30d5\u30a7\u30aa\u30ec\uff08\u7121\u7cd6\u3058\u3083\u306a\u3044\u65b9\uff09\n\u5375\n\u6d17\u5264\n\u304b\u3089\u3042\u3052\u7c89"},
+   {id:"v778-n2", title:"\u4ed5\u4e8b\u30e1\u30e2", t:new Date(2025,8,22,9,2).getTime(),
+    x:"\u4ed5\u4e8b\u30e1\u30e2\n\u91d1\u66dc\u307e\u3067\u306b\u8cc7\u6599\u306e\u6570\u5b57\u3092\u305d\u308d\u3048\u308b\n\u6765\u9031\u306e\u4f1a\u8b70\u306f15\u6642\u304b\u3089"},
+   {id:"v778-n3", title:"\u7f8e\u5bb9\u9662\u30e1\u30e2", t:new Date(2025,8,18,20,47).getTime(),
+    x:"\u7f8e\u5bb9\u9662\u30e1\u30e2\n\u524d\u56de\uff1a\u30ec\u30a4\u30e4\u30fc\u5c11\u3057\u3001\u8272\u306f\u6697\u3081\u306e\u30d6\u30e9\u30a6\u30f3\n\u6b21\u306f\u524d\u9aea\u3060\u3051\u3067\u3082\u5207\u308a\u306b\u884c\u304f"},
+   {id:"v778-n4", title:"\u91dc\u5c71\u3067\u884c\u304d\u305f\u3044\u5e97", t:new Date(2025,8,10,23,5).getTime(),
+    x:"\u91dc\u5c71\u3067\u884c\u304d\u305f\u3044\u5e97\n\u30ab\u30f3\u30b8\u30e3\u30f3\u30bb\u30a6\u306e\u5e97\uff08\u524d\u306b\u884c\u3063\u305f\u3068\u3053\u308d\uff09\n\u30aa\u30ea\u30fc\u30d6\u30e4\u30f3\u30b0\n\u5e02\u5834\u3067\u30a8\u30d3"}
+  ];
+  var cur=[]; try{ cur=JSON.parse(localStorage.getItem("hb_notes_v1")||"[]"); }catch(e){ cur=[]; }
+  if(!Array.isArray(cur)) cur=[];
+  seed.forEach(function(n){ if(!cur.some(function(m){ return m && m.id===n.id; })) cur.push(n); });
+  localStorage.setItem("hb_notes_v1", JSON.stringify(cur));
+  var pins=[]; try{ pins=JSON.parse(localStorage.getItem("hb_v771_pins_v1")||"[]"); }catch(e){ pins=[]; }
+  if(!Array.isArray(pins)) pins=[];
+  if(pins.indexOf("v778-n1")<0){ pins.push("v778-n1"); localStorage.setItem("hb_v771_pins_v1", JSON.stringify(pins)); }
+  localStorage.setItem("hb_v778_notes_seeded","1");
+ }
+}catch(e){} })();
+/* ===== /v778 ===== */
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
  yui:{name:"ゆい",ini:"ゆ",color:"#e879a0",sub:"幹事担当🍻",log:[["f","次の飲み会の店、候補3つに絞ったよ！"],["f","なおの分も一緒に予約しとく？"]],calm:["店はまかせて。私が押さえる！"],scandalLog:["なお、ニュース見た。……あれ、なおのことやんな？","私ら、味方やからね"],scandal:["味方は、ここにおるよ","夜中でも電話していいからね"]},
