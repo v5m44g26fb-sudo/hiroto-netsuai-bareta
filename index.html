@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v779</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v780</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -19730,6 +19730,151 @@ try{
 }catch(e){}
 })();
 /* ===== /v779 ===== */
+/* ===== v780: IG LIVE grade-up - bursty contextual comments, join notices, viewer pop + elapsed timer, pinned comment, heart bursts, host reactions ===== */
+(function(){ try{
+ var st=document.createElement("style");
+ st.textContent=
+ "#v757-live .top{background:linear-gradient(180deg,rgba(0,0,0,.38),transparent);padding-bottom:14px}"+
+ "#v757-live .lv-badge{animation:v780pulse 1.6s ease-in-out infinite}"+
+ "@keyframes v780pulse{0%,100%{opacity:1}50%{opacity:.55}}"+
+ "#v757-live .vw{font-variant-numeric:tabular-nums;transition:transform .25s ease}"+
+ "#v757-live .vw.v780pop{transform:scale(1.14)}"+
+ "#v757-live .v780-elapsed{font-size:12px;background:rgba(0,0,0,.35);padding:3px 8px;border-radius:6px;font-variant-numeric:tabular-nums}"+
+ "#v757-live .cmt.join{background:transparent;padding:2px 10px;font-size:11px;color:rgba(255,255,255,.85);text-shadow:0 1px 4px rgba(0,0,0,.6)}"+
+ "#v757-live .cmt.join b{color:#fff}"+
+ "#v757-live .v780-pin{position:absolute;left:12px;bottom:118px;max-width:70%;background:rgba(20,20,24,.78);backdrop-filter:blur(8px);border-radius:12px;padding:7px 11px;color:#fff;font-size:11.5px;line-height:1.5;display:none}"+
+ "#v757-live .v780-pin.on{display:block;animation:v757in .3s ease}"+
+ "#v757-live .v780-pin .pl{font-size:9.5px;font-weight:800;letter-spacing:.08em;color:#ffb3c1;display:block}"+
+ "#v757-live .v780-hbtn{position:absolute;right:12px;bottom:104px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.32);font-size:21px;cursor:pointer;z-index:5}"+
+ "#v757-live .v780-hbtn:active{transform:scale(.92)}";
+ document.head.appendChild(st);
+ var lv=document.getElementById("v757-live"); if(!lv) return;
+ var pin=document.createElement("div"); pin.className="v780-pin"; pin.innerHTML='<span class="pl">📌 ピン留め</span><span class="pt"></span>'; lv.appendChild(pin);
+ var hbtn=document.createElement("button"); hbtn.type="button"; hbtn.className="v780-hbtn"; hbtn.textContent="❤️"; lv.appendChild(hbtn);
+ var elapsed=document.createElement("span"); elapsed.className="v780-elapsed"; elapsed.textContent="0:00";
+ var vw=lv.querySelector(".vw"); if(vw && vw.parentNode) vw.parentNode.insertBefore(elapsed, vw.nextSibling);
+ var JOIN=["wish_maron","hiro_p_","osaka_girl3","lot_88","mi_ka_n","nana_77","yuu_ka","kira_kira","dance_ro","fumi_f"];
+ var SHORT=["うんうん","聞いてるよー","😭😭😭","👏👏👏","❤️❤️❤️","わかる","すき","かっこいい","ほんまそれ","ええ声","スクショした","きたきた"];
+ var REACT=[
+  [/マロン|実家/,["マロン会いたい","マロン元気でよかった","犬の話すき"]],
+  [/振り|ダンス|踊/,["振り楽しみすぎる","ダンスの話もっと聞きたい","キレキレなんよな"]],
+  [/レッスン|練習/,["レッスンおつかれさま","無理せんといてな","本番楽しみにしてる"]],
+  [/コメント|読んで/,["読んでくれてる😭","拾ってー","いつもありがとう"]],
+  [/ありがとう|来てくれて/,["こっちがありがとう","来るに決まってる","毎回見てるよ"]],
+  [/大丈夫|心配|ごめん/,["大丈夫、待ってるから","ゆっくりでいいよ","信じてるよ"]],
+  [/終わる|ここまで|また/,["もう終わり！？","早い😭","またやってな","おつかれさま！"]]
+ ];
+ var timers=[], session=0, startedAt=0;
+ function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+ function clearTimers(){ timers.forEach(clearTimeout); timers=[]; }
+ function cmtsBox(){ return lv.querySelector(".cmts"); }
+ function pushCmt(name, text, join){
+  var box=cmtsBox(); if(!box) return;
+  var d=document.createElement("div"); d.className="cmt"+(join?" join":"");
+  d.innerHTML="<b></b>"+(join?"<span></span>":"<span></span>");
+  d.querySelector("b").textContent=name;
+  d.querySelector("span").textContent=text;
+  box.appendChild(d);
+  while(box.children.length>6) box.removeChild(box.firstChild);
+ }
+ function heartBurst(n){
+  var hearts=lv.querySelector(".hearts"); if(!hearts) return;
+  for(var i=0;i<n;i++){
+   (function(k){ setTimeout(function(){
+    var h=document.createElement("span"); h.className="heart"; h.textContent=["❤️","💗","💖"][k%3];
+    h.style.right=(Math.random()*24)+"px"; h.style.fontSize=(16+Math.random()*9)+"px";
+    hearts.appendChild(h); setTimeout(function(){ h.remove(); }, 2900);
+   }, k*110); })(i);
+  }
+ }
+ hbtn.addEventListener("click", function(){ heartBurst(5); });
+ /* viewer count pop on change */
+ var vwN=lv.querySelector(".vw .n");
+ if(vwN && window.MutationObserver){
+  new MutationObserver(function(){ if(!lv.classList.contains("on")) return; vw.classList.add("v780pop"); setTimeout(function(){ vw.classList.remove("v780pop"); }, 260); }).observe(vwN, {childList:true, characterData:true, subtree:true});
+ }
+ /* his speaking moments trigger comment bursts keyed to what he said */
+ var say=lv.querySelector(".say"), sayTx=lv.querySelector(".say .tx"), lastSay="";
+ if(say && window.MutationObserver){
+  new MutationObserver(function(){
+   if(!lv.classList.contains("on")) return;
+   if(!say.classList.contains("on")) return;
+   var tx=sayTx.textContent||""; if(!tx || tx===lastSay) return; lastSay=tx;
+   var pool=SHORT.slice();
+   REACT.forEach(function(r){ if(r[0].test(tx)) pool=r[1].concat(SHORT.slice(0,4)); });
+   var n=3+Math.floor(Math.random()*3);
+   for(var i=0;i<n;i++){
+    (function(k){ later(function(){
+     if(!lv.classList.contains("on")) return;
+     pushCmt(JOIN[Math.floor(Math.random()*JOIN.length)], pool[Math.floor(Math.random()*pool.length)], false);
+    }, 500+k*(420+Math.random()*500)); })(i);
+   }
+   heartBurst(3);
+  }).observe(say, {attributes:true, attributeFilter:["class"]});
+ }
+ /* her comment gets a small host acknowledgement (generic, nothing that singles her out publicly) */
+ var box0=cmtsBox();
+ if(box0 && window.MutationObserver){
+  new MutationObserver(function(muts){
+   if(!lv.classList.contains("on")) return;
+   var mine=false;
+   muts.forEach(function(m){ m.addedNodes.forEach(function(nd){ if(nd.nodeType===1 && nd.querySelector && nd.querySelector("b") && nd.querySelector("b").textContent==="nao_0324") mine=true; }); });
+   if(!mine) return;
+   heartBurst(4);
+   later(function(){
+    if(!lv.classList.contains("on") || say.classList.contains("on")) return;
+    sayTx.textContent="コメント、ありがとうな。ちゃんと読んでるで";
+    say.classList.add("on");
+    later(function(){ say.classList.remove("on"); }, 4200);
+   }, 1500);
+  }).observe(box0, {childList:true});
+ }
+ function tickElapsed(){
+  if(!lv.classList.contains("on")) return;
+  var s=Math.floor((Date.now()-startedAt)/1000);
+  elapsed.textContent=Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);
+  later(tickElapsed, 1000);
+ }
+ function flowLoop(my){
+  if(my!==session || !lv.classList.contains("on")) return;
+  var r=Math.random();
+  if(r<0.30){
+   pushCmt(JOIN[Math.floor(Math.random()*JOIN.length)], "さんが参加しました", true);
+  } else if(r<0.52){
+   /* same fan posts two or three in a row, like a real streak */
+   var u=JOIN[Math.floor(Math.random()*JOIN.length)];
+   var streak=[["lot_88","まって今の顔","スクショ案件"],["osaka_girl3","関西弁ほんま好き","ずっと聞いてたい"],["mi_ka_n","かっこいい","今日も優勝"],["nana_77","大阪公演たのしみ","絶対行くからな"],["dance_ro","新曲の振り気になる","チラ見せ求む"]][Math.floor(Math.random()*5)];
+   u=streak[0];
+   streak.slice(1).forEach(function(t, k){ later(function(){ if(my===session && lv.classList.contains("on")) pushCmt(u, t, false); }, k*1300); });
+  } else {
+   pushCmt(JOIN[Math.floor(Math.random()*JOIN.length)], SHORT[Math.floor(Math.random()*SHORT.length)], false);
+  }
+  later(function(){ flowLoop(my); }, 2600+Math.random()*3400);
+ }
+ function onOpen(){
+  session++; var my=session;
+  startedAt=Date.now(); lastSay="";
+  pin.classList.remove("on");
+  later(tickElapsed, 300);
+  later(function(){ flowLoop(my); }, 1800);
+  later(function(){
+   if(my!==session || !lv.classList.contains("on")) return;
+   var n=parseInt((vwN.textContent||"0").replace(/[^0-9]/g,""), 10)||0;
+   pin.querySelector(".pt").textContent = n>3000 ? "次のステージ、ちゃんと準備してます。待っててな" : "今日はレッスン合間のゆる配信です。コメント全部は拾えへんけど読んでるで";
+   pin.classList.add("on");
+   later(function(){ pin.classList.remove("on"); }, 26000);
+  }, 12000);
+ }
+ function onClose(){ session++; clearTimers(); pin.classList.remove("on"); }
+ if(window.MutationObserver){
+  new MutationObserver(function(){
+   if(lv.classList.contains("on")){ if(!onOpen._run){ onOpen._run=true; onOpen(); } }
+   else if(onOpen._run){ onOpen._run=false; onClose(); }
+  }).observe(lv, {attributes:true, attributeFilter:["class"]});
+ }
+}catch(e){} })();
+/* ===== /v780 ===== */
+
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
  yui:{name:"ゆい",ini:"ゆ",color:"#e879a0",sub:"幹事担当🍻",log:[["f","次の飲み会の店、候補3つに絞ったよ！"],["f","なおの分も一緒に予約しとく？"]],calm:["店はまかせて。私が押さえる！"],scandalLog:["なお、ニュース見た。……あれ、なおのことやんな？","私ら、味方やからね"],scandal:["味方は、ここにおるよ","夜中でも電話していいからね"]},
