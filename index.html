@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v786</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v787</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -29049,6 +29049,69 @@ input, textarea, select { font-size: 16px !important; }
  }
  setInterval(menuEnhance,350);
 })();
+/* ===== v787: the LIVE archive gets a real archive screen - tapping the profile's archive ring (v760) no longer jumps straight into playback; it opens an Instagram-style archive screen (ライブアーカイブ header, month heading, a stories-archive-style grid tile carrying the date, a LIVE pill and the runtime, plus a detail row). Tapping the tile starts the same archive replay v760 always ran. The archive unlock, the save key and the live player itself are untouched. ===== */
+(function(){ try{
+ if(window.__v787arc) return; window.__v787arc=1;
+ var st=document.createElement("style");
+ st.textContent=
+ "#v787-arc{position:absolute;inset:0;z-index:140;background:#fff;display:none;flex-direction:column;color:#262626}"+
+ "#v787-arc.on{display:flex}"+
+ "#v787-arc .ah{display:flex;align-items:center;gap:16px;padding:56px 16px 10px;border-bottom:1px solid #efefef}"+
+ "#v787-arc .aback{background:none;border:0;font-size:24px;line-height:1;cursor:pointer;color:#262626;padding:0}"+
+ "#v787-arc .at{font-size:16.5px;font-weight:700;display:flex;align-items:center;gap:5px}"+
+ "#v787-arc .at .cv{font-size:12px}"+
+ "#v787-arc .adots{margin-left:auto;font-size:15px;letter-spacing:1px}"+
+ "#v787-arc .abody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}"+
+ "#v787-arc .amonth{padding:16px 14px 9px;font-size:14.5px;font-weight:700}"+
+ "#v787-arc .agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}"+
+ "#v787-arc .atile{position:relative;aspect-ratio:3/4;border:0;padding:0;background:#111;cursor:pointer;overflow:hidden;display:block;width:100%}"+
+ "#v787-arc .atile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}"+
+ "#v787-arc .ashade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.20),transparent 30%,transparent 62%,rgba(0,0,0,.52))}"+
+ "#v787-arc .apill{position:absolute;top:6px;left:6px;background:#ff2d55;color:#fff;font-size:9px;font-weight:800;letter-spacing:.06em;padding:2.5px 6px;border-radius:5px}"+
+ "#v787-arc .adate{position:absolute;left:7px;bottom:6px;color:#fff;font-size:11px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.55)}"+
+ "#v787-arc .adur{position:absolute;right:7px;bottom:6px;color:#fff;font-size:10.5px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.55)}"+
+ "#v787-arc .ainfo{margin:18px 14px 26px;border-top:1px solid #efefef;padding-top:13px}"+
+ "#v787-arc .ainfo .t{font-size:14px;font-weight:700;line-height:1.5}"+
+ "#v787-arc .ainfo .s{font-size:12.5px;color:#8e8e93;margin-top:3px;line-height:1.6}";
+ document.head.appendChild(st);
+ var phone=document.querySelector(".phone"); if(!phone) return;
+ var arc=document.createElement("div"); arc.id="v787-arc";
+ arc.innerHTML=
+  '<div class="ah"><button type="button" class="aback" aria-label="戻る">‹</button><span class="at">ライブアーカイブ <span class="cv">⌄</span></span><span class="adots">•••</span></div>'
+ +'<div class="abody"><div class="amonth">2025年11月</div>'
+ +'<div class="agrid"><button type="button" class="atile"><img src="assets/ig-gen-rehearsal.jpg" alt=""><span class="ashade"></span><span class="apill">LIVE</span><span class="adate">11月1日</span><span class="adur">▶ 1:20</span></button></div>'
+ +'<div class="ainfo"><div class="t">レッスンの合間の、ゆるい配信</div><div class="s">2025年11月1日 ・ 1:20<br>タップするとアーカイブを再生します</div></div></div>';
+ phone.appendChild(arc);
+ function openArc(){ arc.classList.add("on"); }
+ function closeArc(){ arc.classList.remove("on"); }
+ arc.querySelector(".aback").addEventListener("click", closeArc);
+ function playArchive(){
+  if(typeof window.__v757openLive!=="function") return;
+  window.__v757openLive();
+  setTimeout(function(){
+   var lv=document.getElementById("v757-live"); if(!lv) return;
+   var badge=lv.querySelector(".lv-badge"); if(badge) badge.textContent="アーカイブ";
+   var ec=lv.querySelector(".endcard"); if(ec) ec.textContent="アーカイブの再生が終わりました";
+   var iv=setInterval(function(){
+    if(!lv.classList.contains("on")){ clearInterval(iv);
+     if(badge) badge.textContent="LIVE";
+     if(ec) ec.textContent="ライブ配信は終了しました";
+    }
+   }, 600);
+  }, 60);
+ }
+ arc.querySelector(".atile").addEventListener("click", playArchive);
+ /* rebind the v760 ring: clone it (which drops v760's direct-play listener) so it opens the archive screen instead; v760's painter keeps recognising the clone by id, and if it ever rebuilds the ring this loop rebinds the fresh one */
+ function bind(){
+  var b=document.getElementById("v760-livearc"); if(!b || b.dataset.v787) return;
+  var c=b.cloneNode(true); c.dataset.v787="1";
+  var lb=c.querySelector(".lb"); if(lb) lb.textContent="アーカイブ";
+  b.parentNode.replaceChild(c, b);
+  c.addEventListener("click", openArc);
+ }
+ bind(); setInterval(bind, 1200);
+}catch(e){} })();
+/* ===== /v787 ===== */
 </script>
 </body>
 </html>
