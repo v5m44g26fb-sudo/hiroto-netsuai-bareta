@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v782</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v783</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -17368,19 +17368,25 @@ window.__newsShare=function(btn){ try{
  function S(){ return (typeof state!=="undefined"&&state)?state:{}; }
  function storyToday(){ var s=S(); if(s._epiDone) return [2025,11,4]; if(s.act2) return [2025,11,3]; if(s.started) return [2025,11,2];
   var c=s.chapter||0; return c>=5?[2025,11,1]:c>=4?[2025,10,18]:c>=3?[2025,10,12]:c>=2?[2025,10,4]:c>=1?[2025,9,28]:[2025,9,27]; }
- var SEV=[[2025,9,27,"出会いの日",function(){ return (S().chapter||0)>=1; }],
- [2025,10,4,"初デート",function(){ return (S().chapter||0)>=2; }],
- [2025,10,12,"告白",function(){ return (S().chapter||0)>=3; }],
- [2025,10,18,"お揃いの日",function(){ return (S().chapter||0)>=4; }],
- [2025,11,1,"何気ない日常",function(){ return (S().chapter||0)>=5; }],
- [2025,11,2,"バレた日",function(){ return !!S().started; }],
- [2025,11,3,"翌朝",function(){ return !!S().act2; }],
- [2025,10,11,"雨の日の電話",function(){ return (S().chapter||0)>=3; }],
- [2025,10,26,"ライブの日",function(){ return (S().chapter||0)>=5; }],
- [2025,11,4,"これからも",function(){ return !!S()._epiDone; }],
- [2025,11,6,"歯科・調整 15:00",function(){ return (S().chapter||0)>=5; }],
- [2025,11,8,"美容皮膚科 13:30",function(){ return (S().chapter||0)>=5; }],
- [2025,12,24,"クリスマスの約束",function(){ return !!S()._callDdone; }]];
+ /* v783: entries carry time/place/memo/category at [5..8]; his future schedule (11/15, 12/6, 1/18) mirrors the v765 home-widget milestones */
+ var SEV=[[2025,9,27,"出会いの日",function(){ return (S().chapter||0)>=1; },"19:00〜","大阪・居酒屋","合コン（飲み会）で出会った日。ここから始まった。","two"],
+ [2025,10,4,"初デート",function(){ return (S().chapter||0)>=2; },"11:00〜","大阪・カフェ","初めて二人で出かけた日。カフェで待ち合わせ。","two"],
+ [2025,10,12,"告白",function(){ return (S().chapter||0)>=3; },"夕方","","想いを伝え合った日。","two"],
+ [2025,10,18,"お揃いの日",function(){ return (S().chapter||0)>=4; },"終日","","お揃いのネックレスを付け始めた日。","two"],
+ [2025,11,1,"何気ない日常",function(){ return (S().chapter||0)>=5; },"終日","","普通の日が、いちばんいい。","two"],
+ [2025,11,2,"バレた日",function(){ return !!S().started; },"終日","","熱愛がバレた日。守るって、決めた。","hot"],
+ [2025,11,3,"翌朝",function(){ return !!S().act2; },"朝","","新しい朝。これからも、普通の日を。","two"],
+ [2025,10,11,"雨の日の電話",function(){ return (S().chapter||0)>=3; },"夜","","雨の音と、彼の声だけの夜。","two"],
+ [2025,10,26,"ライブの日",function(){ return (S().chapter||0)>=5; },"18:00 開演","大阪・ライブハウス","客席から見た景色は特別だった。","his"],
+ [2025,11,4,"これからも",function(){ return !!S()._epiDone; },"終日","","もう隠さなくてええ。これからも普通に。","two"],
+ [2025,11,6,"歯科・調整",function(){ return (S().chapter||0)>=5; },"15:00","歯科","矯正の調整日。","life"],
+ [2025,11,8,"美容皮膚科",function(){ return (S().chapter||0)>=5; },"13:30","美容皮膚科","美容皮膚科の予約。","life"],
+ [2025,11,15,"ファンミーティング（大阪）",function(){ return !!S().act2; },"午後","大阪","彼のファンミーティング。","his"],
+ [2025,12,6,"トークイベント（東京）",function(){ return !!S().act2; },"午後","東京","彼のトークイベント。","his"],
+ [2025,12,24,"クリスマスの約束",function(){ return !!S()._callDdone; },"夜","","クリスマスは一緒に過ごす約束。","two"],
+ [2026,1,18,"ライブ（名古屋）",function(){ return !!S()._callDdone; },"夜","名古屋","彼のライブ。","his"]];
+ var CATC={two:"#ff2d55",his:"#af52de",hot:"#48484a",life:"#ff9500",mine:"#34c759"};
+ var CATL={two:"二人の予定",his:"彼の予定",hot:"記録",life:"自分の予定",mine:"自分の予定"};
  var MONTHS=[[2025,9],[2025,10],[2025,11],[2025,12],[2026,1]];
  var WD=["日","月","火","水","木","金","土"];
  function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
@@ -17388,8 +17394,8 @@ window.__newsShare=function(btn){ try{
  function dstr(y,m,d){ return y+"-"+pad(m)+"-"+pad(d); }
  function toast(m){ if(window.toast) window.toast(m); }
  function evList(y,m,d){ var out=[];
-  SEV.forEach(function(e){ if(e[0]===y&&e[1]===m&&e[2]===d&&e[4]()) out.push({t:e[3],mine:false}); });
-  loadCal().forEach(function(e){ var p=String(e.d||"").split("-").map(Number); if(p[0]===y&&p[1]===m&&p[2]===d) out.push({t:e.t,mine:true,d:e.d}); });
+  SEV.forEach(function(e){ if(e[0]===y&&e[1]===m&&e[2]===d&&e[4]()) out.push({t:e[3],mine:false,time:e[5]||"",place:e[6]||"",memo:e[7]||"",cat:e[8]||"two",y:y,m:m,d:d}); });
+  loadCal().forEach(function(e){ var p=String(e.d||"").split("-").map(Number); if(p[0]===y&&p[1]===m&&p[2]===d) out.push({t:e.t,mine:true,kd:e.d,time:e.tm||"",place:e.pl||"",memo:e.mm||"",cat:"mine",y:y,m:m,d:d}); });
   return out; }
  var IC={
   chev:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>',
@@ -17484,7 +17490,7 @@ window.__newsShare=function(btn){ try{
      var isT=(cy===st[0]&&cm===st[1]&&cd===st[2]);
      var isS=sel&&sel[0]===cy&&sel[1]===cm&&sel[2]===cd;
      html+='<div class="v696-day'+(oth?' oth':'')+(isT?' today':'')+(isS?' sel':'')+'" data-y="'+cy+'" data-m="'+cm+'" data-d="'+cd+'"><span class="v696-num">'+cd+'</span>';
-     if(evs.length){ html+='<span class="v696-bars">'; evs.slice(0,3).forEach(function(e){ html+='<span class="v696-bar '+(e.mine?'mine':'story')+'"></span>'; }); html+='</span>'; }
+     if(evs.length){ html+='<span class="v696-bars">'; evs.slice(0,3).forEach(function(e){ html+='<span class="v696-bar" style="background:'+(CATC[e.cat]||"#6cb6f5")+'"></span>'; }); html+='</span>'; }
      html+='</div>';
     }
     html+='</div>'; }
@@ -17509,9 +17515,9 @@ window.__newsShare=function(btn){ try{
   var wd=WD[new Date(y,m-1,d).getDay()];
   var html='<div style="display:flex;align-items:flex-start"><div><div style="font-size:12.5px;color:#8e8e93">カレンダー</div><div style="font-size:19px;font-weight:800;margin-top:1px">'+m+'月'+d+'日（'+wd+'）</div></div><button type="button" class="v696-x" style="margin-left:auto">'+IC.x+'</button></div>';
   if(!evs.length) html+='<div style="color:#aeaeb2;font-size:14px;padding:14px 0 4px">予定なし</div>';
-  evs.forEach(function(e){
-   html+='<div style="display:flex;gap:10px;align-items:center;padding:11px 0;border-top:1px solid #f2f2f7"><span style="width:4.5px;align-self:stretch;border-radius:3px;background:'+(e.mine?'#34c759':'#6cb6f5')+'"></span><span style="font-size:15px">'+esc(e.t)+'<span style="display:block;font-size:11.5px;color:#8e8e93">終日</span></span>'
-   +(e.mine?'<button type="button" class="v696-del" style="margin-left:auto;border:none;background:none;color:#ff3b30;font-size:13px;cursor:pointer;font-family:inherit">削除</button>':'')+'</div>';
+  evs.forEach(function(e,idx){
+   html+='<div class="v696-evrow" data-i="'+idx+'" style="display:flex;gap:10px;align-items:center;padding:11px 0;border-top:1px solid #f2f2f7;cursor:pointer"><span style="width:4.5px;align-self:stretch;border-radius:3px;background:'+(CATC[e.cat]||"#6cb6f5")+'"></span><span style="font-size:15px">'+esc(e.t)+'<span style="display:block;font-size:11.5px;color:#8e8e93">'+esc(e.time||"終日")+(e.place?" ・ "+esc(e.place):"")+'</span></span>'
+   +(e.mine?'<button type="button" class="v696-del" style="margin-left:auto;border:none;background:none;color:#ff3b30;font-size:13px;cursor:pointer;font-family:inherit">削除</button>':'<span style="margin-left:auto;color:#c7c7cc;font-size:18px">›</span>')+'</div>';
   });
   html+='<button type="button" class="v696-addrow" style="margin-top:12px;width:100%;background:#f2f2f7;border:none;border-radius:11px;padding:12px;font-size:15px;cursor:pointer;font-family:inherit;color:#111">'+IC.plusSm+' この日に予定を追加</button>';
   openSheet(html); wireX();
@@ -17520,12 +17526,33 @@ window.__newsShare=function(btn){ try{
    b.addEventListener("click", function(){
     var target=mineEvs[idx]; if(!target) return;
     var removed=false;
-    var a=loadCal().filter(function(e){ if(!removed && e.d===target.d && e.t===target.t){ removed=true; return false; } return true; });
+    var a=loadCal().filter(function(e){ if(!removed && e.d===target.kd && e.t===target.t){ removed=true; return false; } return true; });
     saveCal(a); renderMonths(); openDaySheet(y,m,d);
    });
   });
+  sheet.querySelectorAll(".v696-evrow").forEach(function(r){
+   r.addEventListener("click", function(ev){ if(ev.target.closest && ev.target.closest(".v696-del")) return; var e=evs[+r.dataset.i]; if(e) openEvDetail(e, function(){ openDaySheet(y,m,d); }); });
+  });
   var add=sheet.querySelector(".v696-addrow");
   if(add) add.addEventListener("click", function(){ openAddSheet(y,m,d); });
+ }
+ /* v783: event detail card (time / place / memo / category) */
+ function openEvDetail(e, backFn){
+  var wd=WD[new Date(e.y,e.m-1,e.d).getDay()];
+  function row(ic,lb,v){ return v? '<div style="display:flex;gap:11px;padding:11px 0;border-top:1px solid #f2f2f7;align-items:flex-start"><span style="font-size:15px;width:20px;text-align:center;flex:none">'+ic+'</span><span><span style="display:block;font-size:11.5px;color:#8e8e93">'+lb+'</span><span style="font-size:14.5px;line-height:1.55">'+esc(v)+'</span></span></div>' : ""; }
+  var html='<div style="display:flex;align-items:flex-start"><div style="font-size:12.5px;color:#8e8e93;display:flex;align-items:center;gap:6px"><i style="width:9px;height:9px;border-radius:50%;background:'+(CATC[e.cat]||"#6cb6f5")+';display:block"></i>'+(CATL[e.cat]||"予定")+'</div><button type="button" class="v696-x" style="margin-left:auto">'+IC.x+'</button></div>'
+  +'<div style="font-size:22px;font-weight:800;margin:8px 0 2px;line-height:1.3">'+esc(e.t)+'</div>'
+  +'<div style="font-size:14px;color:#3a3a3c">'+e.y+'年'+e.m+'月'+e.d+'日（'+wd+'）</div>'
+  +'<div style="margin-top:8px">'+row("🕐","時間",e.time||"終日")+row("📍","場所",e.place)+row("📝","メモ",e.memo)+'</div>'
+  +(e.mine?'<button type="button" id="v696-evdel" style="margin-top:14px;width:100%;background:#fff1f0;color:#ff3b30;border:none;border-radius:11px;padding:12px;font-size:15px;cursor:pointer;font-family:inherit">この予定を削除</button>':"")
+  +'<button type="button" id="v696-evback" style="margin-top:10px;width:100%;background:#f2f2f7;border:none;border-radius:11px;padding:12px;font-size:15px;cursor:pointer;font-family:inherit;color:#111">戻る</button>';
+  openSheet(html); wireX();
+  sheet.querySelector("#v696-evback").addEventListener("click", function(){ if(backFn) backFn(); else closeSheet(); });
+  if(e.mine){ var b=sheet.querySelector("#v696-evdel"); if(b) b.addEventListener("click", function(){
+   var removed=false;
+   var a=loadCal().filter(function(x){ if(!removed && x.d===e.kd && x.t===e.t){ removed=true; return false; } return true; });
+   saveCal(a); renderMonths(); if(backFn) backFn(); else closeSheet();
+  }); }
  }
  function openAddSheet(y,m,d){
   var def;
@@ -17535,6 +17562,12 @@ window.__newsShare=function(btn){ try{
   +'<input id="v696-at" type="text" placeholder="イベント名" style="width:100%;box-sizing:border-box;border:1px solid #e3e3e8;border-radius:10px;padding:11px;font-size:16px;font-family:inherit;color:#111">'
   +'<div style="font-size:13px;color:#8e8e93;margin:14px 0 5px">日付</div>'
   +'<input id="v696-ad" type="date" value="'+def+'" min="2025-09-01" max="2026-01-31" style="width:100%;box-sizing:border-box;border:1px solid #e3e3e8;border-radius:10px;padding:11px;font-size:16px;font-family:inherit;color:#111">'
+  +'<div style="font-size:13px;color:#8e8e93;margin:14px 0 5px">時間（任意）</div>'
+  +'<input id="v696-atm" type="text" placeholder="例：19:00〜" style="width:100%;box-sizing:border-box;border:1px solid #e3e3e8;border-radius:10px;padding:11px;font-size:16px;font-family:inherit;color:#111">'
+  +'<div style="font-size:13px;color:#8e8e93;margin:14px 0 5px">場所（任意）</div>'
+  +'<input id="v696-apl" type="text" placeholder="場所" style="width:100%;box-sizing:border-box;border:1px solid #e3e3e8;border-radius:10px;padding:11px;font-size:16px;font-family:inherit;color:#111">'
+  +'<div style="font-size:13px;color:#8e8e93;margin:14px 0 5px">メモ（任意）</div>'
+  +'<input id="v696-amm" type="text" placeholder="メモ" style="width:100%;box-sizing:border-box;border:1px solid #e3e3e8;border-radius:10px;padding:11px;font-size:16px;font-family:inherit;color:#111">'
   +'<button type="button" id="v696-asave" style="margin-top:20px;width:100%;background:#e03a31;color:#fff;border:none;border-radius:11px;padding:12px;font-size:15.5px;cursor:pointer;font-family:inherit">追加する</button>';
   openSheet(html); wireX();
   var ti=sheet.querySelector("#v696-at"); if(ti) ti.focus();
@@ -17542,14 +17575,14 @@ window.__newsShare=function(btn){ try{
    var v=ti.value.trim(); if(!v) return;
    var dv=sheet.querySelector("#v696-ad").value; var p=String(dv||"").split("-").map(Number);
    if(p.length!==3 || !p[0]) return;
-   var a=loadCal(); a.push({ d: dstr(p[0],p[1],p[2]), t: v }); saveCal(a);
+   var a=loadCal(); a.push({ d: dstr(p[0],p[1],p[2]), t: v, tm: sheet.querySelector("#v696-atm").value.trim(), pl: sheet.querySelector("#v696-apl").value.trim(), mm: sheet.querySelector("#v696-amm").value.trim() }); saveCal(a);
    sel=[p[0],p[1],p[2]]; renderMonths(); closeSheet();
   });
  }
  function allEvents(){
   var out=[];
-  SEV.forEach(function(e){ if(e[4]()) out.push({ y:e[0], m:e[1], d:e[2], t:e[3], mine:false }); });
-  loadCal().forEach(function(e){ var p=String(e.d||"").split("-").map(Number); if(p.length===3 && p[0]) out.push({ y:p[0], m:p[1], d:p[2], t:e.t, mine:true }); });
+  SEV.forEach(function(e){ if(e[4]()) out.push({ y:e[0], m:e[1], d:e[2], t:e[3], mine:false, time:e[5]||"", place:e[6]||"", memo:e[7]||"", cat:e[8]||"two" }); });
+  loadCal().forEach(function(e){ var p=String(e.d||"").split("-").map(Number); if(p.length===3 && p[0]) out.push({ y:p[0], m:p[1], d:p[2], t:e.t, mine:true, kd:e.d, time:e.tm||"", place:e.pl||"", memo:e.mm||"", cat:"mine" }); });
   out.sort(function(a,b){ return (a.y-b.y)||(a.m-b.m)||(a.d-b.d); });
   return out;
  }
@@ -17559,7 +17592,7 @@ window.__newsShare=function(btn){ try{
   if(!evs.length){ rowsEl.innerHTML='<div style="color:#aeaeb2;font-size:14px;padding:16px">予定がないよ</div>'; return; }
   rowsEl.innerHTML=evs.map(function(e){
    var wd=WD[new Date(e.y,e.m-1,e.d).getDay()];
-   return '<div class="v696-row" data-y="'+e.y+'" data-m="'+e.m+'" data-d="'+e.d+'"><span class="v696-rd">'+e.m+'/'+e.d+'（'+wd+'）</span><span class="v696-rb" style="background:'+(e.mine?'#34c759':'#6cb6f5')+'"></span><span style="font-size:15px">'+esc(e.t)+'</span></div>';
+   return '<div class="v696-row" data-y="'+e.y+'" data-m="'+e.m+'" data-d="'+e.d+'"><span class="v696-rd">'+e.m+'/'+e.d+'（'+wd+'）</span><span class="v696-rb" style="background:'+(CATC[e.cat]||"#6cb6f5")+'"></span><span style="font-size:15px">'+esc(e.t)+'<span style="display:block;font-size:11.5px;color:#8e8e93">'+esc(e.time||"終日")+(e.place?" ・ "+esc(e.place):"")+'</span></span></div>';
   }).join("");
  }
  function setList(on){
