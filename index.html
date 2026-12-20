@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v784</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v785</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -10721,8 +10721,8 @@ function listRow(L,i){
  var sq=L.sq
   ? '<img loading="lazy" decoding="async" src="'+L.sq+'" width="48" height="48" alt="" style="border-radius:12px;object-fit:cover;flex:none">'
   : '<span style="width:48px;height:48px;border-radius:12px;flex:none;background:linear-gradient(135deg,#e879a0,#b48ec9);display:inline-flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><circle cx="9" cy="8.5" r="3.4"/><circle cx="17" cy="9.5" r="2.7"/><path d="M3.5 19.5c1-3.2 3-4.5 5.5-4.5s4.5 1.3 5.5 4.5M14.8 15.3c2.3.2 3.9 1.4 4.7 4"/></svg></span>';
- d.innerHTML=sq+'<span style="flex:1;min-width:0"><span style="display:flex;align-items:center;gap:5px"><b style="font-size:15px">'+L.name+'</b>'+LOCK+'</span>'
-  +'<span style="display:block;color:#536471;font-size:12.5px;margin-top:2px">'+effMembers(L,i).length+'人のメンバー ・ 非公開</span>'
+ d.innerHTML=sq+'<span style="flex:1;min-width:0"><span style="display:flex;align-items:center;gap:5px"><b style="font-size:15px">'+L.name+'</b>'+(L.pub?"":LOCK)+'</span>'
+  +'<span style="display:block;color:#536471;font-size:12.5px;margin-top:2px">'+effMembers(L,i).length+'人のメンバー ・ '+(L.pub?"公開":"非公開")+'</span>'
   +'<span style="display:block;font-size:13px;margin-top:2px;line-height:1.5;color:#0f1419">'+L.desc+'</span></span>'
   +(pinned[i]?'<span style="flex:none;color:#1d9bf0">'+PIN+'</span>':"");
  d.addEventListener("click",function(){ cur=i; view="detail"; render(); var sc=$("#x-scroll"); if(sc) sc.scrollTop=0; });
@@ -10783,9 +10783,9 @@ function renderDetail(){
     ? "background:#fff;color:#0f1419;border:1.5px solid #cfd9de"
     : "background:#0f1419;color:#fff;border:1.5px solid #0f1419")
     +';border-radius:999px;padding:7px 16px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer">'+(pinned[cur]?"固定を外す":"固定する")+'</button></div>'
-  +'<div style="display:flex;align-items:center;gap:5px;margin-top:4px"><span style="font-size:18px;font-weight:900">'+L.name+'</span>'+LOCK+'</div>'
+  +'<div style="display:flex;align-items:center;gap:5px;margin-top:4px"><span style="font-size:18px;font-weight:900">'+L.name+'</span>'+(L.pub?"":LOCK)+'</div>'
   +'<div style="font-size:13.5px;margin-top:5px;line-height:1.6">'+L.desc+'</div>'
-  +'<div style="color:#536471;font-size:12.5px;margin-top:5px">'+effMembers(L,cur).length+'人のメンバー ・ 非公開リスト</div></div>'
+  +'<div style="color:#536471;font-size:12.5px;margin-top:5px">'+effMembers(L,cur).length+'人のメンバー ・ '+(L.pub?"公開リスト":"非公開リスト")+'</div></div>'
   +'<div style="padding:16px 14px 4px;font-size:15px;font-weight:900;border-top:1px solid #eff3f4;margin-top:14px">メンバー</div>'
   +'<div style="padding:2px 14px 8px"><button id="v752-editbtn" style="background:#fff;color:#0f1419;border:1.5px solid #cfd9de;border-radius:999px;padding:6px 14px;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer">'+(editMode?"編集を終わる":"メンバーを編集")+'</button></div>'
   +'<div id="v752-members"></div><div id="v752-addbox"></div>'
@@ -10821,18 +10821,42 @@ function renderDetail(){
 function renderCreate(){
  pane.innerHTML=headHTML("\u30ea\u30b9\u30c8\u3092\u4f5c\u6210","@nao_0324","v773-cback")
   +'<div style="padding:16px 14px">'
-  +'<div style="font-size:13px;font-weight:800;margin-bottom:6px">\u540d\u524d</div>'
+  +'<div style="display:flex;align-items:baseline;margin-bottom:6px"><span style="font-size:13px;font-weight:800">名前</span><span id="v785-ccount" style="margin-left:auto;color:#536471;font-size:12px">0 / 25</span></div>'
   +'<input id="v773-cname" type="text" maxlength="25" placeholder="\u4f8b\uff1a\u6c17\u306b\u306a\u308b\u4eba" style="width:100%;box-sizing:border-box;border:1.5px solid #cfd9de;border-radius:10px;padding:11px 12px;font-size:15px;font-family:inherit">'
   +'<div style="font-size:13px;font-weight:800;margin:16px 0 6px">\u8aac\u660e</div>'
   +'<input id="v773-cdesc" type="text" maxlength="60" placeholder="\u30ea\u30b9\u30c8\u306e\u8aac\u660e\uff08\u4efb\u610f\uff09" style="width:100%;box-sizing:border-box;border:1.5px solid #cfd9de;border-radius:10px;padding:11px 12px;font-size:15px;font-family:inherit">'
-  +'<div style="color:#536471;font-size:12.5px;margin-top:12px">\u975e\u516c\u958b\u30ea\u30b9\u30c8\u3068\u3057\u3066\u4f5c\u3089\u308c\u307e\u3059\u3002\u30e1\u30f3\u30d0\u30fc\u306f\u4f5c\u3063\u305f\u3042\u3068\u304b\u3089\u8ffd\u52a0\u3067\u304d\u307e\u3059\u3002</div>'
+  +'<div style="font-size:13px;font-weight:800;margin:16px 0 6px">公開設定</div>'
+  +'<div style="display:flex;gap:8px"><button type="button" id="v785-pub0" style="flex:1;border-radius:999px;padding:9px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer">非公開</button><button type="button" id="v785-pub1" style="flex:1;border-radius:999px;padding:9px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer">公開</button></div>'
+  +'<div id="v785-pubnote" style="color:#536471;font-size:12.5px;margin-top:7px;line-height:1.6"></div>'
+  +'<div style="font-size:13px;font-weight:800;margin:16px 0 6px">カバー画像</div>'
+  +'<div id="v785-covers" style="display:flex;gap:8px"></div>'
+  +'<div style="color:#536471;font-size:12.5px;margin-top:14px">メンバーは作ったあとから追加できます。</div>'
   +'<button id="v773-cgo" style="margin-top:18px;width:100%;background:#0f1419;color:#fff;border:none;border-radius:999px;padding:12px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer">\u4f5c\u6210\u3059\u308b</button></div>';
+ /* v785: create-form state (public/private + cover) and wiring */
+ var cPub=false, cCover="";
+ var COVERS=[["","なし"],["assets/ig-gen-stage.jpg","ステージ"],["assets/ig-gen-rehearsal.jpg","リハーサル"],["assets/fanmeet-2.jpg","ファンミ"]];
+ var covBox=$("#v785-covers");
+ if(covBox) covBox.innerHTML=COVERS.map(function(c,i){ return '<button type="button" data-cov="'+i+'" style="flex:1;border:none;background:none;padding:0;cursor:pointer;font-family:inherit"><span style="display:block;height:46px;border-radius:10px;overflow:hidden;'+(c[0]?'':'background:linear-gradient(135deg,#e879a0,#b48ec9);')+'">'+(c[0]?'<img loading="lazy" decoding="async" src="'+c[0]+'" alt="" style="width:100%;height:100%;object-fit:cover;display:block">':'')+'</span><span style="display:block;font-size:11.5px;color:#536471;margin-top:4px">'+c[1]+'</span></button>'; }).join("");
+ function paintPub(){
+   var b0=$("#v785-pub0"), b1=$("#v785-pub1"), nt=$("#v785-pubnote");
+   if(b0){ b0.style.background=!cPub?"#0f1419":"#fff"; b0.style.color=!cPub?"#fff":"#0f1419"; b0.style.border="1.5px solid "+(!cPub?"#0f1419":"#cfd9de"); }
+   if(b1){ b1.style.background=cPub?"#0f1419":"#fff"; b1.style.color=cPub?"#fff":"#0f1419"; b1.style.border="1.5px solid "+(cPub?"#0f1419":"#cfd9de"); }
+   if(nt) nt.textContent=cPub?"誰でもこのリストを見られます。":"自分だけが見られるリストです。メンバーにも通知されません。";
+   if(covBox) covBox.querySelectorAll("[data-cov]").forEach(function(b,i){ var sp=b.querySelector("span"); if(sp) sp.style.boxShadow=(COVERS[i][0]===cCover)?"0 0 0 2.5px #1d9bf0":"none"; });
+ }
+ var p0=$("#v785-pub0"), p1=$("#v785-pub1");
+ if(p0) p0.addEventListener("click",function(){ cPub=false; paintPub(); });
+ if(p1) p1.addEventListener("click",function(){ cPub=true; paintPub(); });
+ if(covBox) covBox.querySelectorAll("[data-cov]").forEach(function(b){ b.addEventListener("click",function(){ cCover=COVERS[+b.dataset.cov][0]; paintPub(); }); });
+ var cnEl=$("#v773-cname");
+ if(cnEl) cnEl.addEventListener("input",function(){ var cc=$("#v785-ccount"); if(cc) cc.textContent=cnEl.value.length+" / 25"; });
+ paintPub();
  var bk=$("#v773-cback"); if(bk) bk.addEventListener("click",function(){ view="index"; render(); });
  var go=$("#v773-cgo"); if(go) go.addEventListener("click",function(){
    var nm=($("#v773-cname")||{}).value||""; nm=nm.trim();
    if(!nm){ try{ toast("\u540d\u524d\u3092\u5165\u308c\u3066\u306d"); }catch(e){} return; }
    var ds=(($("#v773-cdesc")||{}).value||"").trim();
-   LISTS.push({name:nm, desc:ds||"\u8aac\u660e\u306f\u307e\u3060\u3042\u308a\u307e\u305b\u3093", cover:"", sq:"", members:[], custom:true});
+   LISTS.push({name:nm, desc:ds||"\u8aac\u660e\u306f\u307e\u3060\u3042\u308a\u307e\u305b\u3093", cover:cCover, sq:cCover, members:[], custom:true, pub:cPub});
    saveCustom(); cur=LISTS.length-1; view="detail"; render(); var sc=$("#x-scroll"); if(sc) sc.scrollTop=0;
  });
 }
@@ -10849,6 +10873,14 @@ function closeLists(){
  var p=$("#x-pane-"+(prevPane||"tl")); if(p) p.style.display="block";
  var sc=$("#x-scroll"); if(sc) sc.scrollTop=0;
 }
+/* v785: list membership API for the post menu's "リストに追加" (same hb_x_lists_members_v1 store, same add/rem shape) */
+window.__v752ListAPI={
+ count:function(){ return LISTS.length; },
+ info:function(i){ var L=LISTS[i]; if(!L) return null; return { name:L.name, pub:!!L.pub, handles:effMembers(L,i).map(function(m){ return m.h; }) }; },
+ isMember:function(i,h){ var L=LISTS[i]; if(!L) return false; return effMembers(L,i).some(function(m){ return m.h===h; }); },
+ add:function(i,member){ var L=LISTS[i]; if(!L||!member||!member.h) return false; var ov=memOv[i]||(memOv[i]={}); ov.rem=(ov.rem||[]).filter(function(x){ return x!==member.h; }); if(!L.members.some(function(m){ return m.h===member.h; }) && !(ov.add||[]).some(function(m){ return m.h===member.h; })){ ov.add=ov.add||[]; ov.add.push(member); } saveMemOv(); if(pane.style.display!=="none" && view!=="create") render(); return true; },
+ remove:function(i,h){ var L=LISTS[i]; if(!L) return false; var ov=memOv[i]||(memOv[i]={}); ov.add=(ov.add||[]).filter(function(m){ return m.h!==h; }); if(L.members.some(function(m){ return m.h===h; })){ ov.rem=ov.rem||[]; if(ov.rem.indexOf(h)<0) ov.rem.push(h); } saveMemOv(); if(pane.style.display!=="none" && view!=="create") render(); return true; }
+};
 window.__v752openLists=openLists;
 document.addEventListener("click",function(e){
  var b=e.target && e.target.closest ? e.target.closest("#v738-list") : null;
@@ -16429,8 +16461,8 @@ window.__newsShare=function(btn){ try{
   var prof=pn.querySelector("#v738-prof"), bm=pn.querySelector("#v738-bm"), list=pn.querySelector("#v738-list"), gear=pn.querySelector("#v738-gear");
   if(!prof || !bm) return;
   var close=function(){ drawer.classList.remove("on"); };
-  /* rename bookmarks row to the real app's label */
-  var bmLabel=bm.querySelector("span"); if(bmLabel) bmLabel.textContent="履歴";
+  /* v785: the row was renamed to 履歴 in v684, but the real X drawer label is ブックマーク (and the row opens the bookmarks panel) - keep the real label */
+  var bmLabel=bm.querySelector("span"); if(bmLabel) bmLabel.textContent="ブックマーク";
   bm.addEventListener("click", function(e){ e.stopImmediatePropagation(); close(); var o=document.querySelector(".x-bmk-open"); if(o) o.click(); }, true);
   if(list) list.addEventListener("click", function(e){ e.stopImmediatePropagation(); close(); if(window.__v752openLists) window.__v752openLists(); }, true);
   if(gear) gear.classList.add("v684-sub");
@@ -17408,8 +17440,9 @@ window.__newsShare=function(btn){ try{
   x:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>' };
  var css=document.createElement("style");
  css.textContent=
- "#v696-scroll{flex:1;overflow-y:auto;position:relative;padding:100px 0 120px;-webkit-overflow-scrolling:touch}"+
- "#v696-wdbar{position:sticky;top:100px;z-index:3;display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11.5px;color:#3a3a3c;background:rgba(255,255,255,.94);padding:3px 6px 5px}"+
+ "#v696-scroll{flex:1;overflow-y:auto;position:relative;padding:124px 0 120px;-webkit-overflow-scrolling:touch}"+
+ /* v785: weekday bar leaves the scroller (sticky double-counted the 100px padding in Chromium and never stuck in WebKit) - it is now absolutely fixed in the view, always on top with an opaque backdrop */
+ "#v696-wdbar{position:absolute;top:100px;left:0;right:0;z-index:5;display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11.5px;color:#3a3a3c;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #eeeef2;padding:3px 6px 5px}"+
  "#v696-wdbar .v696-wd-we{color:#b3b3ba}"+
  ".v696-mtitle{font-size:32px;font-weight:800;color:#111;padding:18px 16px 2px}"+
  ".v696-mtitle .v696-yr{display:block;font-size:13px;font-weight:700;color:#e03a31;margin-bottom:1px}"+
@@ -17450,9 +17483,9 @@ window.__newsShare=function(btn){ try{
  view.style.cssText="background:#fff;z-index:70";
  view.innerHTML=
  '<div id="v696-scroll">'
- +'<div id="v696-wdbar">'+WD.map(function(w,i){ return '<span class="'+((i===0||i===6)?'v696-wd-we':'')+'">'+w+'</span>'; }).join("")+'</div>'
  +'<div id="v696-months"></div>'
  +'</div>'
+ +'<div id="v696-wdbar">'+WD.map(function(w,i){ return '<span class="'+((i===0||i===6)?'v696-wd-we':'')+'">'+w+'</span>'; }).join("")+'</div>'
  +'<div class="v696-topbar">'
  +'<button type="button" id="v696-close" class="v696-pill v696-close">'+IC.chev+'<span id="v696-year">2025年</span></button>'
  +'<div class="v696-pill v696-tools">'
@@ -17598,6 +17631,7 @@ window.__newsShare=function(btn){ try{
  function setList(on){
   listOn=on;
   listView.style.display=on?"block":"none";
+  var wb=view.querySelector("#v696-wdbar"); if(wb) wb.style.display=on?"none":""; /* v785: the fixed weekday bar must not float over the list view */
   view.querySelector("#v696-listbtn").classList.toggle("on", on);
   if(on) renderRows();
  }
@@ -27925,11 +27959,11 @@ input, textarea, [contenteditable="true"] { user-select: text; }
 
 
 
-#v784-lock { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); background: rgb(255, 214, 10); color: rgb(17, 17, 17); font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 4px; display: none; z-index: 7; pointer-events: none; font-family: inherit; letter-spacing: 0.02em; }
+#v785-lock { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); background: rgb(255, 214, 10); color: rgb(17, 17, 17); font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 4px; display: none; z-index: 7; pointer-events: none; font-family: inherit; letter-spacing: 0.02em; }
 
 
 
-#v784-lock.on { display: block; }
+#v785-lock.on { display: block; }
 
 
 
@@ -28799,5 +28833,209 @@ input, textarea, select { font-size: 16px !important; }
 
 #news-article .article img { aspect-ratio: 16 / 10; object-fit: cover; }
 </style>
+<script>
+/* ===== v785: X details grade-up -- the v114 bookmarks pane goes real-X (rich post rows, the real
+   empty state, clear-all with a two-tap confirm), the v742 profile edit sheet gains character
+   counters + a save button that only enables on a real change, the saved name reflects into the
+   account drawer and her own posts, and the v761 post menu gains リストに追加/削除 (writes the
+   v752 member store via __v752ListAPI), リンクをコピー and 共有. No save formats changed:
+   bookmarks stay in hiroto_bmk_v1, the profile in hb_x_profile_v1, list members in
+   hb_x_lists_members_v1. ===== */
+(function(){
+ if(window.__v785) return; window.__v785=true;
+ var $=function(s){ return document.querySelector(s); };
+ function toast_(m){ try{ if(typeof toast==="function") toast(m); }catch(e){} }
+ function esc(t){ return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+ /* ---------- 1) bookmarks pane (v114 panel, restyled in place) ---------- */
+ var BMKEY="hiroto_bmk_v1";
+ function bmLoad(){ try{ var a=JSON.parse(localStorage.getItem(BMKEY)||"[]"); return (Array.isArray(a)?a:[]).map(function(s){ return typeof s==="string"?{n:(s.split("|")[0]||""),t:s.split("|").slice(1).join("|")}:s; }).filter(function(s){ return s&&typeof s.n==="string"&&typeof s.t==="string"; }); }catch(e){ return []; } }
+ function bmSave(a){ try{ localStorage.setItem(BMKEY, JSON.stringify(a)); }catch(e){} }
+ var AVAMAP={"井汲大翔":{img:"assets/ig-avatar.jpg",h:"@193hiroto"},"なお":{img:"assets/nao-avatar4.jpg",h:"@nao_0324"},"井汲大翔スタッフ":{img:"assets/default-avatar.svg",h:"@193hiroto_staff"},"ファンミーティング公式":{img:"assets/default-avatar.svg",h:"@193_fanmi_info"}};
+ var COLS=["#1d9bf0","#f91880","#00ba7c","#ff7a00","#7856ff","#e03a31"];
+ function avaHTML(n){
+   var a=AVAMAP[n];
+   if(a) return '<img loading="lazy" decoding="async" src="'+a.img+'" width="40" height="40" alt="" style="border-radius:50%;object-fit:cover;flex:none">';
+   var c=COLS[(n.charCodeAt(0)||0)%COLS.length];
+   return '<span style="width:40px;height:40px;border-radius:50%;background:'+c+';color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;flex:none">'+esc(n.slice(0,1))+'</span>';
+ }
+ function bmRenderList(){
+   var list=$("#x-bm-list"); if(!list) return;
+   var saved=bmLoad();
+   if(!saved.length){
+     list.innerHTML='<div style="padding:56px 34px 0">'
+      +'<div style="font-size:29px;font-weight:900;line-height:1.3;color:#0f1419">ポストを保存して、<br>あとで読み返しましょう</div>'
+      +'<div style="color:#536471;font-size:14.5px;line-height:1.65;margin-top:12px">ポストのブックマークアイコンをタップすると、ここに保存されます。ブックマークはあなただけが見られます。</div></div>';
+     return;
+   }
+   list.innerHTML=saved.map(function(s,i){
+     var a=AVAMAP[s.n];
+     return '<div style="display:flex;gap:11px;padding:12px 16px;border-bottom:1px solid #eff3f4;align-items:flex-start">'
+      +avaHTML(s.n)
+      +'<span style="flex:1;min-width:0"><span style="display:flex;align-items:baseline;gap:5px;flex-wrap:wrap"><b style="font-size:14.5px;color:#0f1419">'+esc(s.n)+'</b>'+(a?'<span style="color:#536471;font-size:13px">'+a.h+'</span>':"")+'</span>'
+      +'<span style="display:block;font-size:14.5px;line-height:1.5;color:#0f1419;margin-top:1px;white-space:pre-wrap;word-break:break-word">'+esc(s.t)+'</span></span>'
+      +'<button type="button" class="v785-bmoff" data-i="'+i+'" aria-label="ブックマークを外す" style="flex:none;border:none;background:none;cursor:pointer;padding:2px 0 0;color:#1d9bf0"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>'
+      +'</div>';
+   }).join("");
+   list.querySelectorAll(".v785-bmoff").forEach(function(b){
+     b.addEventListener("click",function(){ var a=bmLoad(); a.splice(+b.dataset.i,1); bmSave(a); bmRenderList(); toast_("ブックマークを外しました"); });
+   });
+ }
+ function bmEnhance(){
+   var panel=$("#x-bm-panel"); if(!panel) return;
+   var head=panel.firstElementChild;
+   if(head && !head.dataset.v785){
+     head.dataset.v785="1";
+     head.style.cssText="padding:56px 8px 8px 16px;border-bottom:1px solid #eff3f4;display:flex;align-items:center;gap:6px";
+     head.innerHTML='<span style="min-width:0"><b style="font-size:17px;color:#0f1419;display:block;line-height:1.3">ブックマーク</b><span style="color:#536471;font-size:12.5px">@nao_0324</span></span>'
+       +'<button type="button" id="v785-bmclear" style="margin-left:auto;border:none;background:none;color:#0f1419;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;padding:8px 6px">すべて削除</button>';
+     var x=document.createElement("button"); x.type="button"; x.textContent="✕";
+     x.style.cssText="border:none;background:none;font-size:18px;cursor:pointer;padding:8px 10px;color:#0f1419";
+     x.addEventListener("click",function(){ panel.style.display="none"; });
+     head.appendChild(x);
+     var clr=head.querySelector("#v785-bmclear"), armed=false, armT=null;
+     clr.addEventListener("click",function(){
+       if(!bmLoad().length){ toast_("ブックマークはまだありません"); return; }
+       if(!armed){ armed=true; clr.textContent="本当に削除？"; clr.style.color="#f4212e";
+         armT=setTimeout(function(){ armed=false; clr.textContent="すべて削除"; clr.style.color="#0f1419"; },2600); return; }
+       clearTimeout(armT); armed=false; clr.textContent="すべて削除"; clr.style.color="#0f1419";
+       bmSave([]); bmRenderList(); toast_("ブックマークをすべて削除しました");
+     });
+   }
+   bmRenderList();
+ }
+ document.addEventListener("click",function(e){
+   var t=e.target;
+   if(t && t.closest && (t.closest(".x-bmk-open") || t.closest("#v738-bm"))){ setTimeout(bmEnhance,80); setTimeout(bmEnhance,350); }
+ },true);
+ setInterval(function(){
+   var p=$("#x-bm-panel"); if(!p) return;
+   var open=p.style.display==="flex";
+   if(open && !p.dataset.v785open){ p.dataset.v785open="1"; bmEnhance(); }
+   if(!open) p.dataset.v785open="";
+ },800);
+
+ /* ---------- 2) profile edit sheet (v742): counters, save enable/disable, name reflection ---------- */
+ function profSaved(){ try{ return JSON.parse(localStorage.getItem("hb_x_profile_v1")||"null"); }catch(e){ return null; } }
+ function reflectName(){
+   var sv=profSaved(); if(!sv || typeof sv.name!=="string" || !sv.name) return;
+   document.querySelectorAll("#x-me-posts .post").forEach(function(p){
+     var hd=p.querySelector(".hd"); if(!hd || hd.textContent.indexOf("@nao_0324")<0) return;
+     var nm=p.querySelector(".nm"); if(nm && nm.textContent!==sv.name) nm.textContent=sv.name;
+   });
+   var dn=document.querySelector('#v738-drawer .pn div[style*="font-size:18px"]');
+   if(dn && dn.textContent!==sv.name) dn.textContent=sv.name;
+ }
+ function sheetEnhance(){
+   var sheet=$("#v742-sheet"); if(!sheet) return;
+   var save=sheet.querySelector("#v742-ssave"), nm=sheet.querySelector("#v742-sname"), bio=sheet.querySelector("#v742-sbio");
+   if(!save||!nm||!bio) return;
+   if(!sheet.dataset.v785){
+     sheet.dataset.v785="1";
+     function addCount(input){
+       var c=document.createElement("div");
+       c.style.cssText="text-align:right;color:#536471;font-size:12px;margin-top:4px";
+       input.parentNode.insertBefore(c, input.nextSibling); return c;
+     }
+     var nc=addCount(nm), bc=addCount(bio);
+     sheet._v785upd=function(){
+       nc.textContent=nm.value.length+" / 50";
+       bc.textContent=bio.value.length+" / 160";
+       var base=sheet._v785base||{n:nm.value,b:bio.value};
+       var changed=(nm.value!==base.n)||(bio.value!==base.b);
+       var ok=nm.value.trim().length>0 && changed;
+       save.disabled=!ok;
+       save.style.background=ok?"#0f1419":"#cfd9de";
+       save.style.cursor=ok?"pointer":"default";
+     };
+     nm.addEventListener("input",sheet._v785upd);
+     bio.addEventListener("input",sheet._v785upd);
+     save.addEventListener("click",function(){ setTimeout(function(){ reflectName(); sheet._v785base=null; },80); });
+   }
+   var open=sheet.style.display==="flex";
+   if(open){ if(!sheet._v785base) sheet._v785base={n:nm.value,b:bio.value}; if(sheet._v785upd) sheet._v785upd(); }
+   else sheet._v785base=null;
+ }
+ setInterval(function(){ sheetEnhance(); reflectName(); },900);
+
+ /* ---------- 3) post menu (v761 sheet): add-to-list / copy link / share ---------- */
+ var lastPost=null, lastHandle="", lastName="", lastImg="";
+ document.addEventListener("click",function(e){
+   var b=e.target && e.target.closest ? e.target.closest(".v761-dots") : null;
+   if(!b) return;
+   var post=b.closest(".post"); if(!post) return;
+   lastPost=post;
+   var hd=post.querySelector(".hd"); var m=hd?(hd.textContent||"").match(/@[A-Za-z0-9_.]+/):null;
+   lastHandle=m?m[0]:"";
+   var nmEl=post.querySelector(".nm"); lastName=nmEl?nmEl.textContent.trim():"";
+   var im=post.querySelector("img"); lastImg=im?(im.getAttribute("src")||""):"";
+ },true);
+ var IC_L='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8.5 6h11M8.5 12h11M8.5 18h11"/><circle cx="4.3" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.3" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.3" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg>';
+ var IC_K='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7 7.1L13 18.1"/></svg>';
+ var IC_S='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 6.5 12 2l4.5 4.5"/><path d="M5 12v8a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20v-8"/></svg>';
+ function closeMenu(){ var sh=$("#v761-sheet"); if(sh) sh.classList.remove("on"); }
+ function postLink(){
+   var h=(lastHandle||"@user").replace(/^@/,"");
+   var tx=lastPost?((lastPost.querySelector(".tx")||{}).textContent||""):"";
+   var n=0; for(var i=0;i<tx.length;i++) n=(n*31+tx.charCodeAt(i))>>>0;
+   return "https://x.com/"+h+"/status/"+(1700000000000000000+n);
+ }
+ function copyLink(){
+   var url=postLink();
+   function done(){ toast_("リンクをコピーしました"); }
+   function fallback(){ try{ var ta=document.createElement("textarea"); ta.value=url; ta.style.cssText="position:fixed;opacity:0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }catch(e){} done(); }
+   if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done,fallback); } else fallback();
+ }
+ var picker=null;
+ function openPicker(){
+   var api=window.__v752ListAPI, vx=$("#v-x");
+   if(!vx) return;
+   if(!api){ toast_("リストがまだ開けないよ"); return; }
+   if(!picker){
+     picker=document.createElement("div"); picker.id="v785-picker";
+     picker.style.cssText="position:absolute;inset:0;z-index:310;background:rgba(36,47,56,.45);display:none";
+     picker.innerHTML='<div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;padding:12px 10px 10px"><div style="font-size:16px;font-weight:900;padding:4px 12px 8px">リストに追加</div><div id="v785-pick-rows"></div><button type="button" id="v785-pick-done" style="display:block;width:100%;margin:8px 0 8px;background:#fff;border:1px solid #cfd9de;border-radius:999px;padding:12px;font-size:15px;font-weight:700;color:#0f1419;cursor:pointer;font-family:inherit">完了</button></div>';
+     vx.appendChild(picker);
+     picker.addEventListener("click",function(e){ if(e.target===picker) picker.style.display="none"; });
+     picker.querySelector("#v785-pick-done").addEventListener("click",function(){ picker.style.display="none"; });
+   }
+   var rows=picker.querySelector("#v785-pick-rows"); rows.innerHTML="";
+   var cnt=api.count();
+   if(!cnt) rows.innerHTML='<div style="padding:10px 12px;color:#536471;font-size:14px">リストがまだありません</div>';
+   for(var i=0;i<cnt;i++){
+     (function(i){
+       var inf=api.info(i); if(!inf) return;
+       var on=api.isMember(i,lastHandle);
+       var b=document.createElement("button"); b.type="button";
+       b.style.cssText="display:flex;align-items:center;gap:12px;width:100%;background:none;border:none;padding:13px 12px;font-size:15px;color:#0f1419;cursor:pointer;text-align:left;font-family:inherit;border-radius:10px";
+       b.innerHTML='<span style="flex:1;min-width:0"><b>'+esc(inf.name)+'</b> <span style="color:#536471;font-size:12.5px">'+(inf.pub?"公開":"非公開")+'</span></span>'+(on?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d9bf0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 10 18 19.5 6.5"/></svg>':"");
+       b.addEventListener("click",function(){
+         if(api.isMember(i,lastHandle)){ api.remove(i,lastHandle); toast_("「"+inf.name+"」から外しました"); }
+         else { api.add(i,{name:lastName||lastHandle, h:lastHandle, img:lastImg||"assets/default-avatar.svg", ver:false}); toast_("「"+inf.name+"」に追加しました"); }
+         openPicker();
+       });
+       rows.appendChild(b);
+     })(i);
+   }
+   picker.style.display="block";
+ }
+ function menuEnhance(){
+   var sh=$("#v761-sheet"); if(!sh || !sh.classList.contains("on")) return;
+   var card=sh.querySelector("#v761-card"); if(!card || card.querySelector(".v785-mrow")) return;
+   if(!lastHandle) return;
+   var cancel=card.querySelector("#v761-cancel");
+   function addRow(icon,label,fn){
+     var b=document.createElement("button"); b.type="button"; b.className="v761-row v785-mrow";
+     b.innerHTML=icon+"<span></span>"; b.querySelector("span").textContent=label;
+     b.addEventListener("click",function(e){ e.stopPropagation(); fn(); });
+     if(cancel) card.insertBefore(b,cancel); else card.appendChild(b);
+   }
+   addRow(IC_L,"リストに追加 / 削除",function(){ closeMenu(); setTimeout(openPicker,60); });
+   addRow(IC_K,"ポストへのリンクをコピー",function(){ closeMenu(); copyLink(); });
+   addRow(IC_S,"共有する",function(){ closeMenu(); if(navigator.share){ navigator.share({url:postLink()}).catch(function(){}); } else copyLink(); });
+ }
+ setInterval(menuEnhance,350);
+})();
+</script>
 </body>
 </html>
