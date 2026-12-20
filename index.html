@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v787</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v788</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -29112,6 +29112,68 @@ input, textarea, select { font-size: 16px !important; }
  bind(); setInterval(bind, 1200);
 }catch(e){} })();
 /* ===== /v787 ===== */
+/* ===== v788: the ending card grows up - showEnding no longer drops the first-generation white card with emoji buttons into the news feed. Reaching an ending now lands as a full-bleed finale in the same generation as the title and chapter cards: a tall hero photo under a dark shade, an ENDING kicker and a big title, the record of the night as clean stat rows, and emoji-free buttons. Each ending gets its own visual - open takes the stage photo with a news-red accent, wait the cafe latte with a quiet coffee-brown accent, away the night street with a slate-blue accent. The ending branches, reach conditions, save format and numbers are untouched; the card keeps id=endcard, the same three handlers (startAct2 / shareRecord / hbReset) and the same insertion point in #news-scroll, so startAct2's cleanup and the news-push flow behave exactly as before. ===== */
+(function(){ try{
+ if(window.__v788fin) return; window.__v788fin=1;
+ var st=document.createElement("style");
+ st.textContent=
+ ".v788-fin{margin:0 0 22px;background:#111;color:#fff;overflow:hidden;animation:fadeup .55s ease}"+
+ ".v788-hero{position:relative;height:320px;background:#000}"+
+ ".v788-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}"+
+ ".v788-shade{position:absolute;inset:0}"+
+ ".fin-open .v788-shade{background:linear-gradient(180deg,rgba(24,2,4,.12) 30%,rgba(16,2,4,.86))}"+
+ ".fin-wait .v788-shade{background:linear-gradient(180deg,rgba(26,17,8,.10) 30%,rgba(18,11,5,.86))}"+
+ ".fin-away .v788-shade{background:linear-gradient(180deg,rgba(3,6,18,.16) 30%,rgba(3,5,14,.88))}"+
+ ".v788-hk{position:absolute;left:18px;right:18px;bottom:16px}"+
+ ".v788-kick{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:800;letter-spacing:.22em;color:#fff}"+
+ ".v788-kick i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc,#e60012)}"+
+ ".v788-title{font-size:31px;font-weight:800;line-height:1.25;margin-top:7px;text-shadow:0 2px 12px rgba(0,0,0,.45)}"+
+ ".v788-sub{font-size:12px;color:rgba(255,255,255,.82);margin-top:5px;letter-spacing:.08em}"+
+ ".v788-body{background:#111;padding:17px 18px 20px}"+
+ ".v788-t{font-size:14px;line-height:1.95;color:#e9e9ec}"+
+ ".v788-stats{margin-top:16px;border-top:1px solid rgba(255,255,255,.14);padding-top:12px}"+
+ ".v788-sh{font-size:11px;font-weight:800;letter-spacing:.16em;color:rgba(255,255,255,.55);margin-bottom:8px}"+
+ ".v788-sr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:5px 0;font-size:13px;color:rgba(255,255,255,.75)}"+
+ ".v788-sr b{font-size:13.5px;color:#fff;font-weight:700;white-space:nowrap}"+
+ ".v788-btn{display:block;width:100%;margin-top:12px;border:none;border-radius:12px;padding:13px;font-size:14.5px;font-weight:800;cursor:pointer;font-family:inherit}"+
+ ".v788-b1{background:var(--acc,#e60012);color:#fff}"+
+ ".v788-b2{background:rgba(255,255,255,.13);color:#fff}"+
+ ".v788-b3{background:transparent;color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.22)}";
+ document.head.appendChild(st);
+ var CONF={
+  open:{img:"assets/stage.jpg",acc:"#e60012",en:"OPEN"},
+  wait:{img:"assets/cafe-latte.jpg",acc:"#b0814f",en:"WAIT"},
+  away:{img:"assets/night.jpg",acc:"#5468a8",en:"AWAY"}
+ };
+ function tx(sel){ var e=document.querySelector(sel); return e?e.textContent:"—"; }
+ var orig=showEnding;
+ showEnding=function(box){
+  if(document.querySelector("#endcard")) return;
+  if(!box) return orig(box);
+  var kind="wait"; try{ if(state&&state.ending) kind=state.ending; }catch(e){}
+  var cf=CONF[kind]||CONF.wait;
+  var title=String(box.h||"").split("：").pop();
+  var heat="—"; try{ heat=(state._heatPeak||state.heat)+"%"; }catch(e){}
+  var d=document.createElement("div");
+  d.className="v788-fin fin-"+kind; d.id="endcard"; d.style.setProperty("--acc",cf.acc);
+  d.innerHTML=
+   '<div class="v788-hero"><img src="'+cf.img+'" alt="" decoding="async"><div class="v788-shade"></div>'
+  +'<div class="v788-hk"><span class="v788-kick"><i></i>ENDING ・ '+cf.en+'</span><div class="v788-title">'+title+'</div><div class="v788-sub">エンディングに到達しました</div></div></div>'
+  +'<div class="v788-body"><p class="v788-t"></p>'
+  +'<div class="v788-stats"><div class="v788-sh">この夜の記録</div>'
+  +'<div class="v788-sr"><span>Instagram フォロワー</span><b>342 → '+tx("#w-ig")+'</b></div>'
+  +'<div class="v788-sr"><span>X フォロワー</span><b>189 → '+tx("#w-x")+'</b></div>'
+  +'<div class="v788-sr"><span>炎上度ピーク</span><b>'+heat+'</b></div>'
+  +'<div class="v788-sr"><span>電池</span><b>'+tx("#batt-n")+'% まで減った</b></div></div>'
+  +'<button class="v788-btn v788-b1" onclick="startAct2(state.ending||\'wait\')">翌朝を見る</button>'
+  +'<button class="v788-btn v788-b2" onclick="shareRecord()">この夜の記録をシェア</button>'
+  +'<button class="v788-btn v788-b3" onclick="hbReset();location.reload()">最初からもう一度</button></div>';
+  d.querySelector(".v788-t").textContent=box.t||"";
+  var sc=document.querySelector("#news-scroll"); if(!sc) return orig(box);
+  sc.prepend(d); show("news");
+ };
+}catch(e){} })();
+/* ===== /v788 ===== */
 </script>
 </body>
 </html>
