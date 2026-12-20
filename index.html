@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v785</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v786</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -9011,7 +9011,7 @@ window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ re
    fresh.slice().reverse().forEach(function(e){
      var p={n:"なお",h:"@nao_0324",t:e.t,m:["💬 0","🔁 0","❤️ 0"]};
      var el=postEl(p,false); el.dataset.pid=e.id;
-     if(e.img){ var im=document.createElement("img"); im.src=e.img; im.className="v639-pimg"; im.style.cssText="width:100%;border-radius:14px;margin-top:8px;display:block"; var tx=el.querySelector(".tx"); if(tx&&tx.parentNode) tx.parentNode.appendChild(im); }
+     if(e.img){ var im=document.createElement("img"); im.src=e.img; im.className="v639-pimg"; im.style.cssText="width:100%;border-radius:14px;margin-top:8px;display:block"; var tx=el.querySelector(".tx"); if(tx&&tx.parentNode) tx.parentNode.insertBefore(im, tx.nextSibling); }
      me.prepend(el);
      if(tl) tl.prepend(el.cloneNode(true));
    });
@@ -15214,6 +15214,7 @@ window.__copyLink=function(post){ var url="https://www.instagram.com/"; try{ var
  setInterval(sync,2000);
 }catch(e){} })();
 /* ===== v639: X composer gains a photo picker (with preview) and a persistent draft ===== */
+/* ===== v786: X image posts put the photo between the text and the action bar (real-X order), in both the composer attach and the own-posts restore ===== */
 (function(){ try{
  var ov=document.querySelector("#x-compose"); if(!ov) return;
  var IMGS=["assets/cafe.jpg","assets/cafe-latte.jpg","assets/night.jpg","assets/ig-food.jpg","assets/ig-sushi.jpg","assets/roses.jpg"];
@@ -15230,7 +15231,7 @@ window.__copyLink=function(post){ var url="https://www.instagram.com/"; try{ var
  row.querySelector("#v639-rm").addEventListener("click",function(){ setImg(null); });
  grid.addEventListener("click",function(e){ var im=e.target.closest?e.target.closest("[data-v639pick]"):null; if(!im) return; setImg(im.getAttribute("data-v639pick")); grid.style.display="none"; });
  document.addEventListener("click",function(e){
-  if(e.target && e.target.id==="xc-post"){ var s=window.__xcImg; if(s){ setTimeout(function(){ ["#x-pane-tl","#x-me-posts"].forEach(function(sel){ var c=document.querySelector(sel); if(!c) return; var post=c.querySelector(".post"); if(!post||post.querySelector(".v639-pimg")) return; var tx=post.querySelector(".tx"); if(!tx||!tx.parentNode) return; var im=document.createElement("img"); im.src=s; im.className="v639-pimg"; im.style.cssText="width:100%;border-radius:14px;margin-top:8px;display:block"; tx.parentNode.appendChild(im); }); setImg(null); },40); }
+  if(e.target && e.target.id==="xc-post"){ var s=window.__xcImg; if(s){ setTimeout(function(){ ["#x-pane-tl","#x-me-posts"].forEach(function(sel){ var c=document.querySelector(sel); if(!c) return; var post=c.querySelector(".post"); if(!post||post.querySelector(".v639-pimg")) return; var tx=post.querySelector(".tx"); if(!tx||!tx.parentNode) return; var im=document.createElement("img"); im.src=s; im.className="v639-pimg"; im.style.cssText="width:100%;border-radius:14px;margin-top:8px;display:block"; tx.parentNode.insertBefore(im, tx.nextSibling); }); setImg(null); },40); }
    try{ localStorage.removeItem("hb_x_draft_v1"); }catch(err){} }
   if(e.target && e.target.id==="x-compose-btn"){ setTimeout(function(){ try{ var d=localStorage.getItem("hb_x_draft_v1"); var ta=document.querySelector("#xc-text"); if(d&&ta&&!ta.value){ ta.value=d; ta.dispatchEvent(new Event("input",{bubbles:true})); } }catch(err){} },60); }
  },true);
@@ -19614,6 +19615,18 @@ try{
 }catch(e){}
 })();
 /* ===== /v772 ===== */
+/* ===== v786: active-call subtitle sits in its own band above the bottom-pinned button grid, so the grid never covers it ===== */
+(function(){
+"use strict";
+try{
+ var st=document.createElement('style');
+ st.textContent =
+  "#v-call:not(.video-on) #call-sub{position:absolute;left:22px;right:22px;bottom:288px;z-index:4;margin:0 auto;max-width:340px;text-align:center}" +
+  "#v-call:not(.video-on) #call-active{padding-bottom:330px}";
+ document.body.appendChild(st);
+}catch(e){}
+})();
+/* ===== /v786 ===== */
 /* ===== v775: group/party/friend room headers - title squeeze + duplicate search fix ===== */
 (function(){
 "use strict";
