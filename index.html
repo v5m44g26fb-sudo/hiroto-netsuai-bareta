@@ -737,7 +737,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v796</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v797</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -4429,9 +4429,22 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    await himMsg("……ごめん、今日は");
    await himMsg("なおを巻き込む形になって");
    await himMsg("守らなあかんのは、俺やのに");
-   askChoices("なおの返信を選んで",[
+   /* v797: never overwrite a choice that is already on screen - this beat's askChoices used to
+      destroy the main sequence's pending choice, so choice1 was never answered and the story
+      froze (her report). The beat now presents only while #choices is free, and a watcher
+      re-presents it if a later story choice overwrote it, until it is answered or ~10 minutes
+      pass. The main story always wins; option texts and lines are unchanged. */
+   const beatOpts=[
     {label:"大丈夫、信じてる",fn:async()=>{ await himMsg("……ありがとう"); await himVoice("assets/voice-msg-scandal.mp3","0:06"); await himMsg("一人にせえへんから"); }},
-    {label:"正直、不安…",fn:async()=>{ await himMsg("そやんな"); await himMsg("不安にさせて、ごめん"); await himVoice("assets/voice-msg-scandal.mp3","0:06"); await himMsg("でも、逃げへんから"); }}]);
+    {label:"正直、不安…",fn:async()=>{ await himMsg("そやんな"); await himMsg("不安にさせて、ごめん"); await himVoice("assets/voice-msg-scandal.mp3","0:06"); await himMsg("でも、逃げへんから"); }}];
+   let beatChecks=0;
+   const beatWatch=setInterval(()=>{ try{
+    if(++beatChecks>300){ clearInterval(beatWatch); return; }
+    const chat=$("#chat");
+    if(chat&&/一人にせえへんから|でも、逃げへんから/.test(chat.textContent)){ clearInterval(beatWatch); return; }
+    const w=$("#choices"); if(!w||w.classList.contains("on")) return;
+    askChoices("なおの返信を選んで",beatOpts);
+   }catch(e){} },2000);
   }catch(e){} },45000);
  },3000);
 })();
@@ -12362,7 +12375,7 @@ var __v476st=document.createElement("style"); __v476st.textContent="\n/* bar: th
 })();
 
 /* ===== v478: notification center ported from the Tinder version (v417+v421+v422) -- every push() is recorded, the shade opens from the status-bar clock or the new home icon with an unread badge, and a clear-all button lives inside ===== */
-var __v478st=document.createElement("style"); __v478st.textContent="#nc-ov{position:fixed;inset:0;z-index:330;background:rgba(10,12,16,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:none;flex-direction:column;padding:64px 14px 20px}\n#nc-ov.on{display:flex}\n#nc-ov h3{color:#fff;font-size:19px;margin:0 4px 12px}\n.nc-item{display:flex;gap:10px;background:rgba(255,255,255,.92);border-radius:16px;padding:11px 12px;margin-bottom:9px;cursor:pointer;align-items:flex-start}\n.nc-ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex:none;color:#fff}\n.nc-item .a{font-size:11px;color:#666}\n.nc-item .t{font-weight:700;font-size:13.5px}\n.nc-item .b{font-size:12.5px;color:#333;line-height:1.45}\n.nc-item .tm{margin-left:auto;font-size:11px;color:#888;flex:none}\n#nc-close{margin-top:6px;background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:999px;padding:12px;font-size:14px;font-weight:700;cursor:pointer}\n#nc-clear{margin-top:2px;background:none;color:#ffb3ae;border:none;padding:9px;font-size:13px;font-weight:700;cursor:pointer}"; document.head.appendChild(__v478st);
+var __v478st=document.createElement("style"); __v478st.textContent="#nc-ov{position:fixed;inset:0;z-index:330;background:rgba(10,12,16,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:none;flex-direction:column;padding:64px 14px 20px}\n#nc-ov.on{display:flex}\n#nc-ov h3{color:#fff;font-size:19px;margin:0 4px 12px}\n.nc-item{display:flex;gap:10px;background:rgba(255,255,255,.92);border-radius:16px;padding:11px 12px;margin-bottom:9px;cursor:pointer;align-items:flex-start}\n.nc-ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex:none;color:#fff}\n.nc-item .a{font-size:11px;color:#666}\n.nc-item .t{font-weight:700;font-size:13.5px;color:#111}\n.nc-item .b{font-size:12.5px;color:#333;line-height:1.45}\n.nc-item .tm{margin-left:auto;font-size:11px;color:#888;flex:none}\n#nc-close{margin-top:6px;background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:999px;padding:12px;font-size:14px;font-weight:700;cursor:pointer}\n#nc-clear{margin-top:2px;background:none;color:#ffb3ae;border:none;padding:9px;font-size:13px;font-weight:700;cursor:pointer}"; document.head.appendChild(__v478st);
 /* ===== v417: notification center (push history) ===== */
 (function(){
  if(window.__v417) return; window.__v417=true;
@@ -19343,9 +19356,9 @@ window.__newsShare=function(btn){ try{
 (function(){ try{
  var st=document.createElement("style");
  st.textContent=
- "#v770-ncf{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}"+
+ "#v770-ncf{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}"+
  "#v770-ncf::-webkit-scrollbar{display:none}"+
- "#v770-ncf button{flex:none;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}"+
+ "#v770-ncf button{flex:none;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;line-height:1.3;display:inline-flex;align-items:center}"+
  "#v770-ncf button.on{background:#fff;color:#111;border-color:#fff}"+
  "#v770-ncf button .n{opacity:.65;font-weight:600;margin-left:4px}";
  document.head.appendChild(st);
@@ -19622,14 +19635,20 @@ try{
 }catch(e){}
 })();
 /* ===== /v772 ===== */
-/* ===== v786: active-call subtitle sits in its own band above the bottom-pinned button grid, so the grid never covers it ===== */
+/* ===== v786: active-call subtitle sits in its own band above the bottom-pinned button grid, so the grid never covers it =====
+   ===== v797 rework: the fixed bottom:288px guess only held at tall viewports - on her phone (Safari toolbar
+   shrinking the layout height) the card slid up over the "in call" status line and hid its top half. The
+   subtitle now flows in the column directly under the status line, and the button grid pins itself to the
+   bottom with margin-top:auto, so no fixed offset can ever collide with the status line again. ===== */
 (function(){
 "use strict";
 try{
  var st=document.createElement('style');
  st.textContent =
-  "#v-call:not(.video-on) #call-sub{position:absolute;left:22px;right:22px;bottom:288px;z-index:4;margin:0 auto;max-width:340px;text-align:center}" +
-  "#v-call:not(.video-on) #call-active{padding-bottom:330px}";
+  "#v-call:not(.video-on) #call-active{justify-content:flex-start}" +
+  "#v-call:not(.video-on) #call-sub{position:static}" +
+  "#v-call:not(.video-on) #call-active .call-btns{margin-top:auto}" +
+  "@media (max-height:720px){#v-call:not(.video-on) #call-active{padding-top:44px}}";
  document.body.appendChild(st);
 }catch(e){}
 })();
