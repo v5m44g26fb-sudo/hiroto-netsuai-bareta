@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v790</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v791</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -3721,13 +3721,25 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  view.appendChild(panel);
  const THREADS={
   hiroto:{name:"井汲大翔",h:"@193hiroto",ava:"assets/ig-avatar.jpg",log:[["f","いつも応援ありがとうございます！"]],
-   calm:["メッセージありがとうございます！","応援が力になっています","次のライブで会いましょう！"],
+   calm:["メッセージありがとうございます！","応援が力になっています","次のライブで会いましょう！","ファンミーティングでお会いできるのを楽しみにしています","グッズの感想もありがとうございます！"],
    scandal:["【自動返信】現在、DMへの個別の返信は控えさせていただいております。ご了承ください"],
    act2:["いつもありがとうございます。これからも、よろしくお願いします"]},
   sakura:{name:"さくらの推し活",h:"@sakura_act",ava:"assets/default-avatar.svg",log:[["f","なおちゃん、今日のライブ映像見た！？"]],
-   calm:["わかる、尊すぎる","チケット当たりますように🙏","次の現場、一緒に行こ！","グッズ、交換しよ〜"],
+   calm:["わかる、尊すぎる","チケット当たりますように🙏","次の現場、一緒に行こ！","グッズ、交換しよ〜","昨日の余韻、まだ抜けない","セトリ、神すぎなかった？"],
    scandal:["ねえ、ニュース見た…？ 大丈夫？","本人の言葉、待とう","叩いてる人は、放っておこ"],
-   act2:["公表、びっくりしたけど嬉しい","むしろ応援したくなった","二人の幸せが一番だよ"]}};
+   act2:["公表、びっくりしたけど嬉しい","むしろ応援したくなった","二人の幸せが一番だよ"]},
+  yui:{name:"ゆい",h:"@yui_days",ava:"assets/fr-yui.jpg",log:[["f","なお、ファンミの追加公演、発表出たよ！"]],
+   calm:["申込み、もうした？","私は大阪も東京も入れた","当たったら服どうする？","かずが太鼓判押してた店、今度いこ","推しの話になると止まらんの、なおだけやで笑","写真、また送ってな"],
+   scandal:["ねえ、例のニュース…なお、大丈夫？","無理に返さんでいいからね","私らはいつも通りやで"],
+   act2:["公表、おめでとう！","これからは堂々と応援できるね","二人の写真、待ってる"]},
+  rottdan:{name:"ロットダンの現場仲間",h:"@rottdan_a",ava:"assets/default-avatar.svg",log:[["f","大阪公演、おつかれさま！ 整番よかったね"]],
+   calm:["次の現場、東京も行く？","グッズ列、朝から並ぶ予定","ペンラの電池、もう替えた？","セトリ予想、当たってたね","遠征組、宿どこにした？"],
+   scandal:["いろいろ言われてるけど、現場の空気は変わらんよ","本人の言葉が出るまで待つのがファンだよね","叩いてる垢、ミュート推奨"],
+   act2:["公表、現場でも話題になってた","これからも現場で会おうね","二人の幸せそうな顔が見たい"]},
+  info:{name:"井汲大翔インフォ",h:"@info_hiroto",ava:"assets/default-avatar.svg",log:[["f","【お知らせ】ファンミーティング追加公演のFC先行は本日18時からです"]],
+   calm:["先行の結果は来週金曜に発表です","チケットの重複申込みは無効になりますのでご注意ください","公演当日のグッズ販売は開場2時間前からです"],
+   scandal:["公式の発表をお待ちください","憶測の拡散はお控えいただけると助かります"],
+   act2:["今後の活動については公式サイトで順次お知らせします","温かい応援、ありがとうございます"]}};
  let cur=null; let curKey=null;
  try{ const sv=JSON.parse(localStorage.getItem("hb_xdm_v1")||"null"); if(sv){ Object.keys(THREADS).forEach(k=>{ if(Array.isArray(sv[k])&&sv[k].length) THREADS[k].log=sv[k]; }); } }catch(e){}
  const saveDm=()=>{ try{ const o={}; Object.keys(THREADS).forEach(k=>{ o[k]=THREADS[k].log.slice(-120); }); localStorage.setItem("hb_xdm_v1",JSON.stringify(o)); }catch(e){} };
@@ -11885,10 +11897,27 @@ try{
  + '<div style="font-size:23px;font-weight:800;margin-bottom:6px">エンタメニュース</div>'
  + '<div id="v452-newslist"></div>'
  +'</div>'
++'<div class="sf-page" data-sf="youtube">'
+ + '<div id="sfyt-head"><span class="lg"><b>▶</b> YouTube</span></div>'
+ + '<div id="sfyt-main" data-yt="1" style="cursor:pointer"><img loading="lazy" decoding="async" src="assets/fanmeet-2.jpg" alt=""><div class="ti">【ダイジェスト】ファンミーティング ― 大阪</div><div class="mt">3.2万回視聴 ・ 2週間前</div></div>'
+ + '<div id="sfyt-chan"><img loading="lazy" decoding="async" src="assets/ig-avatar.jpg" alt=""><span class="cn">井汲大翔 公式</span><span class="sub">チャンネル登録</span></div>'
+ + '<div id="sfyt-acts"><span>👍 4,812</span><span>💬 312</span><span>↗ 共有</span></div>'
+ + '<div class="sfyt-next" data-yt="1" style="cursor:pointer"><img loading="lazy" decoding="async" src="assets/stage.jpg" alt=""><div><div class="ti">ダンスカバー集 ― ステージ映像まとめ</div><div class="mt">井汲大翔 公式 ・ 5.7万回視聴 ・ 1か月前</div></div></div>'
+ + '<div class="sfyt-next" data-yt="1" style="cursor:pointer"><img loading="lazy" decoding="async" src="assets/ig-gen-rehearsal.jpg" alt=""><div><div class="ti">リハーサル密着 ― 公演前の舞台裏</div><div class="mt">井汲大翔 公式 ・ 1.9万回視聴 ・ 3週間前</div></div></div>'
+ +'</div>'
++'<div class="sf-page" data-sf="maps">'
+ + '<svg id="sfmap-svg" viewBox="0 0 360 640" preserveAspectRatio="none" aria-hidden="true"><rect width="360" height="640" fill="#e9e4d2"/><path d="M0 0 L150 0 C125 110 95 230 65 350 C45 440 35 540 0 640 Z" fill="#cfe0ee"/><path d="M65 350 C130 330 200 350 260 300 C300 268 330 250 360 246 L360 640 L0 640 C35 540 45 440 65 350 Z" fill="#e3ecd9"/><g stroke="#ffffff" stroke-width="9" fill="none" opacity=".85"><path d="M40 620 C120 480 190 420 250 330 C290 272 320 240 355 210"/><path d="M0 470 C110 450 230 430 360 380"/><path d="M150 640 C170 500 210 380 300 250"/></g><g stroke="#f6cf7d" stroke-width="4" fill="none" opacity=".8"><path d="M20 560 C140 470 240 400 330 300"/></g></svg>'
+ + '<div id="sfmap-search">🔍 場所を検索</div>'
+ + '<span data-map="busan" style="position:absolute;left:8%;top:15%;font-size:26px;cursor:pointer;z-index:3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))">📍</span>'
+ + '<span data-map="osaka" style="position:absolute;left:35%;top:56%;font-size:26px;cursor:pointer;z-index:3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))">📍</span>'
+ + '<span data-map="nagoya" style="position:absolute;left:57%;top:46%;font-size:26px;cursor:pointer;z-index:3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))">📍</span>'
+ + '<span data-map="tokyo" style="position:absolute;left:78%;top:28%;font-size:26px;cursor:pointer;z-index:3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))">📍</span>'
+ + '<div id="sfmap-card"><div class="nm" id="v791-mapnm">大阪 ― ファンミーティング会場</div><div class="mt" id="v791-mapmt">11月15日開催 ・ なおが初めて彼を生で見た場所</div><div class="row"><span class="bt" data-map="osaka">この場所</span><span class="bt" data-map="tokyo">東京</span><span class="bt" data-map="nagoya">名古屋</span><span class="bt" data-map="busan">釜山</span></div></div>'
+ +'</div>'
  +'</div>'
  +'<div id="v452-bar"><button type="button" class="sf-navbtn" id="v452-back">'+I.back+'</button><button type="button" class="sf-navbtn dis" id="v452-fwd">'+I.fwd+'</button><div id="v452-url">'+I.lock+'<span id="v452-url-t">お気に入り</span></div><button type="button" class="sf-navbtn" id="v452-tabs" style="color:#555">'+I.tabs+'</button></div>';
  phone.appendChild(ov);
- var URLS={start:"お気に入り", official:"hiroto-ikumi.official", news:"entame-news.jp", fanclub:"hiroto-fanclub.jp"};
+ var URLS={start:"お気に入り", official:"hiroto-ikumi.official", news:"entame-news.jp", fanclub:"hiroto-fanclub.jp", youtube:"youtube.com", maps:"マップ"};
  var hist=["start"], hi=0;
  function scandal(){ try{ return typeof state!=="undefined" && state && (state.phase==="scandal"||state.phase==="act2"||state.phase==="ended"); }catch(e){ return false; } }
  function drawNews(){
@@ -11918,8 +11947,8 @@ try{
  ov.addEventListener("click",function(e){
    var f=e.target.closest("[data-fav]");
    if(f){ var d=favs[+f.dataset.fav];
-     if(d.app){ if(d.app==="tiktok"){ toast("TikTokは開けません"); return; } ov.classList.remove("on"); show(d.app); }
-     else if(d.page){ if(d.page==="youtube"||d.page==="maps"){ toast("このページは開けません"); return; } nav(d.page); }
+     if(d.app){ ov.classList.remove("on"); show(d.app); }
+     else if(d.page){ nav(d.page); }
      return; }
    var g=e.target.closest("[data-goto]");
    if(g) nav(g.dataset.goto);
@@ -11940,9 +11969,7 @@ try{
     if(!p2 || !inner) return;
     var btns=p2.querySelectorAll(".appicon[data-hp]");
     btns.forEach(function(b){ inner.appendChild(b); });
-    if(btns.length){ p2.style.display="none"; }
-    var dots=document.querySelectorAll(".home-pages > i");
-    if(dots.length>1) dots[1].style.display="none";
+    /* v791: page 2 is a live page again (app shortcuts live there now) - the page and its dot stay */
   }
   new MutationObserver(move).observe(document.body,{childList:true,subtree:true});
   setInterval(move, 2500); move();
@@ -12552,7 +12579,13 @@ var __v479st=document.createElement("style"); __v479st.textContent="#v479-sp{pos
     {id:"yamato", name:"ヤマト運輸", kind:"svc", time:"10/3",
      msgs:[["f","【お知らせ】お荷物のお届け予定は本日中です。","10月3日（金） 9:12"],["f","お荷物の配達が完了しました。ご利用ありがとうございました。","10月3日（金） 13:05"]]},
     {id:"rakuten", name:"楽天市場", kind:"svc", time:"9/27",
-     msgs:[["f","【楽天市場】ご注文の商品を発送しました。お届けまで2〜3日ほどお待ちください。","9月27日（土） 18:42"]]},
+     msgs:[["f","【楽天市場】ポイントが付与されました。現在の保有ポイントは2,314ptです。","9月25日（木） 9:03"],["f","【楽天市場】ご注文の商品を発送しました。お届けまで2〜3日ほどお待ちください。","9月27日（土） 18:42"]]},
+    {id:"gas", name:"大阪ガス", kind:"svc", time:"9/24",
+     msgs:[["f","【大阪ガス】9月分のご使用量のお知らせです。ご請求金額は4,860円、口座振替日は10月10日（金）です。","9月24日（水） 10:03"]]},
+    {id:"rmobile", name:"楽天モバイル", kind:"svc", time:"9/20",
+     msgs:[["f","【楽天モバイル】9月分のご利用料金が確定しました。金額：2,980円（税込）","9月20日（土） 11:26"]]},
+    {id:"mercari", name:"メルカリ", kind:"svc", time:"9/18",
+     msgs:[["f","【メルカリ】購入者から取引メッセージが届いています。アプリでご確認ください。","9月18日（木） 21:47"]]},
     {id:"paypay", name:"PayPayカード", kind:"svc", time:"10/26",
      msgs:[["f","【ご利用のお知らせ】PayPayカードのご利用がありました。金額：12,400円　利用先：イベント物販","10月26日（日） 14:22"]]},
     {id:"clinic", name:"美容皮膚科", kind:"svc", time:"10/30",
@@ -12598,7 +12631,7 @@ var __v479st=document.createElement("style"); __v479st.textContent="#v479-sp{pos
   function preview(t){ const last=t.msgs[t.msgs.length-1]; return last? last[1] : ""; }
   function renderRows(q){
     const box=$("#sms-rows"); if(!box) return; box.innerHTML="";
-    THREADS.filter(t=>{ const TD={mom:[11,2],dental:[10,30],clinic:[10,30],paypay:[10,26],shein:[10,21],yamato:[10,3],rakuten:[9,27]}[t.id]; if(TD){ const SD=(typeof state!=="undefined"&&state.act2)?[11,3]:(typeof state!=="undefined"&&state.phase==="scandal")?[11,2]:({0:[9,27],1:[9,27],2:[10,4],3:[10,12],4:[10,18],5:[11,1]}[(typeof state!=="undefined"?state.chapter:0)||0]||[9,27]); if(SD[0]*100+SD[1]<TD[0]*100+TD[1]) return false; } return !q || t.name.includes(q) || preview(t).includes(q); }).sort((a,b)=>{ const D={mom:[11,2],dental:[10,30],clinic:[10,30],paypay:[10,26],shein:[10,21],yamato:[10,3],rakuten:[9,27]}; const da=D[a.id]||[0,0],db=D[b.id]||[0,0]; return (db[0]*100+db[1])-(da[0]*100+da[1]); }).forEach(t=>{
+    THREADS.filter(t=>{ const TD={mom:[11,2],dental:[10,30],clinic:[10,30],paypay:[10,26],shein:[10,21],yamato:[10,3],rakuten:[9,27],gas:[9,24],rmobile:[9,20],mercari:[9,18]}[t.id]; if(TD){ const SD=(typeof state!=="undefined"&&state.act2)?[11,3]:(typeof state!=="undefined"&&state.phase==="scandal")?[11,2]:({0:[9,27],1:[9,27],2:[10,4],3:[10,12],4:[10,18],5:[11,1]}[(typeof state!=="undefined"?state.chapter:0)||0]||[9,27]); if(SD[0]*100+SD[1]<TD[0]*100+TD[1]) return false; } return !q || t.name.includes(q) || preview(t).includes(q); }).sort((a,b)=>{ const D={mom:[11,2],dental:[10,30],clinic:[10,30],paypay:[10,26],shein:[10,21],yamato:[10,3],rakuten:[9,27],gas:[9,24],rmobile:[9,20],mercari:[9,18]}; const da=D[a.id]||[0,0],db=D[b.id]||[0,0]; return (db[0]*100+db[1])-(da[0]*100+da[1]); }).forEach(t=>{
       const b=document.createElement("button"); b.className="sms-row";
       b.innerHTML='<span class="sms-sil">'+(t.kind==="person"?INI(t):SIL)+'</span>'+
         '<span style="flex:1;min-width:0"><span style="display:flex;align-items:baseline"><b style="font-size:16px;flex:1">'+t.name+'</b>'+
@@ -29417,6 +29450,346 @@ input, textarea, select { font-size: 16px !important; }
  },600);
 }catch(e){} })();
 /* ===== /v790 ===== */
+/* ===== v791: the nine-item sweep from the fresh audit. (1) TikTok was a finished screen with no door - it gains a home icon (page 1) and the Safari favourite tile now routes to it (v452 source). (2) Home page 2, retired to a lone memories card by v471, is a live page again (the v471 retire is undone in source) and gains shortcut icons for the apps that only lived in the dock: TikTok / Safari / 電話 / メッセージ / メモ. (3) LINE's floating tab bar had two dead tabs - ショッピング and アプリ now open real panels (a small shop with categories and product details, and a services grid that routes onward), and the home pane's service grid and profile pill answer too. (4) X's Grok pane answers from the story's own state (calm / scandal with the live heat number / morning-after) instead of the display-only toast. (5) The phone app gains the real app's missing two tabs - お気に入り (his starred row, plus home) and 留守番電話 (her mother's message, and the office's once the scandal breaks) - and the 実家 / 事務所 contact rows open a contact card with a working call screen instead of toasts. (6) His IG profile's tagged tab shows the same proper empty state the sub-account got in v560, and the grid tab restores the grid. (7) X DMs gain three threads (ゆい / a fellow fan / the info account), each in its own voice, and the two old pools grow (source edit in v161). (8) SMS starts with four threads instead of one - three past-dated service notices join Rakuten inside the existing date gate (source edit in v512). (9) Safari's YouTube and Maps favourites open real pages built to the baked #sfyt / #sfmap styles, and the fanclub 会員メニュー rows open detail pages. No save format changes; the only new state is session-only. ===== */
+(function(){ try{
+ if(window.__v791) return; window.__v791=1;
+ function toast_(m){ try{ if(typeof toast==="function") toast(m); }catch(e){} }
+ function dockBtn(sel){ var el=document.querySelector(sel); return el?el.closest(".appicon"):null; }
+
+ /* ---------- (1)+(2) home icons: TikTok on page 1, shortcuts on page 2 ---------- */
+ var TT_ART='<rect width="58" height="58" fill="#000"/><text x="31.5" y="43" font-size="33" fill="#25F4EE" text-anchor="middle">♪</text><text x="26.5" y="45" font-size="33" fill="#FE2C55" text-anchor="middle">♪</text><text x="29" y="44" font-size="33" fill="#fff" text-anchor="middle">♪</text>';
+ function armHome(){
+  var grid=document.querySelector("#v-home .home-inner > .grid");
+  if(grid && !grid.querySelector('[data-v791="tt"]')){
+   var b=document.createElement("button"); b.className="appicon"; b.setAttribute("data-v791","tt"); b.type="button";
+   b.innerHTML='<span class="ic" style="background:#000"><svg viewBox="0 0 58 58" style="display:block;width:100%;height:100%">'+TT_ART+'</svg></span><span class="lb">TikTok</span>';
+   b.addEventListener("click",function(){ show("tiktok"); });
+   grid.appendChild(b);
+  }
+  var p2g=document.querySelector("#home-page2 .grid");
+  if(p2g && !p2g.querySelector('[data-v791="p2"]')){
+   var defs=[
+    ["♪","TikTok","background:#111;color:#fff",function(){ show("tiktok"); }],
+    ["🧭","Safari","background:linear-gradient(180deg,#fdfdfd,#e8e8ee);color:#111",function(){ var d=dockBtn(".ic-safari"); if(d) d.click(); }],
+    ["📞","電話","background:linear-gradient(180deg,#63e67e,#00c853);color:#fff",function(){ var d=dockBtn(".ic-tel"); if(d) d.click(); }],
+    ["💬","メッセージ","background:linear-gradient(180deg,#63e67e,#00c853);color:#fff",function(){ var d=dockBtn(".ic-msg"); if(d) d.click(); }],
+    ["📝","メモ","background:linear-gradient(180deg,#ffd94d,#f5b81d);color:#111",function(){ if(typeof window.__v689openNotes==="function") window.__v689openNotes(); else show("notes"); }]
+   ];
+   defs.forEach(function(df){
+    var btn=document.createElement("button"); btn.className="appicon"; btn.setAttribute("data-v791","p2"); btn.type="button";
+    btn.innerHTML='<span class="ic" style="'+df[2]+';font-size:24px">'+df[0]+'</span><span class="lb">'+df[1]+'</span>';
+    btn.addEventListener("click",df[3]);
+    p2g.appendChild(btn);
+   });
+  }
+ }
+ setInterval(armHome,1200); armHome();
+
+ /* ---------- (3) LINE shop / apps / profile panels ---------- */
+ var PRODS=[
+  {n:"自家焙煎カフェオレ豆 200g", p:1280, pt:12, img:"assets/cafe.jpg", cat:"food", d:"甘めに仕上げた、なお好みのブレンド。休みの日の朝用。"},
+  {n:"海老せんべい 詰め合わせ", p:980, pt:9, img:"assets/ig-food.jpg", cat:"food", d:"エビの香りが濃い、止まらなくなるやつ。"},
+  {n:"なめらかプリン 6個セット", p:1500, pt:15, img:"assets/cafe-latte.jpg", cat:"food", d:"コンビニプリンの上位互換。冷蔵で届く。"},
+  {n:"屋台のたこ焼き粉セット", p:760, pt:7, img:"assets/takoyaki.jpg", cat:"food", d:"家で屋台の味。ソースと青のり付き。"},
+  {n:"唐揚げスパイス", p:540, pt:5, img:"assets/ig-chicken.jpg", cat:"food", d:"揚げ物が一気に店の味になる粉。"},
+  {n:"バラの花束（12本）", p:3300, pt:33, img:"assets/roses.jpg", cat:"gift", d:"記念日に。ラッピング済みで届く。"}
+ ];
+ var bought={};
+ function lPanel(){
+  var p=document.querySelector("#line-tab-panel");
+  if(p) return p;
+  var vl=document.querySelector("#v-line"); if(!vl) return null;
+  p=document.createElement("div"); p.id="v791-lpanel";
+  p.style.cssText="position:absolute;inset:0;background:#fff;z-index:60;display:none;flex-direction:column;color:#111";
+  vl.appendChild(p); return p;
+ }
+ function lOpen(title, html){
+  var p=lPanel(); if(!p) return;
+  p.innerHTML='<div style="padding:58px 16px 10px;border-bottom:1px solid #eee;display:flex;align-items:center"><b style="font-size:16.5px">'+title+'</b><button id="v791-lx" style="margin-left:auto;border:none;background:none;font-size:19px;cursor:pointer">✕</button></div><div style="overflow-y:auto;padding:12px 16px;flex:1">'+html+'</div>';
+  p.style.display="flex";
+  p.querySelector("#v791-lx").addEventListener("click",function(){ p.style.display="none"; });
+ }
+ function shopHtml(cat){
+  var cats=[["all","すべて"],["food","食品"],["gift","ギフト"]];
+  var rows=PRODS.map(function(pr,i){ return {pr:pr,i:i}; }).filter(function(x){ return cat==="all"||x.pr.cat===cat; });
+  return '<div style="display:flex;gap:8px;margin-bottom:12px">'+cats.map(function(c){ return '<button data-v791cat="'+c[0]+'" style="border:1px solid '+(c[0]===cat?"#111":"#e3e3e8")+';background:'+(c[0]===cat?"#111":"#fff")+';color:'+(c[0]===cat?"#fff":"#111")+';border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit">'+c[1]+'</button>'; }).join("")+'</div>'
+   + rows.map(function(x){ var pr=x.pr; return '<div data-v791prod="'+x.i+'" style="display:flex;gap:12px;padding:10px 2px;border-bottom:1px solid #f2f2f4;cursor:pointer;align-items:center"><img loading="lazy" decoding="async" src="'+pr.img+'" style="width:62px;height:62px;border-radius:12px;object-fit:cover" alt=""><div style="min-width:0"><div style="font-weight:700;font-size:14.5px">'+pr.n+'</div><div style="font-size:13px;color:#e60012;font-weight:800;margin-top:2px">¥'+pr.p.toLocaleString("ja-JP")+'</div><div style="font-size:11.5px;color:#06c755;margin-top:1px">'+pr.pt+'pt 還元</div></div><span style="margin-left:auto;color:#c7c7cc;font-size:16px">›</span></div>'; }).join("")
+   + '<div style="font-size:11.5px;color:#8e8e93;margin-top:12px">LINEショッピング（物語の中だけのお店）</div>';
+ }
+ function openShop(cat){
+  lOpen("🛍 LINEショッピング", shopHtml(cat||"all"));
+  var p=lPanel(); if(!p) return;
+  p.querySelectorAll("[data-v791cat]").forEach(function(b){ b.addEventListener("click",function(){ openShop(b.getAttribute("data-v791cat")); }); });
+  p.querySelectorAll("[data-v791prod]").forEach(function(r){ r.addEventListener("click",function(){ openProd(+r.getAttribute("data-v791prod")); }); });
+ }
+ function openProd(i){
+  var pr=PRODS[i]; if(!pr) return;
+  lOpen("商品詳細",
+   '<button id="v791-pback" style="border:none;background:none;font-size:14px;color:#007aff;cursor:pointer;padding:0 0 10px">‹ ショッピングに戻る</button>'
+   +'<img loading="lazy" decoding="async" src="'+pr.img+'" style="width:100%;height:220px;object-fit:cover;border-radius:16px" alt="">'
+   +'<div style="font-size:17px;font-weight:800;margin-top:14px">'+pr.n+'</div>'
+   +'<div style="font-size:16px;color:#e60012;font-weight:800;margin-top:4px">¥'+pr.p.toLocaleString("ja-JP")+' <span style="font-size:12px;color:#06c755;font-weight:700">'+pr.pt+'pt 還元</span></div>'
+   +'<div style="font-size:13.5px;color:#444;line-height:1.8;margin-top:10px">'+pr.d+'</div>'
+   +'<button id="v791-buy" style="width:100%;margin-top:20px;border:none;border-radius:999px;padding:13px 0;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;background:'+(bought[i]?"#e8e8ec":"#06c755")+';color:'+(bought[i]?"#666":"#fff")+'">'+(bought[i]?"購入しました ✓":"購入する")+'</button>');
+  var p=lPanel(); if(!p) return;
+  p.querySelector("#v791-pback").addEventListener("click",function(){ openShop("all"); });
+  p.querySelector("#v791-buy").addEventListener("click",function(){ if(!bought[i]){ bought[i]=1; toast_("🛍 購入しました"); openProd(i); } });
+ }
+ function pointsHtml(){
+  return '<div style="background:linear-gradient(135deg,#06c755,#04a647);color:#fff;border-radius:16px;padding:18px"><div style="font-size:12.5px;opacity:.9">LINEポイント残高</div><div style="font-size:32px;font-weight:800;margin-top:2px">1,240 <span style="font-size:15px">pt</span></div><div style="font-size:12px;opacity:.85;margin-top:4px">うち 120pt の有効期限は 2026年3月31日まで</div></div>'
+   +'<div style="font-weight:800;font-size:14px;margin:18px 0 6px">履歴</div>'
+   +[["キャンペーン参加","+500","9/20"],["コンビニでお買い物","+12","9/15"],["アンケート回答","+30","9/10"],["スタンプ購入","-120","9/2"]].map(function(h){ return '<div style="display:flex;padding:9px 2px;border-bottom:1px solid #f2f2f4;font-size:13.5px"><span>'+h[0]+'</span><span style="margin-left:auto;font-weight:700;color:'+(h[1][0]==="+"?"#06c755":"#e60012")+'">'+h[1]+' pt</span><span style="color:#aaa;font-size:12px;margin-left:9px">'+h[2]+'</span></div>'; }).join("");
+ }
+ function openApps(){
+  var tiles=[
+   ["😊","スタンプ","#06c755","shop"],["🎁","ギフト","#ff7a93","gift"],["🗞","ニュース","#e60012","news"],
+   ["🎁","ポイント","#f5b81d","points"],["🌤","天気","#3d8bdb","weather"],["⚙️","設定","#8e8e93","settings"]
+  ];
+  lOpen("アプリ", '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px 8px;padding-top:6px">'
+   + tiles.map(function(t){ return '<button data-v791app="'+t[3]+'" style="background:none;border:none;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:6px"><span style="width:54px;height:54px;border-radius:14px;background:'+t[2]+';display:flex;align-items:center;justify-content:center;font-size:25px">'+t[0]+'</span><span style="font-size:11.5px;color:#111">'+t[1]+'</span></button>'; }).join("")
+   +'</div><div style="font-size:11.5px;color:#8e8e93;margin-top:16px">LINEのサービス一覧</div>');
+  var p=lPanel(); if(!p) return;
+  p.querySelectorAll("[data-v791app]").forEach(function(b){ b.addEventListener("click",function(){
+   var k=b.getAttribute("data-v791app");
+   if(k==="shop") openShop("all");
+   else if(k==="gift") openShop("gift");
+   else if(k==="points") lOpen("🎁 LINEポイント", pointsHtml());
+   else if(k==="news"){ p.style.display="none"; show("news"); }
+   else if(k==="settings"){ p.style.display="none"; show("settings"); }
+   else if(k==="weather"){ p.style.display="none"; show("home"); setTimeout(function(){ var w=document.querySelector(".v618-wx"); if(w) w.click(); },350); }
+  }); });
+ }
+ function openProfile(){
+  var st=document.querySelector("#v687-hstatus");
+  lOpen("プロフィール",
+   '<div style="display:flex;align-items:center;gap:12px;background:#f7f7fa;border-radius:14px;padding:14px"><img loading="lazy" decoding="async" src="assets/nao-avatar4.jpg" style="width:56px;height:56px;border-radius:50%" alt=""><div><div style="font-weight:800;font-size:16.5px">なお</div><div style="font-size:12.5px;color:#666;margin-top:2px">'+(st?st.textContent:"🍻 金曜は梅田！　楽しみ〜")+'</div></div></div>'
+   +'<div data-v791pts style="display:flex;align-items:center;padding:14px 2px;border-bottom:1px solid #f2f2f4;cursor:pointer"><span style="font-size:14px">LINEポイント</span><b style="margin-left:auto;font-size:14px">1,240 pt</b><span style="color:#c7c7cc;margin-left:6px">›</span></div>'
+   +'<div style="font-size:11.5px;color:#8e8e93;margin-top:12px">プロフィールの編集は設定から</div>');
+  var p=lPanel(); if(!p) return;
+  var row=p.querySelector("[data-v791pts]");
+  if(row) row.addEventListener("click",function(){ lOpen("🎁 LINEポイント", pointsHtml()); });
+ }
+ document.addEventListener("click",function(e){
+  if(!e.target.closest) return;
+  var b=e.target.closest("#v687-tabs [data-tab]");
+  if(b&&(b.dataset.tab==="shop"||b.dataset.tab==="apps")){ e.stopPropagation(); e.preventDefault(); if(b.dataset.tab==="shop") openShop("all"); else openApps(); return; }
+  if(e.target.closest("#v687-grid")){ e.stopPropagation(); e.preventDefault(); openApps(); return; }
+  if(e.target.closest("#v687-self")){ e.stopPropagation(); e.preventDefault(); openProfile(); return; }
+ },true);
+/* ===== /v791 part 1 ===== */
+}catch(e){} })();
+/* ===== v791 part 2: Grok answers, his IG tagged pane, phone tabs, Safari fanclub / YouTube / maps ===== */
+(function(){ try{
+ if(window.__v791b) return; window.__v791b=1;
+ function st_(){ try{ return (typeof state!=="undefined"&&state)?state:{}; }catch(e){ return {}; } }
+
+ /* ---------- (4) Grok answers from the story state ---------- */
+ function grokAnswer(q){
+  var s=st_(), heat=(s.heat!=null?s.heat:0);
+  var act2=!!s.act2, scandal=(s.phase==="scandal"&&!s.act2);
+  if(/炎上|バレ|熱愛|要約/.test(q)){
+   if(act2) return "井汲大翔さんは交際を公表済みです。公表直後は賛否が割れましたが、現在は応援のポストが多数を占め、関連ワードの投稿数は落ち着いています。";
+   if(scandal) return "現在、井汲大翔さんの熱愛報道がXで大きな話題になっています。発端はカフェでの目撃写真とみられるポストで、拡散は現在も継続中。炎上度は "+heat+"% 前後で推移しています。公式からのコメントはまだ出ていません。";
+   return "現在、井汲大翔さんに関する大きな炎上は発生していません。直近の話題はファンミーティング追加公演の発表で、好意的なポストが中心です。";
+  }
+  if(/今日の話題|話題/.test(q)){
+   if(act2) return "今日の話題は、井汲大翔さんの公表後の活動と、次のライブに向けたポストが中心です。";
+   if(scandal) return "今日の話題は、ほぼ熱愛報道一色です。目撃情報の真偽をめぐるポストが繰り返し拡散されています。";
+   return "今日の話題は、ファンミーティング追加公演の発表と、王子様衣装の写真への反響が中心です。チケットの申込み開始を待つポストも目立ちます。";
+  }
+  if(/ファンミ|ライブ|公演|チケット/.test(q)) return "今後の予定は、大阪のファンミーティング（11/15）、東京のトークイベント（12/6）、名古屋のライブ（1/18）です。追加公演のFC先行はファンクラブサイトで受け付けています。";
+  if(/彼女|相手|なお|誰/.test(q)){
+   if(act2) return "交際相手については、本人が公表した範囲以上のことは、Xのポストからは分かりません。";
+   if(scandal) return "相手とされる人物の特定につながる情報にはお答えできません。公式発表をお待ちください。";
+   return "交際に関する公式な情報は出ていません。噂レベルのポストはありますが、根拠は確認できていません。";
+  }
+  if(/天気/.test(q)) return "私はXのポストをふまえて答えるAIです。天気はホーム画面の天気アプリが詳しいですよ。";
+  return "その質問には、Xのポストからは判断できません。今の話題や炎上の件、公演情報なら答えられます。";
+ }
+ function grokAsk(q){
+  var pane=document.querySelector("#x-pane-grok"); if(!pane) return;
+  var log=pane.querySelector("#v791-glog");
+  if(!log){ log=document.createElement("div"); log.id="v791-glog";
+   log.style.cssText="position:absolute;top:168px;bottom:92px;left:16px;right:16px;overflow-y:auto;display:flex;flex-direction:column;gap:10px";
+   pane.appendChild(log); }
+  var u=document.createElement("div");
+  u.style.cssText="align-self:flex-end;background:#1d9bf0;color:#fff;border-radius:18px;padding:9px 13px;font-size:13.5px;line-height:1.55;max-width:82%";
+  u.textContent=q; log.appendChild(u); log.scrollTop=log.scrollHeight;
+  var t=document.createElement("div");
+  t.style.cssText="align-self:flex-start;background:#1d1d20;border:1px solid #333;color:#a8a8b3;border-radius:18px;padding:9px 13px;font-size:13.5px;max-width:82%";
+  t.textContent="考え中…"; log.appendChild(t); log.scrollTop=log.scrollHeight;
+  setTimeout(function(){ t.style.color="#fff"; t.textContent=grokAnswer(q); log.scrollTop=log.scrollHeight; },650);
+ }
+ document.addEventListener("click",function(e){
+  if(!e.target.closest) return;
+  var chip=e.target.closest("#x-pane-grok .xg-chip");
+  if(chip){ e.stopPropagation(); e.preventDefault(); grokAsk(chip.textContent.trim()); return; }
+  if(e.target.closest("#xg-send")){ e.stopPropagation(); e.preventDefault();
+   var pane=document.querySelector("#x-pane-grok"); var q=pane?pane.querySelector("#xg-q"):null;
+   if(q&&q.value.trim()){ grokAsk(q.value.trim()); q.value=""; var xs=pane.querySelector("#xg-send"); if(xs) xs.classList.add("dim"); } return; }
+ },true);
+ document.addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&e.target&&e.target.id==="xg-q"){ e.preventDefault(); var s=document.querySelector("#xg-send"); if(s) s.click(); }
+ },true);
+
+ /* ---------- (6) his IG tagged tab: proper empty state ---------- */
+ var hisGridSaved=null;
+ document.addEventListener("click",function(e){
+  if(!e.target.closest) return;
+  var tag=e.target.closest("#v261-tag");
+  if(tag){ e.stopPropagation(); e.preventDefault();
+   var v=document.querySelector("#v-hisig"); var grid=v?v.querySelector(".ig-grid"):null; if(!grid) return;
+   if(hisGridSaved===null) hisGridSaved=grid.innerHTML;
+   grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:44px 30px;color:#262626"><div style="font-size:38px;margin-bottom:10px">👤</div><div style="font-size:15px;font-weight:700;margin-bottom:6px">タグ付けされた投稿</div><div style="font-size:12.5px;color:#8e8e93;line-height:1.7">人が井汲大翔を投稿にタグ付けすると、ここに表示されます。</div></div>';
+   var tabs=document.querySelector("#v261-tabs");
+   if(tabs){ var sp=tabs.querySelectorAll("span"); if(sp[0]){ sp[0].style.borderBottom="none"; sp[0].style.opacity=".45"; } if(sp[1]){ sp[1].style.borderBottom="1.5px solid #111"; sp[1].style.opacity="1"; } }
+   return; }
+  var tabsEl=e.target.closest("#v261-tabs");
+  if(tabsEl&&hisGridSaved!==null){
+   var v2=document.querySelector("#v-hisig"); var grid2=v2?v2.querySelector(".ig-grid"):null; if(!grid2) return;
+   grid2.innerHTML=hisGridSaved;
+   var sp2=tabsEl.querySelectorAll("span"); if(sp2[0]){ sp2[0].style.borderBottom="1.5px solid #111"; sp2[0].style.opacity="1"; } if(sp2[1]){ sp2[1].style.borderBottom="none"; sp2[1].style.opacity=".45"; }
+  }
+ },true);
+
+ /* ---------- (5) phone: favorites + voicemail tabs, contact cards ---------- */
+ var callIv=null, callToken=0;
+ function stopCall(){ callToken++; if(callIv){ clearInterval(callIv); callIv=null; } }
+ function buildTel(){
+  var ov=document.querySelector("#v453-tel"); if(!ov||ov._v791||!ov._v570) return;
+  var tabs=ov.querySelector("#v453-tabs"), main=ov.querySelector("#v453-main"); if(!tabs||!main) return;
+  ov._v791=1;
+  var padBtn=tabs.querySelector('[data-ttab="pad"]');
+  var fav=document.createElement("button"); fav.type="button"; fav.className="tel-tab"; fav.id="v791-favtab";
+  fav.innerHTML='<span style="font-size:19px;line-height:1">★</span>お気に入り';
+  tabs.insertBefore(fav, tabs.firstChild);
+  if(padBtn) tabs.appendChild(padBtn);
+  var vm=document.createElement("button"); vm.type="button"; vm.className="tel-tab"; vm.id="v791-vmtab";
+  vm.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7.5" cy="14.5" r="3.1"/><circle cx="16.5" cy="14.5" r="3.1"/><path d="M7.5 17.6h9"/></svg>留守番電話';
+  tabs.appendChild(vm);
+  function setOn(btn){ ov.querySelectorAll(".tel-tab").forEach(function(b){ b.classList.toggle("on", b===btn); }); }
+  function iniCircle(txt,size,fs){ return '<span style="width:'+size+'px;height:'+size+'px;border-radius:50%;background:#c7c7cc;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:'+fs+'px;flex:none">'+txt+'</span>'; }
+  function drawFav(){
+   main.innerHTML='<div style="font-size:23px;font-weight:800;margin-bottom:4px">お気に入り</div>'
+    +'<div class="tel-row" data-v791fav="him"><img loading="lazy" decoding="async" src="assets/ig-avatar.jpg" alt=""><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:15.5px">ひろと</div><div style="font-size:12.5px;color:#8a8a8e">携帯電話</div></div><span style="color:#f5c518;font-size:15px">★</span></div>'
+    +'<div class="tel-row" data-v791fav="home">'+iniCircle("実",44,16)+'<div style="flex:1;min-width:0"><div style="font-weight:700;font-size:15.5px">実家</div><div style="font-size:12.5px;color:#8a8a8e">自宅</div></div><span style="color:#f5c518;font-size:15px">★</span></div>'
+    +'<div style="color:#8e8e93;font-size:12px;padding:10px 2px">連絡先で ★ が付いた人がここに出ます</div>';
+   setOn(fav);
+  }
+  var vmOpen=-1;
+  function drawVM(){
+   var s=st_(), rows=[{n:"母", ini:"母", when:"9/28 20:14", txt:"なお、日曜日は電話ちょーだいね。この前の写真、歯のやつ順調そうやったね。無理せんのよ。"}];
+   if((s.chapter||0)>=6||s.phase==="scandal"||s.act2) rows.push({n:"事務所", ini:"事", when:"11/2 9:02", txt:"事務所の者です。至急、折り返しご連絡ください。"});
+   main.innerHTML='<div style="font-size:23px;font-weight:800;margin-bottom:4px">留守番電話</div>'
+    + rows.map(function(r,i){ return '<div class="tel-row" data-v791vm="'+i+'">'+iniCircle(r.ini,44,16)+'<div style="flex:1;min-width:0"><div style="font-weight:700;font-size:15.5px">'+r.n+'</div><div style="font-size:12.5px;color:#8a8a8e">'+r.when+'</div>'
+      +(vmOpen===i?'<div style="font-size:13px;color:#333;line-height:1.7;margin-top:6px;background:#f7f7fa;border-radius:10px;padding:9px 11px">'+r.txt+'</div><div style="font-size:11.5px;color:#007aff;margin-top:5px">▶ 再生中（文字起こし表示）</div>':'<div style="font-size:12.5px;color:#8a8a8e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+r.txt+'</div>')
+      +'</div></div>'; }).join("");
+   setOn(vm);
+  }
+  function drawDetail(k){
+   stopCall();
+   var isHome=k==="home";
+   main.innerHTML='<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><button id="v791-dback" style="border:none;background:#f2f2f7;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer">‹</button><b style="font-size:17px">連絡先</b></div>'
+    +'<div style="text-align:center;padding:12px 0 2px">'+iniCircle(isHome?"実":"事",76,29)
+    +'<div style="font-size:21px;font-weight:800;margin-top:10px">'+(isHome?"実家":"事務所")+'</div>'
+    +'<div style="color:#8e8a8e;font-size:13px;margin-top:2px">'+(isHome?"自宅":"事務所")+'</div></div>'
+    +'<div style="display:flex;gap:10px;margin-top:18px">'
+    +'<button id="v791-dcall" style="flex:1;border:none;background:#f2f2f7;border-radius:14px;padding:13px 0;font-size:14px;font-weight:700;cursor:pointer;color:#007aff;font-family:inherit">📞 発信</button>'
+    +(isHome?'<button id="v791-dmsg" style="flex:1;border:none;background:#f2f2f7;border-radius:14px;padding:13px 0;font-size:14px;font-weight:700;cursor:pointer;color:#007aff;font-family:inherit">💬 メッセージ</button>'
+            :'<button id="v791-dsite" style="flex:1;border:none;background:#f2f2f7;border-radius:14px;padding:13px 0;font-size:14px;font-weight:700;cursor:pointer;color:#007aff;font-family:inherit">🌐 公式サイト</button>')
+    +'</div>';
+   main.querySelector("#v791-dback").addEventListener("click",function(){ var c=ov.querySelector("#v570-ctab"); if(c) c.click(); });
+   main.querySelector("#v791-dcall").addEventListener("click",function(){ drawCalling(isHome?"実家":"事務所", isHome?"実":"事"); });
+   var dm=main.querySelector("#v791-dmsg");
+   if(dm) dm.addEventListener("click",function(){ ov.classList.remove("on"); var t=document.querySelector('.appicon[data-open="line"] .ic-msg'); var b=t?t.closest(".appicon"):null; if(b) b.click(); });
+   var ds=main.querySelector("#v791-dsite");
+   if(ds) ds.addEventListener("click",function(){ ov.classList.remove("on"); var sf=document.querySelector(".ic-safari"); var b=sf?sf.closest(".appicon"):null; if(b) b.click(); setTimeout(function(){ var f=document.querySelector('#v452-safari [data-fav="0"]'); if(f) f.click(); },380); });
+  }
+  function drawCalling(name, ini){
+   stopCall();
+   main.innerHTML='<div style="text-align:center;padding-top:30px">'+iniCircle(ini,88,34)
+    +'<div style="font-size:24px;font-weight:800;margin-top:14px">'+name+'</div>'
+    +'<div id="v791-cstat" style="color:#8a8a8e;font-size:14.5px;margin-top:6px">発信中…</div>'
+    +'<button id="v791-cend" style="margin-top:42px;width:66px;height:66px;border-radius:50%;border:none;background:#ff3b30;color:#fff;font-size:25px;cursor:pointer">📞</button>'
+    +'<div style="color:#8a8a8e;font-size:12px;margin-top:9px">終了</div></div>';
+   var tk=callToken, sec=0;
+   callIv=setInterval(function(){
+    if(tk!==callToken) return;
+    var el=main.querySelector("#v791-cstat"); if(!el){ stopCall(); return; }
+    sec++;
+    if(sec>=6){ el.textContent="応答がありません"; stopCall(); }
+    else el.textContent="発信中… 0:0"+sec;
+   },1000);
+   main.querySelector("#v791-cend").addEventListener("click",function(){ stopCall(); var c=ov.querySelector("#v570-ctab"); if(c) c.click(); });
+  }
+  fav.addEventListener("click",function(){ stopCall(); drawFav(); });
+  vm.addEventListener("click",function(){ stopCall(); vmOpen=-1; drawVM(); });
+  ov.addEventListener("click",function(e){
+   var fr=e.target.closest?e.target.closest("[data-v791fav]"):null;
+   if(fr){ var k=fr.getAttribute("data-v791fav");
+    if(k==="him"){ ov.classList.remove("on"); show("line");
+     setTimeout(function(){ var r=[...document.querySelectorAll("#v-line .talkrow")].find(function(x){ return x.textContent.includes("ひろと"); }); if(r) r.click(); },450); }
+    else drawDetail("home");
+    return; }
+   var vr=e.target.closest?e.target.closest("[data-v791vm]"):null;
+   if(vr){ var i=+vr.getAttribute("data-v791vm"); vmOpen=(vmOpen===i?-1:i); drawVM(); return; }
+  });
+  document.addEventListener("click",function(e){
+   if(!e.target.closest) return;
+   var row=e.target.closest('#v453-tel [data-v570]');
+   if(row){ var k=row.getAttribute("data-v570"); if(k==="home"||k==="mgr"){ e.stopPropagation(); e.preventDefault(); drawDetail(k); } }
+  },true);
+ }
+ var nT=0; var ivT=setInterval(function(){ buildTel(); if(document.querySelector("#v453-tel._v791")||++nT>40) clearInterval(ivT); },500);
+
+ /* ---------- (9) Safari: fanclub menu, YouTube rows, map pins ---------- */
+ function wireSafari(){
+  var ov=document.querySelector("#v452-safari"); if(!ov||ov._v791) return; ov._v791=1;
+  var FC={
+   tickets:{t:"チケット先行受付", h:'<div style="background:#fff;border:1px solid #eee;border-radius:14px;padding:14px 16px"><div style="font-size:12px;color:#d92b2b;font-weight:800;letter-spacing:.08em">FC先行受付中</div><div style="font-size:15.5px;font-weight:700;margin-top:4px">ファンミーティング追加公演 ― 大阪・東京</div><div style="font-size:13px;color:#666;margin-top:5px;line-height:1.8">受付：来週月曜 10:00 〜<br>お申し込みには会員番号の入力が必要です<br>1公演につき4枚まで</div></div>'},
+   photos:{t:"会員限定フォト", h:'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px"><img loading="lazy" decoding="async" src="assets/fanmeet-2.jpg" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><img loading="lazy" decoding="async" src="assets/ig-memories.jpg" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><img loading="lazy" decoding="async" src="assets/selfie.jpg" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"></div><div style="font-size:12.5px;color:#8a8a8e;margin-top:10px">会員限定フォトは毎月更新されます</div>'},
+   movie:{t:"ムービー", h:'<div class="sf-sched" data-v791mv="1"><span>公演ダイジェスト ― 大阪</span></div><div class="v791-mvd" style="display:none;font-size:13px;color:#555;line-height:1.8;padding:2px 2px 10px">追加公演の舞台裏まで収録した12分のダイジェスト。リハーサルの様子も少しだけ。</div><div class="sf-sched" data-v791mv="1"><span>バースデーメッセージ 2025</span></div><div class="v791-mvd" style="display:none;font-size:13px;color:#555;line-height:1.8;padding:2px 2px 10px">誕生日に公開された、ファンへの感謝メッセージ動画。</div>'},
+   sched:{t:"スケジュール", h:'<div class="sf-sched"><span class="d">11/15</span><span>ファンミーティング ― 大阪</span></div><div class="sf-sched"><span class="d">12/06</span><span>トークイベント ― 東京</span></div><div class="sf-sched"><span class="d">01/18</span><span>ライブ ― 名古屋</span></div>'},
+   faq:{t:"よくある質問", h:'<div class="sf-sched" data-v791faq="1"><span>先行に外れたら？</span></div><div class="v791-faqa" style="display:none;font-size:13px;color:#555;line-height:1.8;padding:2px 2px 10px">一般発売があります。FC先行の結果発表後に、公式サイトでご案内します。</div><div class="sf-sched" data-v791faq="1"><span>会員番号を忘れたら？</span></div><div class="v791-faqa" style="display:none;font-size:13px;color:#555;line-height:1.8;padding:2px 2px 10px">ログイン後のマイページで確認できます。</div><div class="sf-sched" data-v791faq="1"><span>同行者の変更はできる？</span></div><div class="v791-faqa" style="display:none;font-size:13px;color:#555;line-height:1.8;padding:2px 2px 10px">公演前日まで、マイページから変更できます。</div>'}
+  };
+  function openFc(key){
+   var d=FC[key]; if(!d) return;
+   var pages=ov.querySelector("#v452-pages"); if(!pages) return;
+   var p=ov.querySelector("#v791-fcp");
+   if(!p){ p=document.createElement("div"); p.id="v791-fcp"; p.className="sf-page"; p.setAttribute("data-sf","fcdetail"); pages.appendChild(p); }
+   p.innerHTML='<button id="v791-fcback" style="border:none;background:none;color:#007aff;font-size:15px;cursor:pointer;padding:0 0 12px;font-family:inherit">‹ ファンクラブに戻る</button><div style="font-size:21px;font-weight:800;margin-bottom:14px">'+d.t+'</div>'+d.h;
+   ov.querySelectorAll(".sf-page").forEach(function(x){ x.classList.toggle("on", x===p); });
+   var u=ov.querySelector("#v452-url-t"); if(u) u.textContent="hiroto-fanclub.jp";
+   pages.scrollTop=0;
+  }
+  ov.addEventListener("click",function(e){
+   if(!e.target.closest) return;
+   var yt=e.target.closest("[data-yt]");
+   if(yt){ ov.classList.remove("on"); show("tiktok"); return; }
+   var mp=e.target.closest("[data-map]");
+   if(mp){ var D={osaka:["大阪 ― ファンミーティング会場","11月15日開催 ・ なおが初めて彼を生で見た場所"],tokyo:["東京 ― トークイベント会場","12月6日開催予定"],nagoya:["名古屋 ― ライブ会場","1月18日開催予定"],busan:["釜山 ― 旅行の思い出の場所","甘川文化村と、海の見えるカフェ"]};
+    var nm=ov.querySelector("#v791-mapnm"), mt=ov.querySelector("#v791-mapmt");
+    if(nm&&D[mp.getAttribute("data-map")]){ nm.textContent=D[mp.getAttribute("data-map")][0]; mt.textContent=D[mp.getAttribute("data-map")][1]; }
+    return; }
+   var fc=e.target.closest("[data-v791fc]");
+   if(fc){ openFc(fc.getAttribute("data-v791fc")); return; }
+   if(e.target.closest("#v791-fcback")){
+    var p=ov.querySelector("#v791-fcp"); if(p) p.classList.remove("on");
+    var f=ov.querySelector('.sf-page[data-sf="fanclub"]'); if(f) f.classList.add("on");
+    return; }
+   var mv=e.target.closest("[data-v791mv]");
+   if(mv){ var nx=mv.nextElementSibling; if(nx&&nx.classList.contains("v791-mvd")) nx.style.display=nx.style.display==="none"?"block":"none"; return; }
+   var fq=e.target.closest("[data-v791faq]");
+   if(fq){ var na=fq.nextElementSibling; if(na&&na.classList.contains("v791-faqa")) na.style.display=na.style.display==="none"?"block":"none"; return; }
+  });
+  var fcp=ov.querySelector('.sf-page[data-sf="fanclub"]');
+  if(fcp){ var keys=["tickets","photos","movie","sched","faq"];
+   fcp.querySelectorAll(".sf-sched").forEach(function(r,i){ if(keys[i]){ r.setAttribute("data-v791fc",keys[i]); r.style.cursor="pointer";
+    var ch=document.createElement("span"); ch.textContent=" ›"; ch.style.color="#c7c7cc"; r.appendChild(ch); } }); }
+ }
+ var nS=0; var ivS=setInterval(function(){ wireSafari(); if(document.querySelector("#v452-safari._v791")||++nS>40) clearInterval(ivS); },500); wireSafari();
+}catch(e){} })();
+/* ===== /v791 ===== */
 </script>
 </body>
 </html>
