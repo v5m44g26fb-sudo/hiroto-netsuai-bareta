@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v788</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v789</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -29174,6 +29174,86 @@ input, textarea, select { font-size: 16px !important; }
  };
 }catch(e){} })();
 /* ===== /v788 ===== */
+/* ===== v789: two leftovers catch up with the current generation. (1) The next-morning fin card (#endcard2) was still the first-generation white card with an emoji button while the main ending card grew up in v788 - it is rebuilt in place as the same full-bleed finale: a breakfast hero under a warm shade, a NEXT MORNING kicker and big title, the morning-after record as clean stat rows, and an emoji-free button. It keeps its id, its insertion point at the top of #news-scroll and its hbReset handler; startAct2's reach conditions, branches and numbers are untouched. (2) The phone app's contacts and recents were name-only: contacts gain the kind of sub-lines the real Phone app shows (携帯電話 / LINE / 自宅 / 事務所 - labels only, no invented phone numbers) and his row is starred as a favorite; the story recents gain a device label and a time under their date, and her-life recents (v777) gain a line label too. The v644 call-log rows already carry their full text and are left alone. ===== */
+(function(){ try{
+ if(window.__v789) return; window.__v789=1;
+ var st=document.createElement("style");
+ st.textContent=
+ ".v789-shade{background:linear-gradient(180deg,rgba(30,20,4,.10) 30%,rgba(20,12,2,.86))}"+
+ ".v789-star{color:#f5c518;font-size:15px;margin-left:auto;flex:none}";
+ document.head.appendChild(st);
+ /* ---- (1) next-morning fin card ---- */
+ var ACC={open:"#e60012",wait:"#b0814f",away:"#5468a8"};
+ function tx(sel){ var e=document.querySelector(sel); return e?e.textContent:"—"; }
+ function fin2(){
+  var d=document.querySelector("#endcard2");
+  if(!d||d.dataset.v789) return;
+  d.dataset.v789="1";
+  var kind="wait"; try{ if(state&&state.ending) kind=state.ending; }catch(e){}
+  var acc=ACC[kind]||ACC.wait;
+  var heat="—"; try{ heat=state.heat+"%"; }catch(e){}
+  d.className="v788-fin"; d.style.setProperty("--acc",acc);
+  d.innerHTML=
+   '<div class="v788-hero"><img src="assets/scene-breakfast.jpg" alt="" decoding="async"><div class="v788-shade v789-shade"></div>'
+  +'<div class="v788-hk"><span class="v788-kick"><i></i>NEXT MORNING ・ FIN</span><div class="v788-title">翌朝</div><div class="v788-sub">物語は、ここでひと区切り</div></div></div>'
+  +'<div class="v788-body"><p class="v788-t">騒ぎは、少しずつ日常に変わっていく。トレンドから名前が消えても、LINEの一番上はそのまま。続きは、なおの言葉で綴っていく。</p>'
+  +'<div class="v788-stats"><div class="v788-sh">翌朝の記録</div>'
+  +'<div class="v788-sr"><span>Instagram フォロワー</span><b>342 → '+tx("#w-ig")+'</b></div>'
+  +'<div class="v788-sr"><span>X フォロワー</span><b>189 → '+tx("#w-x")+'</b></div>'
+  +'<div class="v788-sr"><span>炎上度</span><b>現在 '+heat+'</b></div></div>'
+  +'<button class="v788-btn v788-b3" onclick="hbReset();location.reload()">最初からもう一度</button></div>';
+ }
+ var nsc=document.querySelector("#news-scroll");
+ if(nsc&&window.MutationObserver) new MutationObserver(fin2).observe(nsc,{childList:true});
+ setInterval(fin2,1500);
+ /* ---- (2) phone contacts / recents ---- */
+ function addSub(row,txt){
+  if(!row||row.dataset.v789s) return; row.dataset.v789s="1";
+  var mid=row.children[1]; if(!mid) return;
+  var s=document.createElement("div");
+  s.style.cssText="font-size:12.5px;color:#8a8a8e";
+  s.textContent=txt; mid.appendChild(s);
+ }
+ var CSUB={him:"携帯電話",yui:"LINE ・ 携帯電話",misaki:"LINE ・ 携帯電話",rina:"LINE ・ 携帯電話",home:"自宅",mgr:"事務所"};
+ function paintTel(){
+  var main=document.querySelector("#v453-main"); if(!main) return;
+  main.querySelectorAll("[data-v570]").forEach(function(row){
+   var k=row.getAttribute("data-v570");
+   if(CSUB[k]) addSub(row,CSUB[k]);
+   if(k==="him"&&!row.querySelector(".v789-star")){
+    var star=document.createElement("span"); star.className="v789-star"; star.textContent="★"; row.appendChild(star);
+   }
+  });
+  main.querySelectorAll("[data-row]").forEach(function(row){
+   if(row.dataset.v789s) return; row.dataset.v789s="1";
+   var mid=row.children[1]; if(!mid) return;
+   var noteEl=mid.children[1];
+   if(noteEl&&!noteEl.dataset.v789){
+    noteEl.dataset.v789="1";
+    var lab=document.createElement("span"); lab.textContent=" ・ 携帯電話"; noteEl.appendChild(lab);
+   }
+   var whenEl=row.children[2];
+   if(whenEl&&!whenEl.dataset.v789){
+    whenEl.dataset.v789="1";
+    var w=whenEl.textContent.trim();
+    var tm=w==="11/2"?"9:15":w==="10/11"?"22:41":w===""?"最近":null;
+    if(tm){
+     whenEl.textContent=w;
+     var t2=document.createElement("div"); t2.style.cssText="font-size:11.5px;color:#b0b0b5"; t2.textContent=tm; whenEl.appendChild(t2);
+    }
+   }
+  });
+  main.querySelectorAll("[data-v777]").forEach(function(row){
+   if(row.dataset.v789s) return; row.dataset.v789s="1";
+   var mid=row.children[1]; if(!mid) return;
+   var nm=mid.children[0]?mid.children[0].textContent:"";
+   var noteEl=mid.children[1];
+   if(noteEl&&noteEl.textContent.indexOf("携帯電話")<0){ var lab2=document.createElement("span"); lab2.textContent=nm==="母"?" ・ 携帯電話":" ・ 固定電話"; noteEl.appendChild(lab2); }
+  });
+ }
+ setInterval(paintTel,900);
+}catch(e){} })();
+/* ===== /v789 ===== */
 </script>
 </body>
 </html>
