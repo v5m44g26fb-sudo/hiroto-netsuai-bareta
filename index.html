@@ -762,7 +762,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v789</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v790</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -29254,6 +29254,169 @@ input, textarea, select { font-size: 16px !important; }
  setInterval(paintTel,900);
 }catch(e){} })();
 /* ===== /v789 ===== */
+/* ===== v790: three small leftovers. (1) Her X profile's いいね tab only ever showed the posts she happened to like mid-play, so on any normal run it sat empty - it now also carries the posts she has liked all along: his three profile posts (the same texts his v735 profile shows) plus fan/friend posts about him, each rendered through postEl with the heart already on. Unliking one in the tab removes it for good (additive key hb_xlikes_seed_v1 holds only the removed ids; no existing save is touched), and posts she likes during play still join through the v240/v980 collectors as before. (2) Both IG LIVE players get the viewer list the real app shows when the eye count is tapped: a bottom sheet inside the player listing nao herself and the same regular handles who fill the comment pools (v757 CMT/JOIN, v119 POOL), with the remainder folded into a ほか N 人 line read from the live counter. (3) The X notification panel (v101) re-rendered its rows fresh on every open, so nothing could ever be read or removed: rows now carry a per-item store (additive key hb_xnotif_v1, keyed by row text) - unseen rows show a blue dot, opening the panel marks what was shown as read (the dots stay for that visit, the bell badge then reflects the real unseen count), and every row has a ✕ that deletes just that notification for good. The phase-based item sets themselves are untouched. ===== */
+(function(){ try{
+ if(window.__v790) return; window.__v790=1;
+ var st=document.createElement("style");
+ st.textContent=
+ ".v790-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#1d9bf0;align-self:center}"+
+ ".v790-ndel{margin-left:auto;flex:none;background:none;border:none;color:#aab8c2;font-size:14px;cursor:pointer;padding:4px 6px}"+
+ ".v790-vsh{position:absolute;inset:0;z-index:60;background:rgba(0,0,0,.45);display:none;flex-direction:column;justify-content:flex-end}"+
+ ".v790-vsh.on{display:flex}"+
+ ".v790-vsheet{background:#fff;color:#111;border-radius:18px 18px 0 0;max-height:64%;display:flex;flex-direction:column;animation:v790up .28s ease}"+
+ "@keyframes v790up{from{transform:translateY(26px);opacity:.4}to{transform:none;opacity:1}}"+
+ ".v790-vh{display:flex;align-items:center;gap:8px;padding:14px 16px 8px}"+
+ ".v790-vh b{font-size:16px}"+
+ ".v790-vn{color:#536471;font-size:12.5px}"+
+ ".v790-vx{margin-left:auto;background:#f2f2f7;border:none;width:30px;height:30px;border-radius:50%;font-size:14px;cursor:pointer;color:#111}"+
+ ".v790-vlist{overflow-y:auto;padding:0 16px calc(14px + env(safe-area-inset-bottom))}"+
+ ".v790-vrow{display:flex;align-items:center;gap:11px;padding:8px 0;border-bottom:1px solid #f4f4f6}"+
+ ".v790-vrow .h{font-size:14px;font-weight:700}"+
+ ".v790-vrow .s{font-size:12px;color:#8e8e93}"+
+ ".v790-ava{width:38px;height:38px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px;object-fit:cover}"+
+ ".v790-vfoot{padding:10px 0 2px;color:#8e8e93;font-size:12.5px;text-align:center}";
+ document.head.appendChild(st);
+ function loadJ(k,d){ try{ var v=JSON.parse(localStorage.getItem(k)||"null"); return v==null?d:v; }catch(e){ return d; } }
+ function saveJ(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+ /* ---- (1) X profile likes tab: the posts she has liked all along ---- */
+ var SEEDS=[
+  {id:"s1", n:"井汲大翔", h:"@193hiroto", tm:"2日前", t:"レッスン終わり。今日もありがとう", m:["212","1,034","8,442"], imp:"96"},
+  {id:"s2", n:"井汲大翔", h:"@193hiroto", tm:"5日前", t:"次のファンミ、楽しみにしててね", m:["386","2,471","15,903"], imp:"141"},
+  {id:"s3", n:"井汲大翔", h:"@193hiroto", tm:"2週間前", t:"ファンミーティング追加公演が決定しました！ いつも応援ありがとうございます。詳細は順次お知らせします", m:["1,204","8,540","32,108"], imp:"210"},
+  {id:"s4", n:"大翔ファン", h:"@hiroto_ouen", tm:"2日前", t:"ファンミの王子様衣装、写真が出たけど似合いすぎて現実味がない…あの衣装で登場した瞬間、会場の空気が変わったの、思い出しても鳥肌", m:["96","412","3,208"], imp:"18"},
+  {id:"s5", n:"情報垢", h:"@info_hiroto", tm:"6日前", t:"【井汲大翔】ファンミーティング追加公演の詳細が更新されました。大阪・東京の2都市開催。申込は公式アカウントから", m:["54","890","1,764"], imp:"22"},
+  {id:"s6", n:"ゆい", h:"@yui_days", tm:"3日前", t:"なおと釜山の作戦会議した。カンジャンケジャンは絶対に外せないらしい。わかる", m:["3","0","21"]}
+ ];
+ function remSeeds(){ var a=loadJ("hb_xlikes_seed_v1",[]); return Array.isArray(a)?a:[]; }
+ function paintLikes(){
+  var box=document.querySelector("#x-ptab-likes"); if(!box||typeof postEl!=="function") return;
+  var rem=remSeeds();
+  var texts={}; box.querySelectorAll(".post .tx").forEach(function(x){ texts[x.textContent]=1; });
+  SEEDS.forEach(function(s){
+   if(rem.indexOf(s.id)>=0||texts[s.t]) return;
+   var el=postEl({n:s.n,h:s.h,t:s.t,tm:s.tm,m:s.m,imp:s.imp}, s.h.indexOf("193hiroto")>=0);
+   el.dataset.v790seed=s.id;
+   var lb=el.querySelector(".like-btn");
+   if(lb){ lb.dataset.on="1"; lb.classList.add("liked"); lb.style.color="#f91880"; lb.style.fontWeight="700"; var sv=lb.querySelector("svg"); if(sv) sv.style.fill="#f91880"; }
+   box.appendChild(el);
+  });
+  var em=box.querySelector(".x-ptab-empty"); if(em&&box.querySelector(".post")) em.remove();
+ }
+ document.addEventListener("click",function(e){
+  var b=e.target&&e.target.closest?e.target.closest('.x-ptabs [data-t="likes"]'):null; if(!b) return;
+  setTimeout(paintLikes,180); setTimeout(paintLikes,650);
+ },true);
+ document.addEventListener("click",function(e){
+  var lb=e.target&&e.target.closest?e.target.closest("#x-ptab-likes .like-btn"):null; if(!lb) return;
+  var post=lb.closest("[data-v790seed]"); if(!post) return;
+  var id=post.dataset.v790seed;
+  setTimeout(function(){
+   if(lb.dataset.on==="1") return;
+   lb.classList.remove("liked");
+   /* postEl's toggle clears dataset.on but leaves the .liked class, and the older action stores (v980's hiroto_xact_v1, v393's hb_xlikes_v1) judge by that class - left alone they would record this unlike as a like and resurrect the post as a clone on the next tab visit. Undo their entries for this post. */
+   var txEl=post.querySelector(".tx"), hdEl=post.querySelector(".hd");
+   var hd=hdEl?hdEl.textContent.trim().split("・")[0].trim():"", tx=txEl?txEl.textContent:"";
+   try{ if(window.__xAct&&window.__xAct.like&&window.__xAct.like[hd+"|"+tx]){ delete window.__xAct.like[hd+"|"+tx]; localStorage.setItem("hiroto_xact_v1",JSON.stringify(window.__xAct)); } }catch(e2){}
+   try{ var lk=JSON.parse(localStorage.getItem("hb_xlikes_v1")||"[]"); if(Array.isArray(lk)){ var li=lk.indexOf(hd+"|"+tx.slice(0,42)); if(li>=0){ lk.splice(li,1); localStorage.setItem("hb_xlikes_v1",JSON.stringify(lk)); } } }catch(e2){}
+   var rem=remSeeds(); if(rem.indexOf(id)<0){ rem.push(id); saveJ("hb_xlikes_seed_v1",rem); }
+   post.remove();
+   var box=document.querySelector("#x-ptab-likes");
+   if(box&&!box.querySelector(".post")&&!box.querySelector(".x-ptab-empty")){
+    var em=document.createElement("div"); em.className="x-ptab-empty"; em.textContent="いいねしたポストは、ここに出るよ"; box.appendChild(em);
+   }
+  },60);
+ },true);
+ setInterval(paintLikes,1600);
+ /* ---- (2) LIVE viewer list, from the same regulars as the comment pools ---- */
+ var FANS=[["nao_0324","あなた"],["wish_maron","マロン推し"],["hiro_p_","古参ファン"],["dance_ro","ダンス班"],["osaka_girl3","大阪のファン"],["lot_88","ロットダン"],["mi_ka_n","視聴中"],["saku_fan","視聴中"],["h_0823","視聴中"],["rotdan_jp","ロットダン"],["kira_kira","視聴中"],["nana_77","大阪公演に行く"],["fumi_f","視聴中"],["yuu_ka","視聴中"],["maron_papa","視聴中"],["wish_0316","視聴中"],["p_q_3","視聴中"]];
+ function colFor(name){ var h=0; for(var i=0;i<name.length;i++) h=(h*31+name.charCodeAt(i))%360; return "hsl("+h+",55%,55%)"; }
+ function buildSheet(container){
+  var sh=container.querySelector(".v790-vsh"); if(sh) return sh;
+  sh=document.createElement("div"); sh.className="v790-vsh";
+  sh.innerHTML='<div class="v790-vsheet"><div class="v790-vh"><b>視聴者</b><span class="v790-vn"></span><button type="button" class="v790-vx">✕</button></div><div class="v790-vlist"></div></div>';
+  container.appendChild(sh);
+  sh.addEventListener("click",function(e){ if(e.target===sh) sh.classList.remove("on"); });
+  sh.querySelector(".v790-vx").addEventListener("click",function(){ sh.classList.remove("on"); });
+  return sh;
+ }
+ function openSheet(container,count){
+  var sh=buildSheet(container);
+  sh.querySelector(".v790-vn").textContent=count.toLocaleString("ja-JP")+" 人が視聴中";
+  var html=FANS.map(function(f){
+   var ava=f[0]==="nao_0324"
+    ? '<img class="v790-ava" src="assets/nao-avatar4.jpg" alt="">'
+    : '<span class="v790-ava" style="background:'+colFor(f[0])+'">'+f[0].charAt(0).toUpperCase()+'</span>';
+   return '<div class="v790-vrow">'+ava+'<span><div class="h">'+f[0]+'</div><div class="s">'+f[1]+'</div></span></div>';
+  }).join("");
+  if(count>FANS.length) html+='<div class="v790-vfoot">ほか '+(count-FANS.length).toLocaleString("ja-JP")+' 人</div>';
+  sh.querySelector(".v790-vlist").innerHTML=html;
+  sh.classList.add("on");
+ }
+ setInterval(function(){
+  var lv=document.getElementById("v757-live");
+  if(lv){ var vw=lv.querySelector(".vw");
+   if(vw&&!vw.dataset.v790){ vw.dataset.v790="1"; vw.style.cursor="pointer"; vw.title="視聴者一覧";
+    vw.addEventListener("click",function(){ var nEl=lv.querySelector(".vw .n"); var n=parseInt(((nEl?nEl.textContent:"")||"").replace(/[^0-9]/g,""),10)||0; openSheet(lv,n); }); } }
+  var lg=document.getElementById("ig-live");
+  if(lg){ var pill=lg.querySelector("#live-view");
+   if(pill&&!pill.dataset.v790){ pill.dataset.v790="1"; pill.style.cursor="pointer"; pill.title="視聴者一覧";
+    pill.addEventListener("click",function(){ var n=parseInt((pill.textContent||"").replace(/[^0-9]/g,""),10)||0; openSheet(lg,n); }); } }
+ },1000);
+ /* ---- (3) X notifications: per-item read + delete ---- */
+ function nStore(){ var s=loadJ("hb_xnotif_v1",{}); if(!s||typeof s!=="object") s={}; if(!Array.isArray(s.seen)) s.seen=[]; if(!Array.isArray(s.del)) s.del=[]; return s; }
+ function nKey(row){ return (row.textContent||"").replace(/✕/g,"").replace(/\s+/g," ").trim().slice(0,80); }
+ function nEmpty(list){
+  var rows=list.querySelectorAll(":scope > div:not(.v790-empty)");
+  var em=list.querySelector(".v790-empty");
+  if(!rows.length&&!em){ em=document.createElement("div"); em.className="v790-empty"; em.style.cssText="padding:28px 16px;color:#536471;font-size:13.5px;text-align:center"; em.textContent="通知はありません"; list.appendChild(em); }
+  if(rows.length&&em) em.remove();
+ }
+ function nBadge(){
+  var bd=document.querySelector("#x-bell-n"); var list=document.querySelector("#x-notif-list"); if(!bd||!list) return;
+  if(!list.querySelector(":scope > div")) return;
+  var s=nStore(), un=0;
+  list.querySelectorAll(":scope > div:not(.v790-empty)").forEach(function(r){ if(s.seen.indexOf(nKey(r))<0) un++; });
+  if(un>0){ bd.textContent=un; bd.style.display="flex"; } else bd.style.display="none";
+ }
+ function nProc(){
+  var list=document.querySelector("#x-notif-list"); if(!list) return;
+  var s=nStore();
+  list.querySelectorAll(":scope > div:not(.v790-empty)").forEach(function(row){
+   var key=nKey(row);
+   if(s.del.indexOf(key)>=0){ row.remove(); return; }
+   if(row.dataset.v790) return;
+   row.dataset.v790="1";
+   if(s.seen.indexOf(key)<0){ var dt=document.createElement("span"); dt.className="v790-dot"; row.insertBefore(dt,row.firstChild); }
+   var del=document.createElement("button"); del.type="button"; del.className="v790-ndel"; del.textContent="✕"; del.setAttribute("aria-label","この通知を削除");
+   row.appendChild(del);
+  });
+  nEmpty(list);
+ }
+ document.addEventListener("click",function(e){
+  var del=e.target&&e.target.closest?e.target.closest("#x-notif-list .v790-ndel"):null; if(!del) return;
+  e.stopPropagation();
+  var row=del.closest("div"); if(!row) return;
+  var s=nStore(); var key=nKey(row);
+  if(s.del.indexOf(key)<0){ s.del.push(key); saveJ("hb_xnotif_v1",s); }
+  row.remove();
+  var list=document.querySelector("#x-notif-list"); if(list) nEmpty(list);
+ },true);
+ var nWasOpen=false;
+ setInterval(function(){
+  var panel=document.querySelector("#x-notif"); if(!panel) return;
+  var open=panel.style.display==="flex";
+  if(open){
+   nProc();
+   if(!nWasOpen){
+    var list=document.querySelector("#x-notif-list"); var s=nStore(); var changed=false;
+    if(list) list.querySelectorAll(":scope > div:not(.v790-empty)").forEach(function(r){ var k=nKey(r); if(s.seen.indexOf(k)<0){ s.seen.push(k); changed=true; } });
+    if(changed) saveJ("hb_xnotif_v1",s);
+   }
+  } else if(nWasOpen){ nBadge(); }
+  nWasOpen=open;
+ },600);
+}catch(e){} })();
+/* ===== /v790 ===== */
 </script>
 </body>
 </html>
