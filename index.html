@@ -743,7 +743,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v798</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v799</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -2708,11 +2708,12 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  v.appendChild(player);
  let segs=[], idx=0, timer=null;
  const draw=()=>{ const [src,cap]=segs[idx];
+  document.body.classList.add("hlp-open");
   player.querySelector("#hlp-img").src=src; player.querySelector("#hl-cap").textContent=cap;
   player.querySelector("#hlp-bars").innerHTML=segs.map((_,i)=>'<span style="flex:1;height:3px;border-radius:2px;background:'+(i<idx?"#fff":i===idx?"#fff":"rgba(255,255,255,.35)")+';opacity:'+(i===idx?".95":"1")+'"></span>').join("");
   clearTimeout(timer); timer=setTimeout(()=>step(1),3500); };
  const step=d=>{ idx+=d; if(idx<0) idx=0; if(idx>=segs.length){ close(); return; } draw(); };
- const close=()=>{ player.style.display="none"; clearTimeout(timer); };
+ const close=()=>{ player.style.display="none"; clearTimeout(timer); document.body.classList.remove("hlp-open"); };
  player.querySelector("#hl-x").addEventListener("click",close);
  player.querySelector("#hl-next").addEventListener("click",()=>step(1));
  player.querySelector("#hl-prev").addEventListener("click",()=>step(-1));
@@ -2720,6 +2721,8 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   b.innerHTML='<span class="ring"><img loading="lazy" decoding="async" src="'+cover+'" alt=""></span>'+label;
   b.addEventListener("click",()=>{ segs=ss; idx=0; player.querySelector("#hl-title").textContent=label; player.style.display="flex"; draw(); });
   row.appendChild(b); });
+ /* v799: later blocks (e.g. v762 highlights) open THIS player through here */
+ window.__hlOpenHis=(label,ss)=>{ if(!ss||!ss.length) return; segs=ss; idx=0; player.querySelector("#hl-title").textContent=label; player.style.display="flex"; draw(); };
 })();
 /* ===== v117: RESTORE v103/v104/v105 (lost in the v106 slice) + voicemail ===== */
 /* ===== v103R: friend chats get a stamp picker too ===== */
@@ -19094,11 +19097,14 @@ window.__newsShare=function(btn){ try{
    b.innerHTML='<span class="ring"><img src="'+H.cov+'" alt=""></span><span class="lb">'+H.lb+'</span>';
    b.addEventListener("click", function(){
     try{
-     hlSegs=H.segs;
-     var fi=document.getElementById("hl-fimg"); if(fi) fi.src="assets/ig-avatar.jpg";
-     var fn=document.getElementById("hl-fname"); if(fn) fn.textContent="193.hiroto_jixiang ・ ハイライト";
-     var hv=document.getElementById("hl-view"); if(hv) hv.classList.add("on");
-     if(typeof hlShow==="function") hlShow(0);
+     if(typeof window.__hlOpenHis==="function"){ window.__hlOpenHis(H.lb, H.segs); }
+     else{
+      hlSegs=H.segs;
+      var fi=document.getElementById("hl-fimg"); if(fi) fi.src="assets/ig-avatar.jpg";
+      var fn=document.getElementById("hl-fname"); if(fn) fn.textContent="193.hiroto_jixiang ・ ハイライト";
+      var hv=document.getElementById("hl-view"); if(hv) hv.classList.add("on");
+      if(typeof hlShow==="function") hlShow(0);
+     }
      var s=seenSet(); if(s.indexOf(k)<0){ s.push(k); try{ localStorage.setItem("hb_hishl_seen_v1", JSON.stringify(s)); }catch(e){} }
      b.classList.add("seen");
     }catch(e){}
@@ -20275,6 +20281,15 @@ function shareRecord(){ const t="『熱愛バレた件』この夜の記録🔥\
   const done=()=>toast("📤 <b>記録をコピーしました</b>： SNSに貼ってシェアできるよ");
   if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done).catch(()=>{ toast("📋 記録： IG 342→"+$("#w-ig").textContent+" ／ X 189→"+$("#w-x").textContent); }); }
   else done(); }
+/* ===== v799: his highlight row scrolls sideways so every highlight button is reachable ===== */
+(function(){ try{
+ var st=document.createElement("style");
+ st.textContent="#v-hisig .stories{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}"+
+ "#v-hisig .stories::-webkit-scrollbar{display:none}"+
+ "#v-hisig .stories>button{flex:none}"+
+ "body.hlp-open .push{transform:translateY(-190%)!important;pointer-events:none!important}";
+ document.head.appendChild(st);
+}catch(e){} })();
 </script>
 <style id="tinder-layer">
 <style id="tinder-layer">
