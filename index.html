@@ -592,7 +592,7 @@ input,textarea{font-size:16px!important}
 <div class="ph"><img loading="lazy" decoding="async" class="avatar" src="assets/ig-avatar.jpg" width="30" height="30" alt=""> 193.hiroto_jixiang <span class="verified">☑</span><span style="margin-left:auto;color:#8e8e93">…</span></div>
 <img loading="lazy" decoding="async" class="pimg" src="assets/insta-post.jpg" alt="ひろとの投稿スクリーンショット">
 <div class="acts"><span class="like-btn">❤️</span><span>💬 43</span><span>✈</span><span class="save-btn">🔖</span></div>
-<div class="cap">いいね！：<b>__m2326</b>、他<br><b>193.hiroto_jixiang</b> このまま時間が止まればいいのに🙃<br><span style="color:#8e8e93;font-size:12px">11月1日</span></div>
+<div class="cap">いいね！：<b>__m2326</b>さん、他<br><b>193.hiroto_jixiang</b> このまま時間が止まればいいのに🙃<br><span style="color:#8e8e93;font-size:12px">11月1日</span></div>
 <div id="his-cmts">
 <div class="cmt"><b>rottdan_a</b>この写真すき！</div>
 <div class="cmt"><b>hiro_pyon</b>ほんとそれ〜！ずっとこの笑顔見てたい</div>
@@ -743,7 +743,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v799</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v800</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -857,7 +857,7 @@ async function ch2after(t){ later(async()=>{ if(!alive(t))return; const _c2=docu
 async function ch3(t){ addDayChip("10月12日（日）"); setChapterWidget("第3話『告白』","帰り道。駅までの並木道"); chapterCard("第3話","告白","10月12日（日）夕方 —— 遠回りの帰り道。<br>LINEを開いてね");
   const _ci=document.createElement("div"); _ci.innerHTML='<img loading="lazy" decoding="async" src="assets/scene-confess3.jpg" alt="" style="width:100%;border-radius:14px;display:block;margin:4px 0 8px">'; $("#chat").appendChild(_ci); $("#chat").scrollTop=$("#chat").scrollHeight;
   await himMsg("なあ、なお。ここで、ええかな",700); if(!alive(t))return; await himMsg("言いたいこと、ずっと我慢してたやつ"); if(!alive(t))return; await himMsg("……今日こそ、ちゃんと言いたかってん");
-  if(!alive(t))return; const yesEnd=async()=>{ if(!alive(t))return; await himMsg("……ほんま？　夢ちゃう？"); if(!alive(t))return; await himMsg("ありがとう。……あかん、顔にやける。帰り道、ずっと変な顔しとるわ、俺"); await himMsg("大事にするわ。……あかん、手汗すごい。……よろしくな"); await himVoice("assets/vm-yoroshiku.mp3","0:07"); later(()=>chapter(4),2200); };
+  if(!alive(t))return; const yesEnd=async()=>{ if(!alive(t))return; await himMsg("……ほんま？　夢ちゃう？"); if(!alive(t))return; await himMsg("ありがとう。……あかん、顔、にやける。帰り道、ずっと変な顔しとるわ、俺"); await himMsg("大事にするわ。……あかん、手汗すごい。……よろしくな"); await himVoice("assets/vm-yoroshiku.mp3","0:07"); later(()=>chapter(4),2200); };
   const confess=async()=>{ if(!alive(t))return; await himMsg("好きやねん。……なおのことが、好きでたまらん"); if(!alive(t))return; await himMsg("俺の、彼女になってほしい"); if(!alive(t))return; await himVoice("assets/vm-confess.mp3","0:03");
   if(!alive(t))return; askChoices("なおの答えは——",[
     {label:"うん。付き合う",fn:yesEnd},
@@ -1003,14 +1003,14 @@ function meMsg(text){ pop();const d=document.createElement("div");d.className="m
 function askChoices(q,opts){const w=$("#choices");w.innerHTML=`<div class="q">${q}</div>`;opts.forEach(o=>{const b=document.createElement("button");b.textContent=o.label;b.addEventListener("click",()=>{ if(w.dataset.done) return; w.dataset.done="1"; $$("#choices button").forEach(x=>x.disabled=true); w.classList.remove("on"); meMsg(o.label); o.fn(); setTimeout(()=>{delete w.dataset.done},600); });w.appendChild(b)});w.classList.add("on");$("#chat").scrollTop=$("#chat").scrollHeight}
 async function lineSequence1(){
 push("LINE","#06c755","💬","ひろと","「なお」——タップでトークを開く",()=>{show("line");openChat()});
-await himMsg("なお"); await himMsg("ニュース、見たか？"); const _cs=document.querySelector("#chat"); const _sis=document.createElement("div"); _sis.style.cssText="margin:10px 4px"; _sis.innerHTML='<img src="assets/scene-scandal2.jpg" style="width:100%;border-radius:14px;display:block">'; _cs.appendChild(_sis); _cs.scrollTop=_cs.scrollHeight; await himMsg("ごめん、ほんまごめん。先に言うべきやった。ニュースで知る形になって、ほんまにごめん");
+await himMsg("なお"); await himMsg("ニュース、見たか？"); const _cs=document.querySelector("#chat"); const _sis=document.createElement("div"); _sis.style.cssText="margin:10px 4px"; _sis.innerHTML='<img src="assets/scene-scandal2.jpg" style="width:100%;border-radius:14px;display:block">'; _cs.appendChild(_sis); _cs.scrollTop=_cs.scrollHeight; await himMsg("ごめん、ほんまごめん。先に言うべきやった。ニュースで知る形になって……今、どこにおる？");
 askChoices("なおの返信を選んで",[
-{label:"見た。けど大丈夫",fn:async()=>{state.choice1="strong";await himMsg("ほんまに大丈夫？ 無理してへん？");await himMsg("……泣きたかったら、泣いていいからな");seq1b();}},
+{label:"見た。けど大丈夫",fn:async()=>{state.choice1="strong";await himMsg("ほんまに大丈夫？ 無理してへん？");await himMsg("……俺も、手、震えてるわ");seq1b();}},
 {label:"ちょっと、怖い…",fn:async()=>{state.choice1="scared";await himMsg("怖がらせて、ごめん");await himMsg("俺がなんとかするから。なおは一人で抱えんといて");await himVoice("assets/vm-support.mp3","0:05");seq1b();}},
 {label:"声が聞きたい",fn:async()=>{state.choice1="call";await himMsg("俺も。顔、見えんでも声は届く");await himMsg("今かける");later(showIncomingCall,1200);}},
 ]);
 }
-async function seq1b(){ await himMsg("……いてくれて、ありがとう"); await himMsg("俺はなんとかやっとる。……なおは、寝れてるか？"); await himMsg("なおは何も悪ない。……それだけは、ほんまやから"); await himVoice("assets/voice-msg-scandal.mp3","0:06"); lineSequence2(); }
+async function seq1b(){ await himMsg("いてくれて、ありがとう"); await himMsg("俺はなんとかやっとる。……なおは、寝れてるか？"); await himMsg("なおは、なんも悪ないからな"); await himVoice("assets/voice-msg-scandal.mp3","0:06"); lineSequence2(); }
 async function lineSequence2(){ if(!state.started||state._seq2) return; state._seq2=true;
   await himPhoto("assets/cafe3.jpg"); await himMsg("この写真は、俺のスマホの中だけ。誰にも渡してへん"); await himStamp("🥺");
 askChoices("なおの返信を選んで",[
@@ -1043,7 +1043,7 @@ $("#call-end").addEventListener("click",async()=>{ if(state._answered){ logCall(
     {label:"私のせいでごめん",fn:async()=>{ await himMsg("ちゃう。なおのせいちゃう"); await himMsg("きっかけは俺の油断や。……でも、後悔はしてへん"); }},
     {label:"声が聞けてよかった",fn:async()=>{ await himMsg("俺もや。マネージャー経由でも、繋がってる気がしてん"); await himMsg("直接話せるまで、もうちょっとだけ待ってて"); }}]); }
    else { await himMsg("俺は平気。ほんまや"); }
-   return; } show("line"); openChat(); await himMsg("出てくれて、ありがとうな"); await himMsg("なおの声聞いたら、だいぶ落ち着いたわ"); await himMsg("……声、聞けたから大丈夫や。なおは今日、もう寝よ"); await himMsg("なおは何も悪ない。それは、ほんまやから"); lineSequence2();});
+   return; } show("line"); openChat(); await himMsg("出てくれて、ありがとうな"); await himMsg("なおの声聞いたら、だいぶ落ち着いたわ"); await himMsg("なおは今日、もう寝よ。……明日も、連絡するわ"); await himMsg("なおは何も悪ない。それは、ほんまやから"); lineSequence2();});
 async function ending(kind){ if(state.ended) return; state.ended=true;
 const box={open:{h:"エンディング：堂々と",t:"翌日、ひろとは自分の言葉で、ファンに短く伝えた。「大事な人がいます」——騒ぎは続いたけど、応援の声も少しずつ増えていった。隠さないと決めた二人のLINEは、前よりずっと素直なものになった。",news:"本人が交際を認めるコメント　「大事な人がいます」"},
 wait:{h:"エンディング：静かに待つ",t:"二人は、表向き静かに過ごすことにした。騒ぎが落ち着いたら、ひろとの投稿に小さくコーヒーの絵文字が増えるはず。二人だけの合図。知ってる人にだけ分かる、やつ。",news:"熱愛報道は沈静化へ　二人は静観の構え"},
@@ -1228,11 +1228,11 @@ document.addEventListener("click",e=>{const b=e.target.closest(".like-btn"); if(
 /* ===== v2: infinite generators ===== */
 const GEN_NAMES=["fan_mama","rottdan_2","oshi_katsu_jp","hana_22","mio_p","yume_ko","sora_machi","ebiko_love"];
 const GEN_MEN_HOT=["@nao_0324 まだ信じたくない…","@nao_0324 説明してほしい、ほんとに","@nao_0324 そのカフェ投稿、やっぱ匂わせ？"];
-const GEN_MEN_OK=["@nao_0324 応援してるよ、負けないで","@nao_0324 大翔のこと、頼んだよ","@nao_0324 幸せならそれが一番やと思う","@nao_0324 無理すんな、味方もおる","@nao_0324 本人の言葉、待ってた"];
+const GEN_MEN_OK=["@nao_0324 応援してるよ、負けないで","@nao_0324 大翔のこと、頼んだよ","@nao_0324 幸せならそれが一番やと思う","@nao_0324 無理すんな、味方もおる","@nao_0324 本人の言葉、待ってた","@nao_0324 複雑な気持ちはある。でも叩くのは違うと思う","@nao_0324 まだ信じきれん自分もおるけど、本人の言葉は聞く"];
 const GEN_IG_HOT=["やっぱり相手この人か…","匂わせだけはモヤる","説明まだ？","ネックレスの件、答えてほしい","ファンミの発言と矛盾してない？","え、まじ？","うそでしょ","ちょっと待って","😢","…"];
-const GEN_IG_OK=["応援に来ました！","大翔のこと、幸せにしてあげてな","二人のペースでええと思う","🤍","泣いた…","お幸せに！","ずっと応援してます"];
-const GEN_IG_OK_A2=["炎上落ち着いてきたね","最初は驚いたけど、今は応援派です","コメント欄、平和になってきた","2人とも笑顔でよかった","ネックレスおそろいなの、気づいた人いる？","もう普通に応援できる空気になってきた"];
-const GEN_MEN_OK_A2=["@nao_0324 応援してるよ、負けないで","@nao_0324 大翔のこと大事にしてあげてね","@nao_0324 幸せならそれが一番だと思う","@nao_0324 無理しないでね、味方もいるよ","@nao_0324 本人の言葉、信じてよかった","@nao_0324 静かに見守ってるよ","@nao_0324 大翔の笑顔が戻っててよかった","@nao_0324 ゆっくりでいいから、また投稿してね"];
+const GEN_IG_OK=["応援に来ました！","大翔のこと、幸せにしてあげてな","二人のペースでええと思う","🤍","泣いた…","お幸せに！","ずっと応援してます","正直、まだ整理ついてへんけど…見守る","複雑やけど、ステージの彼は変わらんかった"];
+const GEN_IG_OK_A2=["炎上落ち着いてきたね","最初は驚いたけど、今は応援派です","コメント欄、平和になってきた","2人とも笑顔でよかった","ネックレスおそろいなの、気づいた人いる？","もう普通に応援できる空気になってきた","まだモヤる日もあるけどな","時間かかったけど、受け入れてきた"];
+const GEN_MEN_OK_A2=["@nao_0324 応援してるよ、負けないで","@nao_0324 大翔のこと大事にしてあげてね","@nao_0324 幸せならそれが一番だと思う","@nao_0324 無理しないでね、味方もいるよ","@nao_0324 本人の言葉、信じてよかった","@nao_0324 静かに見守ってるよ","@nao_0324 大翔の笑顔が戻っててよかった","@nao_0324 ゆっくりでいいから、また投稿してね","@nao_0324 正直、まだ複雑な日もある"];
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function genContent(){ if(state._genN>=16) return; state._genN=(state._genN||0)+1;
   const ok=Math.random()<(state.act2?0.85:0.45); const nm=pick(GEN_NAMES);
@@ -1309,7 +1309,7 @@ $("#call-decline").addEventListener("click",async()=>{ logCall("📵 "+(state.ca
     {label:"内容、教えて",fn:async()=>{ await himMsg("俺から聞いて。……静かにしとけ、ってだけ"); await himMsg("なおは、いつも通りでええから"); }},
     {label:"ごめん、出れなかった",fn:async()=>{ await himMsg("謝らんでええ。知らん番号、急に来たら怖いよな"); await himMsg("次は俺から、ちゃんとかける"); }}]); }
    else { await himMsg("内容は俺から聞いて"); }
-   return; } show("line"); openChat(); await himMsg("出れんかった？",300); await himMsg("大丈夫、気にせんといて"); await himMsg("文字でも、なおと話せたらええねん"); await himMsg("俺は平気や。……文字でも話せるし"); await himMsg("なおのせいちゃうからな。……それだけは、ほんま"); lineSequence2(); });
+   return; } show("line"); openChat(); await himMsg("出れんかった？",300); await himMsg("大丈夫、気にせんといて"); await himMsg("文字でも、なおと話せたらええねん"); await himMsg("俺は平気や"); await himMsg("寝てたんやったら、ごめん。明日また連絡するな"); lineSequence2(); });
 /* ===== v2: act2 next morning ===== */
 async function startAct2(kind){ if(state._act2) return; kind=kind||state.ending||"wait"; state._act2=true; state.act2=true; state._mgrDone=true; $("#lock-date").textContent="11月3日 月曜日";
   const ec=$("#endcard"); if(ec) ec.remove();
@@ -3717,7 +3717,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    calm:["申込み、もうした？","私は大阪も東京も入れた","当たったら服どうする？","かずが太鼓判押してた店、今度いこ","推しの話になると止まらんの、なおだけやで笑","写真、また送ってな"],
    scandal:["ねえ、例のニュース…なお、大丈夫？","無理に返さんでいいからね","私らはいつも通りやで"],
    act2:["公表、おめでとう！","これからは堂々と応援できるね","二人の写真、待ってる"],
-   act2w:["表向きは静かでも、私らはいつも通りやで","合図の話、聞いたよ。……かわいいやん","無理だけはすんなよ"],act2a:["連絡、待ってるからね","離れてても、味方は変わらんよ","なおのペースでいいからね"]},
+   act2w:["表向きは静かでも、私らはいつも通りやで","二人のペースでええと思う。……応援してるで","無理だけはすんなよ"],act2a:["連絡、待ってるからね","離れてても、味方は変わらんよ","なおのペースでいいからね"]},
   rottdan:{name:"ロットダンの現場仲間",h:"@rottdan_a",ava:"assets/default-avatar.svg",log:[["f","大阪公演、おつかれさま！ 整番よかったね"]],
    calm:["次の現場、東京も行く？","グッズ列、朝から並ぶ予定","ペンラの電池、もう替えた？","セトリ予想、当たってたね","遠征組、宿どこにした？"],
    scandal:["いろいろ言われてるけど、現場の空気は変わらんよ","本人の言葉が出るまで待つのがファンだよね","叩いてる垢、ミュート推奨"],
@@ -6131,7 +6131,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   try{ const posts=document.querySelectorAll("#v-hisig .ig-post"); if(!posts.length) return;
    const c=posts[0].cloneNode(true);
    const img=c.querySelector("img.pimg"); if(img){ img.src="assets/hoodie.jpg"; img.removeAttribute("srcset"); }
-   const cap=c.querySelector(".cap"); if(cap) cap.innerHTML='いいね！：<b>rottdan_ouen</b>、他<br><b>193.hiroto_jixiang</b> ただいま、日常。練習行ってくる。いつも、ありがとう<br><span style="color:#8e8e93;font-size:12px">11月3日</span>';
+   const cap=c.querySelector(".cap"); if(cap) cap.innerHTML='いいね！：<b>rottdan_ouen</b>、<b>momo_7</b>、他<br><b>193.hiroto_jixiang</b> ただいま、日常。練習行ってくる。いつも、ありがとう<br><span style="color:#8e8e93;font-size:12px">11月3日</span>';
    const cm=c.querySelector("#his-cmts"); if(cm){ cm.removeAttribute("id"); cm.innerHTML='<div class="cmt"><b>rottdan_a</b>待ってたよ！</div><div class="cmt"><b>mio_wish</b>無理しないでね、応援してる</div>'; }
    const av=c.querySelectorAll("[id]"); av.forEach(el=>el.removeAttribute("id"));
    posts[0].parentNode.insertBefore(c, posts[0]);
@@ -6194,7 +6194,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   try{ const posts=document.querySelectorAll("#v-hisig .ig-post"); if(!posts.length) return;
    const c=posts[0].cloneNode(true);
    const img=c.querySelector("img.pimg"); if(img){ img.src="assets/stage.jpg"; img.removeAttribute("srcset"); }
-   const cap=c.querySelector(".cap"); if(cap) cap.innerHTML='いいね！：<b>rottdan_ouen</b>、他<br><b>193.hiroto_jixiang</b> レッスン終わり。今日も普通のいちにち。……悪くない<br><span style="color:#8e8e93;font-size:12px">11月3日</span>';
+   const cap=c.querySelector(".cap"); if(cap) cap.innerHTML='いいね！：<b>rottdan_ouen</b>さん、他<br><b>193.hiroto_jixiang</b> レッスン終わり。今日も普通のいちにち。……悪くない<br><span style="color:#8e8e93;font-size:12px">11月3日</span>';
    const cm=c.querySelector("#his-cmts"); if(cm){ cm.removeAttribute("id"); cm.innerHTML='<div class="cmt"><b>rottdan_a</b>普通の日々が戻ってきて嬉しい</div><div class="cmt"><b>mio_wish</b>今日もおつかれさま！</div>'; }
    c.querySelectorAll("[id]").forEach(el=>el.removeAttribute("id"));
    posts[0].parentNode.insertBefore(c, posts[0]);
@@ -7682,8 +7682,8 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
 
 /* ===== v400: Instagram posts aligned with the Tinder version ===== */
 (function(){
- const CAPS={"ig-fanmeet2.jpg": "<div class=\"lk-line\">いいね！：<b>yui_s</b>、他</div><div class=\"cap-body\"><b>nao_0324</b> KO1KEYZ 1stファンミーティング🎤 最高だった…余韻<div style=\"color:#8e8e93;font-size:12px;margin-top:2px\">9月13日</div></div><span class=\"cap-more\" style=\"display: none;\">… 続きを読む</span>", "ig-teishoku2.jpg": "<div class=\"lk-line\">いいね！：<b>momo_7</b>、他</div><div class=\"cap-body\"><b>nao_0324</b> からあげ定食は正義🍗 蒸し野菜もついてて偉い<div style=\"color:#8e8e93;font-size:12px;margin-top:2px\">10月2日</div></div><span class=\"cap-more\" style=\"display: none;\">… 続きを読む</span>", "ig-fanmeet2.jpg": "<div class=\"lk-line\">いいね！：<b>saki.tea</b>、他</div><div class=\"cap-body\"><b>nao_0324</b> 遠征の思い出💚 ペンラの光、きれいだった <div style=\"color:#8e8e93;font-size:12px;margin-top:2px\">7月19日</div></div><span class=\"cap-more\" style=\"display: none;\">… 続きを読む</span>", "ig-bday.jpg": "<div class=\"lk-line\">いいね！：<b>rina_rin</b>、他</div><div class=\"cap-body\"><b>nao_0324</b> 井汲大翔、お誕生日おめでとう🤍 歌ってる姿がいちばんすき。ずっと応援してる<div style=\"color:#8e8e93;font-size:12px;margin-top:2px\">8月23日</div></div><span class=\"cap-more\" style=\"display: none;\">… 続きを読む</span>", "ig-gamcheon.jpg": "<div class=\"lk-line\">いいね！：<b>saki.tea</b>、他</div><div class=\"cap-body\"><b>nao_0324</b> 甘川文化村、色づかいがかわいすぎた🎨 坂はきつかったけど…<div style=\"color:#8e8e93;font-size:12px;margin-top:2px\">8月28日</div></div><span class=\"cap-more\" style=\"display: none;\">… 続きを読む</span>", "ig-western2.jpg": "<div class=\"lk-line\">いいね！：<b>kana__k</b>、他</div><div class=\"cap-body\"><b>nao_0324</b> 洋食の日🍽️ ハンバーグも、チーズのポークも全部あたりだった <div style=\"color:#8e8e93;font-size:12px;margin-top:2px\">10月20日</div></div><span class=\"cap-more\" style=\"display: none;\">… 続きを読む</span>", "ig-kejang.jpg": "<div class=\"lk-line\">いいね！：<b>kana__k</b>、他</div><div class=\"cap-body\"><b>nao_0324</b> 釜山で韓国料理🦀 カンジャンケジャン、やっぱり優勝だった <div style=\"color:#8e8e93;font-size:12px;margin-top:2px\">8月30日</div></div><span class=\"cap-more\" style=\"display: none;\">… 続きを読む</span>", "sakuya-post.jpg": "<div class=\"lk-line\">いいね！：<b>momo_7</b>、他</div><div class=\"cap-body\"><b>nao_0324</b> サクヤの言葉選びがすき。インタビュー読んで、今日もちょっと優しい気持ちになった💚 NCT WISH、ずっと見てたい<div style=\"color:#8e8e93;font-size:12px;margin-top:2px\">9月14日</div></div><span class=\"cap-more\" style=\"display: none;\">… 続きを読む</span>"};
- const NEW=[["cafe-latte.jpg", "<div class=\"lk-line\">いいね！：<b>kana__k</b>、他</div><div class=\"cap-body\"><b>nao_0324</b> 静かなカフェで、ほっとした日☕ <div style=\"color:#8e8e93;font-size:12px;margin-top:2px\">11月1日</div></div><span class=\"cap-more\" style=\"display: none;\">… 続きを読む</span>"], ["nao-cafe2.jpg", "<div class=\"lk-line\">いいね！：<b>kana__k</b>、他</div><div class=\"cap-body\"><b>nao_0324</b> いちごのショートとカフェオレ🍰 しあわせな日 <div style=\"color:#8e8e93;font-size:12px;margin-top:2px\">10月26日</div></div><span class=\"cap-more\" style=\"display: none;\">… 続きを読む</span>"], ["takoyaki.jpg", "<div class=\"lk-line\">いいね！：<b>momo_7</b>、他</div><div class=\"cap-body\"><b>nao_0324</b> 屋台のたこ焼きが優勝してた日🐙 <div style=\"color:#8e8e93;font-size:12px;margin-top:2px\">10月4日</div></div><span class=\"cap-more\" style=\"display: none;\">… 続きを読む</span>"], ["nao-hotel.jpg", "<div class=\"lk-line\">いいね！：<b>saki.tea</b>、他</div><div class=\"cap-body\"><b>nao_0324</b> 釜山のホテルで📸 この服、お気に入り <div style=\"color:#8e8e93;font-size:12px;margin-top:2px\">8月29日</div></div><span class=\"cap-more\" style=\"display: none;\">… 続きを読む</span>"]];
+ const CAPS={"ig-fanmeet2.jpg": "<div class=\"lk-line\">いいね！：<b>yui_s</b>、他</div><div class=\"cap-body\"><b>nao_0324</b> KO1KEYZ 1stファンミーティング🎤 最高だった…余韻<div style=\"color:#8e8e93;font-size:12px;margin-top:2px\">9月13日</div></div><span class=\"cap-more\" style=\"display: none;\">… 続きを読む</span>", "ig-teishoku2.jpg": "<div class=\"lk-line\">いいね！：<b>momo_7</b>、他</div><div class=\"cap-body\"><b>nao_0324</b> からあげ定食は正義🍗 蒸し野菜もついてて偉い<div style=\"color:#8e8e93;font-size:12px;margin-top:2px\">10月2日</div></div><span class=\"cap-more\" style=\"display: none;\">… 続きを読む</span>", "ig-fanmeet2.jpg": "<div class=\"lk-line\">いいね！：<b>saki.tea</b>、他</div><div class=\"cap-body\"><b>nao_0324</b> 遠征の思い出💚 ペンラの光、きれいだった <div style=\"color:#8e8e93;font-size:12px;margin-top:2px\">7月19日</div></div><span class=\"cap-more\" style=\"display: none;\">… 続きを読む</span>", "ig-bday.jpg": "<div class=\"lk-line\">いいね！：<b>rina_rin</b>、<b>yui_s</b>、他</div><div class=\"cap-body\"><b>nao_0324</b> 井汲大翔、お誕生日おめでとう🤍 歌ってる姿がいちばんすき。ずっと応援してる<div style=\"color:#8e8e93;font-size:12px;margin-top:2px\">8月23日</div></div><span class=\"cap-more\" style=\"display: none;\">… 続きを読む</span>", "ig-gamcheon.jpg": "<div class=\"lk-line\">いいね！：<b>saki.tea</b>、他</div><div class=\"cap-body\"><b>nao_0324</b> 甘川文化村、色づかいがかわいすぎた🎨 坂はきつかったけど…<div style=\"color:#8e8e93;font-size:12px;margin-top:2px\">8月28日</div></div><span class=\"cap-more\" style=\"display: none;\">… 続きを読む</span>", "ig-western2.jpg": "<div class=\"lk-line\">いいね！：<b>kana__k</b>、他</div><div class=\"cap-body\"><b>nao_0324</b> 洋食の日🍽️ ハンバーグも、チーズのポークも全部あたりだった <div style=\"color:#8e8e93;font-size:12px;margin-top:2px\">10月20日</div></div><span class=\"cap-more\" style=\"display: none;\">… 続きを読む</span>", "ig-kejang.jpg": "<div class=\"lk-line\">いいね！：<b>kana__k</b>さん、他</div><div class=\"cap-body\"><b>nao_0324</b> 釜山で韓国料理🦀 カンジャンケジャン、やっぱり優勝だった <div style=\"color:#8e8e93;font-size:12px;margin-top:2px\">8月30日</div></div><span class=\"cap-more\" style=\"display: none;\">… 続きを読む</span>", "sakuya-post.jpg": "<div class=\"lk-line\">いいね！：<b>momo_7</b>、他</div><div class=\"cap-body\"><b>nao_0324</b> サクヤの言葉選びがすき。インタビュー読んで、今日もちょっと優しい気持ちになった💚 NCT WISH、ずっと見てたい<div style=\"color:#8e8e93;font-size:12px;margin-top:2px\">9月14日</div></div><span class=\"cap-more\" style=\"display: none;\">… 続きを読む</span>"};
+ const NEW=[["cafe-latte.jpg", "<div class=\"lk-line\">いいね！：<b>kana__k</b>、他</div><div class=\"cap-body\"><b>nao_0324</b> 静かなカフェで、ほっとした日☕ <div style=\"color:#8e8e93;font-size:12px;margin-top:2px\">11月1日</div></div><span class=\"cap-more\" style=\"display: none;\">… 続きを読む</span>"], ["nao-cafe2.jpg", "<div class=\"lk-line\">いいね！：<b>kana__k</b>、他</div><div class=\"cap-body\"><b>nao_0324</b> いちごのショートとカフェオレ🍰 しあわせな日 <div style=\"color:#8e8e93;font-size:12px;margin-top:2px\">10月26日</div></div><span class=\"cap-more\" style=\"display: none;\">… 続きを読む</span>"], ["takoyaki.jpg", "<div class=\"lk-line\">いいね！：<b>momo_7</b>、<b>saki.tea</b>、他</div><div class=\"cap-body\"><b>nao_0324</b> 屋台のたこ焼きが優勝してた日🐙 <div style=\"color:#8e8e93;font-size:12px;margin-top:2px\">10月4日</div></div><span class=\"cap-more\" style=\"display: none;\">… 続きを読む</span>"], ["nao-hotel.jpg", "<div class=\"lk-line\">いいね！：<b>saki.tea</b>、他</div><div class=\"cap-body\"><b>nao_0324</b> 釜山のホテルで📸 この服、お気に入り <div style=\"color:#8e8e93;font-size:12px;margin-top:2px\">8月29日</div></div><span class=\"cap-more\" style=\"display: none;\">… 続きを読む</span>"]];
  const vig=document.querySelector("#v-ig"); if(!vig) return;
  const base=el=>{ const x=el&&(el.getAttribute("src")||""); return x.split("/").pop(); };
  let tries=0;
@@ -7738,7 +7738,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   if(vig&&!vig.dataset.v402&&(state.act2||state.ended)){ const fp=vig.querySelector(".ig-post");
     if(fp&&fp.parentNode){ vig.dataset.v402="1";
       const NP=[["two3-cafe.jpg",'<div class="lk-line">いいね！：<b>saki.tea</b>、他</div><div class="cap-body"><b>nao_0324</b> 内緒のカフェ☕ 笑いすぎた日<div style="color:#8e8e93;font-size:12px;margin-top:2px">11月1日</div></div><span class="cap-more" style="display: none;">… 続きを読む</span>'],
-       ["two3-live.jpg",'<div class="lk-line">いいね！：<b>momo_7</b>、他</div><div class="cap-body"><b>nao_0324</b> ライブの日。客席から見る景色は特別だった<div style="color:#8e8e93;font-size:12px;margin-top:2px">10月26日</div></div><span class="cap-more" style="display: none;">… 続きを読む</span>'],
+       ["two3-live.jpg",'<div class="lk-line">いいね！：<b>momo_7</b>さん、他</div><div class="cap-body"><b>nao_0324</b> ライブの日。客席から見る景色は特別だった<div style="color:#8e8e93;font-size:12px;margin-top:2px">10月26日</div></div><span class="cap-more" style="display: none;">… 続きを読む</span>'],
        ["two3-izakaya.jpg",'<div class="lk-line">いいね！：<b>kana__k</b>、他</div><div class="cap-body"><b>nao_0324</b> 串焼きと乾杯🍻 こういう夜がいちばんすき<div style="color:#8e8e93;font-size:12px;margin-top:2px">10月24日</div></div><span class="cap-more" style="display: none;">… 続きを読む</span>']];
       NP.forEach(([img,capHTML])=>{ const d=document.createElement("div"); d.className="ig-post";
         d.innerHTML='<div class="ph"><img loading="lazy" decoding="async" class="avatar" src="assets/nao-avatar4.jpg" width="30" height="30" alt=""> nao_0324</div>'
@@ -7924,7 +7924,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
 })();
 
 /* ===== v417: full reset clears saved likes/saves/follows/calendar/notes (hb_* keys) ===== */
-window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ return k.indexOf("hb_")===0; }).forEach(function(k){ localStorage.removeItem(k); }); ["hiroto_xmine_v1","hiroto_bmk_v1","hiroto_xact_v1","hiroto_xfol193","v765-tapbacks"].forEach(function(k){ localStorage.removeItem(k); }); }catch(e){} };
+window.hbReset=function(){ try{ Object.keys(localStorage).filter(function(k){ return k.indexOf("hb_")===0 && k!=="hb_endings"; }).forEach(function(k){ localStorage.removeItem(k); }); ["hiroto_xmine_v1","hiroto_bmk_v1","hiroto_xact_v1","hiroto_xfol193","v765-tapbacks"].forEach(function(k){ localStorage.removeItem(k); }); }catch(e){} };
 
 /* ===== v418: a11y/design-guideline pass -- tap targets >=40px, alt text sweep ===== */
 (function(){
@@ -14090,7 +14090,7 @@ startAct2 = async function(kind){ await _sa506(kind); later(digSequence, 24000);
  let tries=0;
  const iv=setInterval(()=>{ tries++;
   const hv=document.querySelector("#v-hisig");
-  if(hv&&!hv.dataset.v516&&(state.act2||state.ended)){ const fp=hv.querySelector(".ig-post");
+  if(hv&&!hv.dataset.v516&&(state.act2||state.ended)&&state.ending==="open"){ const fp=hv.querySelector(".ig-post");
    if(fp&&fp.parentNode){ hv.dataset.v516="1";
     const d=document.createElement("div"); d.className="ig-post"; d.style.marginTop="4px";
     d.innerHTML='<div class="ph"><img loading="lazy" decoding="async" class="avatar" src="assets/ig-avatar.jpg" width="30" height="30" alt=""> 193.hiroto_jixiang <span class="verified">☑</span><span style="margin-left:auto;color:#8e8e93">…</span></div>'
@@ -14103,7 +14103,7 @@ startAct2 = async function(kind){ await _sa506(kind); later(digSequence, 24000);
     const grid=hv.querySelector(".ig-grid");
     if(grid){ const gi=document.createElement("img"); gi.src="assets/two4-necklace.jpg"; gi.alt=""; grid.prepend(gi); } } }
   const vig=document.querySelector("#v-ig");
-  if(vig&&!vig.dataset.v516&&(state.act2||state.ended)){ const fp=vig.querySelector(".ig-post");
+  if(vig&&!vig.dataset.v516&&(state.act2||state.ended)&&state.ending==="open"){ const fp=vig.querySelector(".ig-post");
    if(fp&&fp.parentNode){ vig.dataset.v516="1";
     const d=document.createElement("div"); d.className="ig-post";
     d.innerHTML='<div class="ph"><img loading="lazy" decoding="async" class="avatar" src="assets/nao-avatar4.jpg" width="30" height="30" alt=""> nao_0324</div>'
@@ -14177,9 +14177,10 @@ setInterval(tick, 1500); tick();
  var aud=null;
  function addCards(){
   var list=document.querySelector("#mem-list"); if(!list||list.querySelector(".nv-mem")) return;
+  var a2sub=state.ending==="open"?"公表のあと":state.ending==="away"?"距離を置いた日々":"静かに待つ日々";
   NV.forEach(function(m){ var un=false; try{ un=!!m[3](); }catch(e){}
    var d=document.createElement("div"); d.className="mem-card nv-mem"+(un?"":" lock");
-   d.innerHTML='<span style="font-size:24px">'+(un?m[0]:"\uD83D\uDD12")+'</span><span><div class="mt">'+(un?m[1]:"まだ見ぬ思い出")+'</div><div class="md">'+(un?m[2]:"物語を進めると開くよ")+'</div></span>';
+   d.innerHTML='<span style="font-size:24px">'+(un?m[0]:"\uD83D\uDD12")+'</span><span><div class="mt">'+(un?m[1]:"まだ見ぬ思い出")+'</div><div class="md">'+(un?(m[2]==="公表のあと"?a2sub:m[2]):"物語を進めると開くよ")+'</div></span>';
    if(un){ var b=document.createElement("button"); b.className="play"; b.textContent="▶ 声を聞く";
     b.addEventListener("click",function(){ if(aud){ try{aud.pause()}catch(e){} } aud=new Audio(m[4]); aud.play().catch(function(){}); });
     d.appendChild(b); }
@@ -16816,7 +16817,7 @@ window.__newsShare=function(btn){ try{
  ["2025/10/18",function(){return state.chapter>=4;},"お揃い、ほんまは俺から言い出したかった。\n先に言われた。悔しいけど、嬉しい方が勝った"],
  ["2025/11/1",function(){return state.chapter>=5;},"バレんかったら、って考える自分がおる。\n守りたいだけやのに、卑怯みたいで嫌や"],
  ["2025/11/2",function(){return !!state.started;},"ごめん、じゃ足りん。俺のせいや。\n何回打っても、全部うそっぽく聞こえる"],
- ["2025/11/3",function(){return !!state.act2;},"堂々とって言うたけど、ほんまは今も怖い。\nでも、もう消すのはやめた"]];
+ ["2025/11/3",function(){return !!state.act2;},function(){ var e=state.ending||"wait"; return e==="open"?"堂々とって言うたけど、ほんまは今も怖い。\nでも、もう消すのはやめた":e==="away"?"少し離れるって決めたけど。ほんまは今も怖い。\nでも、気持ちは消えてへん":"表向きは静かに、って決めたけど。ほんまは今も怖い。\nでも、もう消すのはやめた"; }]];
  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
  function toast(m){ if(window.toast) window.toast(m); }
  /* ---- view ---- */
@@ -16915,7 +16916,7 @@ window.__newsShare=function(btn){ try{
    rows.push(rowHtml("mytrash", n.id, first, ds, rest, ""));
   });
   DEL.filter(function(d){ return d[1](); }).forEach(function(d, i){
-   var lines=d[2].split("\n");
+   var lines=(typeof d[2]==="function"?d[2]():d[2]).split("\n");
    rows.push(rowHtml("del", String(i), lines[0], d[0], lines.slice(1).join(" ").trim(), ""));
   });
   scrT.innerHTML=headHtml("フォルダ")
@@ -16976,7 +16977,7 @@ window.__newsShare=function(btn){ try{
    if(kind==="mine") openEditor(key);
    else if(kind==="letter") openViewer("ひろとからのメモ", "2025年11月3日", letterNow2(), null);
    else if(kind==="his"){ var h=HIS.find(function(x){ return x[0]===key; }); if(h){ var p=h[1].split("/"); openViewer(h[0], p[0]+"年"+(+p[1])+"月"+(+p[2])+"日", h[0], null); } }
-   else if(kind==="del"){ var d=DEL.filter(function(x){ return x[1](); })[+key]; if(d){ var p=d[0].split("/"); openViewer(d[2].split("\n")[0], p[0]+"年"+(+p[1])+"月"+(+p[2])+"日", d[2], null, true); } }
+   else if(kind==="del"){ var d=DEL.filter(function(x){ return x[1](); })[+key]; if(d){ var p=d[0].split("/"); var dt=typeof d[2]==="function"?d[2]():d[2]; openViewer(dt.split("\n")[0], p[0]+"年"+(+p[1])+"月"+(+p[2])+"日", dt, null, true); } }
    else if(kind==="mytrash"){ var n=load(TKEY).find(function(x){ return x.id===key; }); if(n){ var dt=new Date(n.t); openViewer(n.x.split("\n")[0]||"新規メモ", dt.getFullYear()+"年"+(dt.getMonth()+1)+"月"+dt.getDate()+"日", n.x, key); } }
   }); });
  }
@@ -17443,7 +17444,7 @@ window.__newsShare=function(btn){ try{
  [2025,11,3,"翌朝",function(){ return !!S().act2; },"朝","","新しい朝。これからも、普通の日を。","two"],
  [2025,10,11,"雨の日の電話",function(){ return (S().chapter||0)>=3; },"夜","","雨の音と、彼の声だけの夜。","two"],
  [2025,10,26,"ライブの日",function(){ return (S().chapter||0)>=5; },"18:00 開演","大阪・ライブハウス","客席から見た景色は特別だった。","his"],
- [2025,11,4,"これからも",function(){ return !!S()._epiDone; },"終日","","もう隠さなくてええ。これからも普通に。","two"],
+ [2025,11,4,"これからも",function(){ return !!S()._epiDone; },"終日","","これからも、普通の日を重ねていく。","two"],
  [2025,11,6,"歯科・調整",function(){ return (S().chapter||0)>=5; },"15:00","歯科","矯正の調整日。","life"],
  [2025,11,8,"美容皮膚科",function(){ return (S().chapter||0)>=5; },"13:30","美容皮膚科","美容皮膚科の予約。","life"],
  [2025,11,15,"ファンミーティング（大阪）",function(){ return !!S().act2; },"午後","大阪","彼のファンミーティング。","his"],
@@ -17767,11 +17768,13 @@ window.__newsShare=function(btn){ try{
   maro:{name:"\u30de\u30ed\u30f3",h:"@rotto_maro",ava:"assets/default-avatar.svg",log:[["f","\u4eca\u65e5\u306e\u30d5\u30a1\u30f3\u30df\u3001\u5199\u771f\u3042\u3052\u3066\u304f\u308c\u3066\u3042\u308a\u304c\u3068\u3046\u301c"]],
    calm:["\u308f\u304b\u308b\u3001\u4eca\u65e5\u3082\u304b\u3063\u3053\u3088\u304b\u3063\u305f","\u6b21\u306e\u73fe\u5834\u3044\u3064\u3060\u308d","\u30b0\u30c3\u30ba\u4ea4\u63db\u3057\u3088","\u305d\u306e\u5199\u771f\u3001\u4fdd\u5b58\u3057\u305f"],
    scandal:["\u306d\u3048\u3001\u4f8b\u306e\u30cb\u30e5\u30fc\u30b9\u898b\u305f\u2026\uff1f","\u76f8\u624b\u306e\u5b50\u3001\u53e9\u304b\u308c\u3066\u3066\u53ef\u54c0\u60f3","\u672c\u4eba\u306e\u8a00\u8449\u3092\u5f85\u3068\u3046"],
-   act2:["\u516c\u8868\u3073\u3063\u304f\u308a\u3057\u305f","\u3067\u3082\u5fdc\u63f4\u3059\u308b\u6c17\u6301\u3061\u306f\u5909\u308f\u3089\u3093","\u4e8c\u4eba\u304c\u5e78\u305b\u306a\u3089\u305d\u308c\u3067\u3044\u3044"]},
+   act2:["\u516c\u8868\u3073\u3063\u304f\u308a\u3057\u305f","\u3067\u3082\u5fdc\u63f4\u3059\u308b\u6c17\u6301\u3061\u306f\u5909\u308f\u3089\u3093","\u4e8c\u4eba\u304c\u5e78\u305b\u306a\u3089\u305d\u308c\u3067\u3044\u3044"],
+   act2w:["あの件、表向きは静かやね","二人が決めたペースでいいと思う","いつも通り応援してるよ"],act2a:["少し離れるって聞いたけど、大丈夫？","無理しないでね","落ち着いたら、また現場で会おう"]},
   saku:{name:"\u3055\u304f\u3084\u63a8\u3057",h:"@wish39_saku",ava:"assets/default-avatar.svg",log:[["f","WISH\u306e\u5175\u5eab\u516c\u6f14\u3001\u5f53\u305f\u3063\u305f\uff1f"]],
    calm:["\u30b5\u30af\u30e4\u4eca\u65e5\u3082\u5929\u624d\u3060\u3063\u305f","\u30b0\u30c3\u30ba\u3001\u307e\u305f\u4ea4\u63db\u3057\u3088","\u6b21\u306e\u73fe\u5834\u3067\u4f1a\u304a\u3046\u306d"],
    scandal:["\u71b1\u611b\u306e\u3084\u3064\u898b\u305f\uff1f \u3072\u308d\u3068\u304f\u3093\u306e","\u30d5\u30a1\u30f3\u306f\u9759\u304b\u306b\u898b\u5b88\u308b\u3057\u304b\u306a\u3044\u3088\u306d"],
-   act2:["\u516c\u8868\u3057\u305f\u306d\u3001\u5fdc\u63f4\u3059\u308b","WISH\u306e\u73fe\u5834\u3067\u307e\u305f\u4f1a\u304a\u3046"]}};
+   act2:["\u516c\u8868\u3057\u305f\u306d\u3001\u5fdc\u63f4\u3059\u308b","WISH\u306e\u73fe\u5834\u3067\u307e\u305f\u4f1a\u304a\u3046"],
+   act2w:["静かに見守るってことだよね、わかった","いつも通り応援するよ"],act2a:["離れてる間も応援は続けるから","WISHの現場でまた会おう"]}};
  try{ var sv=JSON.parse(localStorage.getItem("hb_xdm_sub_v1")||"null"); if(sv){ Object.keys(THREADS).forEach(function(k){ if(Array.isArray(sv[k])&&sv[k].length) THREADS[k].log=sv[k]; }); } }catch(e){}
  var saveDm=function(){ try{ var o={}; Object.keys(THREADS).forEach(function(k){ o[k]=THREADS[k].log.slice(-120); }); localStorage.setItem("hb_xdm_sub_v1",JSON.stringify(o)); }catch(e){} };
  var unread={}; try{ unread=JSON.parse(localStorage.getItem("hb_xdm_sub_unread_v1")||"{}")||{}; }catch(e){ unread={}; }
@@ -17806,7 +17809,7 @@ window.__newsShare=function(btn){ try{
   t.log.forEach(function(m){ bub(m[0]==="me"?"me":"f",m[1]); });
   function send(){ var inp=panel.querySelector(".xdms-in"); var v=inp.value.trim(); if(!v) return; inp.value="";
    t.log.push(["me",v]); bub("me",v); saveDm();
-   var pool=state.act2?t.act2:(state.phase==="scandal"?t.scandal:t.calm);
+   var pool=state.act2?((state.ending==="wait"&&t.act2w)?t.act2w:(state.ending==="away"&&t.act2a)?t.act2a:t.act2):(state.phase==="scandal"?t.scandal:t.calm);
    var r=pool[Math.floor(Math.random()*pool.length)];
    setTimeout(function(){ t.log.push(["f",r]); bub("f",r); saveDm(); if(panel.style.display==="none"||curKey!==k||!panel.querySelector(".xdms-msgs")){ unread[k]=(unread[k]||0)+1; saveUnread(); syncBadge(); if(panel.style.display!=="none"&&!panel.querySelector(".xdms-msgs")) list(); } },1800+Math.random()*2200); }
   var pick=panel.querySelector(".xdms-pick");
