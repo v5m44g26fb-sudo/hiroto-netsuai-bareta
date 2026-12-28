@@ -744,7 +744,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v802</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v803</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -1049,7 +1049,7 @@ $("#call-end").addEventListener("click",async()=>{ if(state._answered){ logCall(
    return; } show("line"); openChat(); await himMsg("出てくれて、ありがとうな"); await himMsg("なおの声聞いたら、だいぶ落ち着いたわ"); await himMsg("今日はもう寝よ。……明日も、連絡するわ"); await himMsg("なおは何も悪ない。それは、ほんまやから"); lineSequence2();});
 async function ending(kind){ if(state.ended) return; state.ended=true;
 const box={open:{h:"エンディング：堂々と",t:"翌日、ひろとは自分の言葉で、ファンに短く伝えた。「大事な人がいます」——応援すると決めた人もいれば、離れていく人もいた。騒ぎがすぐに収まることはなかった。それでも二人は、互いの存在を隠さないと決めた。",news:"本人が交際を認めるコメント　「大事な人がいます」"},
-wait:{h:"エンディング：静かに待つ",t:"二人は、しばらく表立った発信を控えることにした。LINEの中だけで使う、小さな合図を決めた。誰にも見つからない、二人だけのもの。",news:"熱愛報道は沈静化へ　二人は静観の構え"},
+wait:{h:"エンディング：静かに待つ",t:"二人は、しばらく表立った発信を控えることにした。LINEの中だけで使う、小さな合図を決めることにした。誰にも見つからない、二人だけのもの。",news:"熱愛報道は沈静化へ　二人は静観の構え"},
 away:{h:"エンディング：距離を置く",t:"少しだけ距離を置いた二人。でも翌日の夜、早くもLINEが光る。「カフェオレ、冷蔵庫に入れっぱなしやった」——離れるって、たぶんこういうことじゃなかった。",news:"続報なし　二人の行方は——"}}[kind];
 state.ending=kind;
 if(kind==="open"){ await himMsg("うん。隠すのは、もうやめる"); await himMsg("事務所には、俺の口から伝えた"); await himVoice("assets/vm-end-open2.mp3","0:04"); }
@@ -1328,10 +1328,11 @@ async function startAct2(kind){ if(state._act2) return; kind=kind||state.ending|
   later(async()=>{ show("line"); openChat(); const done338=()=>{ state._act2MorningDone=true; toast("💬 ここからはLINEで<b>自由に送れる</b>よ。下の入力欄からどうぞ"); };
    await himMsg("おはよ。……寝れたか？",600); await himMsg("コメント欄、朝から一人で開く勇気がなくて"); await himMsg(kind==="open"?"なおと一緒なら、読める":kind==="wait"?"応援の言葉、なおと読みたい":"落ち着いた分も、確認したいねん");
    if(state.choice1) await himMsg(state.choice1==="strong"?"昨日の夜、大丈夫って言ってくれたの、ずっと頭に残ってる":state.choice1==="scared"?"昨日の夜、怖い思いさせたな。……ほんまに、ごめん":"昨日の電話の声、今も耳に残ってる");
+   if(kind==="wait"){ await himMsg("……合図の件、決めとこ"); await himStamp("😎"); await himMsg("この😎のスタンプ、俺が送ったら『元気やで』って意味。……LINEの中だけの、な"); await himMsg("表には、なんも出さん。それが約束"); }
    askChoices("なおの返信を選んで",[
-    {label:"会いたい",fn:async()=>{ await himMsg("俺も。今すぐ、顔見たい"); await himMsg(kind==="open"?"もう隠さんでええ。……今日、会いに行く":kind==="wait"?"表向きは静かに、やけど。……今日、会いに行っていいか":"……正直、もう限界近い。でも、昨日決めたこと、無しにはしたくない"); if(kind==="wait"){ await himMsg("……合図の件、決めたで"); await himMsg("スタンプ一個、決めよ。俺が送ったら、『元気やで』って意味。……LINEの中だけの、な"); await himMsg("表には、なんも出さん。それが約束"); } await himVoice("assets/vm-nextmorning.mp3","0:04"); await himMsg(kind==="away"?"……昨日は、ああ言ったけど。顔見たら、やっぱり会いたくなるな。でも、なおが落ち着くまでは、待つわ":"今日、会えたら嬉しい。……ずっと顔見たかったし"); done338(); }},
+    {label:"会いたい",fn:async()=>{ await himMsg("俺も。今すぐ、顔見たい"); await himMsg(kind==="open"?"もう隠さんでええ。……今日、会いに行く":kind==="wait"?"表向きは静かに、やけど。……今日、会いに行っていいか":"……正直、もう限界近い。でも、昨日決めたこと、無しにはしたくない"); await himVoice("assets/vm-nextmorning.mp3","0:04"); await himMsg(kind==="away"?"……昨日は、ああ言ったけど。顔見たら、やっぱり会いたくなるな。でも、なおが落ち着くまでは、待つわ":"今日、会えたら嬉しい。……ずっと顔見たかったし"); done338(); }},
     {label:"電話して",fn:async()=>{ await himVoice("assets/vm-morning2.mp3","0:03"); await himMsg(kind==="away"?"……声だけは、聞かせて。このまま、朝ごはんまで付き合って":"電話やと、隣におるみたいや。……このまま、朝ごはんまで付き合って"); done338(); }},
-    {label:"コメント、一緒に読も",fn:async()=>{ await himMsg("うん。なおの声が横にあると、落ち着く"); await himMsg(kind==="open"?"応援の言葉、思ったよりずっと多かった":kind==="wait"?"表向き静かにしてる分、コメントも思ったより静かやな":"……見るの怖かったけど、なおと一緒やから見れた"); await himVoice("assets/vm-nextmorning.mp3","0:04"); await himMsg(kind==="open"?"守るって決めたん、間違ってへんかった":kind==="wait"?"でも、味方してくれる人もおる。それで十分や":"昨日決めたこと、やっぱり簡単にはいかんな"); done338(); }}]); },5000);
+    {label:"コメント、一緒に読も",fn:async()=>{ await himMsg("うん。なおの声が横にあると、落ち着く"); await himMsg(kind==="open"?"応援の言葉、思ったよりずっと多かった":kind==="wait"?"……あ、待って。ここ、見て":"……見るの怖かったけど、なおと一緒やから見れた"); await himVoice("assets/vm-nextmorning.mp3","0:04"); await himMsg(kind==="open"?"守るって決めたん、間違ってへんかった":kind==="wait"?"でも、味方してくれる人もおる。それで十分や":"昨日決めたこと、やっぱり簡単にはいかんな"); done338(); }}]); },5000);
   later(()=>{ const d=document.createElement("div"); d.className="endcard"; d.id="endcard2"; d.innerHTML=`<h3>🌅 翌朝 —— fin</h3><p>騒ぎは、少しずつ日常に変わっていく。トレンドから名前が消えても、LINEの一番上はそのまま。続きは、なおの言葉で綴っていく。</p><button class="btn-main" style="background:#111;color:#fff" onclick="hbReset();location.reload()">🔁 最初からもう一度</button>`; $("#news-scroll").prepend(d); push("ニュース速報","#e60012","N","続報：応援の声が広がる","「本人の言葉」にファンの反応は——タップで結末へ",()=>show("news")); },14000);
 }
 function showEnding(box){ if($("#endcard")) return; const d=document.createElement("div"); d.className="endcard"; d.id="endcard"; d.innerHTML=`<h3>${box.h}</h3><p>${box.t}</p><p class="endstats">📊 この夜の記録<br>Instagram フォロワー 342 → ${$("#w-ig").textContent} ／ X フォロワー 189 → ${$("#w-x").textContent}<br>炎上度ピーク ${state._heatPeak||state.heat}% ・ 電池は ${$("#batt-n").textContent}% まで減った</p><button class="btn-main" style="background:#1d9bf0;color:#fff" onclick="shareRecord()">📤 この夜の記録をシェア</button><button class="btn-main" style="background:#06c755;color:#fff" onclick="startAct2(state.ending||'wait')">🌅 翌朝を見る</button><button class="btn-main" style="background:#111;color:#fff" onclick="hbReset();location.reload()">🔁 最初からもう一度</button>`; $("#news-scroll").prepend(d); show("news");}
