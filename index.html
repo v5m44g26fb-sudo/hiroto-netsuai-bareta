@@ -744,7 +744,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v811</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v812</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -2540,7 +2540,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   ["ひろとのTikTokアカウントは？",["@193hiroto","@hiroto_official","@ikumi_hiroto"],0],
   ["炎上の日、電話してきたのは誰？",["マネージャー","事務所の社長","メンバー"],0],
   ["実家の愛犬の名前は？",["マロン","ココ","ムギ"],0],
-  ["彼のキャッチフレーズは？",["心をロックします","全力で駆け抜けます","笑顔を届けます"],0],
+  ["彼のキャッチフレーズは？",["皆さんの心をロックします","全力で駆け抜けます","笑顔を届けます"],0],
   ["彼の誕生日は？",["8月23日","8月3日","9月23日"],0]];
  const RANKS=[[8,"🏆 ひろと検定1級（筋金入りの推し）"],[6,"🥈 ひろと検定2級（かなり見てる）"],[4,"🥉 ひろと検定3級（推し見習い）"],[0,"📛 補習行き（もっと見てきて）"]];
  let qi=0, score=0;
@@ -3413,6 +3413,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   }catch(e){}
  },600);
 })();
+/* v812: omake audit (series final) - omake 1 (rainy umbrella): one narration beat added before he buys the umbrella/tea - his gaze stops on her wet sleeve ('彼の視線が、なおの濡れた袖に止まった'), leading into his existing line 'なお、袖ぬれてる'. Omake 2 (first breakfast): AWAY-route repair beats added BEFORE '彼の家で目が覚めた' via a new optional pre() on the episode (reader now composes pre()+lines; unlock conditions unchanged) - on the away ending only, he admits he effectively decided the distance on his own, apologizes, and promises '次は、二人で決めよ。……約束するわ', bridging from the ep.7 renegotiation to the morning at his place; other endings see no pre beats. Its closing narration ('何でもない朝ごはんが、少しずつ増えていく予感がした') is replaced by a dialogue close (her 'じゃあ、次は私が作るね' / his '……ほんまに？　楽しみにしとくわ'). Omake 3: keeper, untouched. Omake 4 (Christmas consult): '……期待は、しててええよ' already exists in current code (verified, no change); away-only pre beat added so the call does not play as if the distance never happened ('距離を置くと決めたあとの電話。それでも彼は、いつもの調子で話してきた') - a full away variant was not built because the scene IS the promise-making call (11/3, gated on call D which fires on every ending). Omake 5 (hotpot): who assigned the nabe-bugyo is now explicit via Yuta's line in narration ('「鍋奉行は、ひろとで決定な」——ゆうたの一声で決まった'); closing narration '隠さない日常は' -> '二人の日常は、こうして少しずつ広がっていく' so it holds on every route. Hiroto quiz cross-check (the quiz itself was removed in v384 - dead code, unreachable): its TikTok answer '@193hiroto' matches his handle everywhere in-story (@193hiroto on X/IG; no live TikTok surface remains since v396); birthday answer '8月23日' matches his profile row and the 23歳/2002 unification from v809 (no age figure appears in the quiz); catchphrase answer was the shortened '心をロックします' while his in-story profile/free-chat/fan posts all give the full '皆さんの心をロックします' - the quiz option (the smaller side) was aligned to the full form. No voiced line text changed (all edits are narration/text lines in the reader and one dead-code quiz string), so no audio regenerated. Save format, numbers, branch/unlock conditions untouched; main chapters, interludes and free chat untouched; parallel uncommitted work in the tree (gokon naming) was stashed before this flight and restored after, unstaged as found */
 /* ===== v146: bonus episodes - a tap-to-read story reader in settings ===== */
 (function(){
  const sc=document.querySelector("#v-settings .scroll"); const vs=document.querySelector("#v-settings");
@@ -3422,6 +3423,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    ["n","告白の帰り。駅まであと少し、というところで雨が降り出した。"],
    ["him","うわ、来たな"],
    ["n","二人でコンビニの軒下に駆け込んだ。"],
+   ["n","彼の視線が、なおの濡れた袖に止まった。"],
    ["him","なお、袖ぬれてる"],
    ["me","平気、すぐ止むよ"],
    ["him","これ、止みそうにないな"],
@@ -3433,7 +3435,14 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    ["him","こういう時くらい、俺に頼ってな"],
    ["n","雨の日の帰り道が、少し好きになった。"]
   ]},
-  {t:"その後 ― 初めての朝ごはん", sub:"翌朝編のあと", un:()=>!!state._act2MorningDone, lines:[
+  {t:"その後 ― 初めての朝ごはん", sub:"翌朝編のあと", un:()=>!!state._act2MorningDone,
+  pre:()=> state.ending==="away" ? [
+   ["n","距離を置くと決めてから、少しだけ時間が経った。"],
+   ["him","……なあ、あの時のこと、ずっと引っかかっててん"],
+   ["him","距離のこと、俺が一人で決めたみたいになって、ごめん"],
+   ["him","次は、二人で決めよ。……約束するわ"],
+   ["n","そうして、少しずつ、元に戻っていった。"]
+  ] : [], lines:[
    ["n","騒ぎが少し落ち着いた休日。彼の家で目が覚めた。"],
    ["him","……起きた？"],
    ["me","ひろとこそ、寝ぼけてる"],
@@ -3446,7 +3455,8 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    ["n","朝ごはんのあと、二人でコメント欄を眺めた。"],
    ["him","怖くなくなったな、見るの"],
    ["me","うん。二人だとね"],
-   ["n","何でもない朝ごはんが、少しずつ増えていく予感がした。"]
+   ["me","じゃあ、次は私が作るね"],
+   ["him","……ほんまに？　楽しみにしとくわ"]
   ]},
   {t:"幕間 ― 首もとの秘密", sub:"第4話と第5話のあいだ", un:()=>state.chapter>=5, lines:[
    ["n","ネックレスをもらった翌日の夜。帰り道、彼が足を止めた。"],
@@ -3463,7 +3473,10 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    ["me","なんでもない。……帰ろ"],
    ["n","小さなチェーンひとつで、こんなに嬉しいなんて。"]
   ]},
-  {t:"その後 ― クリスマスの相談", sub:"翌朝編のあと", un:()=>!!state._callDdone, lines:[
+  {t:"その後 ― クリスマスの相談", sub:"翌朝編のあと", un:()=>!!state._callDdone,
+  pre:()=> state.ending==="away" ? [
+   ["n","距離を置くと決めたあとの電話。それでも彼は、いつもの調子で話してきた。"]
+  ] : [], lines:[
    ["n","11月3日の夜。帰り道の電話で、彼が妙なことを聞いてきた。"],
    ["him","なあ、なお。靴のサイズ、なんぼやっけ"],
    ["me","え、なんで急に"],
@@ -3481,6 +3494,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    ["n","年明けの土曜日。友達の新年会に、彼も来た。"],
    ["him","……やっぱ、緊張する"],
    ["me","大丈夫。みんな、会いたがってたよ"],
+   ["n","「鍋奉行は、ひろとで決定な」——ゆうたの一声で決まった。"],
    ["n","鍋奉行を任された彼は、出汁の味見で真剣そのものだった。"],
    ["him","なおの友達、出汁にうるさいな……"],
    ["me","おいしいって、みんな言ってたよ"],
@@ -3489,7 +3503,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    ["him","誘ってくれて、ありがとな"],
    ["him","こうやってみんなと会うん、ええな。また呼んでな"],
    ["me","当たり前でしょ"],
-   ["n","隠さない日常は、こうして少しずつ広がっていく。"]
+   ["n","二人の日常は、こうして少しずつ広がっていく。"]
   ]}];
  const row=document.createElement("div"); row.className="setrow"; row.style.cursor="pointer";
  row.innerHTML='<span>📖 おまけエピソード</span><b style="color:#8e8e93">5本</b>';
@@ -3503,21 +3517,21 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   panel.style.display="flex";
   panel.querySelector("#ep-x").addEventListener("click",()=>panel.style.display="none");
   panel.querySelectorAll(".ep-row").forEach(r=>r.addEventListener("click",()=>{ const e=EPS[+r.dataset.i]; if(e.un()) read(e); })); };
- const read=e=>{ let i=0;
+ const read=e=>{ let i=0; const L=(typeof e.pre==="function"?e.pre():[]).concat(e.lines);
   panel.innerHTML='<div style="padding:58px 16px 10px;display:flex;align-items:center"><b style="font-size:15.5px">'+e.t+'</b><button id="ep-x2" style="margin-left:auto;border:none;background:none;font-size:19px;cursor:pointer">✕</button></div>'+
   '<div id="ep-msgs" style="flex:1;overflow-y:auto;padding:10px 16px;display:flex;flex-direction:column;gap:8px"></div>'+
   '<div style="padding:10px 16px 22px"><button id="ep-next" style="width:100%;background:#111;color:#fff;border:none;border-radius:999px;padding:12px;font-size:14.5px;font-weight:700;cursor:pointer">すすむ ▶</button></div>';
   const box=panel.querySelector("#ep-msgs");
-  const add=()=>{ if(i>=e.lines.length){ panel.querySelector("#ep-next").textContent="― おわり ―　一覧へ戻る"; return; }
-   const [w,t]=e.lines[i]; i++;
+  const add=()=>{ if(i>=L.length){ panel.querySelector("#ep-next").textContent="― おわり ―　一覧へ戻る"; return; }
+   const [w,t]=L[i]; i++;
    const d=document.createElement("div");
    if(w==="n"){ d.style.cssText="align-self:center;background:#ececf0;color:#555;border-radius:11px;padding:8px 13px;font-size:12.5px;line-height:1.6;max-width:88%;text-align:center"; }
    else if(w==="him"){ d.style.cssText="align-self:flex-start;background:#fff;border:1px solid #e5e5ea;border-radius:16px;padding:9px 13px;font-size:14px;line-height:1.6;max-width:78%"; }
    else { d.style.cssText="align-self:flex-end;background:#06c755;color:#fff;border-radius:16px;padding:9px 13px;font-size:14px;line-height:1.6;max-width:78%"; }
    d.textContent=t; box.appendChild(d); box.scrollTop=box.scrollHeight;
-   if(i>=e.lines.length) panel.querySelector("#ep-next").textContent="― おわり ―　一覧へ戻る"; };
+   if(i>=L.length) panel.querySelector("#ep-next").textContent="― おわり ―　一覧へ戻る"; };
   add();
-  panel.querySelector("#ep-next").addEventListener("click",()=>{ if(i>=e.lines.length){ openList(); } else add(); });
+  panel.querySelector("#ep-next").addEventListener("click",()=>{ if(i>=L.length){ openList(); } else add(); });
   panel.querySelector("#ep-x2").addEventListener("click",openList); };
  row.addEventListener("click",openList);
 })();
