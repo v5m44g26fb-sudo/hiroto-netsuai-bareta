@@ -744,7 +744,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v806</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v807</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -879,16 +879,18 @@ async function ch3(t){ addDayChip("10月12日（日）"); setChapterWidget("第3
     {label:"どうしたん、急に止まって",fn:async()=>{ if(!alive(t))return; await himMsg("ごめん、急に止めて。……でも、今日言わんかったら後悔する"); confess(); }},
   ]); }
 async function ch4(t){ addDayChip("10月18日（土）"); setChapterWidget("第4話『付き合い始め』","内緒の、ふたりだけの時間"); chapterCard("第4話","付き合い始め","10月18日（土） —— 誰にも言えない幸せ。<br>LINEを開いてね");
-  await himPhoto("assets/ig-meal.jpg"); if(!alive(t))return; await himMsg("なおが撮ってくれた写真、待ち受けにした");
+  /* v807: ep.4 audit - one small everyday change since they started dating (LINE now ends with おやすみ), shown as a scene note in the same box style as ch.2/ch.3/ch.5 */
+  const _sn4=document.createElement("div"); _sn4.style.cssText="align-self:stretch;margin:10px 6px;padding:11px 13px;background:rgba(0,0,0,.16);border-radius:12px;color:#f2f2f7;font-size:12.5px;line-height:1.9;white-space:pre-line"; _sn4.textContent="付き合い始めて、数日。大きく変わったことはないけれど、LINEの最後には、いつのまにか『おやすみ』が付くようになっていた。"; $("#chat").appendChild(_sn4); $("#chat").scrollTop=$("#chat").scrollHeight; await new Promise(r=>setTimeout(r,2200)); if(!alive(t))return;
+  await himPhoto("assets/ig-meal.jpg"); if(!alive(t))return; await himMsg("なおが撮ってくれた写真、待ち受けにした"); if(!alive(t))return; await himMsg("この前のごはんのときの、俺の写真やけどな");
   if(!alive(t))return; askChoices("なおの返信を選んで",[
-    {label:"上手く撮れた？",fn:async()=>{ if(!alive(t))return; await himMsg("うん。……プロみたい。俺の宝物"); ch4gift(t); }},
-    {label:"私のことも撮って",fn:async()=>{ if(!alive(t))return; await himMsg("もう撮ったで。……結構あると思うわ、なおの写真"); ch4gift(t); }},
+    {label:"上手く撮れた？",fn:async()=>{ if(!alive(t))return; await himMsg("うん。めっちゃええ感じ。……大事にするわ"); ch4gift(t); }},
+    {label:"私のことも撮って",fn:async()=>{ if(!alive(t))return; await himMsg("もう撮ったで。……この前の写真も、ちゃんと残してる"); ch4gift(t); }},
   ]); }
-async function ch4gift(t){ if(!alive(t))return; await himMsg("今日、渡したいものがあって"); if(!alive(t))return; await himMsg("俺と、お揃いにしたくて"); if(!alive(t))return; await himStamp("😎"); if(!alive(t))return; const _c4=document.querySelector("#chat"); const _si4=document.createElement("div"); _si4.style.cssText="margin:10px 4px"; _si4.innerHTML='<img src="assets/scene-necklace2.jpg" style="width:100%;border-radius:14px;display:block">'; _c4.appendChild(_si4); _c4.scrollTop=_c4.scrollHeight; await himVoice("assets/vm-necklace.mp3","0:03");
+async function ch4gift(t){ if(!alive(t))return; await himMsg("今日な、渡したいもんがあってん"); if(!alive(t))return; await himMsg("俺と、お揃いでつけてほしい"); if(!alive(t))return; await himMsg("……似合うと思って選んだんやけど"); if(!alive(t))return; await himStamp("😎"); if(!alive(t))return; const _c4=document.querySelector("#chat"); const _si4=document.createElement("div"); _si4.style.cssText="margin:10px 4px"; _si4.innerHTML='<img src="assets/scene-necklace2.jpg" style="width:100%;border-radius:14px;display:block">'; _c4.appendChild(_si4); _c4.scrollTop=_c4.scrollHeight; await himVoice("assets/vm-necklace.mp3","0:03");
   later(()=>toast("📷 ひろとの<b>ストーリー</b>が更新された（彼の垢から見れる）"),3500);
   if(!alive(t))return; askChoices("なおの返信を選んで",[
-    {label:"ふたりの秘密だね",fn:async()=>{ if(!alive(t))return; await himMsg("……つけてくれるんや"); await himMsg("バレた時は、俺が全部かぶる。……かっこよくは、決まらんと思うけど"); later(()=>chapter(5),2000); }},
-    {label:"バレたら、どうするん",fn:async()=>{ if(!alive(t))return; await himMsg("大丈夫"); await himMsg("俺から、なおの名前を出すことは絶対せえへん"); await himMsg("できる限り、なおを巻き込まんようにする"); later(()=>chapter(5),2000); }},
+    {label:"ふたりの秘密だね",fn:async()=>{ if(!alive(t))return; await himMsg("……つけてくれるんや"); await himMsg("バレた時は、俺が前に出る。……なおのことは、守りたい"); await himMsg("……かっこよくは、決まらんと思うけど"); later(()=>chapter(5),2000); }},
+    {label:"バレたら、どうするん",fn:async()=>{ if(!alive(t))return; await himMsg("全部大丈夫とは言われへんけど"); await himMsg("俺から、なおの名前を出すことは絶対せえへん"); await himMsg("できる限り、なおの日常は守りたい"); later(()=>chapter(5),2000); }},
   ]); }
 async function ch5(t){ addDayChip("11月1日（土）"); setChapterWidget("第5話『何気ない日常』","こんな日が、続けばいい"); chapterCard("第5話","何気ない日常","11月1日（土） —— いつものカフェで、いつもの二人。<br>LINEを開いてね");
   await himVoice("assets/vm-morning.mp3","0:02"); if(!alive(t))return; const _c5=document.querySelector("#chat"); const _si5=document.createElement("div"); _si5.style.cssText="margin:10px 4px"; _si5.innerHTML='<img src="assets/scene-daily2.jpg" style="width:100%;border-radius:14px;display:block">'; _c5.appendChild(_si5); _c5.scrollTop=_c5.scrollHeight; await himMsg("今日の麺、当たりやったな。なおが美味しそうに食べてるの見て、選んでよかったと思った");
