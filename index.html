@@ -744,7 +744,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v812</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v813</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -1312,7 +1312,7 @@ function startCallVoice(){
   sched.forEach(([ms,txt])=>{ timers.push(setTimeout(()=>{ const el=$("#call-sub"); if(el&&$("#v-call").classList.contains("on")) el.textContent=txt; },ms)); });
   $("#call-sub").textContent=sched[0][1];
   const p1=_cv1.play(); if(p1&&p1.catch) p1.catch(()=>{ $("#call-sub").textContent=sched[0][1]; });
-  timers.push(setTimeout(()=>{ if(_cv2){ const p2=_cv2.play(); if(p2&&p2.catch) p2.catch(()=>{}); } },useD?5700:(useC?9200:(useB?9718:15600))));
+  timers.push(setTimeout(()=>{ if(_cv2){ const p2=_cv2.play(); if(p2&&p2.catch) p2.catch(()=>{}); } },useD?5700:(useC?9800:(useB?9718:15600))));
 }
 function stopCallVoice(){ [_cv1,_cv2].forEach(a=>{ if(a){ try{a.pause()}catch(e){} } }); _cv1=null; _cv2=null; }
 /* ===== v2: incoming call ===== */
@@ -1321,7 +1321,7 @@ function showIncomingCall(caller){ state.caller=caller||"hiroto"; const mgr=stat
   $("#call-inc-img").src=mgr?"assets/default-avatar.svg":"assets/line-avatar.jpg";
   $("#call-inc-sub").textContent=mgr?"事務所からの着信。何の話だろう…":"ドキドキの着信。応答する？";
   show("call"); $("#call-incoming").style.display="flex"; $("#call-active").style.display="none"; ringStart(); }
-const MGR_LINES=["「…もしもし、なおさんですか」","「ひろとは今、事務所にいます。」","「知らない番号から電話が来たり、連絡が増えたりしているかもしれません。無理に対応しなくて大丈夫です。」","「なおさんのお名前や連絡先は、事務所の外には出しません」","「…彼が『心配させるな』と、何度も言うものですから」"];
+const MGR_LINES=["「…もしもし、なおさんですか」","「ひろとは今、事務所にいます。」","「知らない番号から電話が来たり、連絡が増えたりしているかもしれません。無理に対応しなくて大丈夫です。」","「なおさんのお名前や連絡先は、事務所の外に渡しません」","「…彼が『心配させるな』と、何度も言うものですから」"];
 $("#call-answer").addEventListener("click",()=>{ ringStop(); $("#call-incoming").style.display="none"; $("#call-active").style.display="flex"; const mgr=state.caller==="manager";
   $("#call-act-name").textContent=mgr?"マネージャー（事務所）":"ひろと"; $("#call-act-img").src=mgr?"assets/default-avatar.svg":"assets/line-avatar.jpg";
   startCall(mgr?MGR_LINES:null); state._answered=true; state._callWho=mgr?"マネージャー（事務所）":"ひろと"; });
@@ -1424,11 +1424,12 @@ function vib(p){ if(state.vib===false) return; try{ navigator.vibrate(p); }catch
 })();
 
 /* ===== v11: voice expansion ===== */
+/* v813: voice/subtitle full-collation fixes (A-class) - (1) mgr2-4: the manager-call subtitle now matches the actual audio ('事務所の外に渡しません'; no manager voice file exists, so the subtitle side was aligned - the line appears only in MGR_LINES). (2) VOICE_SCHED_C: vm-callc1/vm-callc2 previously voiced only lines 1 and 3, leaving lines 2 and 4 silent; both files regenerated as full takes with his voice file (irodori v5-mf/fast-24k, seed 42, hiroto-voice-from-anyvoice) - callc1 = lines 1+2 (9.34s), callc2 = lines 3+4 (8.42s) - faster-whisper transcription matches all four subtitle lines, and the subtitle timings plus the _cv2 start delay were re-measured to the new takes (line2 5100 / line3 9800 / line4 14700). Save format, numbers and branch conditions untouched */
 const VOICE_SCHED_C=[
  [0,"「もしもし。……寝る前に、声聞きたくなって」"],
- [4200,"「……今日さ、なおのこと考えとった」"],
- [9200,"「今日もおつかれさま。……早く寝えや、なお」"],
- [14800,"「……おやすみ。また明日な」"]];
+ [5100,"「……今日さ、なおのこと考えとった」"],
+ [9800,"「今日もおつかれさま。……早く寝えや、なお」"],
+ [14700,"「……おやすみ。また明日な」"]];
 const VOICE_SCHED_B=[
  [0,"「…おはよ、なお」"],
  [2100,"「昨日はほんまにごめんな」"],
