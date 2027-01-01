@@ -744,7 +744,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v810</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v811</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -2331,7 +2331,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   FCHATS.yuta={name:"ゆうた",ini:"ゆ",color:"#34d399",sub:"9/27 飲み会",
    log:[["f","合コン、楽しかったな〜"],["f","なおちゃん、ひろとくんと仲いいね"]],
    calm:["今度さ、二人で飲み行かん？","ひろとくんには内緒な笑","なおちゃんの理想のタイプって？","俺、結構本気やで？","返信早いの、俺にだけ？笑"],
-   scandal:["ニュース見たけど大丈夫？","俺やったら、もっと守るのに","ひろとくん、頼りないな","無理してへん？　迎え行こか？"],
+   scandal:["ニュース見たけど大丈夫？","俺やったら、もっと守——いや、今のは言い過ぎた。ごめん","ひろとくん、ちゃんとそばにおるん？","無理してへん？　なんかあったら、すぐ言えよ"],
    scandalLog:["ニュース見た","大丈夫なん？","……心配やわ"]};
   FCHATS.kazu={name:"かず",ini:"か",color:"#f87171",sub:"9/27 飲み会",
    log:[["f","おつかれ〜"],["f","ゆうたが、なおちゃんのこと聞いてきた笑"]],
@@ -2352,8 +2352,8 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    fSend=function(){ const key=fCur; _fs2();
     if(key==="yuta"&&state.chapter>=3){ cnt++;
      if(cnt===3&&!state._jealous){ state._jealous=true;
-      setTimeout(()=>{ himMsg("……誰とLINEしとん？"); setTimeout(()=>himMsg("気のせいやったら、ええけど"),1400);
-       if(typeof push==="function") push("LINE","#06c755","ひ","ひろと","……誰とLINEしとん？",()=>{ show("line"); openChat(); }); },6000); } } };
+      setTimeout(()=>{ himMsg("……さっきから、誰とLINEしてたん？"); setTimeout(()=>himMsg("……気のせいやったら、ええんやけど"),1400);
+       if(typeof push==="function") push("LINE","#06c755","ひ","ひろと","……さっきから、誰とLINEしてたん？",()=>{ show("line"); openChat(); }); },6000); } } };
    fSend._v91=true; }
  },400);
 })();
@@ -4349,6 +4349,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    if(Math.random()<0.5) setTimeout(()=>{ try{ himMsg(POOL[Math.floor(Math.random()*POOL.length)]); }catch(e){} },24000); }
  },2000);
 })();
+/* v811: interludes audit - interlude 1 (gokon party scene): his reaction now differs by seat choice ('……隣、座ってくれるんや' next to him / '……そっちか。まあ、みんなで楽しもな' across). Interlude 2 (karaoke): one narration beat added after '……聴いてくれて、ありがとう' so the thanks visibly lands on Nao ('マイクを置いた彼の視線は、まっすぐこっちに向けられていた'). Interlude 3 (next-morning group): Kazu's line WAS doubled verbatim in real code - the push preview 'かず：昨日はありがとう、みんな' and the first in-chat line were the same text; the in-chat line is now 'おはよう〜。二日酔い、大丈夫か？' (the preview keeps the original). Interlude 4 (rainy call): 'ほな朝までコースで' -> 'ほな、もうちょっとだけ話そか'; the strongest confession telegraph '明日、目ぇ見て言わせて。逃げんといてな' -> '明日、ちゃんと目ぇ見て言うわ。……待っててな'; '寝るわ。……夢で、会おな' -> '寝るわ。……明日、楽しみにしてる'. Interlude 5 (live day): card '初めて観に行くライブ' -> '付き合ってから、初めて観に行くライブ'; '俺も、なおしか見てへんかった' -> '俺も、なおのこと、ずっと見てた'; the possessive joke softened ('冗談やない。……今日は俺だけ見て' -> '……冗談やで。でも、今日は俺をいちばん見てな'); endB's 'ほぐしてくれるやつ' now names its referent ('緊張ほぐしてくれるやつ'). Necklace draft contradiction FIXED: his unsent draft (Notes > Recently Deleted, 2025/10/18) claimed 'ほんまは俺から言い出したかった。先に言われた' - but in ch.4 HE proposed the matching necklace; the draft now reads 'お揃い、渡せてよかった。似合ってたな。……俺の方が嬉しかったかもしれん'. Draft archive check: DEL entries are date-gated in story order (9/27 ch1 / 9/28 ch1 / 10/4 ch2 / 10/12 ch3 / 10/18 ch4 / 11/1 ch5 / 11/2 scandal-started / 11/3 act2) and the trash count uses the same filter; the viewer shows each draft under its in-story date - gating is sound and the display is in-story (his Notes app), no change. Jealousy beat: lines softened ('……誰とLINEしとん？' -> '……さっきから、誰とLINEしてたん？' + push preview synced; '気のせいやったら、ええけど' -> '……気のせいやったら、ええんやけど'). Trigger check (report only, wiring untouched): it fires on the 3rd send in Yuta's individual chat at chapter>=3, once - regardless of whether Yuta's feelings have actually surfaced in that playthrough; tightening it to 'only after Yuta's feelings are explicit' would need a new state flag on his explicit lines (calm pool / 22:15 arc), i.e. a wiring change, so it is reported, not implemented. Yuta's post-report reply pool softened: '俺やったら、もっと守るのに' is no longer sent as-is - it now breaks off mid-line into a retraction ('俺やったら、もっと守——いや、今のは言い過ぎた。ごめん', same walk-back pattern as his timed arc); 'ひろとくん、頼りないな' -> 'ひろとくん、ちゃんとそばにおるん？'; '無理してへん？　迎え行こか？' -> '無理してへん？　なんかあったら、すぐ言えよ'. Memory voice cards: the act2 subtitle fallback for an unset ending was '静かに待つ日々' (a wait-route label on any route); a2sub now resolves open->'公表のあと' / away->'距離を置いた日々' / wait->'静かに待つ日々' / unset->'翌朝編以降'. No voiced line text changed (all edited lines are text messages / pool strings), so no audio regenerated. Save format, numbers and branch conditions untouched; main chapters and free chat untouched; parallel uncommitted work in the tree (gokon naming) was stashed before this flight and restored after, unstaged as found */
 /* ===== v199: SCENARIO EXPANSION - interlude chapters slot into the main story ===== */
 (function(){
  if(!state._chWrapped){ state._chWrapped=true; state._inter=state._inter||{}; state._interDone={};
@@ -4358,7 +4359,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    return orig(n); }; }
  const myAlive=t=>state._token===t&&state.phase==="prologue";
  state._inter[5]=async(t,orig)=>{ 
-  chapterCard("幕間","ライブの日","10月26日（日） —— 初めて観に行くライブ。<br>LINEを開いてね");
+  chapterCard("幕間","ライブの日","10月26日（日） —— 付き合ってから、初めて観に行くライブ。<br>LINEを開いてね");
   setChapterWidget("幕間『ライブの日』","客席のどこかに、なおがおる");
   const ld=document.querySelector("#lock-date"); if(ld) ld.textContent="10月26日 日曜日";
   addDayChip("10月26日（日）");
@@ -4371,14 +4372,14 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    addDayChip("10月26日（日）夜");
    await himMsg("終わった……。客席のなお、ちゃんと見つけた"); if(!myAlive(t))return;
    await himVoice("assets/fv-3.mp3","0:03"); if(!myAlive(t))return;
-   await himMsg("俺も、なおしか見てへんかった"); if(!myAlive(t))return;
+   await himMsg("俺も、なおのこと、ずっと見てた"); if(!myAlive(t))return;
    await himMsg("ほんまは今すぐ近くに行きたい。……今日は、この距離が限界やった");
    go(); };
   const endB=async()=>{ if(!myAlive(t))return;
    addDayChip("10月26日（日）夜");
    await himMsg("終わった……やりきった"); if(!myAlive(t))return;
    await himVoice("assets/vm-live2.mp3","0:08"); if(!myAlive(t))return;
-   await himMsg("約束、覚えてる？　二人きりの時、ほぐしてくれるやつ");
+   await himMsg("約束、覚えてる？　二人きりの時、緊張ほぐしてくれるやつ");
    go(); };
   const endC=async()=>{ if(!myAlive(t))return;
    addDayChip("10月26日（日）夜");
@@ -4387,7 +4388,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    await himMsg("このまま、寝落ちするまで繋いどく？");
    go(); };
   askChoices("なおの返信を選んで",[
-   {label:"ひろとだけ見てるよ",fn:async()=>{ if(!myAlive(t))return; await himMsg("……ほんま？"); if(!myAlive(t))return; await himMsg("他のメンバーは、見たらあかんで"); if(!myAlive(t))return; await himMsg("冗談やない。……今日は俺だけ見て"); endA(); }},
+   {label:"ひろとだけ見てるよ",fn:async()=>{ if(!myAlive(t))return; await himMsg("……ほんま？"); if(!myAlive(t))return; await himMsg("他のメンバーは、見たらあかんで"); if(!myAlive(t))return; await himMsg("……冗談やで。でも、今日は俺をいちばん見てな"); endA(); }},
    {label:"緊張、ほぐしたげる",fn:async()=>{ if(!myAlive(t))return; await himMsg("どうやって？"); if(!myAlive(t))return; await himMsg("……なお、そういうの、ずるい"); if(!myAlive(t))return; await himMsg("ほぐれるどころか、余計ドキドキする"); endB(); }},
    {label:"終わったら電話して",fn:async()=>{ if(!myAlive(t))return; await himMsg("電話？　……うん。終わったら、すぐかける"); if(!myAlive(t))return; await himMsg("顔が見れへん分、声で我慢してな"); endC(); }}]);
  };
@@ -4410,14 +4411,14 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    {label:"今すぐ電話しよ",fn:async()=>{ if(!myAlive(t))return; await himVoice("assets/vm-rain1.mp3","0:04"); if(!myAlive(t))return; await himMsg("切らんといて。……寝落ちするまで、繋いどいて");
     askChoices("なおの返信を選んで",[
      {label:"じゃあ起きとく",fn:async()=>{ if(!myAlive(t))return; await himMsg("うん。……明日、会ったら言いたいことがある"); if(!myAlive(t))return; await himMsg("電話では、言えへんやつ"); go(); }},
-     {label:"私も寝れへん",fn:async()=>{ if(!myAlive(t))return; await himMsg("……お互いさまやな。ほな朝までコースで"); if(!myAlive(t))return; await himMsg("明日、目ぇ見て言わせて。逃げんといてな"); go(); }}]); }},
+     {label:"私も寝れへん",fn:async()=>{ if(!myAlive(t))return; await himMsg("……お互いさまやな。ほな、もうちょっとだけ話そか"); if(!myAlive(t))return; await himMsg("明日、ちゃんと目ぇ見て言うわ。……待っててな"); go(); }}]); }},
    {label:"LINEで、寝落ちまで付き合う",fn:async()=>{ if(!myAlive(t))return; await himMsg("ほんまに？　ほな遠慮せんと送るわ"); if(!myAlive(t))return; await himMsg("明日言うこと、頭の中で何回も練習してるけど"); if(!myAlive(t))return; await himMsg("いざとなると、全部飛びそうで怖い");
     askChoices("なおの返信を選んで",[
      {label:"練習、わたしでして",fn:async()=>{ if(!myAlive(t))return; await himMsg("……したら、止まらんくなるかもしれん"); if(!myAlive(t))return; await himMsg("やめとく。今夜言ったら、明日の意味がなくなるから"); if(!myAlive(t))return; await himMsg("明日、ちゃんと目ぇ見て言う"); go(); }},
      {label:"大丈夫。待ってる",fn:async()=>{ if(!myAlive(t))return; await himMsg("なお、優しすぎる"); if(!myAlive(t))return; await himMsg("明日、待っててな。……絶対に行くから"); go(); }}]); }},
    {label:"雨の音、いっしょに聞こ",fn:async()=>{ if(!myAlive(t))return; await himMsg("そっちも雨降ってるんやな"); if(!myAlive(t))return; await himMsg("……なんか、こうやって電話してると、隣におるみたいやな"); if(!myAlive(t))return; await himVoice("assets/vm-rain2.mp3","0:03");
     askChoices("なおの返信を選んで",[
-     {label:"ドキドキ、してもいいよ",fn:async()=>{ if(!myAlive(t))return; await himMsg("……それ、今言うのはずるい"); if(!myAlive(t))return; await himMsg("明日まで、もたへんくなるわ"); if(!myAlive(t))return; await himMsg("寝るわ。……夢で、会おな"); go(); }},
+     {label:"ドキドキ、してもいいよ",fn:async()=>{ if(!myAlive(t))return; await himMsg("……それ、今言うのはずるい"); if(!myAlive(t))return; await himMsg("明日まで、もたへんくなるわ"); if(!myAlive(t))return; await himMsg("寝るわ。……明日、楽しみにしてる"); go(); }},
      {label:"明日が楽しみ",fn:async()=>{ if(!myAlive(t))return; await himMsg("俺も。……いや、俺の方が楽しみやと思うで"); go(); }}]); }}]);
  };
 })();
@@ -4648,6 +4649,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   if(!await line("何度もスマホで聴いた声が、今は同じ部屋の空気を震わせてる","narr",2400)) return bail();
   if(!await line("歌い終わると、彼は照れたみたいに、マイクを両手で返した","narr",2000)) return bail();
   if(!await line("「……聴いてくれて、ありがとう」","him",2100)) return bail();
+  if(!await line("マイクを置いた彼の視線は、まっすぐこっちに向けられていた","narr",1600)) return bail();
   const fin=document.createElement("button");
   fin.textContent="この夜を、胸にしまって進む →";
   fin.style.cssText="display:block;width:100%;margin-top:14px;padding:14px;border:none;border-radius:999px;background:#7b5cff;color:#fff;font-size:15px;font-weight:800";
@@ -4762,8 +4764,10 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    box.appendChild(row); ov.scrollTop=ov.scrollHeight;
   });
   if(ctrl.skip||picked===-1||!alive(t)){ ov.remove(); return; }
-  if(picked===0){ if(!await line("席を立つふりをして、気づけば彼の隣に座ってた。シャツから、柔軟剤みたいな匂い","narr",800)){ ov.remove(); return; } }
-  else{ if(!await line("友達の隣に座ったのに、テーブルの向こうばかり見てしまう","narr",800)){ ov.remove(); return; } }
+  if(picked===0){ if(!await line("席を立つふりをして、気づけば彼の隣に座ってた。シャツから、柔軟剤みたいな匂い","narr",800)){ ov.remove(); return; }
+   if(!await line("「……隣、座ってくれるんや」","him",1700)){ ov.remove(); return; } }
+  else{ if(!await line("友達の隣に座ったのに、テーブルの向こうばかり見てしまう","narr",800)){ ov.remove(); return; }
+   if(!await line("「……そっちか。まあ、みんなで楽しもな」","him",1700)){ ov.remove(); return; } }
   if(!await line("「なおさん、やんな。……さっき名前聞いた。よろしく」","him",2200)){ ov.remove(); return; }
   if(!await line("画面の中の人と、同じテーブルに座る夜が始まる","narr",2400)){ ov.remove(); return; }
   const fin=document.createElement("button");
@@ -4793,7 +4797,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
    setChapterWidget("9月28日（日） 翌朝","LINEの『飲み会グループ』を開いてね");
    later(()=>{ try{ push("LINE","#06c755","💬","飲み会グループ","かず：昨日はありがとう、みんな",()=>{ show("line"); const tp=document.querySelector("#talk-party"); if(tp) tp.click(); }); const pv=document.querySelector("#p-preview"); if(pv) pv.textContent="かず：昨日はありがとう、みんな"; }catch(e){} },1200);
    let vis=false; for(let i=0;i<64&&al();i++){ const p=document.querySelector("#party-chat"); if(p&&p.style.display!=="none"&&p.offsetParent!==null){ vis=true; break; } await new Promise(r=>setTimeout(r,700)); }
-   if(vis&&al()){ const lines=[["かず","昨日はありがとう、みんな"],["ゆい","楽しかった〜！ また集まろ"],["ゆうた","ひろと、あんな楽しそうなん初めて見たわ"],["ひろと","……ありがとう。楽しかった"]];
+   if(vis&&al()){ const lines=[["かず","おはよう〜。二日酔い、大丈夫か？"],["ゆい","楽しかった〜！ また集まろ"],["ゆうた","ひろと、あんな楽しそうなん初めて見たわ"],["ひろと","……ありがとう。楽しかった"]];
     for(const [nm,m] of lines){ await new Promise(r=>setTimeout(r,1500)); if(!al()) break; try{ pMsg(nm,m,nowTime()); }catch(e){} }
     await new Promise(r=>setTimeout(r,1400));
     if(al()){ setChapterWidget("9月28日（日） 翌朝","このトークを閉じると、第2話へ進むよ");
@@ -14237,7 +14241,7 @@ setInterval(tick, 1500); tick();
  var aud=null;
  function addCards(){
   var list=document.querySelector("#mem-list"); if(!list||list.querySelector(".nv-mem")) return;
-  var a2sub=state.ending==="open"?"公表のあと":state.ending==="away"?"距離を置いた日々":"静かに待つ日々";
+  var a2sub=state.ending==="open"?"公表のあと":state.ending==="away"?"距離を置いた日々":state.ending==="wait"?"静かに待つ日々":"翌朝編以降";
   NV.forEach(function(m){ var un=false; try{ un=!!m[3](); }catch(e){}
    var d=document.createElement("div"); d.className="mem-card nv-mem"+(un?"":" lock");
    d.innerHTML='<span style="font-size:24px">'+(un?m[0]:"\uD83D\uDD12")+'</span><span><div class="mt">'+(un?m[1]:"まだ見ぬ思い出")+'</div><div class="md">'+(un?(m[2]==="公表のあと"?a2sub:m[2]):"物語を進めると開くよ")+'</div></span>';
@@ -16874,7 +16878,7 @@ window.__newsShare=function(btn){ try{
  ["2025/9/28",function(){return state.chapter>=1;},"既読ついたのに、返信が打てん。\n考えすぎて文が長なる。送られへん"],
  ["2025/10/4",function(){return state.chapter>=2;},"デートって言っていいんか、これ。\n言ったら重いと思われそうで、今日も言えんかった"],
  ["2025/10/12",function(){return state.chapter>=3;},"『好き』って打って、消した。\n直接言うって決めたから。\n……手、震えてたけどな"],
- ["2025/10/18",function(){return state.chapter>=4;},"お揃い、ほんまは俺から言い出したかった。\n先に言われた。悔しいけど、嬉しい方が勝った"],
+ ["2025/10/18",function(){return state.chapter>=4;},"お揃い、渡せてよかった。\n似合ってたな。……俺の方が嬉しかったかもしれん"],
  ["2025/11/1",function(){return state.chapter>=5;},"バレんかったら、って考える自分がおる。\n守りたいだけやのに、卑怯みたいで嫌や"],
  ["2025/11/2",function(){return !!state.started;},"ごめん、じゃ足りん。俺のせいや。\n何回打っても、全部うそっぽく聞こえる"],
  ["2025/11/3",function(){return !!state.act2;},function(){ var e=state.ending||"wait"; return e==="open"?"堂々とって言うたけど、ほんまは今も怖い。\nでも、もう消すのはやめた":e==="away"?"少し離れるって決めたけど、ほんまは今も怖い。\nでも、気持ちは消えてへん":"表向きは静かに、って決めたけど、ほんまは今も怖い。\nでも、もう消すのはやめた"; }]];
