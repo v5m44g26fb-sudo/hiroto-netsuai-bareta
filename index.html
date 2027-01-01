@@ -418,7 +418,7 @@ input,textarea{font-size:16px!important}
         <div class="lock-time" id="lock-time">20:49</div>
         <div class="lock-notifs">
           <div class="lock-notif"><span class="p-ic" style="background:#f59e0b">い</span><span><b>いつメン</b> ・ 今日<br>りな：スタンプ</span></div>
-          <div class="lock-notif"><span class="p-ic" style="background:linear-gradient(45deg,#fa7e1e,#d62976,#962fbf)">📷</span><span><b>Instagram</b> ・ 1日前<br>193.hiroto_jixiang が投稿しました「このまま時間が止まればいいのに🙃」</span></div>
+          <div class="lock-notif"><span class="p-ic" style="background:linear-gradient(45deg,#fa7e1e,#d62976,#962fbf)">📷</span><span><b>Instagram</b> ・ 1日前<br>193.hiroto_jixiang が投稿しました「このまま時間が止まればいいのに」</span></div>
         </div>
         <div class="lock-hint">👆 タップしてロック解除</div>
       </div>
@@ -593,7 +593,7 @@ input,textarea{font-size:16px!important}
 <div class="ph"><img loading="lazy" decoding="async" class="avatar" src="assets/ig-avatar.jpg" width="30" height="30" alt=""> 193.hiroto_jixiang <span class="verified">☑</span><span style="margin-left:auto;color:#8e8e93">…</span></div>
 <img loading="lazy" decoding="async" class="pimg" src="assets/insta-post.jpg" alt="ひろとの投稿スクリーンショット">
 <div class="acts"><span class="like-btn">❤️</span><span>💬 43</span><span>✈</span><span class="save-btn">🔖</span></div>
-<div class="cap">いいね！：<b>__m2326</b>さん、他<br><b>193.hiroto_jixiang</b> このまま時間が止まればいいのに🙃<br><span style="color:#8e8e93;font-size:12px">11月1日</span></div>
+<div class="cap">いいね！：<b>__m2326</b>さん、他<br><b>193.hiroto_jixiang</b> このまま時間が止まればいいのに<br><span style="color:#8e8e93;font-size:12px">11月1日</span></div>
 <div id="his-cmts">
 <div class="cmt"><b>rottdan_a</b>この写真すき！</div>
 <div class="cmt"><b>hiro_pyon</b>ほんとそれ〜！ずっとこの笑顔見てたい</div>
@@ -744,7 +744,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v807</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v808</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -830,7 +830,7 @@ function schedulePrologue(){ if(state._proStarted) return; state._proStarted=tru
 $("#skip-btn").addEventListener("click",()=>{ if(state.phase!=="prologue") return; state._token++; toScandal(); });
 function toScandal(){ if(state.phase==="scandal") return; state.phase="scandal"; $("#lock-date").textContent="11月2日 日曜日"; $("#news-note").textContent="11月2日（日）夜"; $("#skip-btn").style.display="none"; chapterCard("第6話","バレた日","11月2日（日）夜 —— 二人の秘密が、表に出た日。<br>LINEを開いて様子を見てね"); addDayChip("11月2日（日）"); scheduleFirstPush(); }
 function chapter(n){ if(state.phase!=="prologue") return; state.chapter=n; const LD={1:"9月27日 土曜日",2:"10月4日 土曜日",3:"10月12日 日曜日",4:"10月18日 土曜日",5:"11月1日 土曜日"}; if(LD[n]) $("#lock-date").textContent=LD[n]; const ND={1:"9月27日（土）夜",2:"10月4日（土）夜",3:"10月12日（日）夜",4:"10月18日（土）夜",5:"11月1日（土）夜"}; if(ND[n]) $("#news-note").textContent=ND[n]; const t=state._token; if(n===1) ch1(t); else if(n===2) ch2(t); else if(n===3) ch3(t); else if(n===4) ch4(t); else if(n===5) ch5(t); }
-async function ch1(t){ setChapterWidget("第1話『出会い』","9月27日。飲み会の夜"); chapterCard("第1話","出会い","9月27日（土）夜 —— 共通の友達の飲み会で出会った。<br>LINEを開いてね");
+async function ch1(t){ setChapterWidget("第1話『出会い』","9月27日。合コンの夜"); chapterCard("第1話","出会い","9月27日（土）夜 —— 共通の友達の合コンで出会った。<br>LINEを開いてね");
   await himMsg("帰り道、気をつけて帰るんやで",900); if(!alive(t))return; await himMsg("今日、隣に座ってくれてありがとうな");
   if(!alive(t))return; askChoices("なおの返信を選んで",[
     {label:"私も、隣でよかった",fn:async()=>{ if(!alive(t))return; await himMsg("ほんまに？　俺もや。なおと話せて嬉しかったわ"); ch1invite(t); }},
@@ -892,22 +892,23 @@ async function ch4gift(t){ if(!alive(t))return; await himMsg("今日な、渡し
     {label:"ふたりの秘密だね",fn:async()=>{ if(!alive(t))return; await himMsg("……つけてくれるんや"); await himMsg("バレた時は、俺が前に出る。……なおのことは、守りたい"); await himMsg("……かっこよくは、決まらんと思うけど"); later(()=>chapter(5),2000); }},
     {label:"バレたら、どうするん",fn:async()=>{ if(!alive(t))return; await himMsg("全部大丈夫とは言われへんけど"); await himMsg("俺から、なおの名前を出すことは絶対せえへん"); await himMsg("できる限り、なおの日常は守りたい"); later(()=>chapter(5),2000); }},
   ]); }
+/* v808: ep.5 audit - noodle line de-explained; his post loses the upside-down emoji (unconscious, not deliberate teasing) and his noticing line uses 意味深 not the meta word 匂わせ; post-posting beat added (he hovers over deleting, can't - it would erase today - keeps it and resolves to be careful; the post itself is not the ep.6 leak route, the hand-holding photo is); meal choices differentiated (next-visit/menu vs feelings); '今日も、ありがとう' gains his reply; '明日も、明後日もな' -> next-day-off wording; a mundane noodle-preference exchange added and the closing line becomes a concrete next-meeting line (the 時間が止まれば phrasing now lives only in the post); shutter narration unified light->sound and his reply de-doubled. No voiced line text changed (voice-msg-daily.mp3 transcribed: a standalone cafe message unrelated to the edited text lines), so no audio regenerated */
 async function ch5(t){ addDayChip("11月1日（土）"); setChapterWidget("第5話『何気ない日常』","こんな日が、続けばいい"); chapterCard("第5話","何気ない日常","11月1日（土） —— いつものカフェで、いつもの二人。<br>LINEを開いてね");
-  await himVoice("assets/vm-morning.mp3","0:02"); if(!alive(t))return; const _c5=document.querySelector("#chat"); const _si5=document.createElement("div"); _si5.style.cssText="margin:10px 4px"; _si5.innerHTML='<img src="assets/scene-daily2.jpg" style="width:100%;border-radius:14px;display:block">'; _c5.appendChild(_si5); _c5.scrollTop=_c5.scrollHeight; await himMsg("今日の麺、当たりやったな。なおが美味しそうに食べてるの見て、選んでよかったと思った");
-  later(()=>toast("📷 ひろとが投稿したよ「このまま時間が止まればいいのに🙃」（彼の垢）"),4000);
-  later(async()=>{ if(!alive(t))return; await himMsg("……あ、今の投稿、ちょっと匂わせっぽかったかも"); },6800);
+  await himVoice("assets/vm-morning.mp3","0:02"); if(!alive(t))return; const _c5=document.querySelector("#chat"); const _si5=document.createElement("div"); _si5.style.cssText="margin:10px 4px"; _si5.innerHTML='<img src="assets/scene-daily2.jpg" style="width:100%;border-radius:14px;display:block">'; _c5.appendChild(_si5); _c5.scrollTop=_c5.scrollHeight; await himMsg("今日の麺、当たりやったな。なお、めっちゃ美味しそうに食べてたやん");
+  later(()=>toast("📷 ひろとが投稿したよ「このまま時間が止まればいいのに」（彼の垢）"),4000);
+  later(async()=>{ if(!alive(t))return; await himMsg("……あ、今の、ちょっと意味深やったかな"); if(!alive(t))return; await himMsg("消した方が、ええんかな……"); if(!alive(t))return; await himMsg("……いや、このままにしとく。消したら、今日のことまで無かったみたいで嫌や"); if(!alive(t))return; await himMsg("次からは、気ぃつけるわ"); },6800);
   if(!alive(t))return; askChoices("なおの返信を選んで",[
-    {label:"当たりやったね",fn:async()=>{ if(!alive(t))return; await himMsg("なおのスープ、一口もらえばよかった"); ch5pick(t); }},
-    {label:"麺、おいしかった",fn:async()=>{ if(!alive(t))return; await himMsg("次は二人で、同じの頼も"); ch5pick(t); }},
+    {label:"またこのお店来たい",fn:async()=>{ if(!alive(t))return; await himMsg("ええな。次は違うメニューも試そ"); ch5pick(t); }},
+    {label:"一緒に食べると、もっとおいしいね",fn:async()=>{ if(!alive(t))return; await himMsg("……それ、俺も思ってた"); ch5pick(t); }},
   ]); }
 async function ch5pick(t){ if(!alive(t))return; askChoices("なおの返信を選んで",[
-    {label:"今日も、ありがとう",fn:async()=>{ if(!alive(t))return; ch5end(t); }},
-    {label:"明日も会えたらいいな",fn:async()=>{ if(!alive(t))return; await himMsg("俺も。……明日も、明後日もな"); ch5end(t); }},
+    {label:"今日も、ありがとう",fn:async()=>{ if(!alive(t))return; await himMsg("こちらこそ。今日も楽しかったわ"); ch5end(t); }},
+    {label:"明日も会えたらいいな",fn:async()=>{ if(!alive(t))return; await himMsg("俺も会いたい。次の休み、また一緒におりたいな"); ch5end(t); }},
   ]); }
-async function ch5end(t){ if(!alive(t))return; await himMsg("今日も、なおと一緒でよかった。……これが、ずっと続けばいい"); if(!alive(t))return; if(!alive(t))return; await himVoice("assets/voice-msg-daily.mp3","0:04");
-  if(!alive(t))return; const _sn5=document.createElement("div"); _sn5.style.cssText="align-self:stretch;margin:10px 6px;padding:11px 13px;background:rgba(0,0,0,.16);border-radius:12px;color:#f2f2f7;font-size:12.5px;line-height:1.8"; _sn5.textContent="店を出ると、夜風が少し冷たかった。大翔が何も言わずに手を差し出す。なおがその手を取ると、彼は指を絡めて歩き始めた。そのとき、少し離れた場所で小さな光が走った。"; $("#chat").appendChild(_sn5); $("#chat").scrollTop=$("#chat").scrollHeight; await new Promise(r=>setTimeout(r,1800)); if(!alive(t))return;
+async function ch5end(t){ if(!alive(t))return; await himMsg("そういえば、なおって麺は細いのと太いの、どっち派？"); if(!alive(t))return; await himMsg("俺は太麺派やねん。……どうでもええ話やな"); if(!alive(t))return; await himMsg("……また来ような。今度は、もう少しゆっくり"); if(!alive(t))return; if(!alive(t))return; await himVoice("assets/voice-msg-daily.mp3","0:04");
+  if(!alive(t))return; const _sn5=document.createElement("div"); _sn5.style.cssText="align-self:stretch;margin:10px 6px;padding:11px 13px;background:rgba(0,0,0,.16);border-radius:12px;color:#f2f2f7;font-size:12.5px;line-height:1.8"; _sn5.textContent="店を出ると、夜風が少し冷たかった。大翔が何も言わずに手を差し出す。なおがその手を取ると、彼は指を絡めて歩き始めた。そのとき、少し離れた場所で一瞬、光が走った。遅れて、小さなシャッター音が聞こえた。"; $("#chat").appendChild(_sn5); $("#chat").scrollTop=$("#chat").scrollHeight; await new Promise(r=>setTimeout(r,1800)); if(!alive(t))return;
   later(()=>{ if(!alive(t))return; toast("📸 <b>…シャッター音？</b>　気のせい…だよね"); },2500);
-  later(async()=>{ if(!alive(t))return; await himMsg("……今、光ったの見た？"); if(!alive(t))return; await himMsg("……気のせい、やと思う。うん"); later(()=>{ if(alive(t)) toScandal(); },2600); },4200); }
+  later(async()=>{ if(!alive(t))return; await himMsg("見た。……でも、気のせいやと思いたい"); later(()=>{ if(alive(t)) toScandal(); },2600); },4200); }
 /* ============ story start ============ */
 function scheduleFirstPush(){ if(state._pushScheduled) return; state._pushScheduled=true;
   later(()=>{ if(state.started) return;
@@ -5960,7 +5961,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  const ns=document.querySelectorAll(".lock-notif"); if(ns.length<2) return;
  const PIC='style="background:linear-gradient(45deg,#fa7e1e,#d62976,#962fbf)"';
  const IG_SAFE='<span class="p-ic" '+PIC+'>📷</span><span><b>Instagram</b> ・ 今日<br>193.hiroto_jixiang がストーリーを追加しました</span>';
- const IG_POST='<span class="p-ic" '+PIC+'>📷</span><span><b>Instagram</b> ・ 今日<br>193.hiroto_jixiang が投稿しました「このまま時間が止まればいいのに🙃」</span>';
+ const IG_POST='<span class="p-ic" '+PIC+'>📷</span><span><b>Instagram</b> ・ 今日<br>193.hiroto_jixiang が投稿しました「このまま時間が止まればいいのに」</span>';
  const G0=ns[0].innerHTML;
  const G1='<span class="p-ic" style="background:#f59e0b">🍻</span><span><b>いつメン</b> ・ 今日<br>ゆい：じゃあ土曜19時、梅田のあの店とっとくね🍻</span>';
  const G3='<span class="p-ic" style="background:#f59e0b">🍻</span><span><b>いつメン</b> ・ 今日<br>ゆい：金曜に聞くからね、覚悟してて笑</span>';
@@ -7904,7 +7905,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  /* ---- generic article for news rows without one ---- */
  window.openGenericArticle=function(h,m,img){ var list=$("#news-list"), a=$("#news-article"); if(!list||!a) return;
   list.style.display="none"; a.style.display="block";
-  var SPECIAL=[["匂わせ",'<p>火種は、彼の過去の投稿だった。11月1日の投稿「このまま時間が止まればいいのに🙃」に写るカフェが、彼女の投稿と同じ店だと指摘され、“匂わせ”だとして掘り起こされている。</p><div class="box">ネットの声「偶然にしては出来すぎ」「二人とも悪くないのに」</div><p>過去の投稿まで遡る動きは止まらず、関連ワードがトレンド入り。事務所のコメントは、まだ出ていない。</p>'],
+  var SPECIAL=[["匂わせ",'<p>火種は、彼の過去の投稿だった。11月1日の投稿「このまま時間が止まればいいのに」に写るカフェが、彼女の投稿と同じ店だと指摘され、“匂わせ”だとして掘り起こされている。</p><div class="box">ネットの声「偶然にしては出来すぎ」「二人とも悪くないのに」</div><p>過去の投稿まで遡る動きは止まらず、関連ワードがトレンド入り。事務所のコメントは、まだ出ていない。</p>'],
    ["本人の言葉でコメント",'<p>一夜明けて、井汲大翔（23）が自身の言葉でコメントを発表した。</p><div class="box">「驚かせてしまった方、悲しい気持ちにさせてしまった方、本当にごめんなさい。ステージに立てるのは、皆さんがいてくれるからで、その気持ちは毎日、毎日変わりません」</div><p>SNSでは「泣いた」「本人の言葉が聞けてよかった」と受け止める声が広がり、騒動は落ち着きに向かっている。</p>']];
   var body='<p>「'+h+'」——この話題に、SNSでも関連する投稿が増えている。</p><div class="box">ネットの声「続報を待ちたい」「本人の言葉が一番だと思う」</div><p>編集部では関係各所への取材を続けており、新しい情報が入り次第、お伝えする。</p>';
   for(var s=0;s<SPECIAL.length;s++){ if(h.indexOf(SPECIAL[s][0])>=0){ body=SPECIAL[s][1]; break; } }
