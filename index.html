@@ -744,7 +744,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v808</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v809</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -893,6 +893,7 @@ async function ch4gift(t){ if(!alive(t))return; await himMsg("今日な、渡し
     {label:"バレたら、どうするん",fn:async()=>{ if(!alive(t))return; await himMsg("全部大丈夫とは言われへんけど"); await himMsg("俺から、なおの名前を出すことは絶対せえへん"); await himMsg("できる限り、なおの日常は守りたい"); later(()=>chapter(5),2000); }},
   ]); }
 /* v808: ep.5 audit - noodle line de-explained; his post loses the upside-down emoji (unconscious, not deliberate teasing) and his noticing line uses 意味深 not the meta word 匂わせ; post-posting beat added (he hovers over deleting, can't - it would erase today - keeps it and resolves to be careful; the post itself is not the ep.6 leak route, the hand-holding photo is); meal choices differentiated (next-visit/menu vs feelings); '今日も、ありがとう' gains his reply; '明日も、明後日もな' -> next-day-off wording; a mundane noodle-preference exchange added and the closing line becomes a concrete next-meeting line (the 時間が止まれば phrasing now lives only in the post); shutter narration unified light->sound and his reply de-doubled. No voiced line text changed (voice-msg-daily.mp3 transcribed: a standalone cafe message unrelated to the edited text lines), so no audio regenerated */
+/* v809: ep.6 audit (all 3 parts + next-morning cross-checks) - emergency-contact line rewritten to the prior-consent version ('前に、番号を預かってええかって聞いたやろ。あれ、緊急用に事務所にも伝えとったんよ'); official-site notice (v737) no longer claims a published comment before one exists ('一部報道について、現在、事実関係を確認しております'; switches to the published wording only in act2) and drops the wrong '先日の'; away ending reworked: his lines accept her choice first ('会いたい気持ちはあるけど、今はなおの気持ちを優先したい' / '連絡も、なおがしたくなった時でええから') and the card's next-day contact is now initiated by NAO (she sends the cafe-au-lait photo; his reply 'まだ残っとったんや'), teasing narration removed; vm-end-away.mp3 regenerated for the new final line (irodori v5-mf/fast-24k, seed 42, whisper full match, 3.88s, label 0:03->0:04; seed 555 take collapsed 'ええから' and was rejected). Open ending gains the office-agreement beat ('発表の仕方は、俺に任せてもらえることになった') + his promise to keep her name/account out, and the card quotes the fuller comment '大切にしている人がいます。これからも、仕事には変わらず向き合っていきます' (act2 statement cap still carries the old short form - align in the next-morning flight); wait card news slowed to '熱愛報道から一夜　本人コメントなく、事務所は静観' and card wording '誰にも見せない、二人だけのもの' (the LINE-only signal itself was already concretized in v803's common morning scene - no change). First LINE: '先に言うべきやった' -> '昨日のこと、ちゃんと話しとくべきやった。ニュースで知ることになってもうて'; choice1 reply reordered (her reassurance first, his own unrest second). Photo scene: the photo is now identified (cafe3.jpg = him at the cafe, shot by her) with a hesitation beat and the keeping line reworded to '俺のスマホにだけ残しとく。誰にも渡してへん'. seq2b gains '……二人で決めたいねん' before the choices (voiced line untouched - vm-seq2b covers only the office-report line, verified by transcription). First call (VOICE_SCHED): lines 3-4 de-polished ('ファンのみんなのことも、大事やねん' / '……でも、なおのことも、ちゃんと守りたい') and voice-12.mp3 regenerated as one take (seed 555, whisper full match, 15.2s; subtitle timings and the voice-2 start delay re-measured to the new take). Manager-call subtitles left unchanged: mgr2-4/mgr2-5 audio matches the current subtitles, and no manager voice file exists to regenerate with (reported, not forced); the press-window substance is reinforced in Hiroto's post-call relay ('記者からの問い合わせは全部事務所で受けるって' + 'なおに直接連絡が来ても、返事せんでええから'). Identification staged in time: X_POSTS reordered (tokutei evidence post now precedes the 'already identified' claim) + two general-public posts added (trend-scale outsider, privacy objection); article witness quote limited to what a nearby customer could see; IG comment pool: hiro_wife de-templated, pass_fan deleted (keepers rottdan/canvas_mama untouched); DM pool: geino_scoop now states how her account was found, the weak fan DM deleted; GEN_MEN_OK gains an explanation-demand and a privacy-objection entry; X_SEARCH_POSTS gains two general-user posts (radio appearance, stop-digging-up-her-account). In-game browser search results are now per-query (cafe query returns shop info/reviews only, no entertainment news; office/彼女特定/目撃 queries get matching result sets; the generic '関係者の話では…' template is gone). Late-night beat (v207): '守らなあかんのは、俺やのに' -> '守らなあかんのは俺の方やのに'; its two replies differentiated per the audit drafts (no more repeated '逃げへんから') and the completion-watcher regex updated to the new final lines. His scandal-night stories drop the food story (apology only; temperature gap with the scoop night) - the food post remains in his feed. His IG DM scandal seed gains a beat showing he is mid-handling ('今、事務所の対応でバタバタしてる'). Her locked-account anxiety beat added on the ep.6 side (a self-post in her X 'me' pane ~2min into the scandal: the locked posts hold the meeting day and the live day, 'あれだけは、誰にも見せたくない'); the leak culprit/route stays unrevealed and Yuta is not implicated; account handling (keep/delete/re-lock) left to the next-morning flight. Age check: NO inconsistency in current code - every article/comment says 23, birthday is 8/23 and the HBD post comment '23歳も応援するよ' pins his 2025-08-23 birthday as his 23rd (born 2002), so he is 23 on 2025-11-02; the audit's '24 in the ep.1 appendix' does not exist in the code (未成立), no change. Friend pools: FRIEND_REPLIES is already phase-swapped to WORRIED during the scandal (v-block interval) and the itsumen auto-replies branch on phase too - no change; friends' scandal messages already arrive staggered (yui 26s / misaki 37s / rina 48s). Schedule-C calls: VOICE_SCHED_C is the generic fallback for any non-scripted connected call - it is not day-gated and can play on the scandal night or in the post-ending window on any ending (incl. away); act2 calls use the ending-aware B/BA/D schedules. Gating SCHED_C by ending would change branch-condition wiring, so it is reported only, not implemented. Save format, numbers and branch conditions untouched; act2/epilogue bodies untouched (next flight) */
 async function ch5(t){ addDayChip("11月1日（土）"); setChapterWidget("第5話『何気ない日常』","こんな日が、続けばいい"); chapterCard("第5話","何気ない日常","11月1日（土） —— いつものカフェで、いつもの二人。<br>LINEを開いてね");
   await himVoice("assets/vm-morning.mp3","0:02"); if(!alive(t))return; const _c5=document.querySelector("#chat"); const _si5=document.createElement("div"); _si5.style.cssText="margin:10px 4px"; _si5.innerHTML='<img src="assets/scene-daily2.jpg" style="width:100%;border-radius:14px;display:block">'; _c5.appendChild(_si5); _c5.scrollTop=_c5.scrollHeight; await himMsg("今日の麺、当たりやったな。なお、めっちゃ美味しそうに食べてたやん");
   later(()=>toast("📷 ひろとが投稿したよ「このまま時間が止まればいいのに」（彼の垢）"),4000);
@@ -941,11 +942,12 @@ later(()=>push("Instagram","linear-gradient(45deg,#fa7e1e,#d62976,#962fbf)","�
 later(()=>{lineSequence1()},16000);
 later(()=>{addNewsRow("assets/crown-full.jpg","事務所がコメント発表「プライベートは本人に任せております」","芸能デスク ・ たった今",()=>openStatement()); setHeat(62); push("ニュース速報","#e60012","N","事務所コメント発表","「プライベートは本人に任せております」——火に油？",()=>show("news"));},34000);
 later(()=>{addNewsRow("assets/insta-post.jpg","「時間が止まればいいのに」投稿が“匂わせ”と炎上　過去投稿の掘り起こし相次ぐ","週刊デジタル ・ たった今",null); setHeat(78);},52000);
+later(()=>{ const mp=$("#x-me-posts"); if(mp) mp.appendChild(postEl({n:"なお",h:"@nao_0324",t:"（特定班、サブ垢まで探してるって……。鍵垢には、出会った日のことも、ライブの日のことも書いた。あれだけは、誰にも見せたくない）",m:["💬 0","🔁 0","❤️ 0"]},false)); },120000);
 }
 /* ============ NEWS ============ */
 function addNewsHero(){const d=document.createElement("div");d.className="news-hero";d.innerHTML=`<img loading="lazy" decoding="async" src="assets/stage.jpg" alt=""><div class="in"><span class="tag">速報</span><h3>人気アイドル・井汲大翔、一般女性と“手つなぎデート”撮 —— 週刊誌が決定的写真を配信</h3><p>昨夜、大阪のカフェから出てきた二人は人目を気にしながらも手をつないで店を出た。お相手は一般女性とみられる。</p></div>`;d.style.cursor="pointer";d.addEventListener("click",openArticle);$("#news-list").prepend(d)}
 function newsBack(){ $("#news-article").style.display="none"; $("#news-list").style.display="block"; $("#news-scroll").scrollTop=0}
-function openArticle(){ $("#news-list").style.display="none"; const a=$("#news-article"); a.style.display="block"; a.innerHTML=`<div class="article"><button class="btn-main" style="background:#f2f2f7;width:auto;padding:7px 14px;margin:0 0 12px" onclick="newsBack()">‹ 一覧に戻る</button><button class="btn-main" style="background:#111;color:#fff;width:auto;padding:7px 14px;margin:0 0 12px 6px" onclick="__newsShare(this)">共有</button><h2>人気アイドル、一般女性と手つなぎデート　週刊誌が昨夜の一部始終をキャッチ</h2><div class="m">週刊デジタル ・ 20:49配信</div><img loading="lazy" decoding="async" src="assets/crown-full.jpg" alt="" style="width:100%;border-radius:12px;margin:6px 0 12px"><p>人気上昇中のアイドル・井汲大翔（23）が、一般女性と大阪市内のカフェでデートする様子をキャッチした。店を出た二人は、周囲を気にしながらも自然に手をつなぎ、同じ方向の駅へ消えたという。</p><div class="box">目撃者「帽子もマスクもしてたけど、背格好と声でバレバレでした。女性のほうがちょっと緊張してて、彼がずっと笑わせてたのが印象的でした」</div><p>ネットでは早くもお相手を特定する動きが出始め、本人のInstagramにも注目が集まり始めている。昨日の投稿「お昼の麺が美味しすぎた日」との関連を指摘する声も上がっている。</p><p>所属事務所は取材に対し「担当者が不在のため、確認中」と回答している。</p></div>`; $("#news-scroll").scrollTop=0}
+function openArticle(){ $("#news-list").style.display="none"; const a=$("#news-article"); a.style.display="block"; a.innerHTML=`<div class="article"><button class="btn-main" style="background:#f2f2f7;width:auto;padding:7px 14px;margin:0 0 12px" onclick="newsBack()">‹ 一覧に戻る</button><button class="btn-main" style="background:#111;color:#fff;width:auto;padding:7px 14px;margin:0 0 12px 6px" onclick="__newsShare(this)">共有</button><h2>人気アイドル、一般女性と手つなぎデート　週刊誌が昨夜の一部始終をキャッチ</h2><div class="m">週刊デジタル ・ 20:49配信</div><img loading="lazy" decoding="async" src="assets/crown-full.jpg" alt="" style="width:100%;border-radius:12px;margin:6px 0 12px"><p>人気上昇中のアイドル・井汲大翔（23）が、一般女性と大阪市内のカフェでデートする様子をキャッチした。店を出た二人は、周囲を気にしながらも自然に手をつなぎ、同じ方向の駅へ消えたという。</p><div class="box">目撃者（同じ店に居合わせた客）「帽子もマスクもしてたけど、背格好と声でバレバレでした。店を出るとき、二人で手をつないでたのが見えました」</div><p>ネットでは早くもお相手を特定する動きが出始め、本人のInstagramにも注目が集まり始めている。昨日の投稿「お昼の麺が美味しすぎた日」との関連を指摘する声も上がっている。</p><p>所属事務所は取材に対し「担当者が不在のため、確認中」と回答している。</p></div>`; $("#news-scroll").scrollTop=0}
 function addArticleDefault(){}
 function openStatement(){ $("#news-list").style.display="none"; const a=$("#news-article"); a.style.display="block"; a.innerHTML=`<div class="article"><button class="btn-main" style="background:#f2f2f7;width:auto;padding:7px 14px;margin:0 0 12px" onclick="newsBack()">‹ 一覧に戻る</button><button class="btn-main" style="background:#111;color:#fff;width:auto;padding:7px 14px;margin:0 0 12px 6px" onclick="__newsShare(this)">共有</button><h2>事務所がコメント発表「プライベートは本人に任せております」</h2><div class="m">芸能デスク ・ たった今</div><img loading="lazy" decoding="async" src="assets/stage.jpg" alt="" style="width:100%;border-radius:12px;margin:6px 0 12px"><p>所属事務所は報道について、次のようにコメントした。</p><div class="box">「一部報道について、プライベートな事柄は本人に任せております。今後の活動に変更はありません」</div><p>交際を否定しないコメントに、SNSでは「認めたってこと？」「活動続けるのは安心」と賛否が割れている。本人の口から何が語られるのか、注目が集まる。</p><h3 style="margin-top:20px;font-size:15.5px">コメント <span style="color:#8e8e93;font-size:12.5px">12,408件</span></h3>
 <div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#7a9cc6">a</span> aaa***さん</div><div class="yt">否定しないってことは認めてるようなもの。活動に変更なしが一番安心した</div><div class="yb"><span class="like-btn">👍 そう思う 4,208</span><span>返信 312件</span></div></div>
@@ -956,11 +958,13 @@ function addNewsRow(img,h,m,cb){const d=document.createElement("div");d.classNam
 /* ============ X ============ */
 const X_POSTS=[
 {n:"ニュース速報 @NewsFlash",h:"@news_flash_jp ☑",t:"人気アイドル・井汲大翔に熱愛報道。週刊誌が、一般女性との手つなぎデート写真を配信。事務所は「確認中」",m:["💬 8,412","🔁 32,105","❤️ 41,208"],imp:312},
-{n:"芸能ウォッチャー",h:"@geino_watch",t:"大翔の熱愛、お相手のインスタがもう特定されてるの早すぎる…。昨日のカフェ投稿が伏線だった説",m:["💬 1,204","🔁 9,870","❤️ 12,400"]},
+{n:"特定班",h:"@tokutei_work",t:"①カフェの内装が、本人の昨日の投稿と一致 ②ネックレスがお揃いっぽい ③「このまま時間が止まればいいのに」←誰との時間？ 匂わせだった？",m:["💬 5,671","🔁 21,340","❤️ 9,876"]},
 {n:"ロットダン💙",h:"@rottdan_love",t:"正直、ショックはある。でも、ステージでずっと頑張ってきた大翔に、プライベートで笑える相手がいるなら…複雑やけど、応援したい",m:["💬 903","🔁 4,102","❤️ 18,930"]},
 {n:"ゆん",h:"@yun_o0",t:"裏切られた気持ち。ファンミのあの笑顔は、なんだったの？ 返金してほしいくらいモヤる",m:["💬 2,311","🔁 1,540","❤️ 3,208"]},
-{n:"特定班",h:"@tokutei_work",t:"①カフェの内装が、本人の昨日の投稿と一致 ②ネックレスがお揃いっぽい ③「このまま時間が止まればいいのに」←誰との時間？ 匂わせだった？",m:["💬 5,671","🔁 21,340","❤️ 9,876"]},
+{n:"芸能ウォッチャー",h:"@geino_watch",t:"大翔の熱愛、お相手のインスタがもう特定されてるの早すぎる…。昨日のカフェ投稿が伏線だった説",m:["💬 1,204","🔁 9,870","❤️ 12,400"]},
 {n:"さくらの推し活",h:"@sakura_act",t:"23歳の大人に「恋愛するな」は無理があると思う。叩く前に、本人コメント待とうよ",m:["💬 432","🔁 3,987","❤️ 22,150"]},
+{n:"通りすがり",h:"@sora_1234",t:"トレンドから来たけど、この人誰？ってなってる。アイドルの熱愛って、今もこんなに燃えるんやな",m:["💬 96","🔁 412","❤️ 1,208"]},
+{n:"通りすがり",h:"@yoru_8910",t:"本人の恋愛は本人の自由やと思う。でも、相手の女性まで晒す必要ある？",m:["💬 1,540","🔁 6,208","❤️ 19,340"]},
 {n:"まとめ速報",h:"@matome_soku",t:"事務所コメント「プライベートは本人に任せております」＝事実上認めた、と話題に #大翔熱愛",m:["💬 3,020","🔁 18,442","❤️ 7,650"]},
 ];
 function avaTxt(name){let h=0;for(const c of name)h=(h*31+c.charCodeAt(0))%360;return `<span class="ava-txt" style="background:hsl(${h},55%,55%)">${name.trim()[0]||"？"}</span>`}
@@ -1000,11 +1004,11 @@ const MENTIONS=[
 function floodMentions(){const list=$("#x-men-list"); MENTIONS.forEach((m,i)=>later(()=>{const d=document.createElement("div");d.className="post";d.innerHTML=`${avaTxt(m[0])}<span style="min-width:0"><span class="nm">${m[0].split("@")[0]}</span> <span class="hd">@${m[0].split("@")[1]||""} ・ 今</span><div class="tx">${m[1]}</div><div class="mt"><span>💬</span><span>🔁</span><span>❤️</span></div></span>`;list.prepend(d);bump("x");},5000+i*7000))}
 /* ============ Instagram floods ============ */
 const IG_CMTS=[
-["tokutei_jp","このカフェ、昨日の彼の投稿と同じ店じゃない？"],["geino_otaku","匂わせじゃなく、偶然だと思いたい"],["yui_s","なお！？ これ、なおのアカウントだよね！？"],["yun_o0","あんたなの？ 大翔の相手って"],["rottdan_a","複雑やけど…大翔をよろしくお願いします"],["m_support","炎上してるけど、応援してます！"],["anti_01","説明がほしい。ファンは泣いてる"],["hiro_wife（自称）","返して…とは言わない。幸せにしてあげて"],["pass_fan","フォロワー爆増、おめでとう（すごい）"],["sakura_act","コメント欄荒れてるけど、気にしすぎんなよ。あんたの日常はあんたのもの"],["canvas_mama","娘がファンで…複雑だけど、嘘のない二人でいてね"],["neutral_jp","もう本人のアカウントまで来てるの？ さすがにやりすぎやろ"],["hiro_gachi","大翔の笑顔が本物なら、それが答えやと思う"],["watcher_x","通知の止まらないアカウント、初めて見た"]
+["tokutei_jp","このカフェ、昨日の彼の投稿と同じ店じゃない？"],["geino_otaku","匂わせじゃなく、偶然だと思いたい"],["yui_s","なお！？ これ、なおのアカウントだよね！？"],["yun_o0","あんたなの？ 大翔の相手って"],["rottdan_a","複雑やけど…大翔をよろしくお願いします"],["m_support","炎上してるけど、応援してます！"],["anti_01","説明がほしい。ファンは泣いてる"],["hiro_wife（自称）","幸せにしてあげて、って言いたいけど…正直、まだ整理ついてない"],["sakura_act","コメント欄荒れてるけど、気にしすぎんなよ。あんたの日常はあんたのもの"],["canvas_mama","娘がファンで…複雑だけど、嘘のない二人でいてね"],["neutral_jp","もう本人のアカウントまで来てるの？ さすがにやりすぎやろ"],["hiro_gachi","大翔の笑顔が本物なら、それが答えやと思う"],["watcher_x","通知の止まらないアカウント、初めて見た"]
 ];
 function floodComments(){IG_CMTS.forEach((c,i)=>later(()=>{const d=document.createElement("div");d.className="cmt";d.innerHTML=`<b>${c[0]}</b>${c[1]}<span class="tm">今</span>`;var _ic=$("#ig-cmts")||$("#v-ig .ig-post"); if(_ic) _ic.appendChild(d); state.igCmt++;$("#ig-cmt-n").textContent=state.igCmt;$("#ig-bell").textContent="•";bump("ig");const h=document.createElement("div");h.className="cmt";if(i%3===0){const SUB=["例の投稿、掘り返されてるよ…","この写真、またバズってる","コメント欄すごいことになってる","過去の投稿まで見られてるね","通知、止まらなそう"];h.innerHTML=`<b>${c[0]}</b>`+SUB[(i/3)|0];$("#his-cmts").appendChild(h)}},4000+i*6500))}
 const DMS=[
-["yui_s","なお、電話出て！！"],["m_support","味方も、いるからね"],["yun_o0","話聞かせて？ 本当なの？"],["geino_scoop","週刊デジタルです。コメントをいただけませんか"],["tokutei_jp","ネックレスのブランド、教えて"],["hiro_fan_88","大翔の好きなところ、教えてください"]
+["yui_s","なお、電話出て！！"],["m_support","味方も、いるからね"],["yun_o0","話聞かせて？ 本当なの？"],["geino_scoop","週刊デジタルです。カフェの投稿から、あなたのアカウントだと分かりました。コメントをいただけませんか"],["tokutei_jp","ネックレスのブランド、教えて"]
 ];
 function floodDms(){DMS.forEach((m,i)=>later(()=>{ $("#ig-dm-empty")&&$("#ig-dm-empty").remove(); const d=document.createElement("div");d.className="dmrow";d.innerHTML=`${avaTxt(m[0])}<span style="min-width:0"><span class="nm">${m[0]}</span><br><span class="tx">${m[1]}</span></span><span style="margin-left:auto;font-size:11px;color:#8e8e93">今</span>`;$("#ig-dms").appendChild(d);state.igDm++;$("#ig-dm-n").textContent=state.igDm;bump("ig");},9000+i*9000))}
 /* ============ LINE ============ */
@@ -1018,22 +1022,22 @@ function meMsg(text){ pop();const d=document.createElement("div");d.className="m
 function askChoices(q,opts){const w=$("#choices");w.innerHTML=`<div class="q">${q}</div>`;opts.forEach(o=>{const b=document.createElement("button");b.textContent=o.label;b.addEventListener("click",()=>{ if(w.dataset.done) return; w.dataset.done="1"; $$("#choices button").forEach(x=>x.disabled=true); w.classList.remove("on"); meMsg(o.label); o.fn(); setTimeout(()=>{delete w.dataset.done},600); });w.appendChild(b)});w.classList.add("on");$("#chat").scrollTop=$("#chat").scrollHeight}
 async function lineSequence1(){
 push("LINE","#06c755","💬","ひろと","「なお」——タップでトークを開く",()=>{show("line");openChat()});
-await himMsg("なお"); await himMsg("ニュース、見たか？"); const _cs=document.querySelector("#chat"); const _sis=document.createElement("div"); _sis.style.cssText="margin:10px 4px"; _sis.innerHTML='<img src="assets/scene-scandal2.jpg" style="width:100%;border-radius:14px;display:block">'; _cs.appendChild(_sis); _cs.scrollTop=_cs.scrollHeight; await himMsg("ごめん、ほんまごめん。先に言うべきやった。ニュースで知る形になって、今、どこにおる？"); await himMsg("まず、なおのところに何か来てへん？");
+await himMsg("なお"); await himMsg("ニュース、見たか？"); const _cs=document.querySelector("#chat"); const _sis=document.createElement("div"); _sis.style.cssText="margin:10px 4px"; _sis.innerHTML='<img src="assets/scene-scandal2.jpg" style="width:100%;border-radius:14px;display:block">'; _cs.appendChild(_sis); _cs.scrollTop=_cs.scrollHeight; await himMsg("ごめん、ほんまごめん。昨日のこと、ちゃんと話しとくべきやった。ニュースで知ることになってもうて……今、どこにおる？"); await himMsg("まず、なおのところに何か来てへん？");
 askChoices("なおの返信を選んで",[
-{label:"見た。けど大丈夫",fn:async()=>{state.choice1="strong";await himMsg("ほんまに大丈夫？ 無理してへん？");await himMsg("俺も、手、震えてるわ");seq1b();}},
+{label:"見た。けど大丈夫",fn:async()=>{state.choice1="strong";await himMsg("ほんまに？ 無理してへん？");await himMsg("俺も落ち着かへんけど、まずなおのことが心配や");seq1b();}},
 {label:"ちょっと、怖い…",fn:async()=>{state.choice1="scared";await himMsg("怖がらせて、ごめん");await himMsg("事務所にも、すぐ連絡する。なおのところに何か来てたら、すぐ教えてな");await himMsg("一人で抱えんといて");await himVoice("assets/vm-support.mp3","0:07");seq1b();}},
 {label:"声が聞きたい",fn:async()=>{state.choice1="call";await himMsg("俺も。顔、見えんでも声は届く");await himMsg("今かける");later(showIncomingCall,1200);}},
 ]);
 }
 async function seq1b(){ await himMsg("いてくれて、ありがとう"); await himMsg("俺はなんとかやっとる。なおは、寝れてるか？"); await himMsg("なおは、なんも悪ないからな"); await himVoice("assets/voice-msg-scandal.mp3","0:06"); lineSequence2(); }
 async function lineSequence2(){ if(!state.started||state._seq2) return; state._seq2=true;
-  await himPhoto("assets/cafe3.jpg"); await himMsg("この写真は、俺のスマホの中だけ。誰にも渡してへん"); await himStamp("🥺");
+  await himMsg("……送るか、ちょっと迷ったけど"); await himPhoto("assets/cafe3.jpg"); await himMsg("これ、この前のカフェで、なおが撮ってくれた写真。……俺のスマホにだけ残しとく。誰にも渡してへん"); await himStamp("🥺");
 askChoices("なおの返信を選んで",[
 {label:"ありがとう",fn:async()=>{ await himMsg("なおにまで嫌な思いさせたくないねん"); seq2b(); }},
 {label:"…うん",fn:async()=>{ await himMsg("しんどい時は、しんどいって言えよ"); seq2b(); }},
 ]);
 }
-async function seq2b(){ await himMsg("今、マネージャーと電話終わった"); await himMsg("事務所には、なおとのことをちゃんと話した。否定するコメントは出したくないって、俺から言うてきた。……声、震えたけどな"); await himMsg("でも、正式な返事は、まだしてへん。俺は嘘をつきたくない。でも、なおの気持ちも聞きたい。……どうしたい？"); await himVoice("assets/vm-seq2b.mp3","0:07");
+async function seq2b(){ await himMsg("今、マネージャーと電話終わった"); await himMsg("事務所には、なおとのことをちゃんと話した。否定するコメントは出したくないって、俺から言うてきた。……声、震えたけどな"); await himMsg("でも、正式な返事は、まだしてへん。……二人で決めたいねん。俺は嘘をつきたくないし、なおの気持ちも聞きたい。……どうしたい？"); await himVoice("assets/vm-seq2b.mp3","0:07");
 askEndingChoice();
 }
 function startCall(customLines){ show("call"); state.callSec=0; $("#call-time").textContent="00:00";
@@ -1051,22 +1055,22 @@ if(customLines){ state._mgrCallN=(state._mgrCallN||0)+1;
  playN(1); }
 else { startCallVoice(); }
 }
-$("#call-end").addEventListener("click",async()=>{ if(state._answered){ logCall("📞 "+(state._callWho||"ひろと")+" ・ 通話 "+Math.floor(state.callSec/60)+":"+String(state.callSec%60).padStart(2,"0")+" ・ "+nowTime()); state._answered=false; } clearInterval(state.callTimer); stopCallVoice(); ringStop(); if(state.caller==="manager"){ state.caller="hiroto"; show("line"); openChat(); await himMsg("マネージャーから、聞いたか？"); await himMsg("前に緊急用で、マネージャーの番号渡したやろ？"); await himMsg("なおの番号は、俺が緊急連絡先として事務所に伝えとったやつや。……急に電話いって、驚かせたな"); await himMsg("心配かけるなって怒られたわ。俺が怒られる側やった");
+$("#call-end").addEventListener("click",async()=>{ if(state._answered){ logCall("📞 "+(state._callWho||"ひろと")+" ・ 通話 "+Math.floor(state.callSec/60)+":"+String(state.callSec%60).padStart(2,"0")+" ・ "+nowTime()); state._answered=false; } clearInterval(state.callTimer); stopCallVoice(); ringStop(); if(state.caller==="manager"){ state.caller="hiroto"; show("line"); openChat(); await himMsg("マネージャーから、聞いたか？"); await himMsg("前に緊急用で、マネージャーの番号渡したやろ？"); await himMsg("前に、何かあった時のために番号を預かってええかって聞いたやろ。あれ、緊急用に事務所にも伝えとったんよ。……急に電話いって、驚かせたな"); await himMsg("心配かけるなって怒られたわ。俺が怒られる側やった");
    const w339=$("#choices");
    if(w339&&!w339.classList.contains("on")){ askChoices("なおの返信を選んで",[
-    {label:"ひろとは大丈夫なん？",fn:async()=>{ await himMsg("平気や。なおに心配かけた方が、よっぽど堪えたわ"); await himMsg("言うてきたで。名前は出さへん、問い合わせは全部事務所で受けるって"); }},
+    {label:"ひろとは大丈夫なん？",fn:async()=>{ await himMsg("平気や。なおに心配かけた方が、よっぽど堪えたわ"); await himMsg("言うてきたで。名前は出さへん、記者からの問い合わせは全部事務所で受けるって"); await himMsg("なおに直接連絡が来ても、返事せんでええから"); }},
     {label:"私のせいでごめん",fn:async()=>{ await himMsg("ちゃう。なおのせいちゃう"); await himMsg("きっかけは俺の油断や。でも、後悔はしてへん"); }},
     {label:"声が聞けてよかった",fn:async()=>{ await himMsg("俺もや。マネージャー経由でも、繋がってる気がするわ"); await himMsg("直接話せるまで、もうちょっとだけ待ってて"); }}]); }
    else { await himMsg("俺は平気。ほんまや"); }
    return; } show("line"); openChat(); await himMsg("出てくれて、ありがとうな"); await himMsg("なおの声聞いたら、だいぶ落ち着いたわ"); await himMsg("今日はもう寝よ。……明日も、連絡するわ"); await himMsg("なおは何も悪ない。それは、ほんまやから"); lineSequence2();});
 async function ending(kind){ if(state.ended) return; state.ended=true;
-const box={open:{h:"エンディング：堂々と",t:"翌日、ひろとは自分の言葉で、ファンに短く伝えた。「大事な人がいます」——応援すると決めた人もいれば、離れていく人もいた。騒ぎがすぐに収まることはなかった。それでも二人は、互いの存在を隠さないと決めた。",news:"本人が交際を認めるコメント　「大事な人がいます」"},
-wait:{h:"エンディング：静かに待つ",t:"二人は、しばらく表立った発信を控えることにした。LINEの中だけで使う、小さな合図を決めることにした。誰にも見つからない、二人だけのもの。",news:"熱愛報道は沈静化へ　二人は静観の構え"},
-away:{h:"エンディング：距離を置く",t:"少しだけ距離を置いた二人。でも翌日の夜、早くもLINEが光る。「カフェオレ、冷蔵庫に入れっぱなしやった」——離れるって、たぶんこういうことじゃなかった。",news:"続報なし　二人の行方は——"}}[kind];
+const box={open:{h:"エンディング：堂々と",t:"翌日、ひろとは自分の言葉で、ファンに短く伝えた。「大切にしている人がいます。これからも、仕事には変わらず向き合っていきます」——応援すると決めた人もいれば、離れていく人もいた。騒ぎがすぐに収まることはなかった。それでも二人は、互いの存在を隠さないと決めた。",news:"本人が交際を認めるコメント　「大切にしている人がいます」"},
+wait:{h:"エンディング：静かに待つ",t:"二人は、しばらく表立った発信を控えることにした。LINEの中だけで使う、小さな合図を決めることにした。誰にも見せない、二人だけのもの。",news:"熱愛報道から一夜　本人コメントなく、事務所は静観"},
+away:{h:"エンディング：距離を置く",t:"少しだけ距離を置いた二人。翌日の夜、なおは冷蔵庫で見つけたカフェオレの写真を、彼に送った。返ってきたのは「まだ残っとったんや」。短いやり取りだけが、二人をつないでいた。",news:"続報なし　二人の行方は——"}}[kind];
 state.ending=kind;
-if(kind==="open"){ await himMsg("うん。隠すのは、もうやめる"); await himMsg("事務所には、俺の口から伝えた"); await himVoice("assets/vm-end-open2.mp3","0:04"); }
+if(kind==="open"){ await himMsg("うん。隠すのは、もうやめる"); await himMsg("事務所とも話した。発表の仕方は、俺に任せてもらえることになった"); await himMsg("なおの名前も、アカウントも出さへん。そこは、約束する"); await himVoice("assets/vm-end-open2.mp3","0:04"); }
 else if(kind==="wait"){ await himMsg("わかった。表向きは、静かにいこ"); await himMsg("でも、LINEは今まで通り。……いや、増える"); await himMsg("二人だけの合図、決めよ。……LINEの中だけの、な"); await himVoice("assets/vm-end-wait.mp3","0:05"); }
-else { await himMsg("……わかった。なおが落ち着くまで、待つわ"); await himMsg("俺は会いたいけど、それでなおがしんどくなるんやったら意味ないし"); await himMsg("……連絡は、してもええ？"); await himVoice("assets/vm-end-away.mp3","0:03"); }
+else { await himMsg("……わかった。なおが落ち着くまで、待つわ"); await himMsg("会いたい気持ちはあるけど、今はなおの気持ちを優先したい"); await himMsg("連絡も、なおがしたくなった時でええから"); await himVoice("assets/vm-end-away.mp3","0:04"); }
 later(()=>{ const bs=$$("#chat .msg.him .bub"); const last=bs[bs.length-1]; if(last){ const r=document.createElement("span"); r.textContent=" ❤️"; r.style.fontSize="13px"; last.appendChild(r); } },2500);
 const main=$("#v-home"); setHeat(kind==="open"?88:kind==="wait"?45:60);
 addNewsRow("assets/stage.jpg",box.news,"続報 ・ たった今",null);
@@ -1142,6 +1146,8 @@ const X_SEARCH_POSTS=[
  {n:"まとめ速報",h:"@matome_soku",tm:"12分",t:"【まとめ】井汲大翔の熱愛報道、事務所コメントまでの流れを時系列で整理。否定なし＝事実上の容認か",m:["💬 1,204","🔁 8,932","❤️ 12,408"]},
  {n:"芸能ウォッチャー",h:"@geino_watch",tm:"34分",t:"お相手の特定が進んでるけど、一般の方なので行き過ぎた詮索は控えめに…という声も増えてきた",m:["💬 864","🔁 3,102","❤️ 9,845"]},
  {n:"ファンの声bot",h:"@fan_voice",tm:"1時間",t:"「ステージの大翔は変わらない」「幸せなら応援する」ポジティブな投稿が増加中",m:["💬 432","🔁 2,208","❤️ 15,320"]},
+ {n:"通りすがり",h:"@pass_by",tm:"2時間",t:"明日のラジオ、普通に出演するんかな。それが一番気になる",m:["💬 58","🔁 96","❤️ 412"]},
+ {n:"様子見",h:"@sora_miru",tm:"3時間",t:"交際してるかどうかより、相手のアカウント探すのやめようよ",m:["💬 890","🔁 4,120","❤️ 12,540"]},
 ];
 const X_SUGS_PRO=["大翔 ファンミ","大翔 セトリ","大翔 王子様衣装","神戸 グッズ","大翔 追加公演","チムジルバン"];
 const X_PRO_POSTS=[
@@ -1194,7 +1200,7 @@ function findLikeBtn(img){ let el=img; for(let k=0;k<4;k++){ el=el.nextElementSi
   const wrap=img.parentElement; if(wrap&&!wrap.classList.contains("scroll")){ const lb2=wrap.querySelector(".like-btn"); if(lb2) return lb2; } return null; }
 /* segmented stories */
 function buildSegs(){ if(state.act2) return [{img:"assets/story-hotpot.jpg",txt:"おなべ🍲 またやろ"},{img:"assets/story-his-live.jpg",txt:"この前のライブ😎"},{img:"assets/story-his-drink.jpg",txt:"今日もありがとう😎"},{img:"assets/two4-necklace.jpg",txt:"おそろい📿 大事なやつ"}];
-  if(state.started) return [{img:null,txt:"驚かせてしまって、ごめんね。\nいつも本当にありがとう。"},{img:"assets/ig-food.jpg",txt:"食べまくってる🍚"}];
+  if(state.started) return [{img:null,txt:"驚かせてしまって、ごめんね。\nいつも本当にありがとう。"}];
   if(state.phase==="prologue"&&state.chapter===2) return [{img:"assets/story-his-night.jpg",txt:"帰り道"},{img:"assets/story-his-selfie.jpg",txt:"今日はありがとうね"}];
   if(state.phase==="prologue"&&state.chapter===3) return [{img:"assets/story-his-drink.jpg",txt:"今日もありがとう😎"},{img:"assets/story-maron.jpg",txt:"マロン🐶"}];
   if(state.phase==="prologue"&&state.chapter>=4) return [{img:"assets/roses.jpg",txt:"ええ日やった🌹"},{img:"assets/story-maron.jpg",txt:"マロン🐶"},{img:"assets/story-his-night.jpg",txt:"帰り道"}];
@@ -1243,7 +1249,7 @@ document.addEventListener("click",e=>{const b=e.target.closest(".like-btn"); if(
 /* ===== v2: infinite generators ===== */
 const GEN_NAMES=["fan_mama","rottdan_2","oshi_katsu_jp","hana_22","mio_p","yume_ko","sora_machi","ebiko_love"];
 const GEN_MEN_HOT=["@nao_0324 まだ信じたくない…","@nao_0324 説明してほしい、ほんとに","@nao_0324 そのカフェ投稿、やっぱ匂わせ？"];
-const GEN_MEN_OK=["@nao_0324 応援してるよ、負けないで","@nao_0324 大翔のこと、頼んだよ","@nao_0324 幸せならそれが一番やと思う","@nao_0324 無理すんな、味方もおる","@nao_0324 本人の言葉、待ってた","@nao_0324 複雑な気持ちはある。でも叩くのは違うと思う","@nao_0324 まだ信じきれん自分もおるけど、本人の言葉は聞く"];
+const GEN_MEN_OK=["@nao_0324 応援してるよ、負けないで","@nao_0324 大翔のこと、頼んだよ","@nao_0324 幸せならそれが一番やと思う","@nao_0324 無理すんな、味方もおる","@nao_0324 本人の言葉、待ってた","@nao_0324 複雑な気持ちはある。でも叩くのは違うと思う","@nao_0324 まだ信じきれん自分もおるけど、本人の言葉は聞く","@nao_0324 ファンミの発言は、ちゃんと説明してほしい","@nao_0324 なおさんのアカウントまで見に行くのは違うと思う"];
 const GEN_IG_HOT=["やっぱり相手この人か…","匂わせだけはモヤる","説明まだ？","ネックレスの件、答えてほしい","ファンミの発言と矛盾してない？","え、まじ？","うそでしょ","ちょっと待って","😢","…"];
 const GEN_IG_OK=["応援に来ました！","大翔のこと、幸せにしてあげてな","二人のペースでええと思う","🤍","泣いた…","お幸せに！","ずっと応援してます","正直、まだ整理ついてへんけど…見守る","複雑やけど、ステージの彼は変わらんかった"];
 const GEN_IG_OK_A2=["炎上落ち着いてきたね","最初は驚いたけど、今は応援派です","コメント欄、平和になってきた","2人とも笑顔でよかった","ネックレスおそろいなの、気づいた人いる？","もう普通に応援できる空気になってきた","まだモヤる日もあるけどな","時間かかったけど、受け入れてきた"];
@@ -1288,13 +1294,13 @@ $("#story-close").addEventListener("click",()=>$("#story-view").classList.remove
 /* ===== v6: real voice call (AnyVoice clone) ===== */
 const VOICE_SCHED=[
  [0,"「…なお？ 声、聞きたかってん」"],
- [4638,"「大丈夫、俺は逃げへんから」"],
- [8152,"「ファンのみんなのことも大事にしたい」"],
- [11144,"「でも、なおのこともちゃんと大事にしたいねん」"],
- [16044,"「今日はもう、寝られへんかもな」"],
- [18804,"「…なぁ、明日も電話していい？」"],
- [21304,"「ありがとう、なお。おやすみ」"],
- [24004,"（…なおの返事を、待ってる）"],
+ [4800,"「大丈夫、俺は逃げへんから」"],
+ [8000,"「ファンのみんなのことも、大事やねん」"],
+ [11000,"「……でも、なおのことも、ちゃんと守りたい」"],
+ [15600,"「今日はもう、寝られへんかもな」"],
+ [18360,"「…なぁ、明日も電話していい？」"],
+ [20860,"「ありがとう、なお。おやすみ」"],
+ [23560,"（…なおの返事を、待ってる）"],
 ];
 let _cv1=null,_cv2=null;
 function startCallVoice(){
@@ -1305,7 +1311,7 @@ function startCallVoice(){
   sched.forEach(([ms,txt])=>{ timers.push(setTimeout(()=>{ const el=$("#call-sub"); if(el&&$("#v-call").classList.contains("on")) el.textContent=txt; },ms)); });
   $("#call-sub").textContent=sched[0][1];
   const p1=_cv1.play(); if(p1&&p1.catch) p1.catch(()=>{ $("#call-sub").textContent=sched[0][1]; });
-  timers.push(setTimeout(()=>{ if(_cv2){ const p2=_cv2.play(); if(p2&&p2.catch) p2.catch(()=>{}); } },useD?5700:(useC?9200:(useB?9718:16044))));
+  timers.push(setTimeout(()=>{ if(_cv2){ const p2=_cv2.play(); if(p2&&p2.catch) p2.catch(()=>{}); } },useD?5700:(useC?9200:(useB?9718:15600))));
 }
 function stopCallVoice(){ [_cv1,_cv2].forEach(a=>{ if(a){ try{a.pause()}catch(e){} } }); _cv1=null; _cv2=null; }
 /* ===== v2: incoming call ===== */
@@ -2958,7 +2964,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  const seeded=state._hdmSeed;
  if(!seeded){ state._hdmSeed=true;
   if(state.act2){ if(state.ending==="wait"){ add(false,"静かにしてるけど、気持ちは変わらんで"); add(false,"表には出さんけど、大事に思ってる"); } else if(state.ending==="away"){ add(false,"離れてても、気にかけてるで"); add(false,"無理すんなよ"); } else { add(false,"表に出てくれて、ありがとう"); add(false,"もう隠さんでええの、まだ変な感じやな"); } }
-  else if(state.phase==="scandal"){ add(false,"……DMも、見られてるかもしれん"); add(false,"LINEで話そ"); }
+  else if(state.phase==="scandal"){ add(false,"……DMも、見られてるかもしれん"); add(false,"LINEで話そ"); add(false,"今、事務所の対応でバタバタしてる。落ち着いたら、ちゃんとLINEするな"); }
   else { add(false,"投稿、見たで"); add(false,"あのカフェのやつ、うまそうやった"); } }
  const REPLIES=["ほんま？","ふふ","それ、ええな","カフェ、また行こな","……ありがとうな","今、練習終わったとこ"];
  const TOPICS=[
@@ -3294,10 +3300,16 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   [["📸","彼のInstagram","hisig"],["🗞","ニュース","news"],["💬","LINE","line"]].map(s=>'<div class="sf-short" data-go="'+s[2]+'" style="display:flex;gap:11px;align-items:center;padding:10px 2px;border-bottom:1px solid #f4f4f6;cursor:pointer"><span style="font-size:19px">'+s[0]+'</span><span style="font-size:14px">'+s[1]+'</span><span style="margin-left:auto;color:#bbb">›</span></div>').join("")+
   '<div style="font-weight:800;font-size:14.5px;margin:16px 0 6px">検索履歴</div>'+
   'HISTORY_HTML';
+ const rowsFor=q=>{
+  if(!state.started) return [[q+" - Wikipedia","ja.wikipedia.org","井汲大翔（いくみ ひろと）は、日本のダンサー、タレント。…"],["【まとめ】"+q+"まとめ - 芸能ニュース","news.example.jp","ファンミやライブのレポが続々と投稿されている。"],[q+" | X の話題","x.com","最新のポストが次々と流れている。"]];
+  if(/カフェ|cafe|murmur/i.test(q)) return [["cafe murmur - 大阪・中崎町のカフェ","cafe-murmur.example.jp","古民家を改装した店内で、季節のスイーツが人気。営業時間・アクセスはこちら"],["cafe murmurの口コミ","review.example.jp","「静かで落ち着く」「カフェオレが美味しい」——来店者の口コミが集まっている"],["中崎町 カフェ巡り特集","osaka-walk.example.jp","レトロな街並みに点在するカフェを紹介。週末は行列のできる店も"]];
+  if(/事務所|コメント/.test(q)) return [["お知らせ - 井汲大翔 公式サイト","official.example.jp","一部報道について、事務所からのお知らせを掲載"],["事務所がコメント発表「プライベートは本人に任せております」","news.example.jp","所属事務所は報道についてコメントを発表。本人の活動に変更はないとした"],[q+" | X の話題","x.com","最新のポストが次々と流れている。"]];
+  if(/彼女|特定|サブ垢/.test(q)) return [[q+" | X の話題","x.com","お相手を特定しようとする投稿が拡散中。一方で、行き過ぎた詮索への批判の声も"],[q+"まとめ - 芸能ニュース","news.example.jp","熱愛報道の続報。本人と事務所のコメントが待たれる。"],["井汲大翔 - Wikipedia","ja.wikipedia.org","井汲大翔（いくみ ひろと）は、日本のダンサー、タレント。…"]];
+  if(/手つなぎ|目撃/.test(q)) return [[q+" | X の話題","x.com","目撃写真とされる投稿が拡散中。写真の検証を試みる投稿も"],["人気アイドル、一般女性と手つなぎデート - 週刊デジタル","news.example.jp","週刊誌が昨夜の一部始終をキャッチ。事務所は「確認中」と回答"],[q+"まとめ - 芸能ニュース","news.example.jp","目撃情報の時系列まとめ。本人コメントが待たれる。"]];
+  return [["【速報】"+q+"まとめ - 芸能ニュース","news.example.jp","熱愛報道の続報。本人コメントが待たれる。"],["井汲大翔 - Wikipedia","ja.wikipedia.org","井汲大翔（いくみ ひろと）は、日本のダンサー、タレント。…"],[q+" | X の話題","x.com","最新のポストが次々と流れている。"]];
+ };
  const results=q=>{ body.innerHTML='<div style="font-size:12.5px;color:#888;margin-bottom:9px">「'+q.replace(/</g,"&lt;")+'」の検索結果 約 128,000 件</div>'+
-  [[q+" - Wikipedia","ja.wikipedia.org","井汲大翔（いくみ ひろと）は、日本のダンサー、タレント。…"],
-   [(state.started?"【速報】":"【まとめ】")+q+"まとめ - 芸能ニュース","news.example.jp",state.started?"関係者の話では…本人コメントが待たれる。":"ファンミやライブのレポが続々と投稿されている。"],
-   [q+" | X の話題","x.com","最新のポストが次々と流れている。"]]
+  rowsFor(q)
   .map((r,i)=>'<div class="sf-res" data-i="'+i+'" style="padding:11px 2px;border-bottom:1px solid #f4f4f6;cursor:pointer"><div style="color:#1a0dab;font-size:15px">'+r[0].replace(/</g,"&lt;")+'</div><div style="color:#006621;font-size:11.5px">'+r[1]+'</div><div style="font-size:12.5px;color:#545454;line-height:1.55;margin-top:2px">'+r[2]+'</div></div>').join("")+
   '<button id="sf-back" style="margin-top:14px;background:#f2f2f7;border:none;border-radius:999px;padding:9px 16px;cursor:pointer">← 戻る</button>';
   body.querySelector("#sf-back").addEventListener("click",home2);
@@ -4464,20 +4476,20 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   setTimeout(async()=>{ try{
    await himMsg("……ごめん、今日は");
    await himMsg("なおを巻き込む形になって");
-   await himMsg("守らなあかんのは、俺やのに");
+   await himMsg("守らなあかんのは俺の方やのに");
    /* v797: never overwrite a choice that is already on screen - this beat's askChoices used to
       destroy the main sequence's pending choice, so choice1 was never answered and the story
       froze (her report). The beat now presents only while #choices is free, and a watcher
       re-presents it if a later story choice overwrote it, until it is answered or ~10 minutes
       pass. The main story always wins; option texts and lines are unchanged. */
    const beatOpts=[
-    {label:"大丈夫、信じてる",fn:async()=>{ await himMsg("……ありがとう"); await himVoice("assets/voice-msg-scandal.mp3","0:06"); await himMsg("一人にせえへんから"); }},
-    {label:"正直、不安…",fn:async()=>{ await himMsg("そやんな"); await himMsg("不安にさせて、ごめん"); await himVoice("assets/voice-msg-scandal.mp3","0:06"); await himMsg("でも、逃げへんから"); }}];
+    {label:"大丈夫、信じてる",fn:async()=>{ await himMsg("……ありがとう"); await himVoice("assets/voice-msg-scandal.mp3","0:06"); await himMsg("今夜はちゃんと、そばにおるから"); }},
+    {label:"正直、不安…",fn:async()=>{ await himMsg("そやんな"); await himMsg("すぐ安心させられるとは言われへんけど、話はちゃんと聞くから"); await himVoice("assets/voice-msg-scandal.mp3","0:06"); }}];
    let beatChecks=0;
    const beatWatch=setInterval(()=>{ try{
     if(++beatChecks>300){ clearInterval(beatWatch); return; }
     const chat=$("#chat");
-    if(chat&&/一人にせえへんから|でも、逃げへんから/.test(chat.textContent)){ clearInterval(beatWatch); return; }
+    if(chat&&/今夜はちゃんと、そばにおるから|話はちゃんと聞くから/.test(chat.textContent)){ clearInterval(beatWatch); return; }
     const w=$("#choices"); if(!w||w.classList.contains("on")) return;
     askChoices("なおの返信を選んで",beatOpts);
    }catch(e){} },2000);
@@ -18224,11 +18236,12 @@ window.__newsShare=function(btn){ try{
   if(s.started && !box){
    box=document.createElement("div"); box.id="v737-notice";
    box.style.cssText="background:#fff7f7;border:1px solid #f3d2d2;border-radius:12px;padding:13px 15px;margin-top:18px";
-   box.innerHTML='<div style="font-size:12px;color:#d92b2b;font-weight:800;letter-spacing:.08em">お知らせ</div><div style="font-size:13.5px;line-height:1.8;color:#333;margin-top:4px">いつも井汲大翔を応援いただき、ありがとうございます。先日の報道に関しまして、本人よりコメントを発表しております。今後とも温かく見守っていただけますと幸いです。</div>';
+   box.innerHTML='<div style="font-size:12px;color:#d92b2b;font-weight:800;letter-spacing:.08em">お知らせ</div><div id="v737-body" style="font-size:13.5px;line-height:1.8;color:#333;margin-top:4px">いつも井汲大翔を応援いただき、ありがとうございます。一部報道について、現在、事実関係を確認しております。今後とも温かく見守っていただけますと幸いです。</div>';
    var sched=[...page.querySelectorAll("div")].find(function(d){ return d.textContent==="スケジュール" && d.style.fontSize==="18px"; });
    if(sched) page.insertBefore(box, sched); else page.appendChild(box);
   }
   if(!s.started && box) box.remove();
+  if(s.act2 && box){ var bd=box.querySelector("#v737-body"); var pub='いつも井汲大翔を応援いただき、ありがとうございます。本日の一部報道に関しまして、本人よりコメントを発表しております。今後とも温かく見守っていただけますと幸いです。'; if(bd && bd.textContent!==pub) bd.textContent=pub; }
  }
  setInterval(tick,2000); setTimeout(tick,1200);
 }catch(e){} })();
