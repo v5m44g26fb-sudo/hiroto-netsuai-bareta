@@ -430,7 +430,7 @@ input,textarea{font-size:16px!important}
 <div class="home-inner">
 <div class="widget">
 <div class="w-title" id="w-title">📖 物語は、出会いから</div>
-<div class="w-main" id="w-main">第1話『出会い』—— 9月27日、飲み会の夜。</div><button id="skip-btn">⏩ 炎上編へスキップ</button>
+<div class="w-main" id="w-main">第1話『出会い』—— 9月27日、合コンの夜。</div><button id="skip-btn">⏩ 炎上編へスキップ</button>
 <div class="w-row">
 <span>Instagram フォロワー <b id="w-ig">342</b></span>
 <span>X フォロワー <b id="w-x">189</b></span>
@@ -744,7 +744,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v815</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v816</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -4737,7 +4737,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   ov.style.cssText="position:fixed;inset:0;z-index:99999;background:linear-gradient(180deg,#241a12,#14100e);color:#f5efe8;overflow-y:auto;padding:26px 22px 40px;font-family:inherit";
   ov.innerHTML='<div style="position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;margin-bottom:10px"><button id="gk-skip" style="background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700">スキップ ≫</button></div>'+
    '<img loading="eager" fetchpriority="high" decoding="async" src="assets/scene-gokon2.jpg" alt="" style="width:100%;border-radius:16px;aspect-ratio:16/9;object-fit:cover;object-position:center 30%;opacity:.92">'+
-   '<div style="margin-top:16px;font-size:12px;letter-spacing:.14em;opacity:.65">9月27日（土） 夜 —— 飲み会のテーブルで</div>'+
+   '<div style="margin-top:16px;font-size:12px;letter-spacing:.14em;opacity:.65">9月27日（土） 夜 —— 合コンのテーブルで</div>'+
    '<div id="gk-lines" style="margin-top:10px"></div>';
   document.body.appendChild(ov);
   ov.querySelector("#gk-skip").addEventListener("click",()=>{ ctrl.skip=true; if(ctrl.lineWake){ const w=ctrl.lineWake; ctrl.lineWake=null; w(); } if(ctrl.wake) ctrl.wake(); });
@@ -4794,7 +4794,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  };
 
  state._inter[1]=async(t,orig)=>{
-  setChapterWidget("第1話『出会い』","9月27日（土） —— 飲み会の夜が始まる");
+  setChapterWidget("第1話『出会い』","9月27日（土） —— 合コンの夜が始まる");
   await wait(1800); if(!alive(t)) return;
   await partyScene(t); if(!alive(t)) return;
   try{ orig(1); }catch(e){}
@@ -4808,7 +4808,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  const beat=async(t,orig)=>{ if(state._v297done){ orig(2); return; } state._v297done=true; state._v297pending=true;
   const tk=state._token; const al=()=>state._token===tk&&state.phase==="prologue";
   try{
-   chapterCard("翌朝","9月28日（日）","昨日の飲み会の余韻が、グループに残ってる。<br>LINEの『飲み会グループ』を開いてね");
+   chapterCard("翌朝","9月28日（日）","昨日の合コンの余韻が、グループに残ってる。<br>LINEの『飲み会グループ』を開いてね");
    setChapterWidget("9月28日（日） 翌朝","LINEの『飲み会グループ』を開いてね");
    later(()=>{ try{ push("LINE","#06c755","💬","飲み会グループ","かず：昨日はありがとう、みんな",()=>{ show("line"); const tp=document.querySelector("#talk-party"); if(tp) tp.click(); }); const pv=document.querySelector("#p-preview"); if(pv) pv.textContent="かず：昨日はありがとう、みんな"; }catch(e){} },1200);
    let vis=false; for(let i=0;i<64&&al();i++){ const p=document.querySelector("#party-chat"); if(p&&p.style.display!=="none"&&p.offsetParent!==null){ vis=true; break; } await new Promise(r=>setTimeout(r,700)); }
@@ -5572,7 +5572,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   const d=document.createElement("div"); d.id="note-extra5";
   d.style.cssText="background:#fffdf5;border:1px solid #f0e6c8;border-radius:12px;padding:12px 14px;margin-top:10px;font-size:13.5px;line-height:1.75;color:#333";
   d.innerHTML="<b>🎙 声のページ</b><br>"
-   +"9月27日、飲み会の自己紹介。立ち上がって「井汲大翔です。……大翔、でいいです」。あの声、最初にちゃんと聞いたのはあの瞬間だった。<br>"
+   +"9月27日、合コンの自己紹介。立ち上がって「井汲大翔です。……大翔、でいいです」。あの声、最初にちゃんと聞いたのはあの瞬間だった。<br>"
    +"10月11日、雨の日の電話。「なおの声、聞いたら寝れる気がする」ってLINEが来た夜。電話って、顔が見えない分、声だけが全部になる。<br>"
    +"……だから、ボイスメッセージが来ると、ちょっとだけ心臓に悪い。";
   p.appendChild(d); });
@@ -5959,7 +5959,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  const gate=()=>{ try{ if(typeof openFChat!=="function"||openFChat._v278) return;
   const orig=openFChat;
   openFChat=function(k){ if((k==="yuta"||k==="kazu")&&state.phase==="prologue"&&!(state.chapter>=1)){
-    if(typeof toast==="function") toast("まだ知らない人だよ（9/27の飲み会で出会う）"); return; }
+    if(typeof toast==="function") toast("まだ知らない人だよ（9/27の合コンで出会う）"); return; }
    return orig.apply(this,arguments); };
   openFChat._v278=true; }catch(e){} };
  const iv=setInterval(()=>{ gate(); if(typeof openFChat!=="undefined"&&openFChat._v278) clearInterval(iv); },700); gate();
@@ -6800,7 +6800,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  ts.innerHTML='<div class="ts-bg"></div><div class="ts-shade"></div><div class="ts-in">'+
   '<div class="ts-kick">スマホの中の、小さな物語</div>'+
   '<h1>『熱愛バレた件』</h1>'+
-  '<p class="ts-sub">飲み会で出会ったアイドル・ひろとと、秘密の恋。<br>スクープされた日、Xもインスタも大荒れで、彼からLINEがくる——スマホ風SNSゲーム。</p>'+
+  '<p class="ts-sub">合コンで出会ったアイドル・ひろとと、秘密の恋。<br>スクープされた日、Xもインスタも大荒れで、彼からLINEがくる——スマホ風SNSゲーム。</p>'+
   '<p class="ts-note">※この作品は創作フィクションです。実在の人物・団体とは関係ありません。<br>※通話の声はAI生成音声を使用しています。</p>'+
   '<button id="ts-start">物語をはじめる ▶</button><div class="ts-tap">TAP TO START</div></div>';
  document.body.appendChild(ts);
@@ -13833,7 +13833,7 @@ const css = [
 const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
 const SUBX = [
-{g:0, d:'9月27日', t:'飲み会とか二度と行かん。気、進まん…', m:['💬 1','🔁 0','❤️ 3']},
+{g:0, d:'9月27日', t:'合コンとか二度と行かん。気、進まん…', m:['💬 1','🔁 0','❤️ 3']},
 {g:1, d:'9月28日', t:'昨日の人、なんか気になる。……おわり', m:['💬 0','🔁 0','❤️ 2']},
 {g:1, d:'9月29日', t:'推しの供給が多すぎる。幸せで忙しい', m:['💬 2','🔁 1','❤️ 9']},
 {g:3, d:'10月12日', t:'今日のことは、ここにだけ書く。……うれしい', m:['💬 0','🔁 0','❤️ 4']},
@@ -16805,8 +16805,8 @@ window.__newsShare=function(btn){ try{
   if(c>=4) return ["土曜日","18","お揃いの日"];
   if(c>=3) return ["日曜日","12","告白の日"];
   if(c>=2) return ["土曜日","4","初デートの日"];
-  if(c>=1) return ["日曜日","28","飲み会の翌朝"];
-  return ["土曜日","27","飲み会の日"];
+  if(c>=1) return ["日曜日","28","合コンの翌朝"];
+  return ["土曜日","27","合コンの日"];
  }
  function refreshHome(){
   var d=storyDay();
@@ -17514,7 +17514,7 @@ window.__newsShare=function(btn){ try{
  function storyToday(){ var s=S(); if(s._epiDone) return [2025,11,4]; if(s.act2) return [2025,11,3]; if(s.started) return [2025,11,2];
   var c=s.chapter||0; return c>=5?[2025,11,1]:c>=4?[2025,10,18]:c>=3?[2025,10,12]:c>=2?[2025,10,4]:c>=1?[2025,9,28]:[2025,9,27]; }
  /* v783: entries carry time/place/memo/category at [5..8]; his future schedule (11/15, 12/6, 1/18) mirrors the v765 home-widget milestones */
- var SEV=[[2025,9,27,"出会いの日",function(){ return (S().chapter||0)>=1; },"19:00〜","大阪・居酒屋","飲み会で出会った日。ここから始まった。","two"],
+ var SEV=[[2025,9,27,"出会いの日",function(){ return (S().chapter||0)>=1; },"19:00〜","大阪・居酒屋","合コン（飲み会）で出会った日。ここから始まった。","two"],
  [2025,10,4,"初デート",function(){ return (S().chapter||0)>=2; },"11:00〜","大阪・カフェ","初めて二人で出かけた日。カフェで待ち合わせ。","two"],
  [2025,10,12,"告白",function(){ return (S().chapter||0)>=3; },"夕方","","想いを伝え合った日。","two"],
  [2025,10,18,"お揃いの日",function(){ return (S().chapter||0)>=4; },"終日","","お揃いのネックレスを付け始めた日。","two"],
@@ -19339,8 +19339,8 @@ window.__newsShare=function(btn){ try{
  ".v765-lw .pill{display:flex;align-items:center;gap:7px;background:rgba(28,28,34,.48);backdrop-filter:blur(16px);border-radius:999px;padding:7px 13px;color:#fff;font-size:12px;font-weight:600}"+
  ".v765-lw .pill i{width:7px;height:7px;border-radius:50%;display:block;flex:none}";
  document.head.appendChild(st);
- var MILES=[[9,27,"9月27日　飲み会で出会う"],[10,4,"10月4日　初デート"],[10,12,"10月12日　告白"],[10,18,"10月18日　お揃いの日"],[11,1,"11月1日　何気ない日常"],[11,2,"11月2日　バレた日"],[11,3,"11月3日　翌朝"],[11,15,"11月15日　ファンミーティング（大阪）"],[12,6,"12月6日　トークイベント（東京）"],[12,24,"12月24日　クリスマスの約束"],[1,18,"1月18日　ライブ（名古屋）"]];
- var HISDAY={"9-27":"飲み会の日","10-4":"デートの日","10-12":"告白の日","10-18":"お揃いの日","10-26":"ライブの日","11-1":"何気ない日","11-15":"ファンミ（大阪）","12-6":"トークイベ（東京）","12-24":"クリスマスの約束","1-18":"ライブ（名古屋）"};
+ var MILES=[[9,27,"9月27日　合コンで出会う"],[10,4,"10月4日　初デート"],[10,12,"10月12日　告白"],[10,18,"10月18日　お揃いの日"],[11,1,"11月1日　何気ない日常"],[11,2,"11月2日　バレた日"],[11,3,"11月3日　翌朝"],[11,15,"11月15日　ファンミーティング（大阪）"],[12,6,"12月6日　トークイベント（東京）"],[12,24,"12月24日　クリスマスの約束"],[1,18,"1月18日　ライブ（名古屋）"]];
+ var HISDAY={"9-27":"合コンの日","10-4":"デートの日","10-12":"告白の日","10-18":"お揃いの日","10-26":"ライブの日","11-1":"何気ない日","11-15":"ファンミ（大阪）","12-6":"トークイベ（東京）","12-24":"クリスマスの約束","1-18":"ライブ（名古屋）"};
  function storyMD(){
   var s=(typeof state!=="undefined"?state:{}), ch=s.chapter|0;
   if(s._epiDone) return [11,4]; if(s.act2) return [11,3]; if(s.started) return [11,2];
