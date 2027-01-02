@@ -744,7 +744,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v814</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v815</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -29942,6 +29942,49 @@ body{-webkit-font-smoothing:antialiased}
 .chat-scroll,.line-list,.dm-scroll,#hiroto-prof,.hl-row{overscroll-behavior:contain}
 /* hover brightening only where a hover-capable pointer exists */
 @media (hover:hover){.appicon:hover .ic{filter:brightness(1.08)}}
+</style>
+<style id="ui-polish-v815">
+/* ===== v815: deeper UI pass, grounded in Playwright screenshots of the real screens
+   (title / lock / home / LINE list / IG feed / X timeline / news) at 390x844.
+   Display layer only - no structure, routing, save format, numbers or dialogue text.
+   Findings fixed here:
+   1) Hairline dividers were three different near-invisible colors per app
+      (LINE/news #f2f2f7, IG #e5e5ea, X tabs #eff3f4) and vanished on the real
+      screens, so list rows floated with no separation. Unified to one hairline.
+   2) The dock's radius was declared three times (26px / 22px / v814's 24px)
+      over non-uniform padding (8px 12px), so it could never be concentric
+      with the 14px app icons. Padding is now a uniform 10px and the radius
+      is 14 + 10 = 24px, and the icon shadow is elevation-only.
+   3) The home widget's shadow (0 16px 38px / .35) read as a heavy black slab
+      over the wallpaper; softened to elevation-only, and its inner skip
+      button radius now follows the widget (24px radius, ~14px inset -> 10px).
+   4) App-icon labels were 10.5px (iOS uses ~11px) and chat previews 12.5px,
+      both a step under the real apps at this phone width. ===== */
+.talkrow,.newsrow{border-bottom:1px solid rgba(0,0,0,.08)}
+.ig-post{border-bottom:1px solid rgba(0,0,0,.08)}
+.xtabs{border-bottom:1px solid rgba(0,0,0,.08)}
+.dock{padding:10px;border-radius:24px}
+.appicon .ic{box-shadow:0 2px 6px rgba(0,0,0,.22)}
+.appicon .lb{font-size:11px}
+.widget{box-shadow:0 10px 28px rgba(0,0,0,.28)!important}
+.widget .w-main{font-size:15px;line-height:1.5}
+.widget .w-row{margin-top:9px}
+#skip-btn{border-radius:10px}
+.talkrow{padding:11px 16px}
+.talkrow .pv{font-size:13px}
+.newsrow{padding:12px 16px}
+.newsrow img{border-radius:10px}
+.ig-post .acts{font-size:22px}
+.ig-post .ph{padding:10px 12px}
+/* press feedback (.96 / 150ms) extended to the list rows the thumb actually hits */
+.talkrow,.newsrow{transition:transform .15s ease}
+.talkrow:active,.newsrow:active{transform:scale(.98)}
+/* staggered entrance (100ms) extended from lock notifications to home apps */
+.home-inner .appicon{animation:fadeup .45s ease both}
+.home-inner .appicon:nth-child(2){animation-delay:.1s}
+.home-inner .appicon:nth-child(3){animation-delay:.2s}
+.home-inner .appicon:nth-child(4){animation-delay:.3s}
+@media (prefers-reduced-motion: reduce){.home-inner .appicon{animation:none}}
 </style>
 </body>
 </html>
