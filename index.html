@@ -744,7 +744,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v816</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v817</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -1026,7 +1026,7 @@ push("LINE","#06c755","💬","ひろと","「なお」——タップでトー�
 await himMsg("なお"); await himMsg("ニュース、見たか？"); const _cs=document.querySelector("#chat"); const _sis=document.createElement("div"); _sis.style.cssText="margin:10px 4px"; _sis.innerHTML='<img src="assets/scene-scandal2.jpg" style="width:100%;border-radius:14px;display:block">'; _cs.appendChild(_sis); _cs.scrollTop=_cs.scrollHeight; await himMsg("ごめん、ほんまごめん。昨日のこと、ちゃんと話しとくべきやった。ニュースで知ることになってもうて……今、どこにおる？"); await himMsg("まず、なおのところに何か来てへん？");
 askChoices("なおの返信を選んで",[
 {label:"見た。けど大丈夫",fn:async()=>{state.choice1="strong";await himMsg("ほんまに？ 無理してへん？");await himMsg("俺も落ち着かへんけど、まずなおのことが心配や");seq1b();}},
-{label:"ちょっと、怖い…",fn:async()=>{state.choice1="scared";await himMsg("怖がらせて、ごめん");await himMsg("事務所にも、すぐ連絡する。なおのところに何か来てたら、すぐ教えてな");await himMsg("一人で抱えんといて");await himVoice("assets/vm-support.mp3","0:07");seq1b();}},
+{label:"ちょっと、怖い…",fn:async()=>{state.choice1="scared";await himMsg("怖がらせて、ごめん");await himMsg("事務所にも、すぐ連絡する。なおのところに何か来てたら、すぐ教えてな");await himMsg("一人で抱えんといて");await himVoice("assets/vm-support.mp3","0:09");seq1b();}},
 {label:"声が聞きたい",fn:async()=>{state.choice1="call";await himMsg("俺も。顔、見えんでも声は届く");await himMsg("今かける");later(showIncomingCall,1200);}},
 ]);
 }
@@ -2840,7 +2840,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  const row=v.querySelector(".stories"); if(!row) return;
  const live=document.createElement("div"); live.id="ig-live";
  live.style.cssText="position:absolute;inset:0;z-index:95;background:#000;display:none;flex-direction:column;color:#fff";
- live.innerHTML='<video id="live-vid" src="assets/tt-shinee.mp4" playsinline loop muted style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>'+
+ live.innerHTML='<video id="live-vid" src="assets/tt-shinee.mp4" preload="none" playsinline loop muted style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>'+
   '<div style="position:relative;padding:54px 12px 0;display:flex;align-items:center;gap:8px"><span style="background:#e60012;font-weight:800;font-size:12px;padding:3px 8px;border-radius:5px">LIVE</span><img loading="lazy" decoding="async" src="assets/line-avatar.jpg" style="width:32px;height:32px;border-radius:50%" alt=""><b style="font-size:13.5px;text-shadow:0 1px 6px rgba(0,0,0,.8)">193.hiroto_jixiang</b><span id="live-view" style="margin-left:auto;background:rgba(0,0,0,.45);border-radius:999px;padding:4px 10px;font-size:12px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" style="vertical-align:-2px"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg> 12,483</span><button id="live-x" style="background:none;border:none;color:#fff;font-size:21px;cursor:pointer">✕</button></div>'+
   '<div id="live-cmts" style="position:relative;margin-top:auto;padding:0 12px;max-height:38%;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:6px"></div>'+
   '<div style="position:relative;display:flex;gap:8px;padding:10px 12px 20px"><input id="live-in" placeholder="コメントを送信…" maxlength="60" style="flex:1;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 14px;color:#fff;font-size:13.5px;outline:none"><button id="live-heart" style="background:none;border:none;font-size:25px;cursor:pointer">❤️</button></div>'+
@@ -3337,7 +3337,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  const app=document.createElement("div"); app.id="music-app";
  app.style.cssText="position:absolute;inset:0;z-index:75;background:#111;display:none;flex-direction:column;color:#fff";
  app.innerHTML='<div style="padding:54px 14px 8px;display:flex;align-items:center"><b style="font-size:16.5px">♪ レッスン帰りのプレイリスト</b><button id="mu-x" style="margin-left:auto;border:none;background:none;color:#fff;font-size:19px;cursor:pointer">✕</button></div>'+
-  '<video id="mu-vid" playsinline style="width:100%;aspect-ratio:16/9;background:#000" poster="'+TRACKS[0][1]+'" src="'+TRACKS[0][0]+'"></video>'+
+  '<video id="mu-vid" playsinline preload="none" style="width:100%;aspect-ratio:16/9;background:#000" poster="'+TRACKS[0][1]+'" src="'+TRACKS[0][0]+'"></video>'+
   '<div style="padding:12px 16px 0"><div id="mu-title" style="font-weight:800;font-size:15.5px">'+TRACKS[0][2]+'</div><div style="color:#aaa;font-size:12px">HIROTO ・ @193hiroto</div>'+
   '<input id="mu-prog" type="range" min="0" max="100" value="0" style="width:100%;margin-top:10px;accent-color:#fe2c55">'+
   '<div style="display:flex;justify-content:center;gap:30px;align-items:center;margin-top:6px"><button id="mu-prev" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer">⏮</button><button id="mu-play" style="background:#fe2c55;border:none;color:#fff;width:56px;height:56px;border-radius:50%;font-size:22px;cursor:pointer">▶</button><button id="mu-next" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer">⏭</button></div></div>'+
@@ -18930,7 +18930,7 @@ window.__newsShare=function(btn){ try{
  "#v757-live .fakebar{position:absolute;left:14px;right:14px;bottom:16px;background:rgba(255,255,255,.18);border-radius:16px;color:rgba(255,255,255,.75);font-size:12.5px;padding:9px 14px}";
  document.head.appendChild(st);
  var lv=document.createElement("div"); lv.id="v757-live";
- lv.innerHTML='<div class="bg"><img src="assets/ig-gen-rehearsal.jpg" alt=""><video src="assets/live-bg-rehearsal.mp4" poster="assets/ig-gen-rehearsal.jpg" muted loop playsinline preload="auto" onerror="this.style.display=\'none\'"></video></div><div class="shade"></div>'
+ lv.innerHTML='<div class="bg"><img src="assets/ig-gen-rehearsal.jpg" alt=""><video src="assets/live-bg-rehearsal.mp4" poster="assets/ig-gen-rehearsal.jpg" muted loop playsinline preload="none" onerror="this.style.display=\'none\'"></video></div><div class="shade"></div>'
  +'<div class="top"><img src="assets/ig-avatar.jpg" alt=""><span class="nm">193.hiroto_jixiang</span><span class="lv-badge">LIVE</span><span class="vw">👁 <span class="n">0</span></span><button class="x" type="button">✕</button></div>'
  +'<div class="say"><b>井汲大翔</b><span class="tx"></span></div>'
  +'<div class="cmts"></div><div class="hearts"></div>'
@@ -29985,6 +29985,33 @@ body{-webkit-font-smoothing:antialiased}
 .home-inner .appicon:nth-child(3){animation-delay:.2s}
 .home-inner .appicon:nth-child(4){animation-delay:.3s}
 @media (prefers-reduced-motion: reduce){.home-inner .appicon{animation:none}}
+</style>
+<style id="ui-polish-v817">
+/* ===== v817: third UI pass, grounded in Playwright screenshots + computed-style
+   measurement at 390x844. Display layer only - no structure, routing, save
+   format, numbers or dialogue text.
+   Findings fixed here:
+   1) The LINE tab bar (#v687-tabs) floated as a translucent pill (12px insets,
+      radius 999px, drop shadow). The real LINE tab bar is a solid white bar
+      flush with the screen edges and a hairline on top - and the game's own
+      X / IG nav bars are already flush. Made flush: full width, bottom 0,
+      radius 0, no shadow, solid white, hairline top; the selected tab loses
+      its grey pill (real LINE marks selection by icon/label weight only).
+      Occlusion of the talk list shrinks (76px -> 64px), so no row is newly
+      hidden behind the bar.
+   2) LINE chat bubbles measured 14.5px / radius 16px; the real app uses
+      15px text and rounder ~20px bubbles. Font and radius nudged; the 4px
+      tail corners are re-asserted after the shorthand so they survive.
+   3) His IG profile action buttons measured 13px / radius 10px (inline
+      styles); the real app uses 14px semibold at radius 8px. ===== */
+#v687-tabs{left:0;right:0;bottom:0;border-radius:0;box-shadow:none;background:#fff;border-top:1px solid rgba(0,0,0,.08);backdrop-filter:none;-webkit-backdrop-filter:none}
+#v687-tabs button{border-radius:0}
+#v687-tabs button.on{background:transparent}
+.msg .bub{font-size:15px;border-radius:20px}
+.msg.him .bub{border-bottom-left-radius:4px}
+.msg.me .bub{border-bottom-right-radius:4px}
+#v664-folbtn{font-size:14px!important;border-radius:8px!important}
+#his-dm-btn{font-size:14px!important;border-radius:8px!important}
 </style>
 </body>
 </html>
