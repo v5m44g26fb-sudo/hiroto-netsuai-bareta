@@ -747,7 +747,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🔥 炎上度のピーク</span><span style="color:#8e8e93;font-size:12.5px" id="set-heat">0%</span></div>
 <div class="setrow"><span>📞 通話した回数</span><span style="color:#8e8e93;font-size:12.5px" id="set-calls">0回</span></div>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v818</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『熱愛バレた件』 <b>v819</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。<br>※ 設定アイコン: <a href="https://icons8.jp" target="_blank" rel="noopener" style="color:#0a84ff;text-decoration:none">Icons by Icons8</a></div>
 </div>
 </section>
 
@@ -4059,10 +4059,12 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
  const panel=document.createElement("div"); panel.id="rec-panel";
  panel.style.cssText="position:absolute;inset:0;z-index:80;background:#f7f7fa;display:none;flex-direction:column;color:#111";
  vs.appendChild(panel);
+ /* v819: photo favorites actually live in the IG save stores (hb_igsave_v1, mirrored to hb_feed_save_v1) - state._favs was never written, so this row always showed 0. Read the real stores at open time; the save format itself is untouched */
+ const favCount=()=>{ const s=new Set(state._favs||[]); try{ JSON.parse(localStorage.getItem("hb_igsave_v1")||"[]").forEach(k=>s.add(k)); }catch(e){} try{ JSON.parse(localStorage.getItem("hb_feed_save_v1")||"[]").forEach(k=>s.add(k)); }catch(e){} return s.size; };
  const rows=()=>[
   ["フリートークを送った回数",(state._fvTurns||0)+"回"],
   ["彼が覚えている話題",((state._mem||[]).length)+"個"],
-  ["お気に入りの写真",((state._favs||[]).length)+"枚"],
+  ["お気に入りの写真",favCount()+"枚"],
   ["解放済みのおまけ話",((state.chapter>=4?1:0)+(state.chapter>=5?1:0)+(state._act2MorningDone?1:0)+(state._epiFin?1:0)+(state._callDdone?1:0))+" / 5本"],
   ["通話した回数",((state._callN||0)+(state._mgrCallN||0))+"回"]];
  row.addEventListener("click",()=>{ panel.innerHTML='<div style="padding:58px 16px 10px;display:flex;align-items:center"><b style="font-size:16.5px">🏅 ふたりの記録</b><button id="rec-x" style="margin-left:auto;border:none;background:none;font-size:19px;cursor:pointer">✕</button></div>'+
@@ -29912,6 +29914,56 @@ input, textarea, select { font-size: 16px !important; }
 
 /* ===== v794: TikTok removed, at her explicit direction ("とくにスキャンダル編はTikTokなくしてもう"). Source removals, no shim: the #v-tiktok view (the finished screen v791 had finally given a door) is deleted outright; the v791 home icon on page 1 and the TikTok shortcut on page 2 are gone from armHome, so page 1 is back to its five static icons and page 2 keeps Safari / 電話 / メッセージ / メモ; the Safari favourites lose the TikTok tile; and the Safari YouTube page's video rows no longer route anywhere (their data-yt hooks and the wireSafari branch that sent them to the TikTok view are removed - the rows are display-only again, like the rest of that page's chrome). The tt-*.mp4 assets stay in the repo because the IG LIVE backdrop and the dance-video list use the same files; only the TikTok screen and its doors are gone. Leftover TikTok CSS and the inert name-map entries are harmless with no view to paint. No save format changes, so existing saves load exactly as before. ===== */
 /* ===== v795: face-audit leftovers, at her direction ("顔寄せの残り、全部やって"). In-place image replacements only (same filenames, same dimensions, no code paths touched): the generated-scene male cluster (story-his 4, scene 7 with faces, two-shots 19 across the two / two2 / two3 / two4 / sub-two families) re-generated with his face pulled to the ig-gen reference system; scene-breakfast / scene-rain / sub-two-night have no visible face and are untouched. Her side: ig-cafe2 / ig-cafe3 / nao-cafe2 re-generated against her original reference photos. ig-busan (2021-era record photo) face pulled toward the reference while keeping the orange era hair; roses / night mild drift corrected the same way. Internal generation only, no paid generation. No save format changes. ===== */
+/* ===== v819: records-panel favorites fix lives in the v176 block above (display now reads the real IG save stores). This block: (1) free-chat texture - the story-phase generic fallback REPLY_FREE was 13 flat listener lines ("へえ" "うんうん" "それで？") and REPLY_RULES covered only 10 topics, so most free-form messages got a personality-free reply. The flattest FREE lines are swapped out in place and warmer lines in his voice (short, frank Kansai; warmth and possessiveness leaking; embarrassment covered with a joke) are added, REPLY_CALM gains a few lines, and REPLY_RULES gains everyday topics the started phase never answered (meals, sleep, work, rain, weather, shopping, films, coming home, baths, laughter, small wins, photos, cola, plain "好き"). A light second-beat wrapper joins the established follow-up wrappers: during the story phase he sometimes adds one short follow-up line, like his habit of sending a line after the line. The v333 cap (3 of his texts per send) still governs volume, and the v324 voice budget is untouched. No new free-chat feature, no story text/branch/number/save changes. (2) startup feel - when the title screen is dismissed (the .bye class), the lock screen now gets a real entrance (date/time rise in, notifications stagger at 100ms, pills and hint follow) instead of already sitting there static behind the title; the matching CSS lives in ui-polish-v819. ===== */
+(function(){ try{
+ /* ---- (1a) REPLY_FREE: swap out the flattest lines, add his voice ---- */
+ if(typeof REPLY_FREE!=="undefined"){
+  var FLAT=["へえ","うんうん","それで？","たしかに","ほんまに？","へえ、知らんかった"];
+  for(var i=REPLY_FREE.length-1;i>=0;i--){ if(FLAT.indexOf(REPLY_FREE[i])>=0) REPLY_FREE.splice(i,1); }
+  ["なおの話やったら、いくらでも聞くで","……ふふ、なおらしいな","それ、もっと詳しく聞きたい","うん。なおの言葉で聞きたいねん","聞いてる。……ずっと聞いてたいくらい","なおが話してくれるん、嬉しいねん","その話、今度会った時も聞かせて","わかる。なおはそう言うと思った","今日のなお、ええ感じやな","続きは、明日の楽しみにしとく","……なんか、声聞きたなってきた","俺は、なおの味方やで"].forEach(function(l){ REPLY_FREE.push(l); });
+ }
+ if(typeof REPLY_CALM!=="undefined"){
+  ["なおのペースが、俺は好きやで","なんでもない話が、いちばんええねん","今日も、おつかれさま。……ほんまに","無理に返事せんでええで。ここにおるから","……なおと話してると、時間忘れるわ"].forEach(function(l){ REPLY_CALM.push(l); });
+ }
+ /* ---- (1b) REPLY_RULES: everyday topics the started phase never answered ---- */
+ if(typeof REPLY_RULES!=="undefined"){
+  REPLY_RULES.push(
+   [/ごはん|食べた|食べて|お昼|晩ごはん|朝ごはん|ランチ/,["ちゃんと食べたんや、よかった","なおのごはんの話、聞くの好きやねん"]],
+   [/眠い|ねむい|寝たい/,["眠いなら、もう寝な。……おやすみは、ちゃんと言わせて","無理して起きてたら、怒るで"]],
+   [/仕事|バイト|残業/,["仕事、おつかれさま。……無理だけは、すんなよ","終わったら、真っ先に連絡してな"]],
+   [/雨|☔/,["雨か。濡れて帰ってない？","傘、持った？　……心配やねん"]],
+   [/寒い|暑い|さむい|あつい/,["温かくしてな。風邪ひいたら、俺が困る","体調、崩さんといてや"]],
+   [/買った|買い物/,["何買ったん、見せて","なおの買い物、だいたい間違いないねん"]],
+   [/映画|ドラマ|アニメ/,["今度、感想戦しよ。……俺も観るわ","なおの好きなやつ、俺も知りたいねん"]],
+   [/ただいま|帰った|帰宅|着いた/,["おかえり。……無事でよかった","帰るまで、ちょっと心配やった"]],
+   [/お風呂|風呂/,["ゆっくり浸かってな。今日もおつかれさま","風邪ひくなよ、ちゃんと乾かしてな"]],
+   [/笑|おもしろ|面白/,["なおの笑った顔、思い浮かぶわ","もっと笑かしたいな。……なんて"]],
+   [/すごい|やった|できた|受かった|合格/,["ほら、なおはできるって思ってた","すごいやん。……俺も嬉しいわ"]],
+   [/写真|自撮り/,["写真、送って。……なおの顔、見たいねん","その写真、俺だけにしといてな"]],
+   [/コーラ/,["コーラは正義やな。俺も今、飲みたい","気が合うな、やっぱり"]],
+   [/好き|すき/,["……急に言うなや。照れるやろ","俺のほうが、な"]]
+  );
+ }
+ /* ---- (1c) second beat: during the story phase he sometimes adds one short line after the reply ---- */
+ if(typeof himReply==="function" && !himReply._v819){
+  var SECOND=["……なんやかんや、なおと話すのが一番落ち着く","今日も、ありがとうな","返事、遅れたらごめんな。すぐ見るから","なおは、そのままでええねん","……また明日も、話そな","今の、内緒な。俺と、なおだけの","ふふ。……なんでもない","寝る前は、俺に連絡しなよ"];
+  var _hr819=himReply;
+  himReply=function(t,cb){ var done=function(){ if(typeof cb==="function") cb();
+    if(state.started && Math.random()<0.3){ var line=SECOND[Math.floor(Math.random()*SECOND.length)];
+     setTimeout(function(){ try{ himMsg(line); }catch(e){} },2300); } };
+   return _hr819.call(this,t,done); };
+  himReply._v819=true;
+ }
+ /* ---- (2) lock-screen entrance, fired when the title screen is dismissed ---- */
+ var ts=document.querySelector("#title-screen");
+ if(ts){ var fired=false;
+  var fire=function(){ if(fired) return; fired=true;
+   var lk=document.querySelector("#v-lock"); if(!lk) return;
+   setTimeout(function(){ lk.classList.add("v819-enter"); setTimeout(function(){ lk.classList.remove("v819-enter"); },1700); },140); };
+  new MutationObserver(function(){ if(ts.classList.contains("bye")) fire(); }).observe(ts,{attributes:true,attributeFilter:["class"]});
+ }
+}catch(e){} })();
+/* ===== /v819 ===== */
 </script>
 <style id="ui-polish-v814">
 /* ===== v814: UI polish pass (better-ui exact values; display layer only - no structure,
@@ -30050,6 +30102,48 @@ body{-webkit-font-smoothing:antialiased}
 #v-home .widget .w-row{border-top:1px solid rgba(255,255,255,.13);padding-top:9px;margin-top:10px;font-variant-numeric:tabular-nums}
 #v-home .widget .w-title{font-size:11.5px;letter-spacing:.08em}
 #home-quote{background:rgba(22,22,30,.44)!important;border:1px solid rgba(255,255,255,.16)!important;backdrop-filter:blur(16px) saturate(1.45)!important;-webkit-backdrop-filter:blur(16px) saturate(1.45)!important;border-radius:16px!important;padding:9px 13px!important;box-shadow:0 8px 22px rgba(0,0,0,.16)}
+</style>
+<style id="ui-polish-v819">
+/* ===== v819: startup feel pass (display layer only - no structure, function,
+   routing, save format, numbers or dialogue text changed). Measured on the
+   v818 build: the title block faded in as one lump (children had no
+   animation of their own), and the lock screen's own entrance had already
+   played unseen behind the title, so dismissing the title just revealed a
+   static lock screen. Now the title's children rise in one by one, the
+   lock screen gets a real entrance when the title is dismissed (the
+   .v819-enter class is added by the v819 script block), and the home
+   widget/dock join the unlock cascade. ===== */
+/* title: staggered rise, same easing family as the unlock slide */
+#title-screen .ts-in{animation:none}
+#title-screen .ts-in>*{animation:v819rise .65s cubic-bezier(.32,.72,.3,1) both}
+#title-screen .ts-in>*:nth-child(2){animation-delay:.08s}
+#title-screen .ts-in>*:nth-child(3){animation-delay:.16s}
+#title-screen .ts-in>*:nth-child(4){animation-delay:.24s}
+#title-screen .ts-in>*:nth-child(5){animation-delay:.32s}
+#title-screen .ts-in>*:nth-child(6){animation-delay:.4s}
+#title-screen .ts-in>*:nth-child(7){animation-delay:.48s}
+#title-screen .ts-in>*:nth-child(8){animation-delay:.56s}
+@keyframes v819rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes v819fade{from{opacity:0}to{opacity:1}}
+/* lock entrance on title dismissal: clock first, then pills, then the
+   notifications at a 100ms stagger, tools and hint last */
+#v-lock.v819-enter .lock-date{animation:v819rise .55s cubic-bezier(.32,.72,.3,1) .02s both}
+#v-lock.v819-enter .lock-time{animation:v819rise .55s cubic-bezier(.32,.72,.3,1) .09s both}
+#v-lock.v819-enter .v765-lw{animation:v819rise .5s cubic-bezier(.32,.72,.3,1) .16s both}
+#v-lock.v819-enter .lock-notifs .lock-notif{animation:v819rise .5s cubic-bezier(.32,.72,.3,1) .22s both}
+#v-lock.v819-enter .lock-notifs .lock-notif:nth-child(2){animation-delay:.32s}
+#v-lock.v819-enter .lock-tool{animation:v819fade .5s ease .42s both}
+#v-lock.v819-enter .lock-hint{animation:v819fade .6s ease .5s both}
+/* home: widget and dock join the v748 unlock cascade */
+#v-home.v748-cascade .widget{animation:v819rise .55s cubic-bezier(.32,.72,.3,1) both}
+#v-home.v748-cascade .dock{animation:v819rise .55s cubic-bezier(.32,.72,.3,1) .15s both}
+/* font texture on the two big display numerals */
+#lock-time,#title-screen h1{text-rendering:optimizeLegibility}
+@media (prefers-reduced-motion: reduce){
+ #title-screen .ts-in>*{animation:none}
+ #v-lock.v819-enter .lock-date,#v-lock.v819-enter .lock-time,#v-lock.v819-enter .v765-lw,#v-lock.v819-enter .lock-notifs .lock-notif,#v-lock.v819-enter .lock-tool,#v-lock.v819-enter .lock-hint{animation:none}
+ #v-home.v748-cascade .widget,#v-home.v748-cascade .dock{animation:none}
+}
 </style>
 </body>
 </html>
